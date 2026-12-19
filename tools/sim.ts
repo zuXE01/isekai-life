@@ -32,7 +32,14 @@ function median(xs: number[]): number {
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2
 }
 
-export function simulateLives(n: number, seed: number, content: Content): SimReport {
+export function simulateLives(
+  n: number,
+  seed: number,
+  content: Content,
+  options: { maxTaps?: number } = {},
+): SimReport {
+  const maxTaps = options.maxTaps ?? MAX_TAPS
+  const maxSteps = maxTaps * 10
   const rng = createRng(seed)
   let meta: Meta = { endingsUnlocked: [], recentEvents: [], totalLives: 0 }
   const ages: number[] = []
@@ -46,10 +53,12 @@ export function simulateLives(n: number, seed: number, content: Content): SimRep
   for (let i = 0; i < n; i++) {
     let state = newGame(rng.int(0, 0x7fffffff), content, meta)
     let taps = 0
-    while (state.life.alive && taps < MAX_TAPS) {
+    let steps = 0
+    while (state.life.alive && taps < maxTaps && steps < maxSteps) {
+      steps++
       if (state.pending.length > 0) {
         const ev = content.eventsById.get(state.pending[0])
-        const count = ev ? ev.choices.length : 1
+        const count = Math.max(1, ev ? ev.choices.length : 1)
         state = resolveChoice(state, content, rng.int(0, count - 1)).state
       } else {
         state = advanceYear(state, content)

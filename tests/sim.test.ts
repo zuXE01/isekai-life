@@ -1,10 +1,16 @@
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { loadContent } from '../src/content/index'
-import { simulateLives } from '../tools/sim'
+import { simulateLives, type SimReport } from '../tools/sim'
 
 describe('simulateLives', () => {
   const content = loadContent()
-  const report = simulateLives(200, 1, content)
+  let report: SimReport
+
+  beforeAll(() => {
+    expect(() => {
+      report = simulateLives(200, 1, content)
+    }).not.toThrow()
+  })
 
   it('runs 200 lives without getting stuck', () => {
     expect(report.lives).toBe(200)
@@ -14,9 +20,13 @@ describe('simulateLives', () => {
     expect(report.taps.max).toBeLessThanOrEqual(120)
   })
   it('reaches at least 8 distinct jobs', () => {
-    expect(Object.keys(report.byJob).length).toBeGreaterThanOrEqual(8)
+    expect(Object.keys(report.byJob).filter((j) => j !== 'none').length).toBeGreaterThanOrEqual(8)
   })
   it('is deterministic for a seed', () => {
     expect(simulateLives(200, 1, content)).toEqual(report)
+  })
+  it('marks lives that hit a tiny tap cap as stuck', () => {
+    const r = simulateLives(20, 1, content, { maxTaps: 1 })
+    expect(r.deathCauses.stuck).toBeGreaterThan(0)
   })
 })
