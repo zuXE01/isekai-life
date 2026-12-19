@@ -59,4 +59,19 @@ describe('saves', () => {
     await expect(localSaveStore.clear()).resolves.toBeUndefined()
   })
   afterEach(() => vi.unstubAllGlobals())
+
+  it('migrates a Plan 1 (version 1) save with an open event card', () => {
+    const { s } = stateWithPending()
+    const { actionPoints: _a, mana: _m, manaMax: _mm, mastery: _ms, techniques: _t, ...v1life } = s.life
+    const v1 = { ...s, version: 1, life: v1life }
+    const re = deserialize(JSON.stringify(v1))!
+    expect(re).not.toBeNull()
+    expect(re.version).toBe(2)
+    expect(re.pending[0]).toBe(s.pending[0])
+    expect(re.life.actionPoints).toBe(3)
+    expect(re.life.mastery).toEqual({})
+    expect(re.life.techniques).toEqual([])
+    expect(re.life.manaMax).toBe(5 + Math.floor(s.life.stats.mag / 10))
+    expect(re.life.mana).toBe(re.life.manaMax)
+  })
 })

@@ -23,7 +23,7 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 1,
+  version: 2,
   seed: 42,
   rngState: 123456,
   life: {
@@ -47,6 +47,11 @@ const state: GameState = {
     cooldowns: {},
     seenEvents: [],
     log: [{ age: 0, text: 'Born.' }],
+    actionPoints: 3,
+    mana: 6,
+    manaMax: 6,
+    mastery: { flame: { rank: 1, progress: 40 } },
+    techniques: ['ember_spark'],
   },
   meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
   pending: [],
@@ -104,5 +109,29 @@ describe('schemas', () => {
     it('rejects ageRange min > max', () => {
       expect(GameEventSchema.safeParse({ ...event, ageRange: [10, 5] }).success).toBe(false)
     })
+  })
+
+  describe('v2 life fields', () => {
+    const withLife = (patch: Partial<GameState['life']>) => ({ ...state, life: { ...state.life, ...patch } })
+    it('parses a v2 state', () => {
+      expect(GameStateSchema.safeParse(state).success).toBe(true)
+    })
+    it('rejects mana above manaMax', () => {
+      expect(GameStateSchema.safeParse(withLife({ mana: 7 })).success).toBe(false)
+    })
+    it('rejects 4 action points', () => {
+      expect(GameStateSchema.safeParse(withLife({ actionPoints: 4 })).success).toBe(false)
+    })
+    it('rejects mastery rank 8', () => {
+      expect(GameStateSchema.safeParse(withLife({ mastery: { flame: { rank: 8, progress: 0 } } })).success).toBe(false)
+    })
+    it('rejects version 1', () => {
+      expect(GameStateSchema.safeParse({ ...state, version: 1 }).success).toBe(false)
+    })
+  })
+  it('parses a choice with requires and manaCost', () => {
+    const c = { label: 'Cast it', requires: { minMastery: { flame: 2 }, knowsTechnique: ['ember_spark'], minMana: 3 }, manaCost: 3, outcomes: [{ chance: 1, effects: { mana: -1, manaMax: 1 } }] }
+    expect(ChoiceSchema.safeParse(c).success).toBe(true)
+    expect(ChoiceSchema.safeParse({ ...c, manaCost: -1 }).success).toBe(false)
   })
 })

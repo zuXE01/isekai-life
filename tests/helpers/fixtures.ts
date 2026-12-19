@@ -24,9 +24,17 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     cooldowns: {},
     seenEvents: [],
     log: [],
+    actionPoints: 3,
+    mana: 6,
+    manaMax: 6,
+    mastery: {},
+    techniques: [],
   }
   return { ...base, ...overrides, stats: { ...base.stats, ...overrides.stats } }
 }
+
+export const MAGIC_TITLES = ['Apprentice', 'Adept', 'Expert', 'Master', 'Archmage', 'Paragon', 'Mythic']
+export const MARTIAL_TITLES = ['Novice', 'Student', 'Disciple', 'Master', 'Grandmaster', 'Paragon', 'Mythic']
 
 export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): Content {
   const events = parts.events ?? []
@@ -39,6 +47,7 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
     ],
     jobs: parts.jobs ?? [
       { id: 'swordsman', name: 'Swordsman', tier: 'base', maxLevel: 15, primary: 'str', kind: 'combat', awakenable: true },
+      { id: 'mage', name: 'Mage', tier: 'base', maxLevel: 15, primary: 'mag', kind: 'combat', awakenable: true, caster: true },
     ],
     skills: parts.skills ?? [],
     endings: parts.endings ?? [{ id: 'fallback', title: 'A Life Lived', text: 'It ended.', priority: 0 }],
@@ -47,12 +56,20 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       kingdoms: ['Test Kingdom'],
       earthDeaths: [{ id: 'ed1', text: 'You died.', flag: 'ed1' }],
     },
+    schools: parts.schools ?? [
+      { id: 'flame', name: 'Flame', kind: 'magic', stat: 'mag', maxRank: 7, titles: MAGIC_TITLES, text: 'Fire.' },
+      { id: 'tempest', name: 'Tempest School', kind: 'martial', stat: 'str', maxRank: 5, titles: MARTIAL_TITLES, text: 'Wind blades.' },
+    ],
+    techniques: parts.techniques ?? [
+      { id: 'ember_spark', name: 'Ember Spark', school: 'flame', circle: 1, manaCost: 3, text: 'A spark.' },
+      { id: 'gale_cut', name: 'Gale Cut', school: 'tempest', circle: 1, manaCost: 0, text: 'A cut.' },
+    ],
   }
 }
 
 export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
   return {
-    version: 1,
+    version: 2,
     seed: 1,
     rngState: 1,
     life: makeLife(),

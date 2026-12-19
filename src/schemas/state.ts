@@ -39,9 +39,19 @@ export const LifeSchema = z.object({
   seenEvents: z.array(z.string()),
   log: z.array(z.object({ age: z.number(), text: z.string() })),
   deathCause: z.string().optional(),
-}).refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
-  message: 'character level (raceLevels + job levels) must be <= 100',
+  actionPoints: z.number().int().min(0).max(3),
+  mana: z.number().finite().min(0),
+  manaMax: z.number().int().min(0).max(999),
+  mastery: z.record(
+    z.string(),
+    z.object({ rank: z.number().int().min(0).max(7), progress: z.number().int().min(0).max(100) }),
+  ),
+  techniques: z.array(z.string()),
 })
+  .refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
+    message: 'character level (raceLevels + job levels) must be <= 100',
+  })
+  .refine((l) => l.mana <= l.manaMax, { message: 'mana must be <= manaMax' })
 export type Life = z.infer<typeof LifeSchema>
 
 export const MetaSchema = z.object({
@@ -53,7 +63,7 @@ export const MetaSchema = z.object({
 export type Meta = z.infer<typeof MetaSchema>
 
 export const GameStateSchema = z.object({
-  version: z.literal(1),
+  version: z.literal(2),
   seed: z.number().int().min(0),
   rngState: z.number().int().min(0),
   life: LifeSchema,

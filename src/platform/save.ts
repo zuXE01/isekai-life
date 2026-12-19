@@ -8,7 +8,7 @@ export interface SaveStore {
 }
 
 const KEY = 'isekai-life/save'
-const CURRENT_VERSION = 1
+export const CURRENT_VERSION = 2
 
 function hasLS(): boolean {
   try {
@@ -57,7 +57,20 @@ export function memorySaveStore(): SaveStore {
   }
 }
 
-export const migrations: Record<number, (s: unknown) => unknown> = {}
+/** v1 → v2: Plan 2 adds action points, mana, mastery and techniques to the life. */
+function migrateV1(data: unknown): unknown {
+  const s = data as { life?: { stats?: { mag?: unknown } } & Record<string, unknown> } & Record<string, unknown>
+  if (!s.life || typeof s.life !== 'object') return { ...s, version: 2 }
+  const mag = typeof s.life.stats?.mag === 'number' ? s.life.stats.mag : 0
+  const manaMax = 5 + Math.floor(mag / 10)
+  return {
+    ...s,
+    version: 2,
+    life: { actionPoints: 3, manaMax, mana: manaMax, mastery: {}, techniques: [], ...s.life },
+  }
+}
+
+export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1 }
 
 export function serialize(state: GameState): string {
   return JSON.stringify(state)

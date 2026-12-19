@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import {
-  EndingSchema, GameEventSchema, JobSchema, NameListsSchema, RaceSchema, SkillSchema,
+  EndingSchema, GameEventSchema, JobSchema, NameListsSchema, RaceSchema, SchoolSchema, SkillSchema, TechniqueSchema,
   type Content,
 } from '../schemas/content'
 import races from './races.json'
@@ -8,6 +8,8 @@ import jobs from './jobs.json'
 import skills from './skills.json'
 import endings from './endings.json'
 import names from './names.json'
+import schools from './schools.json'
+import techniques from './techniques.json'
 import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
@@ -37,5 +39,7 @@ export function loadContent(): Content {
     skills: parse('skills.json', z.array(SkillSchema), skills),
     endings: parse('endings.json', z.array(EndingSchema), endings),
     names: parse('names.json', NameListsSchema, names),
+    schools: parse('schools.json', z.array(SchoolSchema), schools),
+    techniques: parse('techniques.json', z.array(TechniqueSchema), techniques),
   }
 }

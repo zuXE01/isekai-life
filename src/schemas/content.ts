@@ -36,6 +36,10 @@ export const RequiresSchema = z.object({
   familyTier: z.array(FamilyTierSchema).optional(),
   hasSkill: z.array(z.string()).optional(),
   cheatSkill: z.array(z.string()).optional(),
+  /** School id → minimum mastery rank (a missing school counts as rank 0). */
+  minMastery: z.record(z.string(), z.number().int().min(0).max(7)).optional(),
+  knowsTechnique: z.array(z.string()).optional(),
+  minMana: z.number().finite().min(0).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 
@@ -49,6 +53,8 @@ export const EffectsSchema = z.object({
   happiness: z.number().optional(),
   gold: z.number().optional(),
   xp: z.number().optional(),
+  mana: z.number().optional(),
+  manaMax: z.number().int().optional(),
   flag: z.record(z.string(), z.union([z.boolean(), z.number()])).optional(),
   addSkill: z.string().optional(),
   chainEvent: z.object({ id: z.string(), inYears: z.number() }).optional(),
@@ -69,6 +75,8 @@ const ResultSchema = z.object({ effects: EffectsSchema, log: z.string().optional
 export const ChoiceSchema = z
   .object({
     label: z.string(),
+    requires: RequiresSchema.optional(),
+    manaCost: nonNegative.optional(),
     check: CheckSchema.optional(),
     success: ResultSchema.optional(),
     failure: ResultSchema.optional(),
@@ -118,6 +126,8 @@ export const JobSchema = z.object({
   kind: z.enum(['combat', 'life']),
   requires: RequiresSchema.optional(),
   awakenable: z.boolean(),
+  /** Caster jobs raise the highest spell circle a magic school allows. */
+  caster: z.boolean().optional(),
 })
 export type Job = z.infer<typeof JobSchema>
 
@@ -151,6 +161,31 @@ export const NameListsSchema = z.object({
 })
 export type NameLists = z.infer<typeof NameListsSchema>
 
+export const SchoolKindSchema = z.enum(['magic', 'martial'])
+export type SchoolKind = z.infer<typeof SchoolKindSchema>
+
+export const SchoolSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  kind: SchoolKindSchema,
+  stat: StatKeySchema,
+  maxRank: z.number().int().min(1).max(7),
+  /** Mastery titles; index 0 is rank 1. */
+  titles: z.array(z.string()).length(7),
+  text: z.string(),
+})
+export type School = z.infer<typeof SchoolSchema>
+
+export const TechniqueSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  school: z.string(),
+  circle: z.number().int().min(1).max(7),
+  manaCost: nonNegative,
+  text: z.string(),
+})
+export type Technique = z.infer<typeof TechniqueSchema>
+
 /** Parsed content bundle. Plain TS type (holds a Map), not a Zod schema. */
 export type Content = {
   events: GameEvent[]
@@ -160,4 +195,6 @@ export type Content = {
   skills: Skill[]
   endings: Ending[]
   names: NameLists
+  schools: School[]
+  techniques: Technique[]
 }

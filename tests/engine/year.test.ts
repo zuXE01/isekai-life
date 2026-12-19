@@ -30,12 +30,13 @@ describe('advanceYear', () => {
     expect(out.life.health).toBe(95)
   })
   it('awakens exactly one job at 12', () => {
+    const one = makeContent({ jobs: [makeContent().jobs[0]] })
     const s = makeState({ life: makeLife({ age: 11 }) })
-    const out = advanceYear(s, content)
+    const out = advanceYear(s, one)
     expect(out.life.jobs).toEqual([{ jobId: 'swordsman', level: 1 }])
     expect(out.life.focusJob).toBe('swordsman')
     expect(out.life.log.some((l) => l.text.includes('your Calling is revealed: Swordsman.'))).toBe(true)
-    const again = advanceYear({ ...out, pending: [] }, content)
+    const again = advanceYear({ ...out, pending: [] }, one)
     expect(again.life.jobs).toHaveLength(1)
   })
   it('drops a due chain whose requires fail', () => {

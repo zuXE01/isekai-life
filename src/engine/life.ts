@@ -60,10 +60,15 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     cooldowns: {},
     seenEvents: [],
     log: [{ age: 0, text: `You were reborn as a ${race.name} in ${kingdom}.` }],
+    actionPoints: 3,
+    manaMax: 5 + Math.floor(stats.mag / 10),
+    mana: 5 + Math.floor(stats.mag / 10),
+    mastery: {},
+    techniques: [],
   }
 
   return {
-    version: 1,
+    version: 2,
     seed,
     rngState: rng.state(),
     life,
