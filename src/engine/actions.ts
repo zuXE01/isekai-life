@@ -1,5 +1,10 @@
 import { rollCheck } from './checks'
+import { resolveDuel } from './combat'
+import { meetsRequires } from './conditions'
 import { characterLevel, clamp, gainXp } from './effects'
+import {
+  canRequestPromotion, nextRank, promotionDc, questNumbers, rankIndex, rollQuestBoard,
+} from './guild'
 import { rngFromState } from './rng'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
@@ -15,6 +20,10 @@ export type Action =
   | { type: 'trial'; school: string }
   | { type: 'level_job' }
   | { type: 'rest' }
+  | { type: 'join_guild'; guild: string }
+  | { type: 'quest'; slot: 0 | 1 | 2 }
+  | { type: 'rank_trial' }
+  | { type: 'duel'; duelist: string }
 
 export interface ActionOption {
   action: Action
@@ -24,7 +33,7 @@ export interface ActionOption {
 }
 
 const STAT_NAMES: Record<TrainStat, string> = { str: 'Strength', mag: 'Magic', cha: 'Charm', luk: 'Luck' }
-const MIN_AGE = { train_mana: 1, train_stat: 4, magic: 5, martial: 6 } as const
+const MIN_AGE = { train_mana: 1, train_stat: 4, magic: 5, martial: 6, adventure: 15 } as const
 
 function progressOf(life: Life, school: School) {
   return life.mastery[school.id] ?? { rank: 0, progress: 0 }
@@ -71,8 +80,31 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       : undefined
   out.push(opt({ type: 'level_job' }, job ? `Work as ${job.name}` : 'Level Job', jobReason))
   out.push(opt({ type: 'rest' }, 'Rest'))
+
+  const young = tooYoung(MIN_AGE.adventure)
+  if (!life.guild) {
+    for (const g of content.guilds) {
+      const reason = young ?? (meetsRequires(life, g.requires, content) ? undefined : 'Requirements not met')
+      out.push(opt({ type: 'join_guild', guild: g.id }, `Join ${g.name}`, reason))
+    }
+  }
+  life.questBoard.forEach((q, i) => {
+    const t = content.quests.find((x) => x.id === q.templateId)
+    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}`, young))
+  })
+  if (life.guild && canRequestPromotion(life.guild)) {
+    out.push(opt({ type: 'rank_trial' }, `Promotion trial: rank ${nextRank(life.guild.rank)}`, young))
+  }
+  const myRank = life.guild ? rankIndex(life.guild.rank) : 0
+  for (const d of content.duelists) {
+    if (rankIndex(d.rank) > myRank + 1) continue
+    out.push(opt({ type: 'duel', duelist: d.id }, `Duel ${d.name}, ${d.title}`, young))
+  }
   return out
 }
+
+/** Health 0 after an action ends the life with this cause. */
+const DEATH_CAUSE: Partial<Record<Action['type'], string>> = { quest: 'quest', duel: 'duel' }
 
 const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
 
@@ -139,6 +171,68 @@ export function performAction(
       life.happiness = clamp(life.happiness + 5, 0, 100)
       logs.push('You rested.')
       break
+    case 'join_guild': {
+      const g = content.guilds.find((x) => x.id === action.guild)!
+      life.guild = { guildId: g.id, rank: 'F', reputation: 0 }
+      const rng = rngFromState(rngState)
+      life.questBoard = rollQuestBoard(life, content, rng)
+      rngState = rng.state()
+      logs.push(`You registered with the ${g.name} at rank F.`)
+      break
+    }
+    case 'quest': {
+      const q = life.questBoard[action.slot]
+      const t = content.quests.find((x) => x.id === q.templateId)!
+      const n = questNumbers(q.rank, life.guild!.rank)
+      const rng = rngFromState(rngState)
+      life.questBoard = life.questBoard.filter((_, i) => i !== action.slot)
+      if (rollCheck(life, { stat: t.stat, dc: n.dc }, rng).success) {
+        life.gold += n.gold
+        life.guild = { ...life.guild!, reputation: life.guild!.reputation + n.rep }
+        logs.push(`Quest done: ${t.title} (+${n.gold} gold, +${n.rep} rep).`)
+        const r = gainXp(life, n.xp, content)
+        life = r.life
+        logs.push(...r.logs)
+      } else {
+        life.health = clamp(life.health - n.risk, 0, 100)
+        logs.push(`Quest failed: ${t.title}.`)
+      }
+      rngState = rng.state()
+      break
+    }
+    case 'rank_trial': {
+      const guild = life.guild!
+      const g = content.guilds.find((x) => x.id === guild.guildId)!
+      const rng = rngFromState(rngState)
+      if (rollCheck(life, { stat: g.stat, dc: promotionDc(guild.rank) }, rng).success) {
+        life.guild = { ...guild, rank: nextRank(guild.rank) }
+        logs.push(`Promoted to rank ${life.guild.rank}!`)
+      } else {
+        life.guild = { ...guild, reputation: Math.floor(guild.reputation * 0.9) }
+        logs.push('The examiners were not convinced.')
+      }
+      rngState = rng.state()
+      break
+    }
+    case 'duel': {
+      const d = content.duelists.find((x) => x.id === action.duelist)!
+      const rng = rngFromState(rngState)
+      const r = resolveDuel(life, content, d, rng)
+      rngState = rng.state()
+      if (r.won) {
+        life.gold += d.purse
+        const flag = `beat_${d.id}`
+        if (!life.flags[flag]) {
+          life.flags = { ...life.flags, [flag]: true }
+          if (life.guild) life.guild = { ...life.guild, reputation: life.guild.reputation + d.rep }
+        }
+        logs.push(`You beat ${d.name} in a duel (+${d.purse} gold).`)
+      } else {
+        life.health = clamp(life.health - r.healthLoss, 0, 100)
+        logs.push(`${d.name} beat you in a duel.`)
+      }
+      break
+    }
   }
 
   if (action.type === 'study' || action.type === 'trial' || action.type === 'level_job') {
@@ -148,6 +242,14 @@ export function performAction(
   }
   life.mana = clamp(life.mana, 0, life.manaMax)
   life.actionPoints = clamp(life.actionPoints - 1, 0, ACTION_POINTS_PER_YEAR)
+  let pending = state.pending
+  const cause = DEATH_CAUSE[action.type]
+  if (cause && life.health <= 0) {
+    life.alive = false
+    life.deathCause = cause
+    pending = []
+    logs.push(`You died (${cause}).`)
+  }
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
-  return { state: { ...state, life, rngState }, logs }
+  return { state: { ...state, life, rngState, pending }, logs }
 }

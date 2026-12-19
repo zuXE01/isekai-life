@@ -2,6 +2,7 @@ import { checkDeath } from './death'
 import { meetsRequires } from './conditions'
 import { clamp } from './effects'
 import { pickEvents } from './events'
+import { rollQuestBoard } from './guild'
 import { rngFromState, type Rng } from './rng'
 import { ACTION_POINTS_PER_YEAR } from './training'
 import type { Content, GameState, Life } from './types'
@@ -61,6 +62,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
 
   const ms = runMilestones(life, content, rng)
   life = ms.life
+  if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
   const logs = [...ms.logs]
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.
