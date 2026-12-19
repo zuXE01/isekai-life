@@ -1,0 +1,685 @@
+[
+  {
+    "id": "teen_after_awakening",
+    "title": "Everyone Is Staring",
+    "text": "Since your Calling was revealed, the whole village has opinions about it.",
+    "ageRange": [
+      12,
+      13
+    ],
+    "weight": 20,
+    "once": true,
+    "requires": {
+      "noJob": false
+    },
+    "choices": [
+      {
+        "label": "Brag about it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "happiness": 6,
+              "kar": -2
+            },
+            "log": "You bragged for three days. Someone put a frog in your boot."
+          }
+        ]
+      },
+      {
+        "label": "Stay modest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3,
+              "kar": 3
+            },
+            "log": "You smiled and said, \"We will see.\""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_rival_meet",
+    "title": "A Rival Appears",
+    "text": "A kid your age stomps into the guild yard, looks you up and down, and sniffs. \"You will not last.\"",
+    "ageRange": [
+      13,
+      13
+    ],
+    "weight": 30,
+    "once": true,
+    "choices": [
+      {
+        "label": "Offer a handshake",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "flag": {
+                "rival_friendly": true
+              },
+              "chainEvent": {
+                "id": "teen_rival_duel",
+                "inYears": 3
+              }
+            },
+            "log": "The rival crushed your hand and called it a draw."
+          }
+        ]
+      },
+      {
+        "label": "Glare right back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "happiness": 4,
+              "flag": {
+                "rival_hostile": true
+              },
+              "chainEvent": {
+                "id": "teen_rival_duel",
+                "inYears": 3
+              }
+            },
+            "log": "You glared. They glared. The yard went very quiet."
+          }
+        ]
+      },
+      {
+        "label": "Walk away",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            },
+            "log": "You walked away. You told yourself it was strategy."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_rival_duel",
+    "title": "The Rival Returns",
+    "text": "Three years on, your rival steps out of the crowd, wooden sword in hand. \"Remember me?\"",
+    "ageRange": [
+      16,
+      17
+    ],
+    "weight": 50,
+    "chainOnly": true,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept the duel",
+        "check": {
+          "stat": "str",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "str": 2,
+            "happiness": 15,
+            "xp": 30,
+            "flag": {
+              "duel_won": true
+            }
+          },
+          "log": "You won the duel by the width of a hair."
+        },
+        "failure": {
+          "effects": {
+            "health": -15,
+            "happiness": -6,
+            "xp": 10
+          },
+          "log": "You lost the duel, and your eyebrow."
+        }
+      },
+      {
+        "label": "Out-talk them",
+        "check": {
+          "stat": "cha",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "happiness": 8,
+            "kar": 3
+          },
+          "log": "You talked your rival into a truce, and a free lunch."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -4
+          },
+          "log": "You talked yourself into a worse deal."
+        }
+      }
+    ]
+  },
+  {
+    "id": "teen_guild_runner",
+    "title": "The Guild Hall Doors",
+    "text": "The guild takes new runners at fifteen. The pay is bad and the stairs are many.",
+    "ageRange": [
+      15,
+      17
+    ],
+    "weight": 18,
+    "once": true,
+    "requires": {
+      "notFlag": [
+        "guild_member"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Sign up as a runner",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "guild_member": true
+              },
+              "gold": 10,
+              "xp": 5
+            },
+            "log": "You signed the roster. Your name is spelled wrong, but it is there."
+          }
+        ]
+      },
+      {
+        "label": "Not yet",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_dungeon_mouth",
+    "title": "The Dungeon Mouth",
+    "text": "The dungeon yawns at the edge of town, cold air rolling out. A sign reads \"NO CHILDREN\". You are practically an adult.",
+    "ageRange": [
+      14,
+      17
+    ],
+    "weight": 12,
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Step inside",
+        "check": {
+          "stat": "luk",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "gold": 30,
+            "xp": 20,
+            "luk": 1
+          },
+          "log": "You grabbed a pouch of coins and ran. Not bad."
+        },
+        "failure": {
+          "effects": {
+            "health": -20,
+            "happiness": -5
+          },
+          "log": "Something wet and hungry chased you out."
+        }
+      },
+      {
+        "label": "Throw a pebble in",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4
+            },
+            "log": "The pebble never landed. You decided that was fine."
+          }
+        ]
+      },
+      {
+        "label": "Go home",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_first_crush",
+    "title": "A Fluttering Feeling",
+    "text": "Someone smiled at you across the market. Your knees are suddenly a problem.",
+    "ageRange": [
+      13,
+      17
+    ],
+    "weight": 10,
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Say hello",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "happiness": 10,
+            "cha": 1,
+            "flag": {
+              "had_crush": true
+            }
+          },
+          "log": "You said hello without tripping. A triumph."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -6
+          },
+          "log": "You said hello to a cabbage instead."
+        }
+      },
+      {
+        "label": "Admire from afar",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_festival_contest",
+    "title": "The Midsummer Contest",
+    "text": "The festival offers a prize for the best performance. The prize is a goat.",
+    "ageRange": [
+      12,
+      17
+    ],
+    "weight": 10,
+    "tags": [
+      "bard"
+    ],
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Sing a ballad",
+        "check": {
+          "stat": "cha",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "gold": 15,
+            "happiness": 8
+          },
+          "log": "You won the goat. It follows you around now."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -5
+          },
+          "log": "The crowd politely looked at their feet."
+        }
+      },
+      {
+        "label": "Heckle from the crowd",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3,
+              "kar": -2
+            },
+            "log": "You heckled loudly. A goat bit you."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_growth_spurt",
+    "title": "A Growth Spurt",
+    "text": "You grew three fingers overnight. Your trousers did not.",
+    "ageRange": [
+      12,
+      16
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Train hard",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 3,
+              "health": -2
+            },
+            "log": "You trained until your shirt gave up."
+          }
+        ]
+      },
+      {
+        "label": "Eat everything",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "happiness": 4
+            },
+            "log": "You ate the pantry. Mother was mildly proud."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_study_group",
+    "title": "The Study Circle",
+    "text": "A bookish friend invites you to a late-night study circle. There are biscuits.",
+    "ageRange": [
+      12,
+      16
+    ],
+    "weight": 8,
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Study hard",
+        "check": {
+          "stat": "mag",
+          "dc": 25
+        },
+        "success": {
+          "effects": {
+            "mag": 3,
+            "happiness": 3
+          },
+          "log": "You actually understood the diagram. Wild."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -3
+          },
+          "log": "You fell asleep in the biscuits."
+        }
+      },
+      {
+        "label": "Just come for the biscuits",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "health": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_swordsman_drill",
+    "title": "The Old Sergeant",
+    "text": "A retired sergeant offers to teach you \"proper footwork\". He looks far too happy about it.",
+    "ageRange": [
+      12,
+      17
+    ],
+    "weight": 15,
+    "tags": [
+      "swordsman",
+      "lancer"
+    ],
+    "requires": {
+      "job": [
+        "swordsman",
+        "lancer"
+      ]
+    },
+    "once": true,
+    "choices": [
+      {
+        "label": "Train every dawn",
+        "check": {
+          "stat": "str",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "str": 3,
+            "xp": 15
+          },
+          "log": "Your footwork is now only slightly embarrassing."
+        },
+        "failure": {
+          "effects": {
+            "health": -6,
+            "xp": 4
+          },
+          "log": "You tripped over your own feet, then his."
+        }
+      },
+      {
+        "label": "Politely decline",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_mage_library",
+    "title": "The Dusty Library",
+    "text": "The village library has a locked cabinet. Locked cabinets are basically an invitation.",
+    "ageRange": [
+      12,
+      17
+    ],
+    "weight": 15,
+    "tags": [
+      "mage",
+      "cleric"
+    ],
+    "requires": {
+      "job": [
+        "mage",
+        "cleric"
+      ]
+    },
+    "once": true,
+    "choices": [
+      {
+        "label": "Pick the lock",
+        "check": {
+          "stat": "mag",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "mag": 3,
+            "xp": 15,
+            "flag": {
+              "read_forbidden_book": true
+            }
+          },
+          "log": "Inside was a battered spellbook with doodles in the margins."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -4,
+            "gold": -5
+          },
+          "log": "The lock bit back. You paid the librarian for the damage."
+        }
+      },
+      {
+        "label": "Ask the librarian",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "mag": 1,
+              "xp": 5
+            },
+            "log": "The librarian gave you a book and a long lecture."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_archer_hunt",
+    "title": "The Spring Hunt",
+    "text": "The elders hold a hunting contest. The winner gets a good bow.",
+    "ageRange": [
+      13,
+      17
+    ],
+    "weight": 15,
+    "tags": [
+      "archer",
+      "scout"
+    ],
+    "requires": {
+      "job": [
+        "archer",
+        "scout"
+      ]
+    },
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the shot",
+        "check": {
+          "stat": "luk",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "luk": 2,
+            "xp": 15,
+            "gold": 20
+          },
+          "log": "Your arrow found a rabbit, and a bow found your hands."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -4,
+            "xp": 3
+          },
+          "log": "Your arrow found a tree, a boot and the elder."
+        }
+      },
+      {
+        "label": "Watch and learn",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "xp": 4,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "teen_tamer_stray",
+    "title": "A Stray Beast",
+    "text": "A scruffy stray sits outside your door, watching you with sharp eyes. It might be a wolf. It might be a very large dog.",
+    "ageRange": [
+      12,
+      17
+    ],
+    "weight": 15,
+    "tags": [
+      "tamer"
+    ],
+    "requires": {
+      "job": [
+        "tamer"
+      ],
+      "notFlag": [
+        "has_pet"
+      ]
+    },
+    "once": true,
+    "choices": [
+      {
+        "label": "Offer it food",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "xp": 15,
+            "flag": {
+              "has_pet": true
+            }
+          },
+          "log": "It ate your lunch and decided you were its human."
+        },
+        "failure": {
+          "effects": {
+            "health": -8
+          },
+          "log": "It ate your lunch and part of your sleeve."
+        }
+      },
+      {
+        "label": "Leave it be",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

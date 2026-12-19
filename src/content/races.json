@@ -1,0 +1,84 @@
+[
+  {
+    "id": "human",
+    "name": "Human",
+    "family": "kin",
+    "lifespan": 75,
+    "raceLevels": 0,
+    "statMods": {},
+    "weight": 30
+  },
+  {
+    "id": "elf",
+    "name": "Elf",
+    "family": "kin",
+    "lifespan": 600,
+    "raceLevels": 0,
+    "statMods": {
+      "mag": 8,
+      "str": -4
+    },
+    "weight": 12
+  },
+  {
+    "id": "dwarf",
+    "name": "Dwarf",
+    "family": "kin",
+    "lifespan": 220,
+    "raceLevels": 0,
+    "statMods": {
+      "str": 6,
+      "cha": -3
+    },
+    "weight": 12
+  },
+  {
+    "id": "wolfkin",
+    "name": "Wolfkin",
+    "family": "beastblood",
+    "lifespan": 90,
+    "raceLevels": 10,
+    "statMods": {
+      "str": 6,
+      "luk": -2
+    },
+    "weight": 12
+  },
+  {
+    "id": "catkin",
+    "name": "Catkin",
+    "family": "beastblood",
+    "lifespan": 85,
+    "raceLevels": 10,
+    "statMods": {
+      "luk": 6,
+      "str": -2
+    },
+    "weight": 12
+  },
+  {
+    "id": "slime",
+    "name": "Slime",
+    "family": "monstrous",
+    "lifespan": 0,
+    "raceLevels": 15,
+    "statMods": {
+      "mag": 5,
+      "cha": -5
+    },
+    "weight": 6
+  },
+  {
+    "id": "goblin",
+    "name": "Goblin",
+    "family": "monstrous",
+    "lifespan": 45,
+    "raceLevels": 15,
+    "statMods": {
+      "luk": 4,
+      "cha": -4,
+      "str": -2
+    },
+    "weight": 6
+  }
+]

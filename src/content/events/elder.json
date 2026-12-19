@@ -1,0 +1,342 @@
+[
+  {
+    "id": "elder_village_council",
+    "title": "The Village Council",
+    "text": "The village asks for your opinion on the new well. Everyone is looking at you like you are a very old and wise turtle.",
+    "ageRange": [
+      60,
+      999
+    ],
+    "weight": 15,
+    "cooldown": 6,
+    "choices": [
+      {
+        "label": "Offer your wisdom",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "happiness": 8,
+              "kar": 2
+            },
+            "log": "You said something wise. People nodded gravely."
+          }
+        ]
+      },
+      {
+        "label": "Nap through it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4
+            },
+            "log": "You napped. Nobody noticed."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elder_grandchildren",
+    "title": "Small Visitors",
+    "text": "A gaggle of grandchildren swarms your porch, demanding stories and snacks.",
+    "ageRange": [
+      60,
+      999
+    ],
+    "weight": 14,
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Tell the dungeon story",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 12,
+              "kar": 2
+            },
+            "log": "You told them about the third floor. The tale grew a little."
+          }
+        ]
+      },
+      {
+        "label": "Hand out sweets",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 8,
+              "gold": -3
+            },
+            "log": "The kids vanished with your sweets."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elder_old_wound",
+    "title": "The Old Wound Acts Up",
+    "text": "The old injury from your younger days starts aching. It does not care about your plans.",
+    "ageRange": [
+      60,
+      999
+    ],
+    "weight": 12,
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Rest by the fire",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "happiness": 2
+            },
+            "log": "You rested and the pain eased."
+          }
+        ]
+      },
+      {
+        "label": "Walk it off",
+        "check": {
+          "stat": "str",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "str": 1,
+            "health": 3,
+            "happiness": 3
+          },
+          "log": "Stubbornness won. For now."
+        },
+        "failure": {
+          "effects": {
+            "health": -12
+          },
+          "log": "It was a bad idea."
+        }
+      }
+    ]
+  },
+  {
+    "id": "elder_apprentice",
+    "title": "An Eager Apprentice",
+    "text": "A keen young person knocks on your door. \"I have heard of you,\" they say. \"Teach me everything.\"",
+    "ageRange": [
+      60,
+      999
+    ],
+    "weight": 10,
+    "once": true,
+    "requires": {
+      "noJob": false
+    },
+    "choices": [
+      {
+        "label": "Take them on",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 10,
+              "kar": 4,
+              "xp": 10
+            },
+            "log": "You taught them everything you knew, and a few tricks you invented on the spot."
+          }
+        ]
+      },
+      {
+        "label": "Send them away",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elder_goddess_dream",
+    "title": "A Familiar Voice",
+    "text": "In a dream, the goddess who sent you here appears with a cup of tea and a tired smile. \"Well?\" she says. \"How was it?\"",
+    "ageRange": [
+      60,
+      999
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Say it was wonderful",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 15,
+              "kar": 5
+            },
+            "log": "You told her it was wonderful. She cried a little."
+          }
+        ]
+      },
+      {
+        "label": "Ask for a refund",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            },
+            "log": "You asked for a refund. She laughed until the tea spilled."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elder_last_adventure",
+    "title": "One Last Adventure",
+    "text": "You find your rusty old blade in a chest. It still fits your hand, and it hums like it is ready for one more fight.",
+    "ageRange": [
+      60,
+      999
+    ],
+    "weight": 9,
+    "once": true,
+    "requires": {
+      "noJob": false
+    },
+    "choices": [
+      {
+        "label": "Go one more time",
+        "check": {
+          "stat": "str",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "unlockEnding": "last_adventure",
+            "happiness": 25,
+            "xp": 40
+          },
+          "log": "You set out at dawn and vanished into legend."
+        },
+        "failure": {
+          "effects": {
+            "death": {
+              "cause": "last_adventure"
+            }
+          },
+          "log": "Your knees decided otherwise. Yet you went anyway, with a grin."
+        }
+      },
+      {
+        "label": "Hang it back up",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elder_slime_centuries",
+    "title": "Watching the Centuries",
+    "text": "You have watched mountains crumble and kingdoms change names twice. Everything is a bit repetitive.",
+    "ageRange": [
+      100,
+      999
+    ],
+    "weight": 20,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Learn a new trick",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2,
+              "happiness": 6
+            },
+            "log": "You learned how to hold the shape of a teacup. Progress!"
+          }
+        ]
+      },
+      {
+        "label": "Nap in a fountain",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 8,
+              "health": 2
+            },
+            "log": "You napped in a fountain. Pigeons landed on you."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elder_elf_long_view",
+    "title": "Old Woodland",
+    "text": "The forest you planted as a child is now ancient woodland. You planted a sapling, and the sapling grew a grandchild.",
+    "ageRange": [
+      200,
+      999
+    ],
+    "weight": 20,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Plant another tree",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 8,
+              "kar": 3
+            },
+            "log": "You planted another. Someday, it will be tall."
+          }
+        ]
+      },
+      {
+        "label": "Sit beneath the old ones",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 10,
+              "mag": 1
+            },
+            "log": "You sat. The trees hummed along."
+          }
+        ]
+      }
+    ]
+  }
+]

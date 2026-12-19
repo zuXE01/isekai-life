@@ -1,0 +1,118 @@
+{
+  "given": {
+    "m": [
+      "Aldric",
+      "Bram",
+      "Corin",
+      "Dorian",
+      "Edric",
+      "Fenn",
+      "Garrick",
+      "Hale",
+      "Ivo",
+      "Joran",
+      "Kellan",
+      "Lorcan",
+      "Marek",
+      "Nolan",
+      "Orrin",
+      "Perrin",
+      "Quill",
+      "Rowan",
+      "Soren",
+      "Tobin",
+      "Ulric",
+      "Varek",
+      "Wystan",
+      "Yorick",
+      "Zane",
+      "Alder",
+      "Bastien",
+      "Cassian",
+      "Davin",
+      "Emmerich"
+    ],
+    "f": [
+      "Aveline",
+      "Brynn",
+      "Calla",
+      "Delphine",
+      "Elowen",
+      "Fiora",
+      "Gwenna",
+      "Hestia",
+      "Isolde",
+      "Jessa",
+      "Kyra",
+      "Liora",
+      "Maren",
+      "Nessa",
+      "Odalys",
+      "Petra",
+      "Quenna",
+      "Rhea",
+      "Sabine",
+      "Tamsin",
+      "Una",
+      "Vesper",
+      "Willa",
+      "Xanthe",
+      "Ysolde",
+      "Zora",
+      "Ayla",
+      "Briar",
+      "Cosima",
+      "Dara"
+    ]
+  },
+  "kingdoms": [
+    "Verdane",
+    "Ashmoor",
+    "Highvale",
+    "Sunreach",
+    "Thornwick",
+    "the Mistral Coast"
+  ],
+  "earthDeaths": [
+    {
+      "id": "van",
+      "text": "A delivery van got you while you chased your runaway hat.",
+      "flag": "earth_van"
+    },
+    {
+      "id": "overtime",
+      "text": "You collapsed at your desk during the third week of overtime.",
+      "flag": "earth_overtime"
+    },
+    {
+      "id": "vending",
+      "text": "You lost a heroic argument with a vending machine.",
+      "flag": "earth_vending"
+    },
+    {
+      "id": "manhole",
+      "text": "You stepped backwards into an open manhole while taking a photo.",
+      "flag": "earth_manhole"
+    },
+    {
+      "id": "banana",
+      "text": "You slipped on a banana peel. Yes, really.",
+      "flag": "earth_banana"
+    },
+    {
+      "id": "ricecake",
+      "text": "You choked on a sticky rice cake at a festival.",
+      "flag": "earth_ricecake"
+    },
+    {
+      "id": "last_train",
+      "text": "You dozed off on the last train and never woke up.",
+      "flag": "earth_last_train"
+    },
+    {
+      "id": "kite",
+      "text": "A very large kite carried you off the roof of a building.",
+      "flag": "earth_kite"
+    }
+  ]
+}

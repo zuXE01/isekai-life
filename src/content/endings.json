@@ -1,0 +1,136 @@
+[
+  {
+    "id": "ordinary_life",
+    "title": "An Ordinary Life",
+    "text": "No songs were written about you. Still, it was your life, and you lived it.",
+    "priority": 0
+  },
+  {
+    "id": "peaceful_old_age",
+    "title": "Died Peacefully of Old Age",
+    "text": "You slipped away in your sleep, warm and well fed. The goddess waved from afar.",
+    "priority": 10,
+    "requires": {
+      "deathCause": [
+        "old_age"
+      ]
+    }
+  },
+  {
+    "id": "lost_to_recklessness",
+    "title": "Lost to Recklessness",
+    "text": "You did the brave thing, which was also the foolish thing. The village still tells it as a warning.",
+    "priority": 20,
+    "requires": {
+      "deathCause": [
+        "health"
+      ],
+      "maxAge": 30
+    }
+  },
+  {
+    "id": "village_elder",
+    "title": "Elder of the Village",
+    "text": "Children brought you questions and cakes. You answered the first and ate the second.",
+    "priority": 15,
+    "requires": {
+      "minAge": 70,
+      "deathCause": [
+        "old_age"
+      ]
+    }
+  },
+  {
+    "id": "slime_outlived_kingdoms",
+    "title": "Slime Who Outlived Kingdoms",
+    "text": "Thrones rose and crumbled while you quietly wobbled on. You were there for all of it.",
+    "priority": 30,
+    "requires": {
+      "race": [
+        "slime"
+      ],
+      "minAge": 300
+    }
+  },
+  {
+    "id": "long_view_of_the_elves",
+    "title": "The Long View",
+    "text": "You watched a thousand springs. The last one smelled just like the first.",
+    "priority": 25,
+    "requires": {
+      "race": [
+        "elf"
+      ],
+      "minAge": 400,
+      "deathCause": [
+        "old_age"
+      ]
+    }
+  },
+  {
+    "id": "hero_of_the_realm",
+    "title": "Hero of the Realm",
+    "text": "They carved your name above the guild hall door. It was slightly misspelled.",
+    "priority": 50,
+    "requires": {
+      "flag": [
+        "ending_hero_of_the_realm"
+      ]
+    }
+  },
+  {
+    "id": "tavern_keeper",
+    "title": "Peaceful Tavern Keeper",
+    "text": "You poured, you listened, and you never once drew a sword in the taproom.",
+    "priority": 40,
+    "requires": {
+      "flag": [
+        "ending_tavern_keeper"
+      ]
+    }
+  },
+  {
+    "id": "claimed_by_the_dungeon",
+    "title": "Claimed by the Dungeon",
+    "text": "The third floor keeps what it takes. Your boots were found later, neatly set side by side.",
+    "priority": 35,
+    "requires": {
+      "deathCause": [
+        "dungeon_trap"
+      ]
+    }
+  },
+  {
+    "id": "last_adventure",
+    "title": "One Last Adventure",
+    "text": "You left at dawn with a rusty blade and a grin. Nobody saw you return, and nobody doubted it was worth it.",
+    "priority": 45,
+    "requires": {
+      "deathCause": [
+        "last_adventure"
+      ]
+    }
+  },
+  {
+    "id": "legend_of_the_rival",
+    "title": "A Rival Worth Having",
+    "text": "You and your rival shaped each other for good. Even the funeral was a competition.",
+    "priority": 38,
+    "requires": {
+      "flag": [
+        "ending_legend_of_the_rival"
+      ]
+    }
+  },
+  {
+    "id": "beloved_bard",
+    "title": "The Beloved Bard",
+    "text": "Your last song was still on the lips of the crowd when the candles guttered out.",
+    "priority": 36,
+    "requires": {
+      "flag": [
+        "ending_beloved_bard"
+      ]
+    }
+  }
+]

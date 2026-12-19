@@ -1,0 +1,41 @@
+import { z } from 'zod'
+import {
+  EndingSchema, GameEventSchema, JobSchema, NameListsSchema, RaceSchema, SkillSchema,
+  type Content,
+} from '../schemas/content'
+import races from './races.json'
+import jobs from './jobs.json'
+import skills from './skills.json'
+import endings from './endings.json'
+import names from './names.json'
+import childhood from './events/childhood.json'
+import teen from './events/teen.json'
+import adult from './events/adult.json'
+import elder from './events/elder.json'
+
+function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
+  const r = schema.safeParse(data)
+  if (!r.success) {
+    const detail = r.error.issues.map((i) => `${i.path.join('.') || '(root)'}: ${i.message}`).join('; ')
+    throw new Error(`content/${file}: ${detail}`)
+  }
+  return r.data
+}
+
+export function loadContent(): Content {
+  const events = [
+    ...parse('events/childhood.json', z.array(GameEventSchema), childhood),
+    ...parse('events/teen.json', z.array(GameEventSchema), teen),
+    ...parse('events/adult.json', z.array(GameEventSchema), adult),
+    ...parse('events/elder.json', z.array(GameEventSchema), elder),
+  ]
+  return {
+    events,
+    eventsById: new Map(events.map((e) => [e.id, e])),
+    races: parse('races.json', z.array(RaceSchema), races),
+    jobs: parse('jobs.json', z.array(JobSchema), jobs),
+    skills: parse('skills.json', z.array(SkillSchema), skills),
+    endings: parse('endings.json', z.array(EndingSchema), endings),
+    names: parse('names.json', NameListsSchema, names),
+  }
+}

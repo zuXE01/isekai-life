@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "adult_guild_quest",
+    "title": "A Request on the Board",
+    "text": "The quest board has the usual: rats in a cellar, a missing cat, and something that growls.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 20,
+    "requires": {
+      "flag": [
+        "guild_member"
+      ]
+    },
+    "cooldown": 1,
+    "choices": [
+      {
+        "label": "Take the growling one",
+        "check": {
+          "stat": "str",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "gold": 40,
+            "xp": 25,
+            "str": 1
+          },
+          "log": "It was a bear in a pantry. You were paid in pastries and coin."
+        },
+        "failure": {
+          "effects": {
+            "health": -18,
+            "xp": 8
+          },
+          "log": "It was a bear in a pantry. You lost."
+        }
+      },
+      {
+        "label": "Take the missing cat",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 12,
+              "xp": 8,
+              "happiness": 3
+            },
+            "log": "You found the cat. The cat was not grateful."
+          }
+        ]
+      },
+      {
+        "label": "Take the rats",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 8,
+              "xp": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_dungeon_third_floor",
+    "title": "The Third Floor",
+    "text": "The stairs end at a heavy door. Behind it, something clicks and hums. You know that sound.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 12,
+    "requires": {
+      "flag": [
+        "guild_member"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Push on",
+        "outcomes": [
+          {
+            "chance": 0.1,
+            "effects": {
+              "death": {
+                "cause": "dungeon_trap"
+              }
+            },
+            "log": "The floor tilted, and then it did not exist."
+          },
+          {
+            "chance": 0.5,
+            "effects": {
+              "gold": 70,
+              "xp": 35,
+              "happiness": 6
+            },
+            "log": "You found a chest and escaped with the loot."
+          },
+          {
+            "chance": 0.4,
+            "effects": {
+              "health": -25,
+              "xp": 15
+            },
+            "log": "You limped out, bruised and furious."
+          }
+        ]
+      },
+      {
+        "label": "Turn back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -1,
+              "xp": 3
+            },
+            "log": "You turned back. Your dignity stayed in one piece."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_merchant_deal",
+    "title": "A Tempting Contract",
+    "text": "A silver-tongued trader offers you a share in a caravan to the coast. His smile is a little too even.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "merchant"
+    ],
+    "requires": {
+      "job": [
+        "merchant"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Negotiate the terms",
+        "check": {
+          "stat": "cha",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "gold": 120,
+            "cha": 2,
+            "xp": 20
+          },
+          "log": "You pocketed a fair profit and kept your shirt."
+        },
+        "failure": {
+          "effects": {
+            "gold": -40,
+            "happiness": -5
+          },
+          "log": "The caravan never came back. Neither did your shirt."
+        }
+      },
+      {
+        "label": "Take the safe cut",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 20,
+              "xp": 6
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_smith_commission",
+    "title": "A Masterwork Order",
+    "text": "A knight wants a sword with \"more edge on it\". You are not sure what that means, but it pays well.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "smith"
+    ],
+    "requires": {
+      "job": [
+        "smith"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Forge it carefully",
+        "check": {
+          "stat": "str",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "gold": 90,
+            "str": 2,
+            "xp": 25
+          },
+          "log": "The knight wept at the sight of it. Mostly at the price."
+        },
+        "failure": {
+          "effects": {
+            "gold": -15,
+            "happiness": -4
+          },
+          "log": "The blade snapped on its first swing."
+        }
+      },
+      {
+        "label": "Sell a stock blade",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 25,
+              "xp": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_good_harvest",
+    "title": "The Long Harvest",
+    "text": "The weather behaves and the soil is kind. The barns are full of grain and anxiety.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "farmer"
+    ],
+    "requires": {
+      "job": [
+        "farmer"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Hire extra hands",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "gold": 70,
+            "xp": 20,
+            "happiness": 6
+          },
+          "log": "The harvest was a triumph. There was cake."
+        },
+        "failure": {
+          "effects": {
+            "gold": -10,
+            "happiness": -2
+          },
+          "log": "The extra hands ate more than they harvested."
+        }
+      },
+      {
+        "label": "Work it all yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 35,
+              "str": 1,
+              "health": -4,
+              "xp": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_tavern_night",
+    "title": "Open Mic Night",
+    "text": "The tavern owner waves you toward a stool. \"You are a bard, yes? Entertain us.\" The room is full and slightly drunk.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "bard"
+    ],
+    "requires": {
+      "job": [
+        "bard"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Play your best ballad",
+        "check": {
+          "stat": "cha",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "gold": 50,
+            "cha": 2,
+            "xp": 20,
+            "happiness": 8
+          },
+          "log": "The room joined in. Somebody threw a coin, and later, a hat."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -5,
+            "gold": 5
+          },
+          "log": "You forgot the second verse. Then the first."
+        }
+      },
+      {
+        "label": "Play a crowd-pleaser",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 20,
+              "xp": 8,
+              "happiness": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_cleric_sickness",
+    "title": "The Fever Ward",
+    "text": "A fever sweeps through the lower town. The clinic has too few beds and your hands are, technically, healing hands.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "cleric"
+    ],
+    "requires": {
+      "job": [
+        "cleric"
+      ]
+    },
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Work through the night",
+        "check": {
+          "stat": "mag",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "kar": 10,
+            "xp": 25,
+            "happiness": 8,
+            "health": -5
+          },
+          "log": "You saved the ward. The town sent flowers."
+        },
+        "failure": {
+          "effects": {
+            "health": -15,
+            "xp": 8,
+            "kar": 3
+          },
+          "log": "You tried your best and collapsed in a chair."
+        }
+      },
+      {
+        "label": "Stay safe at home",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": -6,
+              "happiness": -3
+            },
+            "log": "You stayed away. The guilt was a fever of its own."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_scout_ambush",
+    "title": "Quiet in the Pines",
+    "text": "The birds have stopped singing. That is never good.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "scout",
+      "archer"
+    ],
+    "requires": {
+      "job": [
+        "scout",
+        "archer"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Spot the ambush",
+        "check": {
+          "stat": "luk",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "xp": 25,
+            "gold": 30,
+            "luk": 1
+          },
+          "log": "You spotted them first and talked your way out. Nobody lost a boot."
+        },
+        "failure": {
+          "effects": {
+            "health": -16,
+            "gold": -15
+          },
+          "log": "They robbed you and left you a small note."
+        }
+      },
+      {
+        "label": "Detour",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "xp": 6,
+              "happiness": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_tamer_beast",
+    "title": "The Wounded Griffin Cub",
+    "text": "A griffin cub with a bad wing is hiding in a barn. Its mother is not far away.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "tamer"
+    ],
+    "requires": {
+      "job": [
+        "tamer"
+      ]
+    },
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Tend the wing",
+        "check": {
+          "stat": "cha",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "xp": 30,
+            "cha": 2,
+            "kar": 6,
+            "flag": {
+              "griffin_friend": true
+            }
+          },
+          "log": "The cub chirped. Its mother arrived, studied you, and left without eating you. Good enough."
+        },
+        "failure": {
+          "effects": {
+            "health": -20
+          },
+          "log": "The mother did not enjoy the visit."
+        }
+      },
+      {
+        "label": "Call the guild",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "xp": 6,
+              "gold": 10
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_brawler_pit",
+    "title": "Fight Night",
+    "text": "The pit has a prize purse and a ring full of people who love blood and cheese.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 15,
+    "tags": [
+      "brawler",
+      "swordsman",
+      "lancer"
+    ],
+    "requires": {
+      "job": [
+        "brawler",
+        "swordsman",
+        "lancer"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Step into the ring",
+        "check": {
+          "stat": "str",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "gold": 60,
+            "str": 2,
+            "xp": 22,
+            "happiness": 8
+          },
+          "log": "You won the purse and a cheer from the cheese vendor."
+        },
+        "failure": {
+          "effects": {
+            "health": -20,
+            "happiness": -5
+          },
+          "log": "You were thrown out of the ring in under a minute."
+        }
+      },
+      {
+        "label": "Place a bet",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -10,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_romance_proposal",
+    "title": "A Question at Sunset",
+    "text": "Someone you care about takes your hand and goes pink. It is clear what is coming.",
+    "ageRange": [
+      20,
+      50
+    ],
+    "weight": 8,
+    "once": true,
+    "requires": {
+      "flag": [
+        "had_crush"
+      ],
+      "notFlag": [
+        "married"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Say yes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 20,
+              "flag": {
+                "married": true
+              }
+            },
+            "log": "You said yes. There was cake."
+          }
+        ]
+      },
+      {
+        "label": "Say not yet",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -4
+            },
+            "log": "You asked for time. They gave it, with a small smile."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_goblin_warband",
+    "title": "Goblins at the Gate",
+    "text": "A raggedy warband camps outside the village, banging pots. It is less of a war and more of a loud complaint.",
+    "ageRange": [
+      20,
+      50
+    ],
+    "weight": 10,
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Face them down",
+        "check": {
+          "stat": "str",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "xp": 20,
+            "gold": 25,
+            "happiness": 6
+          },
+          "log": "You faced the goblins down. One of them asked for your autograph."
+        },
+        "failure": {
+          "effects": {
+            "health": -14,
+            "happiness": -4
+          },
+          "log": "The goblins banged pots at you until you left."
+        }
+      },
+      {
+        "label": "Offer to negotiate",
+        "check": {
+          "stat": "cha",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "xp": 18,
+            "kar": 5,
+            "gold": 5
+          },
+          "log": "You brokered a deal: they get the east field and a free chicken."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -3
+          },
+          "log": "They took the chicken and kept banging."
+        }
+      }
+    ]
+  },
+  {
+    "id": "adult_tax_collector",
+    "title": "The Tax Collector",
+    "text": "The royal tax man arrives with a ledger the size of a door.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 8,
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Pay what is owed",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -15,
+              "kar": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Argue the numbers",
+        "check": {
+          "stat": "cha",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "gold": 10,
+            "cha": 1
+          },
+          "log": "You found a mistake in his math. He thanked you in tears."
+        },
+        "failure": {
+          "effects": {
+            "gold": -30,
+            "happiness": -4
+          },
+          "log": "You found a mistake in your own math."
+        }
+      }
+    ]
+  },
+  {
+    "id": "adult_earth_flashback",
+    "title": "A Memory of Home",
+    "text": "The smell of rain on stone drops you back into your old life. The commute, the cold coffee, the van. You blink back to the present.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 6,
+    "once": true,
+    "choices": [
+      {
+        "label": "Sit with the memory",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2,
+              "mag": 1,
+              "kar": 2
+            },
+            "log": "You sat quietly with a past that felt like a dream."
+          }
+        ]
+      },
+      {
+        "label": "Shake it off",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4
+            },
+            "log": "You shook it off and bought a pastry."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_demon_expedition",
+    "title": "The Northern Expedition",
+    "text": "The guild is recruiting a party to hunt the Ashen King, a tyrant whose army has been swallowing villages. Volunteers get a name on the wall.",
+    "ageRange": [
+      25,
+      59
+    ],
+    "weight": 7,
+    "once": true,
+    "requires": {
+      "flag": [
+        "guild_member"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the expedition",
+        "check": {
+          "stat": "str",
+          "dc": 60
+        },
+        "success": {
+          "effects": {
+            "unlockEnding": "hero_of_the_realm",
+            "xp": 100,
+            "gold": 200,
+            "happiness": 20
+          },
+          "log": "You and the party broke the Ashen King. The realm sang your name wrong, but loudly."
+        },
+        "failure": {
+          "effects": {
+            "health": -35,
+            "happiness": -8,
+            "xp": 20
+          },
+          "log": "You limped home from the fight, alive and very much humbled."
+        }
+      },
+      {
+        "label": "Wish them well",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_inn_for_sale",
+    "title": "The Old Inn",
+    "text": "The crooked inn on the hill is up for sale. Its roof leaks, its ghost is friendly, its cellar is full of cheese.",
+    "ageRange": [
+      26,
+      55
+    ],
+    "weight": 6,
+    "once": true,
+    "choices": [
+      {
+        "label": "Buy it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -100,
+              "unlockEnding": "tavern_keeper",
+              "happiness": 14,
+              "flag": {
+                "owns_inn": true
+              }
+            },
+            "log": "You bought the inn. The ghost approved."
+          }
+        ]
+      },
+      {
+        "label": "Walk past",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_slime_cousins",
+    "title": "A Family Reunion",
+    "text": "A bubbling puddle of cousins arrives at your door, all talking at once. It is hard to tell which one is the uncle.",
+    "ageRange": [
+      20,
+      100
+    ],
+    "weight": 9,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Make room for them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 10,
+              "kar": 3
+            },
+            "log": "The cousins moved in for a month and spent every evening gloopily singing."
+          }
+        ]
+      },
+      {
+        "label": "Politely redirect them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_hearth_ballad",
+    "title": "Songs of the Hearth",
+    "text": "A traveller offers to teach you an old ballad if you share a fire and a meal.",
+    "ageRange": [
+      18,
+      59
+    ],
+    "weight": 6,
+    "once": true,
+    "requires": {
+      "job": [
+        "bard"
+      ]
+    },
+    "tags": [
+      "bard"
+    ],
+    "choices": [
+      {
+        "label": "Learn the ballad",
+        "check": {
+          "stat": "cha",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "xp": 10,
+            "unlockEnding": "beloved_bard"
+          },
+          "log": "The ballad stuck with you and, eventually, with the whole world."
+        },
+        "failure": {
+          "effects": {
+            "happiness": 2
+          },
+          "log": "You learned about half of it. The rest you made up."
+        }
+      },
+      {
+        "label": "Share your meal and move on",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 2,
+              "happiness": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adult_rival_cup",
+    "title": "The Rival Raises a Cup",
+    "text": "Your old rival slides onto the bench beside you and orders two drinks. \"For old times,\" they grumble.",
+    "ageRange": [
+      24,
+      59
+    ],
+    "weight": 20,
+    "once": true,
+    "requires": {
+      "flag": [
+        "duel_won"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Raise your cup",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 12,
+              "kar": 3,
+              "unlockEnding": "legend_of_the_rival"
+            },
+            "log": "You drank to old times. Both of you pretended not to be moved."
+          }
+        ]
+      },
+      {
+        "label": "Decline",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -3
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

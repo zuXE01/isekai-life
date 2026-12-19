@@ -1,0 +1,110 @@
+[
+  {
+    "id": "swordsman",
+    "name": "Swordsman",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "str",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "lancer",
+    "name": "Lancer",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "str",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "archer",
+    "name": "Archer",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "luk",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "brawler",
+    "name": "Brawler",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "str",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "mage",
+    "name": "Mage",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "mag",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "cleric",
+    "name": "Cleric",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "mag",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "scout",
+    "name": "Scout",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "luk",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "tamer",
+    "name": "Tamer",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "cha",
+    "kind": "combat",
+    "awakenable": true
+  },
+  {
+    "id": "merchant",
+    "name": "Merchant",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "cha",
+    "kind": "life",
+    "awakenable": true
+  },
+  {
+    "id": "smith",
+    "name": "Smith",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "str",
+    "kind": "life",
+    "awakenable": true
+  },
+  {
+    "id": "farmer",
+    "name": "Farmer",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "luk",
+    "kind": "life",
+    "awakenable": true
+  },
+  {
+    "id": "bard",
+    "name": "Bard",
+    "tier": "base",
+    "maxLevel": 15,
+    "primary": "cha",
+    "kind": "life",
+    "awakenable": true
+  }
+]

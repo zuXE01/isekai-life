@@ -1,0 +1,544 @@
+[
+  {
+    "id": "child_first_words",
+    "title": "First Words",
+    "text": "Everyone gathers to hear what you say first. You remember being a grown adult, which makes this awkward.",
+    "ageRange": [
+      1,
+      3
+    ],
+    "weight": 10,
+    "once": true,
+    "choices": [
+      {
+        "label": "Babble like a baby",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "cha": 1
+            },
+            "log": "You said \"goo\". Your parents wept with joy."
+          }
+        ]
+      },
+      {
+        "label": "Recite your old resume",
+        "check": {
+          "stat": "cha",
+          "dc": 20
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "happiness": 5
+          },
+          "log": "Your parents decided you were a gifted child."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -5
+          },
+          "log": "Your parents decided you were cursed. A priest was called."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_cheat_hum",
+    "title": "A Warm Hum",
+    "text": "Something warm hums in your chest, a leftover from the goddess who sent you here. It tickles.",
+    "ageRange": [
+      3,
+      8
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Poke at it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "happiness": 2
+            },
+            "log": "You poked it. It hummed back."
+          }
+        ]
+      },
+      {
+        "label": "Ignore it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_slime_pet",
+    "title": "A Slime Follows You Home",
+    "text": "A small blue slime has been trailing you since the river. It looks hopeful.",
+    "ageRange": [
+      5,
+      11
+    ],
+    "weight": 10,
+    "once": true,
+    "tags": [
+      "tamer"
+    ],
+    "requires": {
+      "notFlag": [
+        "has_pet"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "has_pet": true
+              },
+              "happiness": 10
+            },
+            "log": "You named the slime Pudding."
+          }
+        ]
+      },
+      {
+        "label": "Try to tame it properly",
+        "check": {
+          "stat": "mag",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "flag": {
+              "has_pet": true,
+              "tamer_affinity": 1
+            },
+            "mag": 2
+          },
+          "log": "Pudding now obeys \"sit\". Mostly."
+        },
+        "failure": {
+          "effects": {
+            "health": -5
+          },
+          "log": "It dissolved your sleeve."
+        }
+      },
+      {
+        "label": "Shoo it away",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -3
+            },
+            "log": "You shooed it off. It wobbled away sadly."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_river_dare",
+    "title": "The River Dare",
+    "text": "The other kids dare you to cross the river on the slippery stones. Someone says you are too scared.",
+    "ageRange": [
+      6,
+      11
+    ],
+    "weight": 10,
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Cross the stones",
+        "check": {
+          "stat": "str",
+          "dc": 25
+        },
+        "success": {
+          "effects": {
+            "str": 2,
+            "happiness": 8
+          },
+          "log": "You crossed without a splash. Legend status: local."
+        },
+        "failure": {
+          "effects": {
+            "health": -8,
+            "happiness": -3
+          },
+          "log": "You went in, headfirst. The fish were unimpressed."
+        }
+      },
+      {
+        "label": "Walk around",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            },
+            "log": "You took the bridge. Practical, but nobody cheered."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_festival_pies",
+    "title": "Harvest Pie Contest",
+    "text": "The village festival has a pie table and no supervision.",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Eat as many as possible",
+        "outcomes": [
+          {
+            "chance": 0.6,
+            "effects": {
+              "happiness": 10,
+              "health": -3
+            },
+            "log": "You ate nine pies. You regret nothing but the stomachache."
+          },
+          {
+            "chance": 0.4,
+            "effects": {
+              "happiness": 15,
+              "str": 1
+            },
+            "log": "You won the contest, and a ribbon."
+          }
+        ]
+      },
+      {
+        "label": "Share them around",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "happiness": 5,
+              "kar": 3
+            },
+            "log": "You shared your pies. Kids remember that."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_lost_in_woods",
+    "title": "Lost in the Woods",
+    "text": "You wandered after a butterfly and now every tree looks the same.",
+    "ageRange": [
+      6,
+      11
+    ],
+    "weight": 8,
+    "choices": [
+      {
+        "label": "Find your own way",
+        "check": {
+          "stat": "luk",
+          "dc": 25
+        },
+        "success": {
+          "effects": {
+            "luk": 1,
+            "xp": 3
+          },
+          "log": "You followed a stream and arrived home before dinner."
+        },
+        "failure": {
+          "effects": {
+            "health": -6,
+            "happiness": -4
+          },
+          "log": "You spent a cold night in a hollow log."
+        }
+      },
+      {
+        "label": "Sit and shout for help",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            },
+            "log": "A woodcutter found you and carried you home."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_bully",
+    "title": "The Village Bully",
+    "text": "A bigger kid wants your lunch money. Your lunch money is a turnip.",
+    "ageRange": [
+      7,
+      11
+    ],
+    "weight": 8,
+    "cooldown": 4,
+    "choices": [
+      {
+        "label": "Stand your ground",
+        "check": {
+          "stat": "str",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "str": 2,
+            "happiness": 6
+          },
+          "log": "You held firm. The bully took your turnip anyway, but with respect."
+        },
+        "failure": {
+          "effects": {
+            "health": -6,
+            "happiness": -4
+          },
+          "log": "You lost the turnip and some pride."
+        }
+      },
+      {
+        "label": "Hand it over",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -3
+            },
+            "log": "You gave him the turnip. It was a bad turnip anyway."
+          }
+        ]
+      },
+      {
+        "label": "Talk him out of it",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "kar": 2
+          },
+          "log": "You turned the bully into an unlikely friend."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -3
+          },
+          "log": "He heard you out, then took the turnip."
+        }
+      }
+    ]
+  },
+  {
+    "id": "child_chores",
+    "title": "Never-Ending Chores",
+    "text": "There is hay to move, water to carry and a goat that hates you.",
+    "ageRange": [
+      5,
+      11
+    ],
+    "weight": 9,
+    "requires": {
+      "familyTier": [
+        "peasant",
+        "merchant"
+      ]
+    },
+    "cooldown": 3,
+    "choices": [
+      {
+        "label": "Do it properly",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "gold": 2,
+              "happiness": -2
+            },
+            "log": "Your hands blistered, but your parents were proud."
+          }
+        ]
+      },
+      {
+        "label": "Sneak off to play",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 6,
+              "kar": -2
+            },
+            "log": "You slipped away to play. The goat reported you."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_haggling_lesson",
+    "title": "A Lesson in Haggling",
+    "text": "Your parent hands you a coin and points at the market. \"Come back with the best deal.\"",
+    "ageRange": [
+      6,
+      11
+    ],
+    "weight": 8,
+    "requires": {
+      "familyTier": [
+        "merchant",
+        "noble",
+        "royal"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Haggle hard",
+        "check": {
+          "stat": "cha",
+          "dc": 25
+        },
+        "success": {
+          "effects": {
+            "cha": 2,
+            "gold": 5
+          },
+          "log": "You bargained a fishmonger into tears and a discount."
+        },
+        "failure": {
+          "effects": {
+            "gold": -2,
+            "happiness": -2
+          },
+          "log": "You bought a hat you did not need."
+        }
+      },
+      {
+        "label": "Pay full price",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -3
+            },
+            "log": "You paid full price. The vendor smiled a little too wide."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_magic_spark",
+    "title": "The First Spark",
+    "text": "You sneezed and a small spark of light jumped off your nose. The cat is furious.",
+    "ageRange": [
+      5,
+      11
+    ],
+    "weight": 8,
+    "once": true,
+    "requires": {
+      "minStat": {
+        "mag": 15
+      }
+    },
+    "choices": [
+      {
+        "label": "Do it again",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 3,
+              "happiness": 5
+            },
+            "log": "You did it again. Singed one eyebrow."
+          }
+        ]
+      },
+      {
+        "label": "Hide it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "child_storyteller",
+    "title": "The Old Storyteller",
+    "text": "A travelling storyteller sets up in the square. She promises tales of monsters, heroes and one very rude dragon.",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "cooldown": 6,
+    "choices": [
+      {
+        "label": "Listen to every tale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "happiness": 6
+            },
+            "log": "You listened until the candle burned out."
+          }
+        ]
+      },
+      {
+        "label": "Ask about the dungeon",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1,
+              "xp": 2
+            },
+            "log": "She told you about the dungeon in the east. You decided to remember it."
+          }
+        ]
+      }
+    ]
+  }
+]
