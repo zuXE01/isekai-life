@@ -1,0 +1,67 @@
+import { GameStateSchema } from '../schemas/state'
+import type { GameState } from '../engine/types'
+
+export interface SaveStore {
+  load(): Promise<string | null>
+  save(raw: string): Promise<void>
+  clear(): Promise<void>
+}
+
+const KEY = 'isekai-life/save'
+const CURRENT_VERSION = 1
+
+const hasLS = () => typeof localStorage !== 'undefined'
+
+export const localSaveStore: SaveStore = {
+  async load() {
+    return hasLS() ? localStorage.getItem(KEY) : null
+  },
+  async save(raw) {
+    if (hasLS()) localStorage.setItem(KEY, raw)
+  },
+  async clear() {
+    if (hasLS()) localStorage.removeItem(KEY)
+  },
+}
+
+export function memorySaveStore(): SaveStore {
+  let data: string | null = null
+  return {
+    async load() {
+      return data
+    },
+    async save(raw) {
+      data = raw
+    },
+    async clear() {
+      data = null
+    },
+  }
+}
+
+export const migrations: Record<number, (s: unknown) => unknown> = {}
+
+export function serialize(state: GameState): string {
+  return JSON.stringify(state)
+}
+
+export function deserialize(raw: string | null): GameState | null {
+  if (raw === null) return null
+  try {
+    let data: unknown = JSON.parse(raw)
+    if (typeof data !== 'object' || data === null) return null
+    let v = (data as { version?: unknown }).version
+    let version = typeof v === 'number' ? v : 0
+    while (version < CURRENT_VERSION) {
+      const m = migrations[version]
+      if (!m) return null
+      data = m(data)
+      v = (data as { version?: unknown } | null)?.version
+      version = typeof v === 'number' && v > version ? v : version + 1
+    }
+    const parsed = GameStateSchema.safeParse(data)
+    return parsed.success ? (parsed.data as GameState) : null
+  } catch {
+    return null
+  }
+}
