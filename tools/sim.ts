@@ -6,9 +6,9 @@ import { newGame } from '../src/engine/life'
 import { resolveChoice } from '../src/engine/resolve'
 import { createRng } from '../src/engine/rng'
 import { advanceYear } from '../src/engine/year'
-import type { Content, Meta } from '../src/engine/types'
+import type { Content, Meta, Rank } from '../src/engine/types'
 import { choiceBlockReason } from '../src/engine/conditions'
-import { availableActions, performAction } from '../src/engine/actions'
+import { availableActions, performAction, type ActionOption } from '../src/engine/actions'
 
 export interface SimReport {
   lives: number
@@ -21,6 +21,25 @@ export interface SimReport {
   neverSeen: string[]
   mastery: { medianTopRank: number; reachedRank3Pct: number }
   medianManaMax: number
+  guild: { joinedPct: number; rankCounts: Partial<Record<Rank, number>> }
+  dungeons: { medianDeepest: number; conqueredPct: number }
+}
+
+const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'trial', 'level_job', 'rest'])
+
+/**
+ * The bot plays like a cautious player: in a dive it pushes on above 50 health; when hurt (below 50) it rests;
+ * it only adventures at 70+ health; otherwise a coin flip between training and adventure.
+ */
+function botPick(enabled: ActionOption[], health: number, rng: ReturnType<typeof createRng>): ActionOption {
+  const deeper = enabled.find((o) => o.action.type === 'dive_deeper')
+  if (deeper) return health >= 50 ? deeper : enabled.find((o) => o.action.type === 'dive_retreat')!
+  const rest = enabled.find((o) => o.action.type === 'rest')
+  if (rest && health < 50) return rest
+  const train = enabled.filter((o) => TRAINING.has(o.action.type))
+  const adventure = health >= 70 ? enabled.filter((o) => !TRAINING.has(o.action.type)) : []
+  const pool = train.length === 0 ? adventure : adventure.length === 0 ? train : rng.chance(0.5) ? train : adventure
+  return pool[rng.int(0, pool.length - 1)]
 }
 
 const MAX_TAPS = 2000
@@ -55,6 +74,10 @@ export function simulateLives(
   const seen = new Set<string>()
   const topRanks: number[] = []
   const manaMaxes: number[] = []
+  let joined = 0
+  const rankCounts: Partial<Record<Rank, number>> = {}
+  const deepest: number[] = []
+  let conquered = 0
 
   for (let i = 0; i < n; i++) {
     let state = newGame(rng.int(0, 0x7fffffff), content, meta)
@@ -71,7 +94,7 @@ export function simulateLives(
       } else {
         const enabled = availableActions(state, content).filter((o) => o.enabled)
         if (enabled.length > 0) {
-          state = performAction(state, content, enabled[rng.int(0, enabled.length - 1)].action).state
+          state = performAction(state, content, botPick(enabled, state.life.health, rng).action).state
         } else {
           state = advanceYear(state, content)
           taps++
@@ -90,6 +113,12 @@ export function simulateLives(
     for (const id of finished.life.seenEvents) seen.add(id)
     topRanks.push(Object.values(finished.life.mastery).reduce((m, x) => Math.max(m, x.rank), 0))
     manaMaxes.push(finished.life.manaMax)
+    if (finished.life.guild) {
+      joined++
+      rankCounts[finished.life.guild.rank] = (rankCounts[finished.life.guild.rank] ?? 0) + 1
+    }
+    deepest.push(Object.values(finished.life.deepestFloor).reduce((m, x) => Math.max(m, x), 0))
+    if (finished.life.flags.conquered_any) conquered++
   }
 
   return {
@@ -106,6 +135,8 @@ export function simulateLives(
       reachedRank3Pct: n > 0 ? (topRanks.filter((r) => r >= 3).length / n) * 100 : 0,
     },
     medianManaMax: median(manaMaxes),
+    guild: { joinedPct: n > 0 ? (joined / n) * 100 : 0, rankCounts },
+    dungeons: { medianDeepest: median(deepest), conqueredPct: n > 0 ? (conquered / n) * 100 : 0 },
   }
 }
 
@@ -136,5 +167,7 @@ if (isEntry) {
   printCounts('death causes', r.deathCauses, r.lives)
   console.log(`\nmastery: median top rank ${r.mastery.medianTopRank}, reached rank 3+ ${r.mastery.reachedRank3Pct.toFixed(1)}%`)
   console.log(`median manaMax ${r.medianManaMax}`)
+  console.log(`guild: joined ${r.guild.joinedPct.toFixed(1)}%  final ranks ${JSON.stringify(r.guild.rankCounts)}`)
+  console.log(`dungeons: median deepest floor ${r.dungeons.medianDeepest}, conquered ${r.dungeons.conqueredPct.toFixed(1)}%`)
   console.log(`\nneverSeen (${r.neverSeen.length}): ${r.neverSeen.join(', ') || '-'}`)
 }
