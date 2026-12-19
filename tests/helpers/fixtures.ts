@@ -1,3 +1,4 @@
+import { choiceBlockReason } from '../../src/engine/conditions'
 import type { Content, GameEvent, GameState, Life } from '../../src/engine/types'
 
 type LifeOverrides = Omit<Partial<Life>, 'stats'> & { stats?: Partial<Life['stats']> }
@@ -90,4 +91,11 @@ export function makeEvent(overrides: Partial<GameEvent> = {}): GameEvent {
     choices: [{ label: 'Ok', outcomes: [{ chance: 1, effects: {} }] }],
     ...overrides,
   }
+}
+
+/** Index of the first choice of the pending event the life can pick right now (0 if none is known). */
+export function openChoice(game: GameState, content: Content): number {
+  const ev = content.eventsById.get(game.pending[0])
+  const i = ev ? ev.choices.findIndex((c) => choiceBlockReason(game.life, c, content) === null) : -1
+  return Math.max(0, i)
 }

@@ -6,11 +6,15 @@ import { rngFromState, type Rng } from './rng'
 import { ACTION_POINTS_PER_YEAR } from './training'
 import type { Content, GameState, Life } from './types'
 
+/** Years one tap advances for a race of this lifespan at this age (lifespan 0 = ageless). */
+export function tapStep(lifespan: number, age: number): number {
+  const longLived = lifespan > 150 || lifespan === 0
+  return longLived && age >= 20 ? 10 : 1
+}
+
 export function yearsPerTap(life: Life, content: Content): number {
   const race = content.races.find((r) => r.id === life.raceId)
-  if (!race) return 1
-  const longLived = race.lifespan > 150 || race.lifespan === 0
-  return longLived && life.age >= 20 ? 10 : 1
+  return race ? tapStep(race.lifespan, life.age) : 1
 }
 
 export function runMilestones(

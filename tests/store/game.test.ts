@@ -5,6 +5,8 @@ import { newGame } from '../../src/engine/life'
 import { memorySaveStore, serialize, deserialize } from '../../src/platform/save'
 import type { SaveStore } from '../../src/platform/save'
 
+import { openChoice } from '../helpers/fixtures'
+
 const content = loadContent()
 const mk = (save: SaveStore = memorySaveStore(), seed = 42) =>
   createGameStore(save, content, { seedSource: () => seed })
@@ -12,7 +14,7 @@ const mk = (save: SaveStore = memorySaveStore(), seed = 42) =>
 async function playToDeath(store: ReturnType<typeof mk>) {
   for (let i = 0; i < 5000 && store.getState().status === 'playing'; i++) {
     const g = store.getState().game!
-    if (g.pending.length > 0) await store.getState().choose(0)
+    if (g.pending.length > 0) await store.getState().choose(openChoice(g, content))
     else await store.getState().ageUp()
   }
 }

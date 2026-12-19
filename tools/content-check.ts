@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContent } from '../src/content/index'
+import { tapStep } from '../src/engine/year'
 import type { Content, Effects, Requires } from '../src/schemas/content'
 
 function allEffects(content: Content): { eventId: string; effects: Effects }[] {
@@ -15,6 +16,14 @@ function allEffects(content: Content): { eventId: string; effects: Effects }[] {
   return list
 }
 
+/** Ages a life of this race actually stands on after each tap, up to 110% of lifespan (ageless: 500). */
+function visitedAges(lifespan: number): number[] {
+  const limit = lifespan === 0 ? 500 : lifespan * 1.1
+  const ages: number[] = []
+  for (let age = 0; age <= limit; age += tapStep(lifespan, age)) ages.push(age)
+  return ages
+}
+
 export function checkContent(content: Content): string[] {
   const problems: string[] = []
   const eventIds = new Set<string>()
@@ -26,6 +35,17 @@ export function checkContent(content: Content): string[] {
   const jobIds = new Set(content.jobs.map((j) => j.id))
   const raceIds = new Set(content.races.map((r) => r.id))
   const endingIds = new Set(content.endings.map((e) => e.id))
+  const schoolIds = new Set(content.schools.map((s) => s.id))
+  const techniqueIds = new Set(content.techniques.map((t) => t.id))
+
+  for (const s of content.schools) {
+    if (s.titles.length !== 7) problems.push(`school "${s.id}": needs exactly 7 titles, has ${s.titles.length}`)
+  }
+  for (const t of content.techniques) {
+    const school = content.schools.find((s) => s.id === t.school)
+    if (!school) problems.push(`technique "${t.id}": school "${t.school}" does not exist`)
+    else if (t.circle > school.maxRank) problems.push(`technique "${t.id}": circle ${t.circle} is above ${school.id} maxRank ${school.maxRank}`)
+  }
 
   const chained = new Set<string>()
   for (const { eventId, effects } of allEffects(content)) {
@@ -49,8 +69,13 @@ export function checkContent(content: Content): string[] {
     for (const id of req.race ?? []) if (!raceIds.has(id)) problems.push(`${owner}: requires missing race "${id}"`)
     for (const id of req.hasSkill ?? []) if (!skillIds.has(id)) problems.push(`${owner}: requires missing skill "${id}"`)
     for (const id of req.cheatSkill ?? []) if (!skillIds.has(id)) problems.push(`${owner}: requires missing cheat skill "${id}"`)
+    for (const id of Object.keys(req.minMastery ?? {})) if (!schoolIds.has(id)) problems.push(`${owner}: requires missing school "${id}"`)
+    for (const id of req.knowsTechnique ?? []) if (!techniqueIds.has(id)) problems.push(`${owner}: requires missing technique "${id}"`)
   }
-  for (const e of content.events) checkRequires(`event "${e.id}"`, e.requires)
+  for (const e of content.events) {
+    checkRequires(`event "${e.id}"`, e.requires)
+    for (const c of e.choices) checkRequires(`event "${e.id}" choice "${c.label}"`, c.requires)
+  }
   for (const j of content.jobs) checkRequires(`job "${j.id}"`, j.requires)
   for (const e of content.endings) checkRequires(`ending "${e.id}"`, e.requires)
 
@@ -62,8 +87,11 @@ export function checkContent(content: Content): string[] {
           (!e.requires?.race || e.requires.race.includes(r.id)) &&
           (!e.requires?.raceFamily || e.requires.raceFamily.includes(r.family)),
       )
-      const reachable = candidates.some((r) => r.lifespan === 0 || r.lifespan >= e.ageRange[0])
+      const reachable = candidates.some((r) => visitedAges(r.lifespan).some((a) => a >= e.ageRange[0] && a <= e.ageRange[1]))
       if (!reachable) problems.push(`event "${e.id}": ageRange ${e.ageRange[0]}-${e.ageRange[1]} is unreachable by any eligible race`)
+    }
+    if (!e.choices.some((c) => c.requires === undefined && !c.manaCost)) {
+      problems.push(`event "${e.id}": needs at least one always-open choice (no requires, no manaCost)`)
     }
     for (const c of e.choices) {
       if (c.check === undefined && (c.outcomes === undefined || c.outcomes.length === 0)) {

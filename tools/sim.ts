@@ -7,6 +7,7 @@ import { resolveChoice } from '../src/engine/resolve'
 import { createRng } from '../src/engine/rng'
 import { advanceYear } from '../src/engine/year'
 import type { Content, Meta } from '../src/engine/types'
+import { choiceBlockReason } from '../src/engine/conditions'
 
 export interface SimReport {
   lives: number
@@ -58,8 +59,10 @@ export function simulateLives(
       steps++
       if (state.pending.length > 0) {
         const ev = content.eventsById.get(state.pending[0])
-        const count = Math.max(1, ev ? ev.choices.length : 1)
-        state = resolveChoice(state, content, rng.int(0, count - 1)).state
+        const life = state.life
+        const open = (ev?.choices ?? []).map((c, i) => (choiceBlockReason(life, c, content) === null ? i : -1)).filter((i) => i >= 0)
+        const pick = open.length > 0 ? open[rng.int(0, open.length - 1)] : 0
+        state = resolveChoice(state, content, pick).state
       } else {
         state = advanceYear(state, content)
         taps++

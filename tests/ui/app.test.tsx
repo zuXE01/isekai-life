@@ -5,6 +5,7 @@ import { loadContent } from '../../src/content'
 import { memorySaveStore } from '../../src/platform/save'
 import { createGameStore } from '../../src/store/game'
 import App from '../../src/ui/App'
+import { openChoice } from '../helpers/fixtures'
 
 afterEach(cleanup)
 
@@ -48,8 +49,10 @@ describe('App', () => {
     const { findByText } = render(<App store={store} content={content} />)
     expect(await findByText(ev.title)).toBeTruthy()
     expect((screen.getByRole('button', { name: 'Age +1' }) as HTMLButtonElement).disabled).toBe(true)
-    fireEvent.click(screen.getByRole('button', { name: ev.choices[0].label }))
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    fireEvent.click(screen.getByRole('button', { name: ev.choices[openChoice(g, content)].label }))
+    await waitFor(() => expect(store.getState().game!.pending).toEqual(g.pending.slice(1)))
+    if (g.pending.length === 1) expect(screen.queryByRole('dialog')).toBeNull()
+    else expect(screen.getByRole('dialog').textContent).toContain(content.eventsById.get(g.pending[1])!.title)
   })
 
   it('shows the ending and New Life when dead', async () => {
@@ -57,7 +60,7 @@ describe('App', () => {
     let guard = 0
     while (store.getState().status !== 'dead' && guard++ < 5000) {
       const s = store.getState()
-      if (s.game!.pending.length > 0) await s.choose(0)
+      if (s.game!.pending.length > 0) await s.choose(openChoice(s.game!, content))
       else await s.ageUp()
     }
     expect(store.getState().status).toBe('dead')

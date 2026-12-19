@@ -35,3 +35,54 @@ describe('starter content', () => {
     expect(problems.some((p) => p.includes('fallback'))).toBe(true)
   })
 })
+
+describe('training content', () => {
+  it('has schools, techniques, caster jobs and training events', () => {
+    const c = loadContent()
+    expect(c.schools).toHaveLength(9)
+    expect(c.schools.filter((s) => s.kind === 'magic').map((s) => s.name)).toEqual(['Flame', 'Tide', 'Gale', 'Stone', 'Radiance', 'Umbral'])
+    expect(c.schools.filter((s) => s.kind === 'martial').every((s) => s.maxRank === 5)).toBe(true)
+    expect(c.schools.filter((s) => s.kind === 'magic').every((s) => s.maxRank === 7)).toBe(true)
+    expect(c.techniques.length).toBeGreaterThanOrEqual(57)
+    for (const s of c.schools) {
+      for (let circle = 1; circle <= s.maxRank; circle++) {
+        expect(c.techniques.some((t) => t.school === s.id && t.circle === circle)).toBe(true)
+      }
+    }
+    expect(c.jobs.filter((j) => j.caster).map((j) => j.id).sort()).toEqual(['bard', 'cleric', 'mage'])
+    expect(c.events.length).toBeGreaterThanOrEqual(63)
+    const usesNew = c.events.filter((e) => e.choices.some((ch) => ch.manaCost || ch.requires?.knowsTechnique))
+    expect(usesNew.length).toBeGreaterThanOrEqual(4)
+    expect(c.events.filter((e) => e.choices.some((ch) => ch.requires?.minMastery)).length).toBeGreaterThanOrEqual(2)
+  })
+  it('reports an event whose only choice needs mana', () => {
+    const c = loadContent()
+    const ev = { ...c.events[0], id: 'mana_only', choices: [{ label: 'Cast', manaCost: 5, outcomes: [{ chance: 1, effects: {} }] }] }
+    expect(checkContent({ ...c, events: [...c.events, ev] }).some((p) => p.includes('mana_only') && p.includes('always-open'))).toBe(true)
+  })
+  it('reports an elf-only event between two 10-year taps as unreachable', () => {
+    const c = loadContent()
+    const elf = c.races.find((r) => r.lifespan > 150)!
+    const ev = { ...c.events[0], id: 'elf_gap', once: false, requires: { race: [elf.id] }, ageRange: [21, 29] as [number, number] }
+    expect(checkContent({ ...c, events: [...c.events, ev] }).some((p) => p.includes('elf_gap') && p.includes('unreachable'))).toBe(true)
+  })
+  it('reports a technique above its school top rank and unknown references', () => {
+    const c = loadContent()
+    const martial = c.schools.find((s) => s.kind === 'martial')!
+    const t = { id: 'too_high', name: 'Too High', school: martial.id, circle: 6, manaCost: 0, text: '.' }
+    const orphan = { id: 'orphan_t', name: 'Orphan', school: 'nowhere', circle: 1, manaCost: 0, text: '.' }
+    const ev = {
+      ...c.events[0],
+      id: 'bad_refs',
+      choices: [
+        ...c.events[0].choices,
+        { label: 'X', requires: { minMastery: { ghost_school: 1 }, knowsTechnique: ['ghost_tech'] }, outcomes: [{ chance: 1, effects: {} }] },
+      ],
+    }
+    const problems = checkContent({ ...c, techniques: [...c.techniques, t, orphan], events: [...c.events, ev] })
+    expect(problems.some((p) => p.includes('too_high'))).toBe(true)
+    expect(problems.some((p) => p.includes('orphan_t') && p.includes('nowhere'))).toBe(true)
+    expect(problems.some((p) => p.includes('bad_refs') && p.includes('ghost_school'))).toBe(true)
+    expect(problems.some((p) => p.includes('bad_refs') && p.includes('ghost_tech'))).toBe(true)
+  })
+})

@@ -14,6 +14,7 @@ import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
 import elder from './events/elder.json'
+import training from './events/training.json'
 
 function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
   const r = schema.safeParse(data)
@@ -30,6 +31,7 @@ export function loadContent(): Content {
     ...parse('events/teen.json', z.array(GameEventSchema), teen),
     ...parse('events/adult.json', z.array(GameEventSchema), adult),
     ...parse('events/elder.json', z.array(GameEventSchema), elder),
+    ...parse('events/training.json', z.array(GameEventSchema), training),
   ]
   return {
     events,

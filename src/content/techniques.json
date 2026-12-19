@@ -1,1 +1,458 @@
-[]
+[
+  {
+    "id": "flame_ember_spark",
+    "name": "Ember Spark",
+    "school": "flame",
+    "circle": 1,
+    "manaCost": 3,
+    "text": "A flick of heat from a fingertip, enough to light a candle or startle a cat."
+  },
+  {
+    "id": "flame_flame_lash",
+    "name": "Flame Lash",
+    "school": "flame",
+    "circle": 2,
+    "manaCost": 6,
+    "text": "A whip of fire that cracks across a short distance."
+  },
+  {
+    "id": "flame_fire_lance",
+    "name": "Fire Lance",
+    "school": "flame",
+    "circle": 3,
+    "manaCost": 9,
+    "text": "A spear of compressed flame thrown in a straight line."
+  },
+  {
+    "id": "flame_burning_ring",
+    "name": "Burning Ring",
+    "school": "flame",
+    "circle": 4,
+    "manaCost": 12,
+    "text": "A circle of fire that keeps enemies at bay."
+  },
+  {
+    "id": "flame_ashfall",
+    "name": "Ashfall",
+    "school": "flame",
+    "circle": 5,
+    "manaCost": 15,
+    "text": "Hot ash drifts down over a whole field."
+  },
+  {
+    "id": "flame_crimson_pillar",
+    "name": "Crimson Pillar",
+    "school": "flame",
+    "circle": 6,
+    "manaCost": 18,
+    "text": "A column of fire erupts from the ground beneath a foe."
+  },
+  {
+    "id": "flame_sunheart_bloom",
+    "name": "Sunheart Bloom",
+    "school": "flame",
+    "circle": 7,
+    "manaCost": 21,
+    "text": "A second small sun blooms in your hand for one terrible moment."
+  },
+  {
+    "id": "tide_water_bead",
+    "name": "Water Bead",
+    "school": "tide",
+    "circle": 1,
+    "manaCost": 3,
+    "text": "Pull a drop of clean water out of the air."
+  },
+  {
+    "id": "tide_mist_veil",
+    "name": "Mist Veil",
+    "school": "tide",
+    "circle": 2,
+    "manaCost": 6,
+    "text": "A soft fog hides you and everyone near you."
+  },
+  {
+    "id": "tide_tidal_push",
+    "name": "Tidal Push",
+    "school": "tide",
+    "circle": 3,
+    "manaCost": 9,
+    "text": "A wave shoves a crowd off its feet."
+  },
+  {
+    "id": "tide_frost_needles",
+    "name": "Frost Needles",
+    "school": "tide",
+    "circle": 4,
+    "manaCost": 12,
+    "text": "A volley of thin ice needles."
+  },
+  {
+    "id": "tide_drowning_sphere",
+    "name": "Drowning Sphere",
+    "school": "tide",
+    "circle": 5,
+    "manaCost": 15,
+    "text": "A ball of water closes around a target and will not let go."
+  },
+  {
+    "id": "tide_glacier_wall",
+    "name": "Glacier Wall",
+    "school": "tide",
+    "circle": 6,
+    "manaCost": 18,
+    "text": "A wall of old blue ice rises in a breath."
+  },
+  {
+    "id": "tide_deluge_crown",
+    "name": "Deluge Crown",
+    "school": "tide",
+    "circle": 7,
+    "manaCost": 21,
+    "text": "A storm’s worth of rain falls on one valley, on command."
+  },
+  {
+    "id": "gale_breeze_step",
+    "name": "Breeze Step",
+    "school": "gale",
+    "circle": 1,
+    "manaCost": 3,
+    "text": "A gust carries your next step twice as far."
+  },
+  {
+    "id": "gale_wind_blade",
+    "name": "Wind Blade",
+    "school": "gale",
+    "circle": 2,
+    "manaCost": 6,
+    "text": "A thin crescent of air that cuts rope and skin alike."
+  },
+  {
+    "id": "gale_updraft",
+    "name": "Updraft",
+    "school": "gale",
+    "circle": 3,
+    "manaCost": 9,
+    "text": "A column of wind lifts you onto a rooftop."
+  },
+  {
+    "id": "gale_cyclone_guard",
+    "name": "Cyclone Guard",
+    "school": "gale",
+    "circle": 4,
+    "manaCost": 12,
+    "text": "Spinning air turns arrows aside."
+  },
+  {
+    "id": "gale_storm_spear",
+    "name": "Storm Spear",
+    "school": "gale",
+    "circle": 5,
+    "manaCost": 15,
+    "text": "Wind and lightning braided into one throw."
+  },
+  {
+    "id": "gale_thunderhead",
+    "name": "Thunderhead",
+    "school": "gale",
+    "circle": 6,
+    "manaCost": 18,
+    "text": "A black cloud gathers and answers your hand."
+  },
+  {
+    "id": "gale_skyrender",
+    "name": "Skyrender",
+    "school": "gale",
+    "circle": 7,
+    "manaCost": 21,
+    "text": "The sky splits along a line you draw."
+  },
+  {
+    "id": "stone_pebble_shot",
+    "name": "Pebble Shot",
+    "school": "stone",
+    "circle": 1,
+    "manaCost": 3,
+    "text": "A stone flies from the ground into your target."
+  },
+  {
+    "id": "stone_earth_grip",
+    "name": "Earth Grip",
+    "school": "stone",
+    "circle": 2,
+    "manaCost": 6,
+    "text": "The ground closes around an ankle."
+  },
+  {
+    "id": "stone_stone_skin",
+    "name": "Stone Skin",
+    "school": "stone",
+    "circle": 3,
+    "manaCost": 9,
+    "text": "Your skin takes on the weight and patience of rock."
+  },
+  {
+    "id": "stone_quake_line",
+    "name": "Quake Line",
+    "school": "stone",
+    "circle": 4,
+    "manaCost": 12,
+    "text": "A crack races across the ground toward your foe."
+  },
+  {
+    "id": "stone_iron_thorn_field",
+    "name": "Iron Thorn Field",
+    "school": "stone",
+    "circle": 5,
+    "manaCost": 15,
+    "text": "Spikes of ore burst from the soil in every direction."
+  },
+  {
+    "id": "stone_mountain_fist",
+    "name": "Mountain Fist",
+    "school": "stone",
+    "circle": 6,
+    "manaCost": 18,
+    "text": "A fist of rock the size of a house rises and falls."
+  },
+  {
+    "id": "stone_worldroot",
+    "name": "Worldroot",
+    "school": "stone",
+    "circle": 7,
+    "manaCost": 21,
+    "text": "For a moment, the land itself listens to you."
+  },
+  {
+    "id": "radiance_glow_mote",
+    "name": "Glow Mote",
+    "school": "radiance",
+    "circle": 1,
+    "manaCost": 3,
+    "text": "A small light that follows you around."
+  },
+  {
+    "id": "radiance_mending_touch",
+    "name": "Mending Touch",
+    "school": "radiance",
+    "circle": 2,
+    "manaCost": 6,
+    "text": "Close a cut and ease a fever with warm light."
+  },
+  {
+    "id": "radiance_ward_of_dawn",
+    "name": "Ward of Dawn",
+    "school": "radiance",
+    "circle": 3,
+    "manaCost": 9,
+    "text": "A pale barrier that turns aside curses."
+  },
+  {
+    "id": "radiance_purifying_ray",
+    "name": "Purifying Ray",
+    "school": "radiance",
+    "circle": 4,
+    "manaCost": 12,
+    "text": "A beam that burns away rot and poison."
+  },
+  {
+    "id": "radiance_halo_of_respite",
+    "name": "Halo of Respite",
+    "school": "radiance",
+    "circle": 5,
+    "manaCost": 15,
+    "text": "Everyone in the circle breathes easier and heals faster."
+  },
+  {
+    "id": "radiance_daybreak_lance",
+    "name": "Daybreak Lance",
+    "school": "radiance",
+    "circle": 6,
+    "manaCost": 18,
+    "text": "A spear of morning light that undead fear."
+  },
+  {
+    "id": "radiance_second_sunrise",
+    "name": "Second Sunrise",
+    "school": "radiance",
+    "circle": 7,
+    "manaCost": 21,
+    "text": "Night turns to dawn over a whole town."
+  },
+  {
+    "id": "umbral_dim",
+    "name": "Dim",
+    "school": "umbral",
+    "circle": 1,
+    "manaCost": 3,
+    "text": "Every lamp in the room gutters low."
+  },
+  {
+    "id": "umbral_shadow_step",
+    "name": "Shadow Step",
+    "school": "umbral",
+    "circle": 2,
+    "manaCost": 6,
+    "text": "Step into one shadow and out of another."
+  },
+  {
+    "id": "umbral_night_bind",
+    "name": "Night Bind",
+    "school": "umbral",
+    "circle": 3,
+    "manaCost": 9,
+    "text": "Shadows hold a target in place."
+  },
+  {
+    "id": "umbral_whisper_hex",
+    "name": "Whisper Hex",
+    "school": "umbral",
+    "circle": 4,
+    "manaCost": 12,
+    "text": "A muttered curse that sours luck for a week."
+  },
+  {
+    "id": "umbral_eclipse_cloak",
+    "name": "Eclipse Cloak",
+    "school": "umbral",
+    "circle": 5,
+    "manaCost": 15,
+    "text": "You become very hard to see, even in daylight."
+  },
+  {
+    "id": "umbral_hollow_grasp",
+    "name": "Hollow Grasp",
+    "school": "umbral",
+    "circle": 6,
+    "manaCost": 18,
+    "text": "A hand of darkness that pulls strength away."
+  },
+  {
+    "id": "umbral_moonless_hour",
+    "name": "Moonless Hour",
+    "school": "umbral",
+    "circle": 7,
+    "manaCost": 21,
+    "text": "For one hour, no light can find your enemies."
+  },
+  {
+    "id": "tempest_gale_rush",
+    "name": "Gale Rush",
+    "school": "tempest_school",
+    "circle": 1,
+    "manaCost": 0,
+    "text": "Close the distance before they finish drawing."
+  },
+  {
+    "id": "tempest_twin_squall",
+    "name": "Twin Squall",
+    "school": "tempest_school",
+    "circle": 2,
+    "manaCost": 0,
+    "text": "Two cuts so fast they sound like one."
+  },
+  {
+    "id": "tempest_thunder_step",
+    "name": "Thunder Step",
+    "school": "tempest_school",
+    "circle": 3,
+    "manaCost": 0,
+    "text": "A stamp that shakes the ground and their nerve."
+  },
+  {
+    "id": "tempest_hundred_wind_barrage",
+    "name": "Hundred-Wind Barrage",
+    "school": "tempest_school",
+    "circle": 4,
+    "manaCost": 0,
+    "text": "A flurry that leaves no gap to breathe."
+  },
+  {
+    "id": "tempest_eye_of_the_storm",
+    "name": "Eye of the Storm",
+    "school": "tempest_school",
+    "circle": 5,
+    "manaCost": 0,
+    "text": "Calm at the centre, ruin all around."
+  },
+  {
+    "id": "still_water_calm_stance",
+    "name": "Calm Stance",
+    "school": "still_water_school",
+    "circle": 1,
+    "manaCost": 0,
+    "text": "A guard that wastes nothing."
+  },
+  {
+    "id": "still_water_ripple_parry",
+    "name": "Ripple Parry",
+    "school": "still_water_school",
+    "circle": 2,
+    "manaCost": 0,
+    "text": "Turn a blow aside with barely a touch."
+  },
+  {
+    "id": "still_water_undertow_throw",
+    "name": "Undertow Throw",
+    "school": "still_water_school",
+    "circle": 3,
+    "manaCost": 0,
+    "text": "Use their own lunge to put them on the ground."
+  },
+  {
+    "id": "still_water_mirror_lake_counter",
+    "name": "Mirror Lake Counter",
+    "school": "still_water_school",
+    "circle": 4,
+    "manaCost": 0,
+    "text": "Every attack comes back at its owner."
+  },
+  {
+    "id": "still_water_perfect_stillness",
+    "name": "Perfect Stillness",
+    "school": "still_water_school",
+    "circle": 5,
+    "manaCost": 0,
+    "text": "You do not move until the exact moment it matters."
+  },
+  {
+    "id": "serpent_coil_feint",
+    "name": "Coil Feint",
+    "school": "serpent_school",
+    "circle": 1,
+    "manaCost": 0,
+    "text": "Your blade says left. You go right."
+  },
+  {
+    "id": "serpent_fang_thrust",
+    "name": "Fang Thrust",
+    "school": "serpent_school",
+    "circle": 2,
+    "manaCost": 0,
+    "text": "A low, fast thrust from an impossible angle."
+  },
+  {
+    "id": "serpent_shedding_step",
+    "name": "Shedding Step",
+    "school": "serpent_school",
+    "circle": 3,
+    "manaCost": 0,
+    "text": "Leave your cloak where you were standing."
+  },
+  {
+    "id": "serpent_venom_line",
+    "name": "Venom Line",
+    "school": "serpent_school",
+    "circle": 4,
+    "manaCost": 0,
+    "text": "A shallow cut that keeps them bleeding."
+  },
+  {
+    "id": "serpent_hundred_coils",
+    "name": "Hundred Coils",
+    "school": "serpent_school",
+    "circle": 5,
+    "manaCost": 0,
+    "text": "A dance of feints that ends exactly where you planned."
+  }
+]

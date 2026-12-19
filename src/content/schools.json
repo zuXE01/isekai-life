@@ -1,1 +1,155 @@
-[]
+[
+  {
+    "id": "flame",
+    "name": "Flame",
+    "kind": "magic",
+    "stat": "mag",
+    "maxRank": 7,
+    "titles": [
+      "Apprentice",
+      "Adept",
+      "Expert",
+      "Master",
+      "Archmage",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Heat drawn from your own pulse and given a shape."
+  },
+  {
+    "id": "tide",
+    "name": "Tide",
+    "kind": "magic",
+    "stat": "mag",
+    "maxRank": 7,
+    "titles": [
+      "Apprentice",
+      "Adept",
+      "Expert",
+      "Master",
+      "Archmage",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Water that remembers where it wants to go."
+  },
+  {
+    "id": "gale",
+    "name": "Gale",
+    "kind": "magic",
+    "stat": "mag",
+    "maxRank": 7,
+    "titles": [
+      "Apprentice",
+      "Adept",
+      "Expert",
+      "Master",
+      "Archmage",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Air pushed, pulled and honed to an edge."
+  },
+  {
+    "id": "stone",
+    "name": "Stone",
+    "kind": "magic",
+    "stat": "mag",
+    "maxRank": 7,
+    "titles": [
+      "Apprentice",
+      "Adept",
+      "Expert",
+      "Master",
+      "Archmage",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Patient earth that answers slowly and never forgets."
+  },
+  {
+    "id": "radiance",
+    "name": "Radiance",
+    "kind": "magic",
+    "stat": "mag",
+    "maxRank": 7,
+    "titles": [
+      "Apprentice",
+      "Adept",
+      "Expert",
+      "Master",
+      "Archmage",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Light that mends, wards and reveals."
+  },
+  {
+    "id": "umbral",
+    "name": "Umbral",
+    "kind": "magic",
+    "stat": "mag",
+    "maxRank": 7,
+    "titles": [
+      "Apprentice",
+      "Adept",
+      "Expert",
+      "Master",
+      "Archmage",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Shadow that hides, binds and quiets."
+  },
+  {
+    "id": "tempest_school",
+    "name": "Tempest School",
+    "kind": "martial",
+    "stat": "str",
+    "maxRank": 5,
+    "titles": [
+      "Novice",
+      "Student",
+      "Disciple",
+      "Master",
+      "Grandmaster",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Strike first, strike hard, and keep striking before their blade can rise."
+  },
+  {
+    "id": "still_water_school",
+    "name": "Still Water School",
+    "kind": "martial",
+    "stat": "cha",
+    "maxRank": 5,
+    "titles": [
+      "Novice",
+      "Student",
+      "Disciple",
+      "Master",
+      "Grandmaster",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Wait, read your opponent, and turn their force back on them."
+  },
+  {
+    "id": "serpent_school",
+    "name": "Serpent School",
+    "kind": "martial",
+    "stat": "luk",
+    "maxRank": 5,
+    "titles": [
+      "Novice",
+      "Student",
+      "Disciple",
+      "Master",
+      "Grandmaster",
+      "Paragon",
+      "Mythic"
+    ],
+    "text": "Feints, odd angles and the cut nobody saw coming."
+  }
+]

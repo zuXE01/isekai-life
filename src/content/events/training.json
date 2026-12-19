@@ -1,0 +1,765 @@
+[
+  {
+    "id": "tr_mana_hint",
+    "title": "A Warmth Behind Your Ribs",
+    "text": "Something warm moves inside you when you concentrate. Nobody else seems to feel theirs. You remember, faintly, a life where this did not exist.",
+    "ageRange": [
+      1,
+      4
+    ],
+    "weight": 25,
+    "once": true,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Push it around",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "manaMax": 2,
+              "flag": {
+                "mana_hint": true
+              }
+            },
+            "log": "You shoved the warmth around until you fell asleep. It felt bigger in the morning."
+          }
+        ]
+      },
+      {
+        "label": "Ignore it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 1
+            },
+            "log": "You went back to chewing a wooden spoon."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_candle",
+    "title": "The Unlit Candle",
+    "text": "Your mother cannot find the flint, and the room is getting dark.",
+    "ageRange": [
+      5,
+      11
+    ],
+    "weight": 8,
+    "cooldown": 5,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Light it with a spark",
+        "requires": {
+          "knowsTechnique": [
+            "flame_ember_spark"
+          ]
+        },
+        "manaCost": 3,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4,
+              "cha": 1
+            },
+            "log": "One flick of heat and the wick caught. Your mother stared at you for a long time."
+          }
+        ]
+      },
+      {
+        "label": "Keep looking for the flint",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -1
+            },
+            "log": "You found it under the cat."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_academy_exam",
+    "title": "The Academy Entrance Exam",
+    "text": "An examiner from the royal magic academy is testing every child in the district.",
+    "ageRange": [
+      12,
+      15
+    ],
+    "weight": 14,
+    "once": true,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Cast for the examiners",
+        "requires": {
+          "minMana": 10
+        },
+        "manaCost": 5,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2,
+              "flag": {
+                "academy_student": true
+              },
+              "happiness": 5
+            },
+            "log": "Your spell drew a small crowd. They let you in on the spot."
+          }
+        ]
+      },
+      {
+        "label": "Recite Gale theory",
+        "requires": {
+          "minMastery": {
+            "gale": 1
+          }
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "flag": {
+                "academy_student": true
+              }
+            },
+            "log": "You answered every question about wind before they finished asking."
+          }
+        ]
+      },
+      {
+        "label": "Take the written exam",
+        "check": {
+          "stat": "mag",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "flag": {
+              "academy_student": true
+            },
+            "mag": 1
+          },
+          "log": "You passed, barely, with ink on your nose."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -4
+          },
+          "log": "You failed. The examiner was kind about it, which was worse."
+        }
+      },
+      {
+        "label": "Stay home",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You spent the day throwing stones at a pond."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_dojo_tempest",
+    "title": "A Tempest Challenge",
+    "text": "A Tempest School swordsman is calling out anyone who thinks they can keep up.",
+    "ageRange": [
+      10,
+      40
+    ],
+    "weight": 8,
+    "cooldown": 10,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Answer with Gale Rush",
+        "requires": {
+          "knowsTechnique": [
+            "tempest_gale_rush"
+          ]
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2,
+              "happiness": 5
+            },
+            "log": "You closed the distance before he finished his sentence. He laughed and bowed."
+          }
+        ]
+      },
+      {
+        "label": "Fight plainly",
+        "check": {
+          "stat": "str",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "str": 1,
+            "happiness": 3
+          },
+          "log": "You held your own. Barely."
+        },
+        "failure": {
+          "effects": {
+            "health": -8
+          },
+          "log": "You were on the ground before you saw him move."
+        }
+      },
+      {
+        "label": "Bow out",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "There will be other days."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_dojo_still",
+    "title": "The Still Water Invitation",
+    "text": "An old woman from the Still Water School invites you to sit with her students for a morning.",
+    "ageRange": [
+      10,
+      50
+    ],
+    "weight": 7,
+    "cooldown": 10,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Show your Ripple Parry",
+        "requires": {
+          "knowsTechnique": [
+            "still_water_ripple_parry"
+          ]
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "kar": 2
+            },
+            "log": "She tapped your shoulder with her staff and nodded once. Her students looked jealous."
+          }
+        ]
+      },
+      {
+        "label": "Sit in silence",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "happiness": 4,
+            "kar": 1
+          },
+          "log": "You sat until your legs went numb. She said you had promise."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -2
+          },
+          "log": "You fidgeted. She sighed."
+        }
+      },
+      {
+        "label": "Decline politely",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You had places to be."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_dojo_serpent",
+    "title": "A Serpent School Wager",
+    "text": "A grinning Serpent School duelist bets you a silver coin you cannot touch her sleeve.",
+    "ageRange": [
+      12,
+      45
+    ],
+    "weight": 7,
+    "cooldown": 8,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Show your Coil Feint",
+        "requires": {
+          "knowsTechnique": [
+            "serpent_coil_feint"
+          ]
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 10,
+              "luk": 1
+            },
+            "log": "Your blade went left. You went right. She paid up, still grinning."
+          }
+        ]
+      },
+      {
+        "label": "Try anyway",
+        "check": {
+          "stat": "luk",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "gold": 10
+          },
+          "log": "You brushed her sleeve by sheer luck."
+        },
+        "failure": {
+          "effects": {
+            "gold": -5
+          },
+          "log": "She was never where you reached."
+        }
+      },
+      {
+        "label": "Walk away",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You kept your coin."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_fever",
+    "title": "Fever in the Next House",
+    "text": "The neighbours’ youngest has a fever that will not break.",
+    "ageRange": [
+      6,
+      70
+    ],
+    "weight": 8,
+    "cooldown": 8,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Heal with Mending Touch",
+        "requires": {
+          "knowsTechnique": [
+            "radiance_mending_touch"
+          ]
+        },
+        "manaCost": 6,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 5,
+              "cha": 1,
+              "happiness": 4
+            },
+            "log": "Warm light, a long breath, and the child slept easy by morning."
+          }
+        ]
+      },
+      {
+        "label": "Pay for the healer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -10,
+              "kar": 2
+            },
+            "log": "The healer came. The fever broke two days later."
+          }
+        ]
+      },
+      {
+        "label": "Keep your distance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You heard crying through the wall that night."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_brushfire",
+    "title": "Brushfire on the Ridge",
+    "text": "Smoke is pouring over the ridge and the wind is pushing it toward the village.",
+    "ageRange": [
+      14,
+      70
+    ],
+    "weight": 6,
+    "cooldown": 15,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Call down the rain",
+        "requires": {
+          "minMastery": {
+            "tide": 3
+          }
+        },
+        "manaCost": 9,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 6,
+              "happiness": 5,
+              "flag": {
+                "rainmaker": true
+              }
+            },
+            "log": "Clouds gathered at your word. The fire hissed out and the village cheered your name."
+          }
+        ]
+      },
+      {
+        "label": "Dig a firebreak",
+        "check": {
+          "stat": "str",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "kar": 3
+          },
+          "log": "You dug until your hands bled. The fire stopped at your trench."
+        },
+        "failure": {
+          "effects": {
+            "health": -10
+          },
+          "log": "The smoke got to you before the fire did."
+        }
+      },
+      {
+        "label": "Run for the river",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": -1
+            },
+            "log": "You watched the hillside burn from the water."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_mana_overflow",
+    "title": "Too Much Mana",
+    "text": "Your mana has grown faster than your body. Sparks crackle when you sneeze.",
+    "ageRange": [
+      3,
+      12
+    ],
+    "weight": 10,
+    "requires": {
+      "minMana": 15
+    },
+    "once": true,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Release it into the sky",
+        "manaCost": 10,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "manaMax": 3,
+              "happiness": 3
+            },
+            "log": "Light poured out of you like a fountain. Every dog in the village howled."
+          }
+        ]
+      },
+      {
+        "label": "Hold it in",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -5,
+              "manaMax": 1
+            },
+            "log": "You held it until your nose bled. It settled, eventually."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_rival_caster",
+    "title": "A Rival Spellcaster",
+    "text": "A smug kid from the academy is showing off a spell in the square.",
+    "ageRange": [
+      13,
+      30
+    ],
+    "weight": 8,
+    "cooldown": 10,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Outshine them",
+        "requires": {
+          "minMana": 12
+        },
+        "manaCost": 8,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "happiness": 5
+            },
+            "log": "Your spell was bigger. Their face was priceless."
+          }
+        ]
+      },
+      {
+        "label": "Trade notes instead",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "kar": 1
+            },
+            "log": "You compared theories until the lamps were lit. You learned something."
+          }
+        ]
+      },
+      {
+        "label": "Ignore them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "They looked disappointed nobody was watching."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_master_request",
+    "title": "A Master Asks for Help",
+    "text": "A cracked bridge is about to fall, and the stonemasons have sent for anyone with real earth magic.",
+    "ageRange": [
+      20,
+      90
+    ],
+    "weight": 5,
+    "cooldown": 20,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Lend your mastery",
+        "requires": {
+          "minMastery": {
+            "stone": 4
+          }
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 80,
+              "kar": 4,
+              "cha": 1
+            },
+            "log": "You knit the stones back together with your hands flat on the arch. They paid you well."
+          }
+        ]
+      },
+      {
+        "label": "Donate a few coins",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -20,
+              "kar": 1
+            },
+            "log": "The bridge held long enough for a proper repair."
+          }
+        ]
+      },
+      {
+        "label": "Not your problem",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You took the long way around for a month."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_shadow_thief",
+    "title": "A Thief in the Night",
+    "text": "Someone slips out of your window with your purse.",
+    "ageRange": [
+      15,
+      60
+    ],
+    "weight": 6,
+    "cooldown": 10,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Shadow Step after them",
+        "requires": {
+          "knowsTechnique": [
+            "umbral_shadow_step"
+          ]
+        },
+        "manaCost": 6,
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 30,
+              "happiness": 4
+            },
+            "log": "You stepped out of the shadow in front of them. They dropped your purse and somebody else’s."
+          }
+        ]
+      },
+      {
+        "label": "Shout for the watch",
+        "check": {
+          "stat": "cha",
+          "dc": 35
+        },
+        "success": {
+          "effects": {},
+          "log": "The watch caught them two streets away."
+        },
+        "failure": {
+          "effects": {
+            "gold": -15
+          },
+          "log": "Nobody came."
+        }
+      },
+      {
+        "label": "Let it go",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -10
+            },
+            "log": "Lighter purse, lighter heart. Mostly lighter purse."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tr_quiet_morning",
+    "title": "A Quiet Morning",
+    "text": "For once, nobody needs anything from you.",
+    "ageRange": [
+      8,
+      120
+    ],
+    "weight": 6,
+    "cooldown": 6,
+    "tags": [
+      "training"
+    ],
+    "choices": [
+      {
+        "label": "Meditate on your mana",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "manaMax": 1,
+              "happiness": 2
+            },
+            "log": "You traced the warmth from your heart to your fingertips and back again."
+          }
+        ]
+      },
+      {
+        "label": "Sleep in",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3,
+              "health": 2
+            },
+            "log": "Glorious."
+          }
+        ]
+      }
+    ]
+  }
+]
