@@ -1,0 +1,121 @@
+import { describe, expect, it } from 'vitest'
+import { loadContent } from '../../src/content'
+import { createGameStore } from '../../src/store/game'
+import { memorySaveStore, serialize, deserialize } from '../../src/platform/save'
+import type { SaveStore } from '../../src/platform/save'
+
+const content = loadContent()
+const mk = (save: SaveStore = memorySaveStore(), seed = 42) =>
+  createGameStore(save, content, { seedSource: () => seed })
+
+async function playToDeath(store: ReturnType<typeof mk>) {
+  for (let i = 0; i < 5000 && store.getState().status === 'playing'; i++) {
+    const g = store.getState().game!
+    if (g.pending.length > 0) await store.getState().choose(0)
+    else await store.getState().ageUp()
+  }
+}
+
+describe('game store', () => {
+  it('init with empty save starts a life at age 0', async () => {
+    const store = mk()
+    expect(store.getState().status).toBe('loading')
+    await store.getState().init()
+    expect(store.getState().status).toBe('playing')
+    expect(store.getState().game!.life.age).toBe(0)
+  })
+
+  it('resumes the same age and pending from the same SaveStore', async () => {
+    const save = memorySaveStore()
+    const a = mk(save)
+    await a.getState().init()
+    for (let i = 0; i < 200 && a.getState().game!.pending.length === 0 && a.getState().status === 'playing'; i++) {
+      await a.getState().ageUp()
+    }
+    const b = mk(save, 999)
+    await b.getState().init()
+    expect(b.getState().game!.life.age).toBe(a.getState().game!.life.age)
+    expect(b.getState().game!.pending).toEqual(a.getState().game!.pending)
+    expect(b.getState().game).toEqual(a.getState().game)
+  })
+
+  it('choose with no pending is a no-op; bad index is a no-op', async () => {
+    const store = mk()
+    await store.getState().init()
+    const before = store.getState().game
+    await expect(store.getState().choose(0)).resolves.toBeUndefined()
+    expect(store.getState().game).toEqual(before)
+    for (let i = 0; i < 200 && store.getState().game!.pending.length === 0; i++) await store.getState().ageUp()
+    const g = store.getState().game
+    await expect(store.getState().choose(99)).resolves.toBeUndefined()
+    expect(store.getState().game).toEqual(g)
+  })
+
+  it('ageUp is a no-op while an event is pending', async () => {
+    const store = mk()
+    await store.getState().init()
+    for (let i = 0; i < 200 && store.getState().game!.pending.length === 0; i++) await store.getState().ageUp()
+    const g = store.getState().game
+    await store.getState().ageUp()
+    expect(store.getState().game).toEqual(g)
+  })
+
+  it('death sets status dead and endingId; newLife keeps meta', async () => {
+    const store = mk()
+    await store.getState().init()
+    await playToDeath(store)
+    expect(store.getState().status).toBe('dead')
+    const g = store.getState().game!
+    expect(g.endingId).toBeTruthy()
+    expect(g.pending).toEqual([])
+    expect(g.meta.totalLives).toBe(1)
+    await store.getState().newLife()
+    expect(store.getState().status).toBe('playing')
+    expect(store.getState().game!.meta.totalLives).toBe(1)
+    expect(store.getState().game!.life.age).toBe(0)
+  })
+
+  it('newLife is a no-op while playing', async () => {
+    const store = mk()
+    await store.getState().init()
+    const g = store.getState().game
+    await store.getState().newLife()
+    expect(store.getState().game).toEqual(g)
+  })
+
+  it('a dead save reloads as dead', async () => {
+    const save = memorySaveStore()
+    const a = mk(save)
+    await a.getState().init()
+    await playToDeath(a)
+    const b = mk(save)
+    await b.getState().init()
+    expect(b.getState().status).toBe('dead')
+  })
+
+  it('survives a failing SaveStore and a corrupt save', async () => {
+    const bad: SaveStore = {
+      load: async () => { throw new Error('x') },
+      save: async () => { throw new Error('x') },
+      clear: async () => {},
+    }
+    const s = mk(bad)
+    await s.getState().init()
+    await s.getState().ageUp()
+    expect(s.getState().status).toBe('playing')
+    const corrupt = memorySaveStore()
+    await corrupt.save('{nope')
+    const c = mk(corrupt)
+    await c.getState().init()
+    expect(c.getState().game!.life.age).toBe(0)
+  })
+
+  it('autosaves after actions', async () => {
+    const save = memorySaveStore()
+    const s = mk(save)
+    await s.getState().init()
+    await s.getState().ageUp()
+    expect(deserialize(await save.load())).toEqual(s.getState().game)
+    expect(serialize(s.getState().game!)).toBe(await save.load())
+  })
+})

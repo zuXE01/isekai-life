@@ -1,0 +1,88 @@
+import { createStore } from 'zustand/vanilla'
+import { finishLife } from '../engine/death'
+import { newGame } from '../engine/life'
+import { resolveChoice } from '../engine/resolve'
+import type { Content, GameState } from '../engine/types'
+import { advanceYear } from '../engine/year'
+import { deserialize, serialize } from '../platform/save'
+import type { SaveStore } from '../platform/save'
+
+export type GameStatus = 'loading' | 'playing' | 'dead'
+
+export interface GameStoreState {
+  status: GameStatus
+  game: GameState | null
+  init(): Promise<void>
+  ageUp(): Promise<void>
+  choose(i: number): Promise<void>
+  newLife(): Promise<void>
+}
+
+export interface GameStoreOptions {
+  seedSource?: () => number
+}
+
+const defaultSeed = () => crypto.getRandomValues(new Uint32Array(1))[0]
+
+export function createGameStore(save: SaveStore, content: Content, opts: GameStoreOptions = {}) {
+  const seedSource = opts.seedSource ?? defaultSeed
+
+  return createStore<GameStoreState>()((set, get) => {
+    const persist = async (game: GameState) => {
+      try {
+        await save.save(serialize(game))
+      } catch {
+        /* a failed save must never break play */
+      }
+    }
+
+    // Settle a state: if the life ended, finish it now so pending/chains are cleared.
+    const commit = async (next: GameState) => {
+      const settled = !next.life.alive && next.endingId === undefined ? finishLife(next, content) : next
+      set({ game: settled, status: settled.life.alive ? 'playing' : 'dead' })
+      await persist(settled)
+    }
+
+    return {
+      status: 'loading',
+      game: null,
+
+      async init() {
+        let raw: string | null = null
+        try {
+          raw = await save.load()
+        } catch {
+          raw = null
+        }
+        const loaded = deserialize(raw)
+        await commit(loaded ?? newGame(seedSource(), content))
+      },
+
+      async ageUp() {
+        const { status, game } = get()
+        if (status !== 'playing' || !game || game.pending.length > 0) return
+        await commit(advanceYear(game, content))
+      },
+
+      async choose(i) {
+        const { status, game } = get()
+        if (status !== 'playing' || !game || game.pending.length === 0) return
+        let next: GameState
+        try {
+          next = resolveChoice(game, content, i).state
+        } catch {
+          return
+        }
+        await commit(next)
+      },
+
+      async newLife() {
+        const { status, game } = get()
+        if (status !== 'dead' || !game) return
+        await commit(newGame(seedSource(), content, game.meta))
+      },
+    }
+  })
+}
+
+export type GameStore = ReturnType<typeof createGameStore>
