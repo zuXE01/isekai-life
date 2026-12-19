@@ -101,6 +101,7 @@ describe('game store', () => {
       load: async () => { throw new Error('x') },
       save: async () => { throw new Error('x') },
       clear: async () => {},
+      backup: async () => { throw new Error('x') },
     }
     const s = mk(bad)
     await s.getState().init()
@@ -134,5 +135,79 @@ describe('game store', () => {
     expect(s.getState().status).toBe('playing')
     await s.getState().ageUp()
     expect(s.getState().game!.life.age).toBe(1)
+  })
+
+  describe('train actions', () => {
+    it('act spends a point and autosaves', async () => {
+      const save = memorySaveStore()
+      const a = mk(save)
+      await a.getState().init()
+      if (a.getState().game!.pending.length > 0) await a.getState().choose(openChoice(a.getState().game!, content))
+      await a.getState().act({ type: 'rest' })
+      expect(a.getState().game!.life.actionPoints).toBe(2)
+      const b = mk(save, 999)
+      await b.getState().init()
+      expect(b.getState().game!.life.actionPoints).toBe(2)
+    })
+    it('act with no points left is a no-op', async () => {
+      const store = mk()
+      await store.getState().init()
+      for (let i = 0; i < 3; i++) await store.getState().act({ type: 'rest' })
+      const before = store.getState().game
+      await store.getState().act({ type: 'rest' })
+      expect(store.getState().game).toBe(before)
+    })
+    it('act while an event is pending is a no-op', async () => {
+      const store = mk()
+      await store.getState().init()
+      for (let i = 0; i < 200 && store.getState().game!.pending.length === 0; i++) await store.getState().ageUp()
+      const before = store.getState().game
+      expect(before!.pending.length).toBeGreaterThan(0)
+      await store.getState().act({ type: 'rest' })
+      expect(store.getState().game).toBe(before)
+    })
+  })
+
+  describe('older and newer saves', () => {
+    it('a throwing backup still starts a new game', async () => {
+      const raw = JSON.stringify({ version: 99 })
+      const bad: SaveStore = {
+        load: async () => raw,
+        save: async () => {},
+        clear: async () => {},
+        backup: async () => { throw new Error('x') },
+      }
+      const s = mk(bad)
+      await s.getState().init()
+      expect(s.getState().status).toBe('playing')
+    })
+    it('backs up a save from a newer game version before starting fresh', async () => {
+      const save = memorySaveStore()
+      const raw = JSON.stringify({ version: 99, life: { name: 'Future' } })
+      await save.save(raw)
+      const store = mk(save)
+      await store.getState().init()
+      expect(save.backups).toEqual([raw])
+      expect(store.getState().status).toBe('playing')
+      expect(store.getState().game!.life.age).toBe(0)
+    })
+    it('does not back up a merely corrupt save', async () => {
+      const save = memorySaveStore()
+      await save.save('{nope')
+      await mk(save).getState().init()
+      expect(save.backups).toEqual([])
+    })
+    it('loads a Plan 1 save and keeps playing', async () => {
+      const save = memorySaveStore()
+      const g = newGame(3, content)
+      const { actionPoints: _a, mana: _m, manaMax: _mm, mastery: _ms, techniques: _t, ...v1life } = g.life
+      await save.save(JSON.stringify({ ...g, version: 1, life: v1life }))
+      const store = mk(save)
+      await store.getState().init()
+      expect(store.getState().game!.life.name).toBe(g.life.name)
+      expect(store.getState().game!.life.actionPoints).toBe(3)
+      await store.getState().ageUp()
+      expect(store.getState().game!.life.age).toBe(1)
+    })
   })
 })

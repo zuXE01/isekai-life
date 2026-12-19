@@ -5,9 +5,12 @@ export interface SaveStore {
   load(): Promise<string | null>
   save(raw: string): Promise<void>
   clear(): Promise<void>
+  /** Keep a raw save we cannot read (e.g. from a newer game version) before it is overwritten. */
+  backup(raw: string): Promise<void>
 }
 
 const KEY = 'isekai-life/save'
+const BACKUP_KEY = 'isekai-life/save-backup'
 export const CURRENT_VERSION = 2
 
 function hasLS(): boolean {
@@ -40,11 +43,23 @@ export const localSaveStore: SaveStore = {
       /* ignore */
     }
   },
+  async backup(raw) {
+    try {
+      if (hasLS()) localStorage.setItem(BACKUP_KEY, raw)
+    } catch {
+      /* ignore */
+    }
+  },
 }
 
-export function memorySaveStore(): SaveStore {
+export function memorySaveStore(): SaveStore & { backups: string[] } {
   let data: string | null = null
+  const backups: string[] = []
   return {
+    backups,
+    async backup(raw) {
+      backups.push(raw)
+    },
     async load() {
       return data
     },
@@ -71,6 +86,17 @@ function migrateV1(data: unknown): unknown {
 }
 
 export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1 }
+
+/** The version field of a raw save, or null if it can't be read. */
+export function saveVersion(raw: string | null): number | null {
+  if (raw === null) return null
+  try {
+    const v = (JSON.parse(raw) as { version?: unknown } | null)?.version
+    return typeof v === 'number' && Number.isFinite(v) ? v : null
+  } catch {
+    return null
+  }
+}
 
 export function serialize(state: GameState): string {
   return JSON.stringify(state)

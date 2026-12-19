@@ -3,7 +3,7 @@ import { loadContent } from '../../src/content'
 import { advanceYear } from '../../src/engine/year'
 import { newGame } from '../../src/engine/life'
 import { resolveChoice } from '../../src/engine/resolve'
-import { deserialize, localSaveStore, memorySaveStore, migrations, serialize } from '../../src/platform/save'
+import { deserialize, localSaveStore, memorySaveStore, migrations, saveVersion, serialize } from '../../src/platform/save'
 
 function stateWithPending() {
   const content = loadContent()
@@ -73,5 +73,20 @@ describe('saves', () => {
     expect(re.life.techniques).toEqual([])
     expect(re.life.manaMax).toBe(5 + Math.floor(s.life.stats.mag / 10))
     expect(re.life.mana).toBe(re.life.manaMax)
+  })
+
+  it('reads the version of a raw save', () => {
+    expect(saveVersion('{"version":7}')).toBe(7)
+    expect(saveVersion('{nope')).toBeNull()
+    expect(saveVersion(null)).toBeNull()
+    expect(saveVersion('{"version":"x"}')).toBeNull()
+  })
+  it('local backup never throws', async () => {
+    const boom = () => {
+      throw new Error('blocked')
+    }
+    vi.stubGlobal('localStorage', { getItem: boom, setItem: boom, removeItem: boom })
+    await expect(localSaveStore.backup('x')).resolves.toBeUndefined()
+    vi.unstubAllGlobals()
   })
 })

@@ -1,10 +1,11 @@
 import { createStore } from 'zustand/vanilla'
+import { performAction, type Action } from '../engine/actions'
 import { finishLife } from '../engine/death'
 import { newGame } from '../engine/life'
 import { resolveChoice } from '../engine/resolve'
 import type { Content, GameState } from '../engine/types'
 import { advanceYear } from '../engine/year'
-import { deserialize, serialize } from '../platform/save'
+import { CURRENT_VERSION, deserialize, saveVersion, serialize } from '../platform/save'
 import type { SaveStore } from '../platform/save'
 
 export type GameStatus = 'loading' | 'playing' | 'dead'
@@ -15,6 +16,7 @@ export interface GameStoreState {
   init(): Promise<void>
   ageUp(): Promise<void>
   choose(i: number): Promise<void>
+  act(action: Action): Promise<void>
   newLife(): Promise<void>
 }
 
@@ -55,6 +57,13 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
           raw = null
         }
         const loaded = deserialize(raw)
+        if (!loaded && raw !== null && (saveVersion(raw) ?? 0) > CURRENT_VERSION) {
+          try {
+            await save.backup(raw)
+          } catch {
+            /* keep going: a fresh game is better than a dead screen */
+          }
+        }
         const known = (id: string) => content.eventsById.has(id)
         await commit(
           loaded
@@ -84,6 +93,18 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
         } catch {
           if (content.eventsById.has(game.pending[0])) return
           next = { ...game, pending: game.pending.slice(1) }
+        }
+        await commit(next)
+      },
+
+      async act(action) {
+        const { status, game } = get()
+        if (status !== 'playing' || !game) return
+        let next: GameState
+        try {
+          next = performAction(game, content, action).state
+        } catch {
+          return
         }
         await commit(next)
       },
