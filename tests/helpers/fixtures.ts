@@ -1,0 +1,51 @@
+import type { Content, Life } from '../../src/engine/types'
+
+type LifeOverrides = Omit<Partial<Life>, 'stats'> & { stats?: Partial<Life['stats']> }
+
+export function makeLife(overrides: LifeOverrides = {}): Life {
+  const base: Life = {
+    id: 'life-1',
+    name: 'Test',
+    sex: 'm',
+    raceId: 'human',
+    raceLevels: 0,
+    age: 0,
+    alive: true,
+    origin: { earthDeath: 'ed1', kingdom: 'Test Kingdom', familyTier: 'peasant' },
+    stats: { str: 10, mag: 10, cha: 10, luk: 10, kar: 0 },
+    health: 80,
+    happiness: 50,
+    gold: 0,
+    cheatSkill: 'cheat1',
+    jobs: [],
+    xp: 0,
+    skills: [],
+    flags: {},
+    cooldowns: {},
+    seenEvents: [],
+    log: [],
+  }
+  return { ...base, ...overrides, stats: { ...base.stats, ...overrides.stats } }
+}
+
+export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): Content {
+  const events = parts.events ?? []
+  return {
+    events,
+    eventsById: new Map(events.map((e) => [e.id, e])),
+    races: parts.races ?? [
+      { id: 'human', name: 'Human', family: 'kin', lifespan: 75, raceLevels: 0, statMods: {}, weight: 10 },
+      { id: 'slime', name: 'Slime', family: 'monstrous', lifespan: 0, raceLevels: 15, statMods: {}, weight: 1 },
+    ],
+    jobs: parts.jobs ?? [
+      { id: 'swordsman', name: 'Swordsman', tier: 'base', maxLevel: 15, primary: 'str', kind: 'combat', awakenable: true },
+    ],
+    skills: parts.skills ?? [],
+    endings: parts.endings ?? [{ id: 'fallback', title: 'A Life Lived', text: 'It ended.', priority: 0 }],
+    names: parts.names ?? {
+      given: { m: ['Ren'], f: ['Mia'] },
+      kingdoms: ['Test Kingdom'],
+      earthDeaths: [{ id: 'ed1', text: 'You died.', flag: 'ed1' }],
+    },
+  }
+}
