@@ -77,4 +77,32 @@ describe('schemas', () => {
   it('round-trips a GameState through JSON', () => {
     expect(GameStateSchema.parse(JSON.parse(JSON.stringify(state)))).toEqual(state)
   })
+
+  describe('bounds', () => {
+    const bad = (mut: (l: any) => void) => {
+      const s: any = JSON.parse(JSON.stringify(state))
+      mut(s.life)
+      return GameStateSchema.safeParse(s).success
+    }
+    it('rejects out-of-range saved values', () => {
+      expect(bad((l) => (l.stats.str = 101))).toBe(false)
+      expect(bad((l) => (l.stats.kar = -101))).toBe(false)
+      expect(bad((l) => (l.health = 101))).toBe(false)
+      expect(bad((l) => (l.gold = -1))).toBe(false)
+      expect(bad((l) => (l.jobs = [{ jobId: 'j', level: 16 }]))).toBe(false)
+    })
+    it('rejects a level budget over 100', () => {
+      expect(bad((l) => {
+        l.raceLevels = 15
+        l.jobs = [{ jobId: 'a', level: 15 }, { jobId: 'b', level: 15 }, { jobId: 'c', level: 15 }, { jobId: 'd', level: 15 }, { jobId: 'e', level: 15 }, { jobId: 'f', level: 11 }]
+      })).toBe(false)
+      expect(bad((l) => {
+        l.raceLevels = 15
+        l.jobs = [{ jobId: 'a', level: 15 }, { jobId: 'b', level: 15 }, { jobId: 'c', level: 15 }, { jobId: 'd', level: 15 }, { jobId: 'e', level: 15 }, { jobId: 'f', level: 10 }]
+      })).toBe(true)
+    })
+    it('rejects ageRange min > max', () => {
+      expect(GameEventSchema.safeParse({ ...event, ageRange: [10, 5] }).success).toBe(false)
+    })
+  })
 })

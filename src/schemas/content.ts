@@ -87,7 +87,7 @@ export const GameEventSchema = z.object({
   id: z.string(),
   title: z.string(),
   text: z.string(),
-  ageRange: z.tuple([z.number(), z.number()]),
+  ageRange: z.tuple([z.number(), z.number()]).refine(([a, b]) => a <= b, { message: 'ageRange min must be <= max' }),
   weight: nonNegative,
   once: z.boolean().optional(),
   cooldown: z.number().optional(),

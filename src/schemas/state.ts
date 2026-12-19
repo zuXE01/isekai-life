@@ -1,27 +1,36 @@
 import { z } from 'zod'
-import { FamilyTierSchema, SkillTierSchema, StatKeySchema } from './content'
+import { FamilyTierSchema, SkillTierSchema } from './content'
 
 const FlagsSchema = z.record(z.string(), z.union([z.boolean(), z.number()]))
+
+const Stat = z.number().finite().min(0).max(100)
+const Pct = z.number().finite().min(0).max(100)
 
 export const LifeSchema = z.object({
   id: z.string(),
   name: z.string(),
   sex: z.enum(['m', 'f']),
   raceId: z.string(),
-  raceLevels: z.number(),
-  age: z.number(),
+  raceLevels: z.number().int().min(0),
+  age: z.number().int().min(0),
   alive: z.boolean(),
   origin: z.object({
     earthDeath: z.string(),
     kingdom: z.string(),
     familyTier: FamilyTierSchema,
   }),
-  stats: z.record(StatKeySchema, z.number()),
-  health: z.number(),
-  happiness: z.number(),
-  gold: z.number(),
+  stats: z.object({
+    str: Stat,
+    mag: Stat,
+    cha: Stat,
+    luk: Stat,
+    kar: z.number().finite().min(-100).max(100),
+  }),
+  health: Pct,
+  happiness: Pct,
+  gold: z.number().finite().min(0),
   cheatSkill: z.string(),
-  jobs: z.array(z.object({ jobId: z.string(), level: z.number() })),
+  jobs: z.array(z.object({ jobId: z.string(), level: z.number().int().min(0).max(15) })),
   focusJob: z.string().optional(),
   xp: z.number(),
   skills: z.array(z.object({ skillId: z.string(), tier: SkillTierSchema })),
@@ -30,6 +39,8 @@ export const LifeSchema = z.object({
   seenEvents: z.array(z.string()),
   log: z.array(z.object({ age: z.number(), text: z.string() })),
   deathCause: z.string().optional(),
+}).refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
+  message: 'character level (raceLevels + job levels) must be <= 100',
 })
 export type Life = z.infer<typeof LifeSchema>
 
@@ -43,8 +54,8 @@ export type Meta = z.infer<typeof MetaSchema>
 
 export const GameStateSchema = z.object({
   version: z.literal(1),
-  seed: z.number(),
-  rngState: z.number(),
+  seed: z.number().int().min(0),
+  rngState: z.number().int().min(0),
   life: LifeSchema,
   meta: MetaSchema,
   pending: z.array(z.string()),
