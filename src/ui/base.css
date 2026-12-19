@@ -25,7 +25,7 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .loading { padding: 24px; text-align: center; }
 .mastery { list-style: none; margin: 0; padding: 0 16px 6px; font-size: .8rem; color: #c9c2e6; display: grid; gap: 2px; }
 .ap { text-align: center; letter-spacing: 6px; color: #b5aaff; font-size: 1rem; margin-bottom: 6px; }
-.footer-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.footer-buttons { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
 .big-button.secondary { background: transparent; border: 2px solid #7c6cf0; color: #d8d2ff; }
 .choice:disabled { opacity: .45; }
 .choice .reason { font-size: .85rem; color: #f0b56c; }
@@ -35,3 +35,7 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .sheet-head h2 { margin: 0; }
 .sheet-close { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #554c7a; background: transparent; color: #eee; }
 .sheet-group h3 { margin: 14px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #8f89a6; }
+
+.sheet-note { margin: 6px 0 0; color: #b9b3c8; font-variant-numeric: tabular-nums; }
+.guild-badge { margin: 0 16px 4px; font-size: .9rem; color: #d8d2ff; }
+.dive-floor { font-size: 1.4rem; font-weight: 700; margin: 4px 0; }

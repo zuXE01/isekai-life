@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { availableActions, type Action } from '../../engine/actions'
+import { combatPower } from '../../engine/combat'
 import { ACTION_POINTS_PER_YEAR } from '../../engine/training'
 import type { Content, GameState } from '../../engine/types'
+import AdventureSheet from '../components/AdventureSheet'
+import DivePanel from '../components/DivePanel'
 import EventCard from '../components/EventCard'
+import GuildBadge from '../components/GuildBadge'
 import MasteryList from '../components/MasteryList'
 import StatBars from '../components/StatBars'
 import TrainSheet from '../components/TrainSheet'
@@ -17,11 +21,14 @@ interface Props {
 
 export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: Props) {
   const [training, setTraining] = useState(false)
+  const [adventuring, setAdventuring] = useState(false)
   const { life } = game
   const race = content.races.find((r) => r.id === life.raceId)?.name ?? life.raceId
   const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
   const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : undefined
   const event = game.pending.length > 0 ? content.eventsById.get(game.pending[0]) : undefined
+  const diving = life.dive !== undefined
+  const busy = game.pending.length > 0 || diving
 
   const logEnd = useRef<HTMLLIElement>(null)
   useEffect(() => {
@@ -36,6 +43,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           <span data-testid="age">Age {life.age}</span> · {race} · {jobName ? `${jobName} Lv ${focus.level}` : 'No job yet'}
         </p>
       </header>
+      <GuildBadge life={life} content={content} />
       <StatBars life={life} />
       <MasteryList life={life} content={content} />
       <ul className="log">
@@ -52,16 +60,40 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           {Array.from({ length: ACTION_POINTS_PER_YEAR }, (_, i) => (i < life.actionPoints ? '●' : '○')).join('')}
         </div>
         <div className="footer-buttons">
-          <button className="big-button secondary" onClick={() => setTraining(true)} disabled={game.pending.length > 0}>
+          <button className="big-button secondary" onClick={() => setTraining(true)} disabled={busy}>
             Train
           </button>
-          <button className="big-button" onClick={onAgeUp} disabled={game.pending.length > 0}>
+          <button
+            className="big-button secondary"
+            onClick={() => setAdventuring(true)}
+            disabled={busy || life.age < 15}
+            title={life.age < 15 ? 'From age 15' : undefined}
+          >
+            Adventure
+          </button>
+          <button className="big-button" onClick={onAgeUp} disabled={busy}>
             Age +1
           </button>
         </div>
       </div>
-      {training && !event && (
+      {training && !event && !diving && (
         <TrainSheet options={availableActions(game, content)} onAct={onAct} onClose={() => setTraining(false)} />
+      )}
+      {adventuring && !event && !diving && (
+        <AdventureSheet
+          options={availableActions(game, content)}
+          power={combatPower(life, content)}
+          onAct={onAct}
+          onClose={() => setAdventuring(false)}
+        />
+      )}
+      {diving && (
+        <DivePanel
+          life={life}
+          dungeon={content.dungeons.find((d) => d.id === life.dive!.dungeonId)}
+          options={availableActions(game, content)}
+          onAct={onAct}
+        />
       )}
       {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} />}
     </div>
