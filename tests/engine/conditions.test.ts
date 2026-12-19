@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { meetsRequires } from '../../src/engine/conditions'
+import { choiceBlockReason, meetsRequires } from '../../src/engine/conditions'
 import { makeContent, makeLife } from '../helpers/fixtures'
 
 const content = makeContent()
@@ -49,5 +49,47 @@ describe('meetsRequires', () => {
     const life = makeLife({ stats: { mag: 50 }, flags: { a: true } })
     expect(meetsRequires(life, { minStat: { mag: 40 }, flag: ['a'] }, content)).toBe(true)
     expect(meetsRequires(life, { minStat: { mag: 40 }, flag: ['b'] }, content)).toBe(false)
+  })
+})
+
+describe('mastery and mana requires', () => {
+  const ranked = makeLife({ mana: 5, manaMax: 6, mastery: { flame: { rank: 2, progress: 0 } }, techniques: ['ember_spark'] })
+  it('minMastery at the boundary', () => {
+    expect(meetsRequires(ranked, { minMastery: { flame: 2 } }, content)).toBe(true)
+    expect(meetsRequires(ranked, { minMastery: { flame: 3 } }, content)).toBe(false)
+    expect(meetsRequires(ranked, { minMastery: { tempest: 0 } }, content)).toBe(true)
+    expect(meetsRequires(ranked, { minMastery: { tempest: 1 } }, content)).toBe(false)
+  })
+  it('knowsTechnique', () => {
+    expect(meetsRequires(ranked, { knowsTechnique: ['ember_spark'] }, content)).toBe(true)
+    expect(meetsRequires(ranked, { knowsTechnique: ['ember_spark', 'gale_cut'] }, content)).toBe(false)
+  })
+  it('minMana at the boundary', () => {
+    expect(meetsRequires(ranked, { minMana: 5 }, content)).toBe(true)
+    expect(meetsRequires(ranked, { minMana: 6 }, content)).toBe(false)
+  })
+})
+
+describe('choiceBlockReason', () => {
+  const life = makeLife({ mana: 2, manaMax: 6 })
+  const base = { label: 'Do it', outcomes: [{ chance: 1, effects: {} }] }
+  it('null when available', () => {
+    expect(choiceBlockReason(life, base, content)).toBeNull()
+    expect(choiceBlockReason(life, { ...base, manaCost: 2 }, content)).toBeNull()
+  })
+  it('mana first', () => {
+    expect(choiceBlockReason(life, { ...base, manaCost: 5, requires: { minMastery: { flame: 2 } } }, content)).toBe('Needs 5 mana')
+  })
+  it('names the school and title', () => {
+    expect(choiceBlockReason(life, { ...base, requires: { minMastery: { flame: 2 } } }, content)).toBe('Needs Flame Adept')
+  })
+  it('names the technique', () => {
+    expect(choiceBlockReason(life, { ...base, requires: { knowsTechnique: ['ember_spark'] } }, content)).toBe('Needs Ember Spark')
+  })
+  it('minMana requires reads as mana', () => {
+    expect(choiceBlockReason(life, { ...base, requires: { minMana: 4 } }, content)).toBe('Needs 4 mana')
+  })
+  it('other keys are Locked', () => {
+    expect(choiceBlockReason(life, { ...base, requires: { minStat: { str: 99 } } }, content)).toBe('Locked')
   })
 })

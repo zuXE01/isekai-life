@@ -146,3 +146,27 @@ describe('resolveChoice', () => {
     expect(() => resolveChoice(setup(), content, -1)).toThrow('bad choice')
   })
 })
+
+describe('locked choices', () => {
+  const ev = makeEvent({
+    id: 'spell',
+    choices: [
+      { label: 'Cast', manaCost: 3, outcomes: [{ chance: 1, effects: { happiness: 1 } }] },
+      { label: 'Walk away', outcomes: [{ chance: 1, effects: {} }] },
+    ],
+  })
+  const content = makeContent({ events: [ev] })
+  it('refuses a locked choice and leaves state untouched', () => {
+    const s = makeState({ life: makeLife({ mana: 2, manaMax: 6 }), pending: ['spell'] })
+    const before = JSON.stringify(s)
+    expect(() => resolveChoice(s, content, 0)).toThrow('choice unavailable: Needs 3 mana')
+    expect(JSON.stringify(s)).toBe(before)
+  })
+  it('spends manaCost on an available choice', () => {
+    const s = makeState({ life: makeLife({ mana: 5, manaMax: 6, happiness: 50 }), pending: ['spell'] })
+    const out = resolveChoice(s, content, 0).state
+    expect(out.life.mana).toBe(2)
+    expect(out.life.happiness).toBe(51)
+    expect(out.pending).toEqual([])
+  })
+})

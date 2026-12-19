@@ -1,4 +1,5 @@
 import { rollCheck } from './checks'
+import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
 import { rngFromState } from './rng'
 import type { Content, Effects, GameState } from './types'
@@ -15,6 +16,8 @@ export function resolveChoice(
   if (!event) throw new Error(`unknown event ${eventId}`)
   const choice = event.choices[choiceIndex]
   if (!Number.isInteger(choiceIndex) || !choice) throw new Error('bad choice')
+  const blocked = choiceBlockReason(state.life, choice, content)
+  if (blocked !== null) throw new Error(`choice unavailable: ${blocked}`)
 
   const rng = rngFromState(state.rngState)
   let effects: Effects | undefined
@@ -33,7 +36,7 @@ export function resolveChoice(
   const logs: string[] = []
   if (branchLog) logs.push(branchLog)
 
-  let life = { ...state.life }
+  let life = { ...state.life, mana: state.life.mana - (choice.manaCost ?? 0) }
   const chains = [...state.chains]
   if (effects) {
     const r = applyEffects(life, effects, content)

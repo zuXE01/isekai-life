@@ -47,6 +47,9 @@ export function applyEffects(
   if (effects.health !== undefined) next.health = clamp(next.health + effects.health, 0, 100)
   if (effects.happiness !== undefined) next.happiness = clamp(next.happiness + effects.happiness, 0, 100)
   if (effects.gold !== undefined) next.gold = Math.max(0, next.gold + effects.gold)
+  if (effects.manaMax !== undefined) next.manaMax = clamp(Math.round(next.manaMax + effects.manaMax), 0, 999)
+  if (effects.mana !== undefined) next.mana = next.mana + effects.mana
+  next.mana = clamp(next.mana, 0, next.manaMax)
   if (effects.flag) Object.assign(next.flags, effects.flag)
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)

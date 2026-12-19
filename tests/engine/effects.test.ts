@@ -87,3 +87,16 @@ describe('characterLevel', () => {
     expect(characterLevel(makeLife({ raceLevels: 15, jobs: [{ jobId: 'a', level: 3 }, { jobId: 'b', level: 2 }] }))).toBe(20)
   })
 })
+
+describe('mana effects', () => {
+  it('mana clamps to 0..manaMax', () => {
+    expect(applyEffects(makeLife({ mana: 4, manaMax: 6 }), { mana: -99 }, content).life.mana).toBe(0)
+    expect(applyEffects(makeLife({ mana: 4, manaMax: 6 }), { mana: 99 }, content).life.mana).toBe(6)
+  })
+  it('manaMax clamps 0..999 and pulls mana down', () => {
+    const r = applyEffects(makeLife({ mana: 18, manaMax: 20 }), { manaMax: -50 }, content).life
+    expect(r.manaMax).toBe(0)
+    expect(r.mana).toBe(0)
+    expect(applyEffects(makeLife({ mana: 1, manaMax: 990 }), { manaMax: 50 }, content).life.manaMax).toBe(999)
+  })
+})

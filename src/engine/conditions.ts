@@ -1,4 +1,5 @@
-import type { Content, Life, Requires, StatKey } from './types'
+import { masteryTitle, rankIn } from './training'
+import type { Choice, Content, Life, Requires, StatKey } from './types'
 
 export function meetsRequires(life: Life, req: Requires | undefined, content: Content): boolean {
   if (!req) return true
@@ -25,5 +26,37 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.familyTier && !req.familyTier.includes(life.origin.familyTier)) return false
   if (req.hasSkill && !req.hasSkill.every((s) => life.skills.some((x) => x.skillId === s))) return false
   if (req.cheatSkill && !req.cheatSkill.includes(life.cheatSkill)) return false
+  if (req.minMastery) {
+    for (const [school, rank] of Object.entries(req.minMastery)) {
+      if (rankIn(life, school) < rank) return false
+    }
+  }
+  if (req.knowsTechnique && !req.knowsTechnique.every((t) => life.techniques.includes(t))) return false
+  if (req.minMana !== undefined && life.mana < req.minMana) return false
   return true
+}
+
+/** Why a choice can't be picked right now, or null when it can. The first failing reason wins. */
+export function choiceBlockReason(life: Life, choice: Choice, content: Content): string | null {
+  const cost = choice.manaCost ?? 0
+  if (life.mana < cost) return `Needs ${cost} mana`
+  const req = choice.requires
+  if (!req) return null
+  if (req.minMana !== undefined && life.mana < req.minMana) return `Needs ${req.minMana} mana`
+  if (req.minMastery) {
+    for (const [id, rank] of Object.entries(req.minMastery)) {
+      if (rankIn(life, id) >= rank) continue
+      const school = content.schools.find((s) => s.id === id)
+      const title = school ? masteryTitle(school, rank) : null
+      return school && title ? `Needs ${school.name} ${title}` : 'Locked'
+    }
+  }
+  if (req.knowsTechnique) {
+    const missing = req.knowsTechnique.find((t) => !life.techniques.includes(t))
+    if (missing !== undefined) {
+      const t = content.techniques.find((x) => x.id === missing)
+      return t ? `Needs ${t.name}` : 'Locked'
+    }
+  }
+  return meetsRequires(life, req, content) ? null : 'Locked'
 }
