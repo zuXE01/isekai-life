@@ -1,0 +1,82 @@
+import { characterLevel } from './effects'
+import type { Rng } from './rng'
+import { maxCircle, rankIn } from './training'
+import type { Content, Duelist, Dungeon, Life, Rank } from './types'
+
+/** Id of the life's highest-rank martial school (content order breaks ties), or undefined at rank 0. */
+export function bestMartialSchool(life: Life, content: Content): string | undefined {
+  let best: string | undefined
+  let bestRank = 0
+  for (const s of content.schools) {
+    if (s.kind !== 'martial') continue
+    const r = rankIn(life, s.id)
+    if (r > bestRank) {
+      best = s.id
+      bestRank = r
+    }
+  }
+  return best
+}
+
+/** power = characterLevel + primaryStat + 5 × bestMartialRank + 5 × bestSpellCircle (gear and party come later). */
+export function combatPower(life: Life, content: Content): number {
+  const job = content.jobs.find((j) => j.id === life.focusJob)
+  const primary = job ? life.stats[job.primary] : Math.max(life.stats.str, life.stats.mag)
+  let martial = 0
+  let circle = 0
+  for (const s of content.schools) {
+    if (s.kind === 'martial') martial = Math.max(martial, rankIn(life, s.id))
+    else circle = Math.max(circle, maxCircle(life, s, content))
+  }
+  return characterLevel(life) + primary + 5 * martial + 5 * circle
+}
+
+export type Threat = Rank | 'Calamity' | 'Cataclysm'
+
+const THREAT_BANDS: [number, Threat][] = [
+  [220, 'Cataclysm'], [170, 'Calamity'], [130, 'S'], [100, 'A'], [80, 'B'], [60, 'C'], [40, 'D'], [20, 'E'],
+]
+
+export function threatRank(danger: number): Threat {
+  for (const [min, rank] of THREAT_BANDS) if (danger >= min) return rank
+  return 'F'
+}
+
+export function isBossFloor(dungeon: Dungeon, floor: number): boolean {
+  return dungeon.bosses[String(floor)] !== undefined
+}
+
+export function floorDanger(dungeon: Dungeon, floor: number): number {
+  const base = floor * dungeon.dangerPerFloor
+  return isBossFloor(dungeon, floor) ? Math.round(base * 1.5) : base
+}
+
+/** +10 if my school beats theirs, −10 if theirs beats mine, else 0. */
+export function styleEdge(mine: string | undefined, theirs: string | undefined, content: Content): -10 | 0 | 10 {
+  if (!mine || !theirs || mine === theirs) return 0
+  const a = content.schools.find((s) => s.id === mine)
+  const b = content.schools.find((s) => s.id === theirs)
+  if (a?.beats === theirs) return 10
+  if (b?.beats === mine) return -10
+  return 0
+}
+
+export type FloorResult =
+  | { kind: 'clear'; gold: number; xp: number; healthLoss: number }
+  | { kind: 'retreat'; healthLoss: number }
+  | { kind: 'deadly' }
+
+export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng): FloorResult {
+  const score = rng.d100() + combatPower(life, content) - floorDanger(dungeon, floor)
+  const gold = dungeon.goldPerFloor * floor
+  if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }
+  if (score >= 40) return { kind: 'clear', gold, xp: 0, healthLoss: rng.int(5, 15) }
+  if (score >= 10) return { kind: 'retreat', healthLoss: rng.int(20, 40) }
+  return { kind: 'deadly' }
+}
+
+export function resolveDuel(life: Life, content: Content, duelist: Duelist, rng: Rng): { won: boolean; healthLoss: number } {
+  const mine = rng.d100() + combatPower(life, content) + styleEdge(bestMartialSchool(life, content), duelist.school, content)
+  const theirs = rng.d100() + duelist.power
+  return mine > theirs ? { won: true, healthLoss: 0 } : { won: false, healthLoss: rng.int(10, 25) }
+}
