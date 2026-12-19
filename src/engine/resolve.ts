@@ -47,6 +47,11 @@ export function resolveChoice(
     if (r.unlockEnding) life.flags = { ...life.flags, [`ending_${r.unlockEnding}`]: true }
   }
 
+  if (life.alive && life.health <= 0) {
+    life.alive = false
+    life.deathCause = 'health'
+  }
+
   life.seenEvents = life.seenEvents.includes(event.id) ? life.seenEvents : [...life.seenEvents, event.id]
   if (event.cooldown) life.cooldowns = { ...life.cooldowns, [event.id]: life.age + event.cooldown }
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]

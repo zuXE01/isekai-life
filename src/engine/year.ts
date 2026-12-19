@@ -1,9 +1,9 @@
+import { checkDeath } from './death'
 import { meetsRequires } from './conditions'
+import { clamp } from './effects'
 import { pickEvents } from './events'
 import { rngFromState, type Rng } from './rng'
 import type { Content, GameState, Life } from './types'
-
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
 export function yearsPerTap(life: Life, content: Content): number {
   const race = content.races.find((r) => r.id === life.raceId)
@@ -69,7 +69,21 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const draft: GameState = { ...state, life, chains: remaining, pending: chained }
   const extra = Math.max(0, rng.int(1, 3) - chained.length)
   const picked = pickEvents(draft, content, rng, extra).filter((id) => !chained.includes(id))
-  const pending = [...chained, ...picked]
+  let pending = [...chained, ...picked]
+
+  const cause = checkDeath(life, content, rng)
+  if (cause) {
+    life = { ...life, alive: false, deathCause: cause }
+    pending = []
+    logs.push(`You died (${cause.replace('_', ' ')}).`)
+    return {
+      ...state,
+      life: { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] },
+      chains: remaining,
+      pending,
+      rngState: rng.state(),
+    }
+  }
 
   if (pending.length === 0) logs.push('A quiet year passes.')
   life = { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] }

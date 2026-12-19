@@ -1,6 +1,6 @@
 import type { Content, Effects, Life } from './types'
 
-const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
+export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
 export function characterLevel(life: Life): number {
   return life.raceLevels + life.jobs.reduce((n, j) => n + j.level, 0)
