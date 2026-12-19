@@ -1,11 +1,11 @@
 import { rollCheck } from './checks'
-import { resolveDuel } from './combat'
+import { floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
 import { meetsRequires } from './conditions'
 import { characterLevel, clamp, gainXp } from './effects'
 import {
   canRequestPromotion, nextRank, promotionDc, questNumbers, rankIndex, rollQuestBoard,
 } from './guild'
-import { rngFromState } from './rng'
+import { rngFromState, type Rng } from './rng'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
@@ -24,6 +24,9 @@ export type Action =
   | { type: 'quest'; slot: 0 | 1 | 2 }
   | { type: 'rank_trial' }
   | { type: 'duel'; duelist: string }
+  | { type: 'dive'; dungeon: string }
+  | { type: 'dive_deeper' }
+  | { type: 'dive_retreat' }
 
 export interface ActionOption {
   action: Action
@@ -42,6 +45,15 @@ function progressOf(life: Life, school: School) {
 /** The Train menu, in display order, with a reason on every disabled option. */
 export function availableActions(state: GameState, content: Content): ActionOption[] {
   const { life } = state
+  if (life.alive && life.dive) {
+    const d = content.dungeons.find((x) => x.id === life.dive!.dungeonId)
+    const next = life.dive.floor + 1
+    const threat = d ? threatRank(floorDanger(d, next)) : '?'
+    return [
+      { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})`, enabled: true },
+      { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
+    ]
+  }
   const blocked = !life.alive
     ? 'Life is over'
     : state.pending.length > 0
@@ -100,11 +112,82 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (rankIndex(d.rank) > myRank + 1) continue
     out.push(opt({ type: 'duel', duelist: d.id }, `Duel ${d.name}, ${d.title}`, young))
   }
+  for (const d of content.dungeons) {
+    const deepest = life.deepestFloor[d.id] ?? 0
+    const reason = young ??
+      (!life.guild
+        ? 'Join a guild first'
+        : rankIndex(life.guild.rank) < rankIndex(d.minRank)
+          ? `Needs rank ${d.minRank}`
+          : deepest >= d.floors
+            ? 'Already conquered'
+            : undefined)
+    out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1})`, reason))
+  }
   return out
 }
 
+/** Dives restart from the last 5th floor reached. */
+const checkpoint = (deepest: number) => 5 * Math.floor(deepest / 5)
+
+/** End the dive, turning its loot and xp into gold and experience. */
+function bankDive(life: Life, content: Content, logs: string[]): Life {
+  const dive = life.dive!
+  const d = content.dungeons.find((x) => x.id === dive.dungeonId)
+  logs.push(`You left ${d?.name ?? dive.dungeonId} with ${dive.loot} gold.`)
+  const r = gainXp({ ...life, gold: life.gold + dive.loot, dive: undefined }, dive.xp, content)
+  logs.push(...r.logs)
+  return r.life
+}
+
+/** Resolve the next floor of the current dive. */
+function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life {
+  const dive = life.dive!
+  const d = content.dungeons.find((x) => x.id === dive.dungeonId)!
+  const floor = dive.floor + 1
+  const r = resolveFloor(life, content, d, floor, rng)
+  if (r.kind === 'deadly') {
+    const saved = life.skills.some((x) => x.skillId === 'second_wind') && !life.flags.second_wind_used
+    if (!saved) return { ...life, health: 0 }
+    logs.push('Second Wind pulled you back from death.')
+    return bankDive({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }, content, logs)
+  }
+  if (r.kind === 'retreat') {
+    logs.push(`Floor ${floor}: you were driven back.`)
+    const hurt = { ...life, health: clamp(life.health - r.healthLoss, 0, 100) }
+    return hurt.health <= 0 ? hurt : bankDive(hurt, content, logs)
+  }
+  let next: Life = {
+    ...life,
+    health: clamp(life.health - r.healthLoss, 0, 100),
+    dive: { ...dive, floor, loot: dive.loot + r.gold, xp: dive.xp + r.xp },
+  }
+  logs.push(`Floor ${floor} cleared (+${r.gold} gold).`)
+  if (floor > (life.deepestFloor[d.id] ?? 0)) {
+    next.deepestFloor = { ...next.deepestFloor, [d.id]: floor }
+    if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * floor }
+  }
+  const boss = d.bosses[String(floor)]
+  const bossFlag = `boss_${d.id}_${floor}`
+  if (boss && !next.flags[bossFlag]) {
+    next.flags = { ...next.flags, [bossFlag]: true }
+    logs.push(`You defeated ${boss} on floor ${floor}!`)
+  }
+  if (next.health <= 0) return next
+  if (floor >= d.floors) {
+    next.flags = { ...next.flags, [`conquered_${d.id}`]: true, conquered_any: true }
+    logs.push(`You conquered ${d.name}!`)
+    next = bankDive(next, content, logs)
+  }
+  return next
+}
+
 /** Health 0 after an action ends the life with this cause. */
-const DEATH_CAUSE: Partial<Record<Action['type'], string>> = { quest: 'quest', duel: 'duel' }
+const DEATH_CAUSE: Partial<Record<Action['type'], string>> = {
+  quest: 'quest', duel: 'duel', dive: 'dungeon', dive_deeper: 'dungeon',
+}
+/** Action points each action costs (default 1). */
+const AP_COST: Partial<Record<Action['type'], number>> = { dive_deeper: 0, dive_retreat: 0 }
 
 const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
 
@@ -233,6 +316,23 @@ export function performAction(
       }
       break
     }
+    case 'dive': {
+      const d = content.dungeons.find((x) => x.id === action.dungeon)!
+      life.dive = { dungeonId: d.id, floor: checkpoint(life.deepestFloor[d.id] ?? 0), loot: 0, xp: 0 }
+      const rng = rngFromState(rngState)
+      life = diveFloor(life, content, rng, logs)
+      rngState = rng.state()
+      break
+    }
+    case 'dive_deeper': {
+      const rng = rngFromState(rngState)
+      life = diveFloor(life, content, rng, logs)
+      rngState = rng.state()
+      break
+    }
+    case 'dive_retreat':
+      life = bankDive(life, content, logs)
+      break
   }
 
   if (action.type === 'study' || action.type === 'trial' || action.type === 'level_job') {
@@ -241,12 +341,13 @@ export function performAction(
     logs.push(...r.logs)
   }
   life.mana = clamp(life.mana, 0, life.manaMax)
-  life.actionPoints = clamp(life.actionPoints - 1, 0, ACTION_POINTS_PER_YEAR)
+  life.actionPoints = clamp(life.actionPoints - (AP_COST[action.type] ?? 1), 0, ACTION_POINTS_PER_YEAR)
   let pending = state.pending
   const cause = DEATH_CAUSE[action.type]
   if (cause && life.health <= 0) {
     life.alive = false
     life.deathCause = cause
+    life.dive = undefined
     pending = []
     logs.push(`You died (${cause}).`)
   }

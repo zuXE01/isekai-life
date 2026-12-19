@@ -47,6 +47,7 @@ function agingLoss(life: Life, lifespan: number): number {
 export function advanceYear(state: GameState, content: Content): GameState {
   if (state.pending.length > 0) throw new Error('advanceYear: an event is still pending')
   if (!state.life.alive) throw new Error('advanceYear: life is over')
+  if (state.life.dive) throw new Error('advanceYear: finish the dive first')
 
   const rng = rngFromState(state.rngState)
   const race = content.races.find((r) => r.id === state.life.raceId)
