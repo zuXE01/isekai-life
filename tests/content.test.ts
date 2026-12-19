@@ -123,4 +123,12 @@ describe('training content', () => {
     expect(p.some((x) => x.includes('young_guild') && x.includes('ghost_dungeon'))).toBe(true)
     expect(p.some((x) => x.includes('young_guild') && x.includes('15'))).toBe(true)
   })
+
+  it('uses no titles borrowed from well-known fiction', () => {
+    const c = loadContent()
+    const borrowed = ['sword-saint', 'sword saint', 'kensei']
+    const text = JSON.stringify([c.duelists, c.guilds, c.dungeons, c.quests]).toLowerCase()
+    for (const b of borrowed) expect(text).not.toContain(b)
+  })
 })
+

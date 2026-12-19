@@ -11,11 +11,12 @@ const GROUPS: ActionGroup[] = [
 interface Props {
   options: ActionOption[]
   power: number
+  results: string[]
   onAct: (action: Action) => void
   onClose: () => void
 }
 
-export default function AdventureSheet({ options, power, onAct, onClose }: Props) {
+export default function AdventureSheet({ options, power, results, onAct, onClose }: Props) {
   return (
     <ActionSheet
       id="adventure-title"
@@ -24,7 +25,16 @@ export default function AdventureSheet({ options, power, onAct, onClose }: Props
       options={options}
       onAct={onAct}
       onClose={onClose}
-      header={<p className="sheet-note">Power {power}</p>}
+      header={
+        <>
+          <p className="sheet-note">Power {power}</p>
+          {results.length > 0 && (
+            <p className="result" role="status" aria-live="polite">
+              {results.join(' ')}
+            </p>
+          )}
+        </>
+      }
     />
   )
 }

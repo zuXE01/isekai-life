@@ -63,4 +63,27 @@ describe('Adventure sheet', () => {
     expect(within(train).queryByRole('button', { name: /^Join / })).toBeNull()
     expect(within(train).queryByRole('button', { name: /^Duel / })).toBeNull()
   })
+
+  it('shows what just happened inside the dive panel, with your power', async () => {
+    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 } })
+    fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
+    fireEvent.click(within(screen.getByRole('dialog', { name: 'Adventure' })).getByRole('button', { name: /^Enter Mossgrave Hollow/ }))
+    const panel = await screen.findByRole('dialog', { name: 'Mossgrave Hollow' })
+    expect(within(panel).getByRole('status').textContent).toContain('Floor 1 cleared')
+    expect(within(panel).getByText(/Power \d+/)).toBeTruthy()
+  })
+  it('shows the result of a quest inside the Adventure sheet', async () => {
+    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, questBoard: [{ templateId: 'granary_rats', rank: 'F' }] })
+    fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
+    const sheet = screen.getByRole('dialog', { name: 'Adventure' })
+    expect(within(sheet).queryByRole('status')).toBeNull()
+    fireEvent.click(within(sheet).getByRole('button', { name: /^Quest \(F\)/ }))
+    await waitFor(() => expect(within(screen.getByRole('dialog', { name: 'Adventure' })).getByRole('status').textContent).toMatch(/Rats in the Granary/))
+  })
+  it('shows your deepest floor on a dungeon you have been down', async () => {
+    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, deepestFloor: { mossgrave_hollow: 7 } })
+    fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
+    expect(within(screen.getByRole('dialog', { name: 'Adventure' })).getByRole('button', { name: /^Enter Mossgrave Hollow \(floor 6 · best 7\)/ })).toBeTruthy()
+  })
 })
+

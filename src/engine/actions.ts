@@ -122,7 +122,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
           : deepest >= d.floors
             ? 'Already conquered'
             : undefined)
-    out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1})`, reason))
+    out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1}${deepest > 0 ? ` · best ${deepest}` : ''})`, reason))
   }
   return out
 }

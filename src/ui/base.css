@@ -39,3 +39,5 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .sheet-note { margin: 6px 0 0; color: #b9b3c8; font-variant-numeric: tabular-nums; }
 .guild-badge { margin: 0 16px 4px; font-size: .9rem; color: #d8d2ff; }
 .dive-floor { font-size: 1.4rem; font-weight: 700; margin: 4px 0; }
+.result { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid #e8b532; background: rgba(232,181,50,.08); line-height: 1.4; }
+.result:empty { display: none; }

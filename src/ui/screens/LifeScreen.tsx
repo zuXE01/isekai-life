@@ -20,9 +20,20 @@ interface Props {
 }
 
 export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: Props) {
+  const { life } = game
   const [training, setTraining] = useState(false)
   const [adventuring, setAdventuring] = useState(false)
-  const { life } = game
+  // Log length when the player last acted from a sheet or the dive panel; the lines after it are "what just happened".
+  const [mark, setMark] = useState<number | null>(null)
+  const results = mark === null ? [] : life.log.slice(mark).map((l) => l.text)
+  const actHere = (a: Action) => {
+    setMark(life.log.length)
+    onAct(a)
+  }
+  const openAdventure = () => {
+    setMark(null)
+    setAdventuring(true)
+  }
   const race = content.races.find((r) => r.id === life.raceId)?.name ?? life.raceId
   const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
   const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : undefined
@@ -65,7 +76,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           </button>
           <button
             className="big-button secondary"
-            onClick={() => setAdventuring(true)}
+            onClick={openAdventure}
             disabled={busy || life.age < 15}
             title={life.age < 15 ? 'From age 15' : undefined}
           >
@@ -83,7 +94,8 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
         <AdventureSheet
           options={availableActions(game, content)}
           power={combatPower(life, content)}
-          onAct={onAct}
+          results={results}
+          onAct={actHere}
           onClose={() => setAdventuring(false)}
         />
       )}
@@ -92,7 +104,9 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           life={life}
           dungeon={content.dungeons.find((d) => d.id === life.dive!.dungeonId)}
           options={availableActions(game, content)}
-          onAct={onAct}
+          power={combatPower(life, content)}
+          results={results}
+          onAct={actHere}
         />
       )}
       {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} />}

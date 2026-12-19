@@ -30,7 +30,7 @@ describe('entering a dungeon', () => {
     expect(option(at({ age: 14, guild: member() }), enterCave)).toMatchObject({ enabled: false, reason: 'Too young' })
   })
   it('starts after the last checkpoint', () => {
-    expect(option(at({ ...strong, deepestFloor: { test_cave: 7 } }), enterCave)?.label).toBe('Enter Test Cave (floor 6)')
+    expect(option(at({ ...strong, deepestFloor: { test_cave: 7 } }), enterCave)?.label).toBe('Enter Test Cave (floor 6 · best 7)')
   })
   it('spends one action point and resolves the first floor', () => {
     const r = act(at(strong), enterCave)
