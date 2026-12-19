@@ -37,6 +37,22 @@ export function checkContent(content: Content): string[] {
   const endingIds = new Set(content.endings.map((e) => e.id))
   const schoolIds = new Set(content.schools.map((s) => s.id))
   const techniqueIds = new Set(content.techniques.map((t) => t.id))
+  const guildIds = new Set(content.guilds.map((g) => g.id))
+  const dungeonIds = new Set(content.dungeons.map((d) => d.id))
+
+  for (const q of content.quests) {
+    for (const g of q.guilds) if (!guildIds.has(g)) problems.push(`quest "${q.id}": guild "${g}" does not exist`)
+  }
+  for (const g of content.guilds) {
+    const n = content.quests.filter((q) => q.guilds.includes(g.id)).length
+    if (n < 3) problems.push(`guild "${g.id}": needs at least 3 quest templates for a full board, has ${n}`)
+  }
+  for (const d of content.duelists) {
+    if (d.school !== undefined && !schoolIds.has(d.school)) problems.push(`duelist "${d.id}": school "${d.school}" does not exist`)
+  }
+  for (const s of content.schools) {
+    if (s.beats !== undefined && !schoolIds.has(s.beats)) problems.push(`school "${s.id}": beats missing school "${s.beats}"`)
+  }
 
   for (const s of content.schools) {
     if (s.titles.length !== 7) problems.push(`school "${s.id}": needs exactly 7 titles, has ${s.titles.length}`)
@@ -71,12 +87,15 @@ export function checkContent(content: Content): string[] {
     for (const id of req.cheatSkill ?? []) if (!skillIds.has(id)) problems.push(`${owner}: requires missing cheat skill "${id}"`)
     for (const id of Object.keys(req.minMastery ?? {})) if (!schoolIds.has(id)) problems.push(`${owner}: requires missing school "${id}"`)
     for (const id of req.knowsTechnique ?? []) if (!techniqueIds.has(id)) problems.push(`${owner}: requires missing technique "${id}"`)
+    for (const id of req.inGuild ?? []) if (!guildIds.has(id)) problems.push(`${owner}: requires missing guild "${id}"`)
+    for (const id of Object.keys(req.minFloor ?? {})) if (!dungeonIds.has(id)) problems.push(`${owner}: requires missing dungeon "${id}"`)
   }
   for (const e of content.events) {
     checkRequires(`event "${e.id}"`, e.requires)
     for (const c of e.choices) checkRequires(`event "${e.id}" choice "${c.label}"`, c.requires)
   }
   for (const j of content.jobs) checkRequires(`job "${j.id}"`, j.requires)
+  for (const g of content.guilds) checkRequires(`guild "${g.id}"`, g.requires)
   for (const e of content.endings) checkRequires(`ending "${e.id}"`, e.requires)
 
   for (const e of content.events) {
@@ -89,6 +108,10 @@ export function checkContent(content: Content): string[] {
       )
       const reachable = candidates.some((r) => visitedAges(r.lifespan).some((a) => a >= e.ageRange[0] && a <= e.ageRange[1]))
       if (!reachable) problems.push(`event "${e.id}": ageRange ${e.ageRange[0]}-${e.ageRange[1]} is unreachable by any eligible race`)
+    }
+    const needsGuild = e.requires?.inGuild || e.requires?.minGuildRank || e.requires?.minFloor
+    if (needsGuild && e.ageRange[1] < 15) {
+      problems.push(`event "${e.id}": needs a guild or dungeon but its ageRange ends before 15`)
     }
     if (!e.choices.some((c) => c.requires === undefined && !c.manaCost)) {
       problems.push(`event "${e.id}": needs at least one always-open choice (no requires, no manaCost)`)

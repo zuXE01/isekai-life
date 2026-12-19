@@ -96,7 +96,9 @@
     "priority": 35,
     "requires": {
       "deathCause": [
-        "dungeon_trap"
+        "dungeon_trap",
+        "dungeon",
+        "quest"
       ]
     }
   },
@@ -130,6 +132,37 @@
     "requires": {
       "flag": [
         "ending_beloved_bard"
+      ]
+    }
+  },
+  {
+    "id": "conqueror_of_the_depths",
+    "title": "Conqueror of the Depths",
+    "text": "You walked to the bottom of a dungeon and back up again. Bards argue about which part was harder.",
+    "priority": 70,
+    "requires": {
+      "flag": [
+        "conquered_any"
+      ]
+    }
+  },
+  {
+    "id": "legend_of_the_guild",
+    "title": "Legend of the Guild",
+    "text": "Your name went on the guild hall wall, in letters big enough that new recruits have to tilt their heads.",
+    "priority": 75,
+    "requires": {
+      "minGuildRank": "S"
+    }
+  },
+  {
+    "id": "slain_in_a_duel",
+    "title": "Slain in a Duel",
+    "text": "You chose the challenge and the challenge chose you back. The crowd remembered the last move for years.",
+    "priority": 40,
+    "requires": {
+      "deathCause": [
+        "duel"
       ]
     }
   }

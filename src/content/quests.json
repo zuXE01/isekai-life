@@ -1,1 +1,182 @@
-[]
+[
+  {
+    "id": "granary_rats",
+    "title": "Rats in the Granary",
+    "text": "Big rats. Bigger than the cat, anyway.",
+    "stat": "str",
+    "guilds": [
+      "lantern_guild",
+      "coinwright_league"
+    ]
+  },
+  {
+    "id": "bridge_troll",
+    "title": "The Toll Under the Bridge",
+    "text": "Something under the old bridge has started charging.",
+    "stat": "str",
+    "guilds": [
+      "lantern_guild"
+    ]
+  },
+  {
+    "id": "wolf_cull",
+    "title": "Wolves at the Fence",
+    "text": "The flock is thinning. The wolves are not.",
+    "stat": "str",
+    "guilds": [
+      "lantern_guild"
+    ]
+  },
+  {
+    "id": "lost_cart",
+    "title": "Find the Lost Cart",
+    "text": "A cart went into the forest. Its driver came back alone.",
+    "stat": "luk",
+    "guilds": [
+      "lantern_guild",
+      "quiet_hands"
+    ]
+  },
+  {
+    "id": "bandit_camp",
+    "title": "Smoke Over the Ridge",
+    "text": "Bandits have made camp where they can see every road.",
+    "stat": "str",
+    "guilds": [
+      "lantern_guild",
+      "coinwright_league"
+    ]
+  },
+  {
+    "id": "ward_repair",
+    "title": "Mend the Village Ward",
+    "text": "The old protective circle has a crack in it.",
+    "stat": "mag",
+    "guilds": [
+      "ninth_spire"
+    ]
+  },
+  {
+    "id": "haunted_mill",
+    "title": "The Mill That Grinds at Night",
+    "text": "Nobody works the mill after dark. It works anyway.",
+    "stat": "mag",
+    "guilds": [
+      "ninth_spire",
+      "lantern_guild"
+    ]
+  },
+  {
+    "id": "spell_audit",
+    "title": "Read the Unreadable Letter",
+    "text": "A noble received a letter that hurts to look at.",
+    "stat": "mag",
+    "guilds": [
+      "ninth_spire"
+    ]
+  },
+  {
+    "id": "star_survey",
+    "title": "Chart the Falling Lights",
+    "text": "Count the lights over the marsh before they move.",
+    "stat": "mag",
+    "guilds": [
+      "ninth_spire"
+    ]
+  },
+  {
+    "id": "golem_fault",
+    "title": "The Golem Who Stopped",
+    "text": "A town's stone worker froze mid-step, holding a roof up.",
+    "stat": "mag",
+    "guilds": [
+      "ninth_spire",
+      "coinwright_league"
+    ]
+  },
+  {
+    "id": "ledger_lift",
+    "title": "Borrow a Ledger",
+    "text": "A merchant keeps two ledgers. Someone wants the second.",
+    "stat": "luk",
+    "guilds": [
+      "quiet_hands"
+    ]
+  },
+  {
+    "id": "masked_ball",
+    "title": "Dance at the Masked Ball",
+    "text": "Be charming, be forgettable, leave with a ring.",
+    "stat": "cha",
+    "guilds": [
+      "quiet_hands",
+      "coinwright_league"
+    ]
+  },
+  {
+    "id": "vault_whisper",
+    "title": "The Whispering Vault",
+    "text": "A lock that answers riddles. Badly.",
+    "stat": "luk",
+    "guilds": [
+      "quiet_hands"
+    ]
+  },
+  {
+    "id": "rooftop_chase",
+    "title": "Rooftop Delivery",
+    "text": "A small box must cross the city before the bells.",
+    "stat": "luk",
+    "guilds": [
+      "quiet_hands"
+    ]
+  },
+  {
+    "id": "caravan_guard",
+    "title": "Guard the Salt Caravan",
+    "text": "Ten wagons, three weeks, one road with a bad reputation.",
+    "stat": "str",
+    "guilds": [
+      "coinwright_league",
+      "lantern_guild"
+    ]
+  },
+  {
+    "id": "price_war",
+    "title": "Win the Price War",
+    "text": "A rival stall undercuts everything. Talk them out of it.",
+    "stat": "cha",
+    "guilds": [
+      "coinwright_league"
+    ]
+  },
+  {
+    "id": "debt_collect",
+    "title": "Collect an Old Debt",
+    "text": "A baron owes the League. The baron has guards.",
+    "stat": "cha",
+    "guilds": [
+      "coinwright_league",
+      "quiet_hands"
+    ]
+  },
+  {
+    "id": "spice_route",
+    "title": "Open the Spice Route",
+    "text": "Convince three villages to trust the same road.",
+    "stat": "cha",
+    "guilds": [
+      "coinwright_league"
+    ]
+  },
+  {
+    "id": "dragon_tithe",
+    "title": "Carry the Dragon's Tithe",
+    "text": "Someone has to deliver the yearly gold. Someone always comes back.",
+    "stat": "luk",
+    "guilds": [
+      "lantern_guild",
+      "coinwright_league"
+    ]
+  }
+]

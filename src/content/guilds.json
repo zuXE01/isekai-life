@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "id": "lantern_guild",
+    "name": "Lantern Guild",
+    "stat": "str",
+    "text": "Adventurers who light the roads everyone else is afraid of."
+  },
+  {
+    "id": "ninth_spire",
+    "name": "Ninth Spire",
+    "stat": "mag",
+    "text": "A tower of mages who take contracts nobody else can read.",
+    "requires": {
+      "minStat": {
+        "mag": 30
+      }
+    }
+  },
+  {
+    "id": "quiet_hands",
+    "name": "Quiet Hands",
+    "stat": "luk",
+    "text": "Thieves, finders and people who were never here.",
+    "requires": {
+      "maxStat": {
+        "kar": 0
+      }
+    }
+  },
+  {
+    "id": "coinwright_league",
+    "name": "Coinwright League",
+    "stat": "cha",
+    "text": "Merchants who hire swords, and sometimes are them."
+  }
+]

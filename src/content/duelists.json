@@ -1,1 +1,99 @@
-[]
+[
+  {
+    "id": "brisk_tamsin",
+    "name": "Tamsin",
+    "title": "the Brisk",
+    "rank": "F",
+    "school": "tempest_school",
+    "power": 25,
+    "purse": 10,
+    "rep": 5,
+    "text": "Fast feet, faster mouth."
+  },
+  {
+    "id": "oren_gale",
+    "name": "Oren",
+    "title": "Two-Breath",
+    "rank": "C",
+    "school": "tempest_school",
+    "power": 95,
+    "purse": 120,
+    "rep": 40,
+    "text": "Ends most fights before his second breath."
+  },
+  {
+    "id": "pond_ilse",
+    "name": "Ilse",
+    "title": "of the Still Pond",
+    "rank": "E",
+    "school": "still_water_school",
+    "power": 45,
+    "purse": 30,
+    "rep": 10,
+    "text": "Waits. Then you lose."
+  },
+  {
+    "id": "abbot_maro",
+    "name": "Abbot Maro",
+    "title": "the Unmoved",
+    "rank": "A",
+    "school": "still_water_school",
+    "power": 170,
+    "purse": 500,
+    "rep": 120,
+    "text": "Has not taken a step back in forty years."
+  },
+  {
+    "id": "crook_vey",
+    "name": "Vey",
+    "title": "the Crooked",
+    "rank": "D",
+    "school": "serpent_school",
+    "power": 70,
+    "purse": 60,
+    "rep": 20,
+    "text": "Fights with whatever is nearest, including you."
+  },
+  {
+    "id": "lady_sable",
+    "name": "Lady Sable",
+    "title": "of Many Feints",
+    "rank": "B",
+    "school": "serpent_school",
+    "power": 130,
+    "purse": 250,
+    "rep": 70,
+    "text": "Every move is two moves."
+  },
+  {
+    "id": "farmhand_bo",
+    "name": "Bo",
+    "title": "the Farmhand",
+    "rank": "F",
+    "power": 20,
+    "purse": 5,
+    "rep": 3,
+    "text": "Never trained. Hits like a hay bale."
+  },
+  {
+    "id": "iron_greta",
+    "name": "Greta",
+    "title": "Ironjaw",
+    "rank": "C",
+    "power": 100,
+    "purse": 90,
+    "rep": 30,
+    "text": "A retired adventurer who never retired from fighting."
+  },
+  {
+    "id": "the_pale_heir",
+    "name": "The Pale Heir",
+    "title": "Sword-Saint",
+    "rank": "S",
+    "school": "tempest_school",
+    "power": 230,
+    "purse": 1500,
+    "rep": 300,
+    "text": "Undefeated. Bored about it."
+  }
+]

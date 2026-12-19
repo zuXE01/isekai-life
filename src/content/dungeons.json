@@ -1,1 +1,54 @@
-[]
+[
+  {
+    "id": "mossgrave_hollow",
+    "name": "Mossgrave Hollow",
+    "text": "A cave of soft green light where beginners learn to be scared properly.",
+    "minRank": "F",
+    "floors": 15,
+    "dangerPerFloor": 8,
+    "goldPerFloor": 5,
+    "bosses": {
+      "5": "the Fungal Matron",
+      "10": "Grubking Olm",
+      "15": "the Hollow Heart"
+    }
+  },
+  {
+    "id": "drowned_archive",
+    "name": "Drowned Archive",
+    "text": "A library that sank with its readers. Some of them are still reading.",
+    "minRank": "C",
+    "floors": 30,
+    "dangerPerFloor": 9,
+    "goldPerFloor": 15,
+    "bosses": {
+      "5": "the Ink Eel",
+      "10": "Chief Librarian Vesk",
+      "15": "the Wet Index",
+      "20": "a Choir of Pages",
+      "25": "the Margin Beast",
+      "30": "the Last Reader"
+    }
+  },
+  {
+    "id": "cinderdeep",
+    "name": "Cinderdeep",
+    "text": "The mountain's throat. Every floor is hotter and older than the last.",
+    "minRank": "A",
+    "floors": 50,
+    "dangerPerFloor": 10,
+    "goldPerFloor": 40,
+    "bosses": {
+      "5": "the Ash Warden",
+      "10": "Twin Kilns",
+      "15": "the Slag Knight",
+      "20": "Mother of Embers",
+      "25": "the Forgotten Forge",
+      "30": "the Glass Wyrm",
+      "35": "Ninefold Bell",
+      "40": "the Sleeping Crown",
+      "45": "the Burnt Saint",
+      "50": "the Heart of Cinderdeep"
+    }
+  }
+]

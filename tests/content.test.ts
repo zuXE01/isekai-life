@@ -85,4 +85,42 @@ describe('training content', () => {
     expect(problems.some((p) => p.includes('bad_refs') && p.includes('ghost_school'))).toBe(true)
     expect(problems.some((p) => p.includes('bad_refs') && p.includes('ghost_tech'))).toBe(true)
   })
+
+  it('has guilds, dungeons, quests, duelists, guild events and endings', () => {
+    const c = loadContent()
+    expect(c.guilds).toHaveLength(4)
+    expect(c.dungeons).toHaveLength(3)
+    expect(c.quests.length).toBeGreaterThanOrEqual(18)
+    for (const g of c.guilds) expect(c.quests.filter((q) => q.guilds.includes(g.id)).length).toBeGreaterThanOrEqual(4)
+    expect(c.duelists.length).toBeGreaterThanOrEqual(8)
+    for (const s of c.schools.filter((x) => x.kind === 'martial')) {
+      expect(c.duelists.filter((d) => d.school === s.id).length).toBeGreaterThanOrEqual(2)
+    }
+    expect(c.duelists.some((d) => d.school === undefined)).toBe(true)
+    expect(c.events.length).toBeGreaterThanOrEqual(74)
+    expect(c.events.filter((e) => e.id.startsWith('guild_')).length).toBeGreaterThanOrEqual(10)
+    expect(c.endings.length).toBeGreaterThanOrEqual(15)
+    expect(c.endings.find((e) => e.id === 'claimed_by_the_dungeon')!.requires!.deathCause).toEqual(
+      expect.arrayContaining(['dungeon_trap', 'dungeon', 'quest']),
+    )
+  })
+  it('makes the martial schools a matchup circle', () => {
+    const c = loadContent()
+    const beats = Object.fromEntries(c.schools.filter((s) => s.kind === 'martial').map((s) => [s.id, s.beats]))
+    expect(beats).toEqual({ tempest_school: 'serpent_school', serpent_school: 'still_water_school', still_water_school: 'tempest_school' })
+  })
+  it('reports guild, dungeon and duelist references that do not exist', () => {
+    const c = loadContent()
+    const quest = { id: 'lost_q', title: 'Lost', text: '.', stat: 'str' as const, guilds: ['ghost_guild'] }
+    const duelist = { ...c.duelists[0], id: 'lost_d', school: 'ghost_school' }
+    const ev = {
+      ...c.events[0], id: 'young_guild', ageRange: [5, 12] as [number, number], requires: { inGuild: [c.guilds[0].id] },
+      choices: [...c.events[0].choices, { label: 'Y', requires: { minFloor: { ghost_dungeon: 3 } }, outcomes: [{ chance: 1, effects: {} }] }],
+    }
+    const p = checkContent({ ...c, quests: [...c.quests, quest], duelists: [...c.duelists, duelist], events: [...c.events, ev] })
+    expect(p.some((x) => x.includes('lost_q') && x.includes('ghost_guild'))).toBe(true)
+    expect(p.some((x) => x.includes('lost_d') && x.includes('ghost_school'))).toBe(true)
+    expect(p.some((x) => x.includes('young_guild') && x.includes('ghost_dungeon'))).toBe(true)
+    expect(p.some((x) => x.includes('young_guild') && x.includes('15'))).toBe(true)
+  })
 })

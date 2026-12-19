@@ -1,0 +1,618 @@
+[
+  {
+    "id": "guild_first_board",
+    "title": "Your First Notice Board",
+    "text": "The board is covered in jobs nobody wants. That is how you know they are yours.",
+    "ageRange": [
+      15,
+      40
+    ],
+    "weight": 10,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take the dull one",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "reputation": 5,
+              "gold": 5
+            },
+            "log": "You fed a lot of chickens. The clerk remembered your name."
+          }
+        ]
+      },
+      {
+        "label": "Take the dangerous one",
+        "check": {
+          "stat": "str",
+          "dc": 20
+        },
+        "success": {
+          "effects": {
+            "reputation": 15,
+            "gold": 20
+          },
+          "log": "You came back with the job done and a story."
+        },
+        "failure": {
+          "effects": {
+            "health": -10
+          },
+          "log": "You came back with a limp and no story."
+        }
+      }
+    ]
+  },
+  {
+    "id": "guild_party_offer",
+    "title": "A Party Needs a Fourth",
+    "text": "Three adventurers at the next table keep looking at you, then at their empty chair.",
+    "ageRange": [
+      16,
+      50
+    ],
+    "weight": 8,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join them for a season",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "reputation": 20,
+              "gold": 40,
+              "happiness": 5
+            },
+            "log": "You learned their jokes and they learned your name."
+          }
+        ]
+      },
+      {
+        "label": "Politely decline",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "They found a fourth by evening. Good for them."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_promotion_feast",
+    "title": "A Feast for the Promoted",
+    "text": "The guild throws a dinner for everyone who ranked up this year. You are on the list.",
+    "ageRange": [
+      16,
+      90
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "minGuildRank": "D"
+    },
+    "choices": [
+      {
+        "label": "Give a speech",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "reputation": 10
+            },
+            "log": "The speech was short. People liked that."
+          }
+        ]
+      },
+      {
+        "label": "Eat quietly",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            },
+            "log": "The roast was excellent."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_rumor_deeper",
+    "title": "A Rumour From Below",
+    "text": "A drunk swears there is a door on the tenth floor of Mossgrave Hollow that only opens for people who have seen it.",
+    "ageRange": [
+      15,
+      80
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Go looking for the door",
+        "check": {
+          "stat": "luk",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "gold": 150,
+            "reputation": 20,
+            "flag": {
+              "found_hidden_door": true
+            }
+          },
+          "log": "Behind the door: a dead adventurer's savings and a thank-you note."
+        },
+        "failure": {
+          "effects": {
+            "health": -15
+          },
+          "log": "There was no door. There was a wall, and you walked into it."
+        },
+        "requires": {
+          "minFloor": {
+            "mossgrave_hollow": 10
+          }
+        }
+      },
+      {
+        "label": "Buy him another drink",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -2,
+              "happiness": 2
+            },
+            "log": "He told you three more rumours. All of them were about his ex."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_rival_clash",
+    "title": "Two Guilds, One Contract",
+    "text": "Another guild wants the same monster bounty. Their leader suggests settling it in the street.",
+    "ageRange": [
+      16,
+      60
+    ],
+    "weight": 7,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Fight for the contract",
+        "check": {
+          "stat": "str",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "reputation": 25,
+            "gold": 60
+          },
+          "log": "You won the contract and a grudge."
+        },
+        "failure": {
+          "effects": {
+            "health": -15,
+            "reputation": -10
+          },
+          "log": "You lost the contract and a tooth."
+        }
+      },
+      {
+        "label": "Talk your way into sharing it",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "reputation": 15,
+            "gold": 30
+          },
+          "log": "Both guilds got paid. Both guilds claimed it was their idea."
+        },
+        "failure": {
+          "effects": {
+            "reputation": -5
+          },
+          "log": "They laughed and took the job."
+        }
+      },
+      {
+        "label": "Let them have it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 3
+            },
+            "log": "Somebody else got bitten this time."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_s_rank_summons",
+    "title": "Summoned by the Crown",
+    "text": "A royal messenger asks for you by name and rank. The kingdom needs someone who does not die easily.",
+    "ageRange": [
+      20,
+      120
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "minGuildRank": "S"
+    },
+    "choices": [
+      {
+        "label": "Accept the royal commission",
+        "check": {
+          "stat": "str",
+          "dc": 60
+        },
+        "success": {
+          "effects": {
+            "reputation": 200,
+            "gold": 1000,
+            "flag": {
+              "royal_commission": true
+            }
+          },
+          "log": "You ended a threat the kingdom will never hear about."
+        },
+        "failure": {
+          "effects": {
+            "health": -35,
+            "reputation": 50
+          },
+          "log": "You survived. The kingdom thanked you from a safe distance."
+        }
+      },
+      {
+        "label": "Recommend someone else",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "reputation": -20
+            },
+            "log": "The messenger wrote down the other name very slowly."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_dues_day",
+    "title": "Dues Are Due",
+    "text": "The guild clerk taps the ledger. Members pay their yearly dues, or explain why not.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Pay up",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -20,
+              "reputation": 5
+            },
+            "log": "The clerk stamped your card with real enthusiasm."
+          }
+        ]
+      },
+      {
+        "label": "Explain why not",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "reputation": 0
+          },
+          "log": "The clerk accepted your story and asked for the sequel."
+        },
+        "failure": {
+          "effects": {
+            "reputation": -15
+          },
+          "log": "The clerk wrote something in red ink."
+        }
+      }
+    ]
+  },
+  {
+    "id": "guild_new_recruit",
+    "title": "A Recruit Asks for Advice",
+    "text": "A fifteen-year-old with a borrowed sword asks you how to survive their first dive.",
+    "ageRange": [
+      20,
+      90
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "minGuildRank": "C"
+    },
+    "choices": [
+      {
+        "label": "Teach them properly",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "reputation": 10,
+              "kar": 4,
+              "happiness": 3
+            },
+            "log": "They came back from the first floor. Then the second."
+          }
+        ]
+      },
+      {
+        "label": "Tell them to run very fast",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "Honestly, not bad advice."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_spire_experiment",
+    "title": "An Experiment Gone Sideways",
+    "text": "A tower apprentice's summoning has opened a hole in the library ceiling. Something is looking down.",
+    "ageRange": [
+      15,
+      90
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "ninth_spire"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Close the hole",
+        "check": {
+          "stat": "mag",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "reputation": 30,
+            "mag": 2
+          },
+          "log": "You closed it. Something sighed on the other side."
+        },
+        "failure": {
+          "effects": {
+            "health": -15,
+            "manaMax": -2
+          },
+          "log": "It closed itself, eventually, after you."
+        }
+      },
+      {
+        "label": "Evacuate the library",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "reputation": 5
+            },
+            "log": "Every book was saved. Most of the apprentices too."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_quiet_job",
+    "title": "A Job for Quiet Hands",
+    "text": "The Quiet Hands need someone to swap a duke's seal ring for a very good copy.",
+    "ageRange": [
+      15,
+      80
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "quiet_hands"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Do the swap",
+        "check": {
+          "stat": "luk",
+          "dc": 40
+        },
+        "success": {
+          "effects": {
+            "reputation": 30,
+            "gold": 120,
+            "kar": -5
+          },
+          "log": "The duke never noticed. The duke's dog did, and kept the secret."
+        },
+        "failure": {
+          "effects": {
+            "health": -10,
+            "reputation": -10
+          },
+          "log": "You ran across three roofs with the dog behind you."
+        }
+      },
+      {
+        "label": "Say you're busy",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "Nobody asks the Quiet Hands why. They just remember."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_league_auction",
+    "title": "The League's Night Auction",
+    "text": "The Coinwright League is auctioning a sword pulled out of Cinderdeep. Bidding starts high.",
+    "ageRange": [
+      18,
+      100
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "guild"
+    ],
+    "requires": {
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Bid with confidence",
+        "check": {
+          "stat": "cha",
+          "dc": 45
+        },
+        "success": {
+          "effects": {
+            "gold": -100,
+            "reputation": 25,
+            "str": 2
+          },
+          "log": "You won it for half its worth. Everyone saw you do it."
+        },
+        "failure": {
+          "effects": {
+            "gold": -150
+          },
+          "log": "You won it for twice its worth. Everyone saw that too."
+        },
+        "requires": {
+          "inGuild": [
+            "coinwright_league"
+          ]
+        }
+      },
+      {
+        "label": "Just watch",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            },
+            "log": "Watching rich people panic is its own reward."
+          }
+        ]
+      }
+    ]
+  }
+]

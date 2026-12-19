@@ -116,6 +116,7 @@
       "Paragon",
       "Mythic"
     ],
+    "beats": "serpent_school",
     "text": "Strike first, strike hard, and keep striking before their blade can rise."
   },
   {
@@ -133,6 +134,7 @@
       "Paragon",
       "Mythic"
     ],
+    "beats": "tempest_school",
     "text": "Wait, read your opponent, and turn their force back on them."
   },
   {
@@ -150,6 +152,7 @@
       "Paragon",
       "Mythic"
     ],
+    "beats": "still_water_school",
     "text": "Feints, odd angles and the cut nobody saw coming."
   }
 ]
