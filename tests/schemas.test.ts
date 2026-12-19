@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { GameEventSchema, ChoiceSchema, RaceSchema } from '../src/schemas/content'
+import { GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema } from '../src/schemas/content'
+import { makeContent, makeLife } from './helpers/fixtures'
 import { GameStateSchema } from '../src/schemas/state'
 import type { GameState, GameEvent } from '../src/engine/types'
 
@@ -23,7 +24,7 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 2,
+  version: 3,
   seed: 42,
   rngState: 123456,
   life: {
@@ -52,6 +53,8 @@ const state: GameState = {
     manaMax: 6,
     mastery: { flame: { rank: 1, progress: 40 } },
     techniques: ['ember_spark'],
+    questBoard: [],
+    deepestFloor: {},
   },
   meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
   pending: [],
@@ -133,5 +136,32 @@ describe('schemas', () => {
     const c = { label: 'Cast it', requires: { minMastery: { flame: 2 }, knowsTechnique: ['ember_spark'], minMana: 3 }, manaCost: 3, outcomes: [{ chance: 1, effects: { mana: -1, manaMax: 1 } }] }
     expect(ChoiceSchema.safeParse(c).success).toBe(true)
     expect(ChoiceSchema.safeParse({ ...c, manaCost: -1 }).success).toBe(false)
+  })
+})
+
+describe('Plan 3 schemas', () => {
+  const c = makeContent()
+  it('accepts the guild, dungeon, quest and duelist fixtures', () => {
+    for (const g of c.guilds) expect(GuildSchema.safeParse(g).success).toBe(true)
+    for (const d of c.dungeons) expect(DungeonSchema.safeParse(d).success).toBe(true)
+    for (const q of c.quests) expect(QuestTemplateSchema.safeParse(q).success).toBe(true)
+    for (const d of c.duelists) expect(DuelistSchema.safeParse(d).success).toBe(true)
+  })
+  it('rejects a boss floor past the last floor', () => {
+    const d = { ...c.dungeons[0], bosses: { '11': 'Too Deep' } }
+    expect(DungeonSchema.safeParse(d).success).toBe(false)
+  })
+  it('rejects an unknown guild rank', () => {
+    const life = makeLife({ guild: { guildId: 'adventurers', rank: 'Z' as 'F', reputation: 0 } })
+    expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(false)
+  })
+  it('accepts a life with a guild and a dive', () => {
+    const life = makeLife({
+      guild: { guildId: 'adventurers', rank: 'S+', reputation: 10 },
+      questBoard: [{ templateId: 'rats', rank: 'F' }],
+      deepestFloor: { test_cave: 3 },
+      dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45 },
+    })
+    expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(true)
   })
 })

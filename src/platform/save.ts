@@ -11,7 +11,7 @@ export interface SaveStore {
 
 const KEY = 'isekai-life/save'
 const BACKUP_KEY = 'isekai-life/save-backup'
-export const CURRENT_VERSION = 2
+export const CURRENT_VERSION = 3
 
 function hasLS(): boolean {
   try {
@@ -85,7 +85,14 @@ function migrateV1(data: unknown): unknown {
   }
 }
 
-export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1 }
+/** v2 → v3: Plan 3 adds the quest board and dungeon records (guild and dive start empty). */
+function migrateV2(data: unknown): unknown {
+  const s = data as { life?: Record<string, unknown> } & Record<string, unknown>
+  if (!s.life || typeof s.life !== 'object') return { ...s, version: 3 }
+  return { ...s, version: 3, life: { questBoard: [], deepestFloor: {}, ...s.life } }
+}
+
+export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1, 2: migrateV2 }
 
 /** The version field of a raw save, or null if it can't be read. */
 export function saveVersion(raw: string | null): number | null {

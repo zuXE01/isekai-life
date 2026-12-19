@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FamilyTierSchema, SkillTierSchema } from './content'
+import { FamilyTierSchema, RankSchema, SkillTierSchema } from './content'
 
 const FlagsSchema = z.record(z.string(), z.union([z.boolean(), z.number()]))
 
@@ -47,6 +47,19 @@ export const LifeSchema = z.object({
     z.object({ rank: z.number().int().min(0).max(7), progress: z.number().int().min(0).max(100) }),
   ),
   techniques: z.array(z.string()),
+  guild: z
+    .object({ guildId: z.string(), rank: RankSchema, reputation: z.number().int().min(0) })
+    .optional(),
+  questBoard: z.array(z.object({ templateId: z.string(), rank: RankSchema })).max(3),
+  deepestFloor: z.record(z.string(), z.number().int().min(0)),
+  dive: z
+    .object({
+      dungeonId: z.string(),
+      floor: z.number().int().min(0),
+      loot: z.number().finite().min(0),
+      xp: z.number().finite().min(0),
+    })
+    .optional(),
 })
   .refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
     message: 'character level (raceLevels + job levels) must be <= 100',
@@ -63,7 +76,7 @@ export const MetaSchema = z.object({
 export type Meta = z.infer<typeof MetaSchema>
 
 export const GameStateSchema = z.object({
-  version: z.literal(2),
+  version: z.literal(3),
   seed: z.number().int().min(0),
   rngState: z.number().int().min(0),
   life: LifeSchema,

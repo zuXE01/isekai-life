@@ -66,13 +66,27 @@ describe('saves', () => {
     const v1 = { ...s, version: 1, life: v1life }
     const re = deserialize(JSON.stringify(v1))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(2)
+    expect(re.version).toBe(3)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.actionPoints).toBe(3)
     expect(re.life.mastery).toEqual({})
     expect(re.life.techniques).toEqual([])
     expect(re.life.manaMax).toBe(5 + Math.floor(s.life.stats.mag / 10))
     expect(re.life.mana).toBe(re.life.manaMax)
+  })
+
+  it('migrates a Plan 2 (version 2) save with an open event card', () => {
+    const { s } = stateWithPending()
+    const { questBoard: _q, deepestFloor: _d, guild: _g, dive: _v, ...v2life } = s.life
+    const v2 = { ...s, version: 2, life: v2life }
+    const re = deserialize(JSON.stringify(v2))!
+    expect(re).not.toBeNull()
+    expect(re.version).toBe(3)
+    expect(re.pending[0]).toBe(s.pending[0])
+    expect(re.life.questBoard).toEqual([])
+    expect(re.life.deepestFloor).toEqual({})
+    expect(re.life.guild).toBeUndefined()
+    expect(re.life.dive).toBeUndefined()
   })
 
   it('reads the version of a raw save', () => {

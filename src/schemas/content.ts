@@ -9,6 +9,9 @@ export type FamilyTier = z.infer<typeof FamilyTierSchema>
 export const RaceFamilySchema = z.enum(['kin', 'beastblood', 'monstrous'])
 export type RaceFamily = z.infer<typeof RaceFamilySchema>
 
+export const RankSchema = z.enum(['F', 'E', 'D', 'C', 'B', 'A', 'S', 'S+'])
+export type Rank = z.infer<typeof RankSchema>
+
 export const SkillTierSchema = z.enum(['common', 'extra', 'unique', 'sovereign'])
 export type SkillTier = z.infer<typeof SkillTierSchema>
 
@@ -40,6 +43,10 @@ export const RequiresSchema = z.object({
   minMastery: z.record(z.string(), z.number().int().min(0).max(7)).optional(),
   knowsTechnique: z.array(z.string()).optional(),
   minMana: z.number().finite().min(0).optional(),
+  inGuild: z.array(z.string()).optional(),
+  minGuildRank: RankSchema.optional(),
+  /** Dungeon id → minimum deepest floor cleared. */
+  minFloor: z.record(z.string(), z.number().int().min(0)).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 
@@ -55,6 +62,7 @@ export const EffectsSchema = z.object({
   xp: z.number().optional(),
   mana: z.number().optional(),
   manaMax: z.number().int().optional(),
+  reputation: z.number().optional(),
   flag: z.record(z.string(), z.union([z.boolean(), z.number()])).optional(),
   addSkill: z.string().optional(),
   chainEvent: z.object({ id: z.string(), inYears: z.number() }).optional(),
@@ -172,6 +180,8 @@ export const SchoolSchema = z.object({
   maxRank: z.number().int().min(1).max(7),
   /** Mastery titles; index 0 is rank 1. */
   titles: z.array(z.string()).length(7),
+  /** Martial matchup: the school id this school beats in a duel. */
+  beats: z.string().optional(),
   text: z.string(),
 })
 export type School = z.infer<typeof SchoolSchema>
@@ -186,6 +196,55 @@ export const TechniqueSchema = z.object({
 })
 export type Technique = z.infer<typeof TechniqueSchema>
 
+export const GuildSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  text: z.string(),
+  stat: StatKeySchema,
+  requires: RequiresSchema.optional(),
+})
+export type Guild = z.infer<typeof GuildSchema>
+
+export const DungeonSchema = z
+  .object({
+    id: z.string(),
+    name: z.string(),
+    text: z.string(),
+    minRank: RankSchema,
+    floors: z.number().int().min(1),
+    dangerPerFloor: z.number().finite().positive(),
+    goldPerFloor: nonNegative,
+    /** Floor number (as a string key) → boss name. */
+    bosses: z.record(z.string(), z.string()),
+  })
+  .refine(
+    (d) => Object.keys(d.bosses).every((k) => /^\d+$/.test(k) && Number(k) >= 1 && Number(k) <= d.floors),
+    { message: 'boss floors must be whole numbers within 1..floors' },
+  )
+export type Dungeon = z.infer<typeof DungeonSchema>
+
+export const QuestTemplateSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  text: z.string(),
+  stat: StatKeySchema,
+  guilds: z.array(z.string()).min(1),
+})
+export type QuestTemplate = z.infer<typeof QuestTemplateSchema>
+
+export const DuelistSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  title: z.string(),
+  rank: RankSchema,
+  school: z.string().optional(),
+  power: z.number().finite(),
+  purse: nonNegative,
+  rep: z.number().int().min(0),
+  text: z.string(),
+})
+export type Duelist = z.infer<typeof DuelistSchema>
+
 /** Parsed content bundle. Plain TS type (holds a Map), not a Zod schema. */
 export type Content = {
   events: GameEvent[]
@@ -197,4 +256,8 @@ export type Content = {
   names: NameLists
   schools: School[]
   techniques: Technique[]
+  guilds: Guild[]
+  dungeons: Dungeon[]
+  quests: QuestTemplate[]
+  duelists: Duelist[]
 }

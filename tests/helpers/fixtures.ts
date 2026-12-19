@@ -30,6 +30,8 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     manaMax: 6,
     mastery: {},
     techniques: [],
+    questBoard: [],
+    deepestFloor: {},
   }
   return { ...base, ...overrides, stats: { ...base.stats, ...overrides.stats } }
 }
@@ -65,12 +67,29 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'ember_spark', name: 'Ember Spark', school: 'flame', circle: 1, manaCost: 3, text: 'A spark.' },
       { id: 'gale_cut', name: 'Gale Cut', school: 'tempest', circle: 1, manaCost: 0, text: 'A cut.' },
     ],
+    guilds: parts.guilds ?? [
+      { id: 'adventurers', name: 'Test Guild', stat: 'str', text: 'Adventurers.' },
+      { id: 'tower', name: 'Test Tower', stat: 'mag', text: 'Mages.', requires: { minStat: { mag: 30 } } },
+    ],
+    dungeons: parts.dungeons ?? [
+      { id: 'test_cave', name: 'Test Cave', text: 'Damp.', minRank: 'F', floors: 10, dangerPerFloor: 10, goldPerFloor: 5, bosses: { '5': 'Cave Warden', '10': 'Old Root' } },
+      { id: 'deep_vault', name: 'Deep Vault', text: 'Deep.', minRank: 'B', floors: 20, dangerPerFloor: 12, goldPerFloor: 20, bosses: {} },
+    ],
+    quests: parts.quests ?? [
+      { id: 'rats', title: 'Rats in the Granary', text: 'Squeak.', stat: 'str', guilds: ['adventurers', 'tower'] },
+      { id: 'escort', title: 'Escort a Cart', text: 'Slow.', stat: 'cha', guilds: ['adventurers', 'tower'] },
+      { id: 'herbs', title: 'Gather Moonherbs', text: 'Green.', stat: 'luk', guilds: ['adventurers', 'tower'] },
+    ],
+    duelists: parts.duelists ?? [
+      { id: 'tempest_ace', name: 'Varo', title: 'the Gust', rank: 'D', school: 'tempest', power: 40, purse: 50, rep: 20, text: 'Fast.' },
+      { id: 'still_kid', name: 'Pell', title: 'the Pond', rank: 'F', school: 'still_water', power: 10, purse: 5, rep: 5, text: 'Calm.' },
+    ],
   }
 }
 
 export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
   return {
-    version: 2,
+    version: 3,
     seed: 1,
     rngState: 1,
     life: makeLife(),

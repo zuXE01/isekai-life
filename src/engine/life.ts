@@ -65,10 +65,12 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     mana: 5 + Math.floor(stats.mag / 10),
     mastery: {},
     techniques: [],
+    questBoard: [],
+    deepestFloor: {},
   }
 
   return {
-    version: 2,
+    version: 3,
     seed,
     rngState: rng.state(),
     life,

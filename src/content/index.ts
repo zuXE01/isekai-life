@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import {
-  EndingSchema, GameEventSchema, JobSchema, NameListsSchema, RaceSchema, SchoolSchema, SkillSchema, TechniqueSchema,
+  DuelistSchema, DungeonSchema, EndingSchema, GameEventSchema, GuildSchema, QuestTemplateSchema, JobSchema, NameListsSchema, RaceSchema, SchoolSchema, SkillSchema, TechniqueSchema,
   type Content,
 } from '../schemas/content'
 import races from './races.json'
@@ -10,6 +10,10 @@ import endings from './endings.json'
 import names from './names.json'
 import schools from './schools.json'
 import techniques from './techniques.json'
+import guilds from './guilds.json'
+import dungeons from './dungeons.json'
+import quests from './quests.json'
+import duelists from './duelists.json'
 import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
@@ -43,5 +47,9 @@ export function loadContent(): Content {
     names: parse('names.json', NameListsSchema, names),
     schools: parse('schools.json', z.array(SchoolSchema), schools),
     techniques: parse('techniques.json', z.array(TechniqueSchema), techniques),
+    guilds: parse('guilds.json', z.array(GuildSchema), guilds),
+    dungeons: parse('dungeons.json', z.array(DungeonSchema), dungeons),
+    quests: parse('quests.json', z.array(QuestTemplateSchema), quests),
+    duelists: parse('duelists.json', z.array(DuelistSchema), duelists),
   }
 }

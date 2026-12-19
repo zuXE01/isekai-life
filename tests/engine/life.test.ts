@@ -12,6 +12,15 @@ const content = makeContent({
 })
 
 describe('newGame', () => {
+  it('starts a v3 life with no guild, board, records or dive', () => {
+    const g = newGame(7, content)
+    expect(g.version).toBe(3)
+    expect(g.life.questBoard).toEqual([])
+    expect(g.life.deepestFloor).toEqual({})
+    expect(g.life.guild).toBeUndefined()
+    expect(g.life.dive).toBeUndefined()
+  })
+
   it('is deterministic for a seed', () => {
     expect(newGame(42, content)).toEqual(newGame(42, content))
   })
