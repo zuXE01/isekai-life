@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { createRng, rngFromState } from '../../src/engine/rng'
 
+const PIN_NEXT = [0.6270739405881613, 0.002735721180215478, 0.5274470399599522, 0.9810509674716741, 0.9683778982143849]
+const PIN_D100 = [61, 45, 86]
+
 describe('rng', () => {
   it('same seed gives the same 20 values', () => {
     const a = createRng(12345)
@@ -52,5 +55,12 @@ describe('rng', () => {
 
   it('pickWeighted of an empty list is undefined', () => {
     expect(createRng(1).pickWeighted([])).toBeUndefined()
+  })
+
+  it('pins exact output for fixed seeds (save determinism)', () => {
+    const a = createRng(1)
+    expect(Array.from({ length: 5 }, () => a.next())).toEqual(PIN_NEXT)
+    const b = createRng(42)
+    expect(Array.from({ length: 3 }, () => b.d100())).toEqual(PIN_D100)
   })
 })
