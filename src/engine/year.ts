@@ -37,7 +37,8 @@ export function runMilestones(
 }
 
 function agingLoss(life: Life, lifespan: number): number {
-  if (lifespan === 0) return life.age >= 200 ? 5 : 0
+  // Ageless: 5 per tap from 200, +5 more each century, so Rest cannot outpace it forever.
+  if (lifespan === 0) return life.age >= 200 ? 5 * (1 + Math.floor((life.age - 200) / 100)) : 0
   const base = Math.max(0, life.age - 50) / 10
   return Math.round(lifespan <= 150 ? base : (base * 75) / lifespan)
 }

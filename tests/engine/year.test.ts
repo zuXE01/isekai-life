@@ -23,6 +23,11 @@ describe('advanceYear', () => {
     const elf = makeState({ life: makeLife({ raceId: 'elf', age: 20 }) })
     expect(advanceYear(elf, content).life.age).toBe(30)
   })
+  it('ageless decline grows each century so resting cannot keep a slime alive forever', () => {
+    const at = (age: number) => advanceYear(makeState({ life: makeLife({ raceId: 'slime', age, health: 100 }) }), content).life.health
+    expect(at(490)).toBe(80)
+    expect(at(990)).toBe(55)
+  })
   it('ageless slime at 200 loses 5 health', () => {
     const s = makeState({ life: makeLife({ raceId: 'slime', age: 200, health: 100 }) })
     const out = advanceYear(s, content)

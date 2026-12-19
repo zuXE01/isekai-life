@@ -8,6 +8,7 @@ import { createRng } from '../src/engine/rng'
 import { advanceYear } from '../src/engine/year'
 import type { Content, Meta } from '../src/engine/types'
 import { choiceBlockReason } from '../src/engine/conditions'
+import { availableActions, performAction } from '../src/engine/actions'
 
 export interface SimReport {
   lives: number
@@ -18,6 +19,8 @@ export interface SimReport {
   endings: Record<string, number>
   deathCauses: Record<string, number>
   neverSeen: string[]
+  mastery: { medianTopRank: number; reachedRank3Pct: number }
+  medianManaMax: number
 }
 
 const MAX_TAPS = 2000
@@ -40,7 +43,7 @@ export function simulateLives(
   options: { maxTaps?: number } = {},
 ): SimReport {
   const maxTaps = options.maxTaps ?? MAX_TAPS
-  const maxSteps = maxTaps * 10
+  const maxSteps = maxTaps * 20
   const rng = createRng(seed)
   let meta: Meta = { endingsUnlocked: [], recentEvents: [], totalLives: 0 }
   const ages: number[] = []
@@ -50,6 +53,8 @@ export function simulateLives(
   const endings: Record<string, number> = {}
   const deathCauses: Record<string, number> = {}
   const seen = new Set<string>()
+  const topRanks: number[] = []
+  const manaMaxes: number[] = []
 
   for (let i = 0; i < n; i++) {
     let state = newGame(rng.int(0, 0x7fffffff), content, meta)
@@ -64,8 +69,13 @@ export function simulateLives(
         const pick = open.length > 0 ? open[rng.int(0, open.length - 1)] : 0
         state = resolveChoice(state, content, pick).state
       } else {
-        state = advanceYear(state, content)
-        taps++
+        const enabled = availableActions(state, content).filter((o) => o.enabled)
+        if (enabled.length > 0) {
+          state = performAction(state, content, enabled[rng.int(0, enabled.length - 1)].action).state
+        } else {
+          state = advanceYear(state, content)
+          taps++
+        }
       }
     }
     const stuck = state.life.alive
@@ -78,6 +88,8 @@ export function simulateLives(
     bump(endings, finished.endingId ?? 'none')
     bump(deathCauses, stuck ? 'stuck' : (finished.life.deathCause ?? 'unknown'))
     for (const id of finished.life.seenEvents) seen.add(id)
+    topRanks.push(Object.values(finished.life.mastery).reduce((m, x) => Math.max(m, x.rank), 0))
+    manaMaxes.push(finished.life.manaMax)
   }
 
   return {
@@ -89,6 +101,11 @@ export function simulateLives(
     endings,
     deathCauses,
     neverSeen: content.events.map((e) => e.id).filter((id) => !seen.has(id)),
+    mastery: {
+      medianTopRank: median(topRanks),
+      reachedRank3Pct: n > 0 ? (topRanks.filter((r) => r >= 3).length / n) * 100 : 0,
+    },
+    medianManaMax: median(manaMaxes),
   }
 }
 
@@ -117,5 +134,7 @@ if (isEntry) {
   printCounts('first jobs', r.byJob, r.lives)
   printCounts('endings', r.endings, r.lives)
   printCounts('death causes', r.deathCauses, r.lives)
+  console.log(`\nmastery: median top rank ${r.mastery.medianTopRank}, reached rank 3+ ${r.mastery.reachedRank3Pct.toFixed(1)}%`)
+  console.log(`median manaMax ${r.medianManaMax}`)
   console.log(`\nneverSeen (${r.neverSeen.length}): ${r.neverSeen.join(', ') || '-'}`)
 }

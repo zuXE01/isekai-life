@@ -22,6 +22,11 @@ describe('simulateLives', () => {
   it('reaches at least 8 distinct jobs', () => {
     expect(Object.keys(report.byJob).filter((j) => j !== 'none').length).toBeGreaterThanOrEqual(8)
   })
+  it('spends action points on training', () => {
+    expect(report.mastery.reachedRank3Pct).toBeGreaterThan(0)
+    expect(report.medianManaMax).toBeGreaterThan(10)
+    expect(report.mastery.medianTopRank).toBeGreaterThanOrEqual(0)
+  })
   it('is deterministic for a seed', () => {
     expect(simulateLives(200, 1, content)).toEqual(report)
   })
