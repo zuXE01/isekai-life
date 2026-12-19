@@ -1,5 +1,5 @@
 import { rollCheck } from './checks'
-import { clamp, gainXp } from './effects'
+import { characterLevel, clamp, gainXp } from './effects'
 import { rngFromState } from './rng'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
@@ -64,7 +64,12 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   const focus = life.jobs.find((j) => j.jobId === life.focusJob)
   const job = content.jobs.find((j) => j.id === life.focusJob)
-  out.push(opt({ type: 'level_job' }, job ? `Work as ${job.name}` : 'Level Job', focus && job ? undefined : 'No job yet'))
+  const jobReason = !focus || !job
+    ? 'No job yet'
+    : focus.level >= job.maxLevel || characterLevel(life) >= 100
+      ? 'Max level'
+      : undefined
+  out.push(opt({ type: 'level_job' }, job ? `Work as ${job.name}` : 'Level Job', jobReason))
   out.push(opt({ type: 'rest' }, 'Rest'))
   return out
 }

@@ -65,6 +65,11 @@ describe('availableActions', () => {
     expect(option(at({ age: 5 }), { type: 'study', school: 'flame' })?.enabled).toBe(true)
     expect(option(at({ age: 5 }), { type: 'study', school: 'tempest' })?.reason).toBe('Too young')
   })
+  it('level job is disabled at the job top level or character level 100', () => {
+    expect(option(at({ age: 20, jobs: [{ jobId: 'mage', level: 15 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Max level')
+    expect(option(at({ age: 20, raceLevels: 90, jobs: [{ jobId: 'mage', level: 10 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Max level')
+    expect(option(at({ age: 20, jobs: [{ jobId: 'mage', level: 14 }], focusJob: 'mage' }), { type: 'level_job' })?.enabled).toBe(true)
+  })
   it('level job needs a job', () => {
     expect(option(at({ age: 20 }), { type: 'level_job' })?.reason).toBe('No job yet')
   })
