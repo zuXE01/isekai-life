@@ -1,9 +1,9 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadContent } from '../../src/content'
 import { advanceYear } from '../../src/engine/year'
 import { newGame } from '../../src/engine/life'
 import { resolveChoice } from '../../src/engine/resolve'
-import { deserialize, memorySaveStore, migrations, serialize } from '../../src/platform/save'
+import { deserialize, localSaveStore, memorySaveStore, migrations, serialize } from '../../src/platform/save'
 
 function stateWithPending() {
   const content = loadContent()
@@ -49,4 +49,14 @@ describe('saves', () => {
     await m.clear()
     expect(await m.load()).toBeNull()
   })
+  it('localSaveStore never throws when storage throws', async () => {
+    const boom = () => {
+      throw new Error('blocked')
+    }
+    vi.stubGlobal('localStorage', { getItem: boom, setItem: boom, removeItem: boom })
+    await expect(localSaveStore.load()).resolves.toBeNull()
+    await expect(localSaveStore.save('x')).resolves.toBeUndefined()
+    await expect(localSaveStore.clear()).resolves.toBeUndefined()
+  })
+  afterEach(() => vi.unstubAllGlobals())
 })

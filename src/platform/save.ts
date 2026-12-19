@@ -10,17 +10,35 @@ export interface SaveStore {
 const KEY = 'isekai-life/save'
 const CURRENT_VERSION = 1
 
-const hasLS = () => typeof localStorage !== 'undefined'
+function hasLS(): boolean {
+  try {
+    return typeof localStorage !== 'undefined' && typeof localStorage?.getItem === 'function'
+  } catch {
+    return false
+  }
+}
 
 export const localSaveStore: SaveStore = {
   async load() {
-    return hasLS() ? localStorage.getItem(KEY) : null
+    try {
+      return hasLS() ? localStorage.getItem(KEY) : null
+    } catch {
+      return null
+    }
   },
   async save(raw) {
-    if (hasLS()) localStorage.setItem(KEY, raw)
+    try {
+      if (hasLS()) localStorage.setItem(KEY, raw)
+    } catch {
+      /* quota or blocked storage: ignore */
+    }
   },
   async clear() {
-    if (hasLS()) localStorage.removeItem(KEY)
+    try {
+      if (hasLS()) localStorage.removeItem(KEY)
+    } catch {
+      /* ignore */
+    }
   },
 }
 
