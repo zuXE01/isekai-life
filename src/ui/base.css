@@ -1,7 +1,7 @@
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
 body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
-.life { max-width: 480px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; }
+.life { max-width: 480px; margin: 0 auto; height: 100%; height: 100dvh; display: flex; flex-direction: column; }
 .life-header { padding: 12px 16px; border-bottom: 1px solid #332e45; }
 .life-header h1 { margin: 0; font-size: 1.2rem; }
 .life-header p { margin: 2px 0 0; color: #b9b3cc; font-size: .9rem; }
@@ -20,6 +20,18 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .card { width: 100%; max-width: 448px; max-height: 90%; overflow-y: auto; background: #211d33; border-radius: 16px; padding: 20px; }
 .card h2 { margin: 0 0 8px; }
 .card p { line-height: 1.4; }
-.card .choice { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid #7c6cf0; border-radius: 10px; background: transparent; color: #eee; font-size: 1rem; }
+.card .choice, .sheet .choice { display: block; width: 100%; min-height: 48px; margin-top: 8px; border: 1px solid #7c6cf0; border-radius: 10px; background: transparent; color: #eee; font-size: 1rem; }
 .death { max-width: 480px; margin: 0 auto; padding: 24px 16px; min-height: 100%; display: flex; flex-direction: column; gap: 12px; }
 .loading { padding: 24px; text-align: center; }
+.mastery { list-style: none; margin: 0; padding: 0 16px 6px; font-size: .8rem; color: #c9c2e6; display: grid; gap: 2px; }
+.ap { text-align: center; letter-spacing: 6px; color: #b5aaff; font-size: 1rem; margin-bottom: 6px; }
+.footer-buttons { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+.big-button.secondary { background: transparent; border: 2px solid #7c6cf0; color: #d8d2ff; }
+.choice:disabled { opacity: .45; }
+.choice .reason { font-size: .85rem; color: #f0b56c; }
+.sheet-overlay { align-items: flex-end; padding: 0; }
+.sheet { width: 100%; max-width: 480px; max-height: 85%; overflow-y: auto; background: #211d33; border-radius: 16px 16px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; }
+.sheet-head h2 { margin: 0; }
+.sheet-close { min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #554c7a; background: transparent; color: #eee; }
+.sheet-group h3 { margin: 14px 0 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #8f89a6; }

@@ -11,8 +11,9 @@ export default function App({ store, content }: { store: GameStore; content: Con
   const ageUp = useStore(store, (s) => s.ageUp)
   const choose = useStore(store, (s) => s.choose)
   const newLife = useStore(store, (s) => s.newLife)
+  const act = useStore(store, (s) => s.act)
 
   if (status === 'loading' || !game) return <main className="loading">Loading…</main>
   if (status === 'dead') return <DeathScreen game={game} content={content} onNewLife={() => void newLife()} />
-  return <LifeScreen game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(i) => void choose(i)} />
+  return <LifeScreen game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(i) => void choose(i)} onAct={(a) => void act(a)} />
 }
