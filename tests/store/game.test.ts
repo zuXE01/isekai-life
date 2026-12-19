@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { createGameStore } from '../../src/store/game'
+import { newGame } from '../../src/engine/life'
 import { memorySaveStore, serialize, deserialize } from '../../src/platform/save'
 import type { SaveStore } from '../../src/platform/save'
 
@@ -117,5 +118,19 @@ describe('game store', () => {
     await s.getState().ageUp()
     expect(deserialize(await save.load())).toEqual(s.getState().game)
     expect(serialize(s.getState().game!)).toBe(await save.load())
+  })
+
+  it('drops pending and chains that name events missing from content', async () => {
+    const save = memorySaveStore()
+    const base = newGame(42, content)
+    await save.save(serialize({ ...base, pending: ['gone'], chains: [{ id: 'gone', atAge: 99 }] }))
+    const s = mk(save)
+    await s.getState().init()
+    const g = s.getState().game!
+    expect(g.pending).not.toContain('gone')
+    expect(g.chains.map((c) => c.id)).not.toContain('gone')
+    expect(s.getState().status).toBe('playing')
+    await s.getState().ageUp()
+    expect(s.getState().game!.life.age).toBe(1)
   })
 })

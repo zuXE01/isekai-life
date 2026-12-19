@@ -55,13 +55,24 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
           raw = null
         }
         const loaded = deserialize(raw)
-        await commit(loaded ?? newGame(seedSource(), content))
+        const known = (id: string) => content.eventsById.has(id)
+        await commit(
+          loaded
+            ? { ...loaded, pending: loaded.pending.filter(known), chains: loaded.chains.filter((c) => known(c.id)) }
+            : newGame(seedSource(), content),
+        )
       },
 
       async ageUp() {
         const { status, game } = get()
         if (status !== 'playing' || !game || game.pending.length > 0) return
-        await commit(advanceYear(game, content))
+        let next: GameState
+        try {
+          next = advanceYear(game, content)
+        } catch {
+          return
+        }
+        await commit(next)
       },
 
       async choose(i) {
@@ -71,7 +82,8 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
         try {
           next = resolveChoice(game, content, i).state
         } catch {
-          return
+          if (content.eventsById.has(game.pending[0])) return
+          next = { ...game, pending: game.pending.slice(1) }
         }
         await commit(next)
       },
