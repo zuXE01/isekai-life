@@ -3,6 +3,7 @@ import { meetsRequires } from './conditions'
 import { clamp } from './effects'
 import { pickEvents } from './events'
 import { rngFromState, type Rng } from './rng'
+import { ACTION_POINTS_PER_YEAR } from './training'
 import type { Content, GameState, Life } from './types'
 
 export function yearsPerTap(life: Life, content: Content): number {
@@ -45,7 +46,12 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const race = content.races.find((r) => r.id === state.life.raceId)
   const step = yearsPerTap(state.life, content)
 
-  let life: Life = { ...state.life, age: state.life.age + step }
+  let life: Life = {
+    ...state.life,
+    age: state.life.age + step,
+    actionPoints: ACTION_POINTS_PER_YEAR,
+    mana: state.life.manaMax,
+  }
   life.health = clamp(life.health - agingLoss(life, race?.lifespan ?? 75), 0, 100)
 
   const ms = runMilestones(life, content, rng)
