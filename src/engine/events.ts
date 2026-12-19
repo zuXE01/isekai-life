@@ -1,0 +1,35 @@
+import { meetsRequires } from './conditions'
+import type { Rng } from './rng'
+import type { Content, GameEvent, GameState } from './types'
+
+export function eligibleEvents(state: GameState, content: Content): GameEvent[] {
+  const { life } = state
+  return content.events.filter((e) => {
+    if (life.age < e.ageRange[0] || life.age > e.ageRange[1]) return false
+    if (e.chainOnly) return false
+    if (e.once && life.seenEvents.includes(e.id)) return false
+    const cd = life.cooldowns[e.id]
+    if (cd !== undefined && cd > life.age) return false
+    return meetsRequires(life, e.requires, content)
+  })
+}
+
+function effectiveWeight(e: GameEvent, state: GameState): number {
+  let w = e.weight
+  const focus = state.life.focusJob
+  if (focus !== undefined && e.tags?.includes(focus)) w *= 2
+  if (state.meta.recentEvents.some((list) => list.includes(e.id))) w *= 0.3
+  return w
+}
+
+export function pickEvents(state: GameState, content: Content, rng: Rng, count: number): string[] {
+  const pool = eligibleEvents(state, content)
+  const picked: string[] = []
+  while (picked.length < count && pool.length > 0) {
+    const chosen = rng.pickWeighted(pool.map((e) => ({ item: e, weight: effectiveWeight(e, state) })))
+    if (!chosen) break
+    picked.push(chosen.id)
+    pool.splice(pool.indexOf(chosen), 1)
+  }
+  return picked
+}

@@ -1,4 +1,4 @@
-import type { Content, Life } from '../../src/engine/types'
+import type { Content, GameEvent, GameState, Life } from '../../src/engine/types'
 
 type LifeOverrides = Omit<Partial<Life>, 'stats'> & { stats?: Partial<Life['stats']> }
 
@@ -47,5 +47,30 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       kingdoms: ['Test Kingdom'],
       earthDeaths: [{ id: 'ed1', text: 'You died.', flag: 'ed1' }],
     },
+  }
+}
+
+export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
+  return {
+    version: 1,
+    seed: 1,
+    rngState: 1,
+    life: makeLife(),
+    meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
+    pending: [],
+    chains: [],
+    ...overrides,
+  }
+}
+
+export function makeEvent(overrides: Partial<GameEvent> = {}): GameEvent {
+  return {
+    id: 'e1',
+    title: 'Event',
+    text: 'Something happens.',
+    ageRange: [0, 100],
+    weight: 1,
+    choices: [{ label: 'Ok', outcomes: [{ chance: 1, effects: {} }] }],
+    ...overrides,
   }
 }
