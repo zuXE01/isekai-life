@@ -211,3 +211,71 @@ describe('game store', () => {
     })
   })
 })
+
+describe('Plan 3 store behaviour', () => {
+  const diving = () => {
+    const g = newGame(5, content)
+    return {
+      ...g,
+      life: {
+        ...g.life, age: 20,
+        guild: { guildId: 'lantern_guild', rank: 'F' as const, reputation: 0 },
+        dive: { dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30 },
+        deepestFloor: { mossgrave_hollow: 2 },
+      },
+    }
+  }
+
+  it('reloads mid-dive and keeps the year blocked until the dive ends', async () => {
+    const save = memorySaveStore()
+    await save.save(serialize(diving()))
+    const store = mk(save)
+    await store.getState().init()
+    expect(store.getState().game!.life.dive).toEqual({ dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30 })
+    await store.getState().ageUp()
+    expect(store.getState().game!.life.age).toBe(20)
+    await store.getState().act({ type: 'dive_retreat' })
+    expect(store.getState().game!.life.dive).toBeUndefined()
+    await store.getState().ageUp()
+    expect(store.getState().game!.life.age).toBe(21)
+  })
+
+  it('settles a death inside an action into an ending', async () => {
+    const g = newGame(5, content)
+    let rngState = 1
+    while (rngState < 100000) {
+      const { rngFromState } = await import('../../src/engine/rng')
+      if (rngFromState(rngState).d100() <= 95) break
+      rngState++
+    }
+    const dying = {
+      ...g, rngState,
+      life: {
+        ...g.life, age: 20, health: 1, stats: { ...g.life.stats, str: 0, luk: 0 },
+        guild: { guildId: 'lantern_guild', rank: 'S+' as const, reputation: 0 },
+        questBoard: [{ templateId: 'granary_rats', rank: 'S+' as const }],
+      },
+    }
+    const save = memorySaveStore()
+    await save.save(serialize(dying))
+    const store = mk(save)
+    await store.getState().init()
+    await store.getState().act({ type: 'quest', slot: 0 })
+    expect(store.getState().status).toBe('dead')
+    expect(store.getState().game!.life.deathCause).toBe('quest')
+    expect(store.getState().game!.endingId).toBeDefined()
+  })
+
+  it('loads a Plan 2 (version 2) save and plays on', async () => {
+    const g = newGame(9, content)
+    const { questBoard: _q, deepestFloor: _d, ...v2life } = g.life
+    const save = memorySaveStore()
+    await save.save(JSON.stringify({ ...g, version: 2, life: v2life }))
+    const store = mk(save)
+    await store.getState().init()
+    expect(store.getState().game!.version).toBe(3)
+    expect(store.getState().game!.life.age).toBe(0)
+    await store.getState().ageUp()
+    expect(store.getState().game!.life.age).toBe(1)
+  })
+})
