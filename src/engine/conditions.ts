@@ -1,3 +1,4 @@
+import { rankIndex } from './guild'
 import { masteryTitle, rankIn } from './training'
 import type { Choice, Content, Life, Requires, StatKey } from './types'
 
@@ -33,6 +34,13 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   }
   if (req.knowsTechnique && !req.knowsTechnique.every((t) => life.techniques.includes(t))) return false
   if (req.minMana !== undefined && life.mana < req.minMana) return false
+  if (req.inGuild && !(life.guild && req.inGuild.includes(life.guild.guildId))) return false
+  if (req.minGuildRank && !(life.guild && rankIndex(life.guild.rank) >= rankIndex(req.minGuildRank))) return false
+  if (req.minFloor) {
+    for (const [d, floor] of Object.entries(req.minFloor)) {
+      if ((life.deepestFloor[d] ?? 0) < floor) return false
+    }
+  }
   return true
 }
 
@@ -56,6 +64,20 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
     if (missing !== undefined) {
       const t = content.techniques.find((x) => x.id === missing)
       return t ? `Needs ${t.name}` : 'Locked'
+    }
+  }
+  if (req.inGuild && !(life.guild && req.inGuild.includes(life.guild.guildId))) {
+    const g = content.guilds.find((x) => x.id === req.inGuild![0])
+    return g ? `Needs ${g.name} membership` : 'Locked'
+  }
+  if (req.minGuildRank && !(life.guild && rankIndex(life.guild.rank) >= rankIndex(req.minGuildRank))) {
+    return `Needs rank ${req.minGuildRank}`
+  }
+  if (req.minFloor) {
+    for (const [id, floor] of Object.entries(req.minFloor)) {
+      if ((life.deepestFloor[id] ?? 0) >= floor) continue
+      const d = content.dungeons.find((x) => x.id === id)
+      return d ? `Needs floor ${floor} of ${d.name}` : 'Locked'
     }
   }
   return meetsRequires(life, req, content) ? null : 'Locked'

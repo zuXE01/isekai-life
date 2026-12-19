@@ -100,3 +100,14 @@ describe('mana effects', () => {
     expect(applyEffects(makeLife({ mana: 1, manaMax: 990 }), { manaMax: 50 }, content).life.manaMax).toBe(999)
   })
 })
+
+describe('reputation effect', () => {
+  it('adds to a member and floors at 0', () => {
+    const life = makeLife({ guild: { guildId: 'adventurers', rank: 'F', reputation: 120 } })
+    expect(applyEffects(life, { reputation: -500 }, content).life.guild!.reputation).toBe(0)
+    expect(applyEffects(life, { reputation: 7.6 }, content).life.guild!.reputation).toBe(128)
+  })
+  it('leaves a non-member without a guild', () => {
+    expect(applyEffects(makeLife(), { reputation: 15 }, content).life.guild).toBeUndefined()
+  })
+})

@@ -50,6 +50,9 @@ export function applyEffects(
   if (effects.manaMax !== undefined) next.manaMax = clamp(Math.round(next.manaMax + effects.manaMax), 0, 999)
   if (effects.mana !== undefined) next.mana = next.mana + effects.mana
   next.mana = clamp(next.mana, 0, next.manaMax)
+  if (effects.reputation !== undefined && next.guild) {
+    next.guild = { ...next.guild, reputation: Math.max(0, Math.round(next.guild.reputation + effects.reputation)) }
+  }
   if (effects.flag) Object.assign(next.flags, effects.flag)
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)

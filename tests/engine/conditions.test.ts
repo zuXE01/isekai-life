@@ -93,3 +93,29 @@ describe('choiceBlockReason', () => {
     expect(choiceBlockReason(life, { ...base, requires: { minStat: { str: 99 } } }, content)).toBe('Locked')
   })
 })
+
+describe('guild and depth requirements', () => {
+  const member = (rank: 'F' | 'D' | 'C') => makeLife({ guild: { guildId: 'adventurers', rank, reputation: 0 } })
+  const choice = (requires: object) => ({ label: 'Go', requires, outcomes: [{ chance: 1, effects: {} }] })
+
+  it('inGuild needs membership of a listed guild', () => {
+    expect(meetsRequires(member('F'), { inGuild: ['adventurers'] }, content)).toBe(true)
+    expect(meetsRequires(member('F'), { inGuild: ['tower'] }, content)).toBe(false)
+    expect(meetsRequires(makeLife(), { inGuild: ['adventurers'] }, content)).toBe(false)
+  })
+  it('minGuildRank is inclusive and needs a guild', () => {
+    expect(meetsRequires(member('D'), { minGuildRank: 'D' }, content)).toBe(true)
+    expect(meetsRequires(member('D'), { minGuildRank: 'C' }, content)).toBe(false)
+    expect(meetsRequires(makeLife(), { minGuildRank: 'F' }, content)).toBe(false)
+  })
+  it('minFloor compares the deepest floor (missing = 0)', () => {
+    expect(meetsRequires(makeLife({ deepestFloor: { test_cave: 5 } }), { minFloor: { test_cave: 5 } }, content)).toBe(true)
+    expect(meetsRequires(makeLife({ deepestFloor: { test_cave: 4 } }), { minFloor: { test_cave: 5 } }, content)).toBe(false)
+    expect(meetsRequires(makeLife(), { minFloor: { test_cave: 1 } }, content)).toBe(false)
+  })
+  it('explains each block', () => {
+    expect(choiceBlockReason(makeLife(), choice({ inGuild: ['tower'] }), content)).toBe('Needs Test Tower membership')
+    expect(choiceBlockReason(member('D'), choice({ minGuildRank: 'C' }), content)).toBe('Needs rank C')
+    expect(choiceBlockReason(makeLife(), choice({ minFloor: { test_cave: 5 } }), content)).toBe('Needs floor 5 of Test Cave')
+  })
+})
