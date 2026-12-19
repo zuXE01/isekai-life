@@ -1,0 +1,78 @@
+import { meetsRequires } from './conditions'
+import { pickEvents } from './events'
+import { rngFromState, type Rng } from './rng'
+import type { Content, GameState, Life } from './types'
+
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
+
+export function yearsPerTap(life: Life, content: Content): number {
+  const race = content.races.find((r) => r.id === life.raceId)
+  if (!race) return 1
+  const longLived = race.lifespan > 150 || race.lifespan === 0
+  return longLived && life.age >= 20 ? 10 : 1
+}
+
+export function runMilestones(
+  life: Life,
+  content: Content,
+  rng: Rng,
+): { life: Life; logs: string[] } {
+  if (life.age < 12 || life.jobs.length > 0) return { life, logs: [] }
+  const candidates = content.jobs.filter(
+    (j) => j.tier === 'base' && j.awakenable && meetsRequires(life, j.requires, content),
+  )
+  const job = rng.pickWeighted(
+    candidates.map((j) => ({ item: j, weight: 1 + life.stats[j.primary] / 10 })),
+  )
+  if (!job) return { life, logs: [] }
+  return {
+    life: { ...life, jobs: [{ jobId: job.id, level: 1 }], focusJob: job.id },
+    logs: [`At the Awakening Ceremony, your Calling is revealed: ${job.name}.`],
+  }
+}
+
+function agingLoss(life: Life, lifespan: number): number {
+  if (lifespan === 0) return life.age >= 200 ? 5 : 0
+  const base = Math.max(0, life.age - 50) / 10
+  return Math.round(lifespan <= 150 ? base : (base * 75) / lifespan)
+}
+
+export function advanceYear(state: GameState, content: Content): GameState {
+  if (state.pending.length > 0) throw new Error('advanceYear: an event is still pending')
+  if (!state.life.alive) throw new Error('advanceYear: life is over')
+
+  const rng = rngFromState(state.rngState)
+  const race = content.races.find((r) => r.id === state.life.raceId)
+  const step = yearsPerTap(state.life, content)
+
+  let life: Life = { ...state.life, age: state.life.age + step }
+  life.health = clamp(life.health - agingLoss(life, race?.lifespan ?? 75), 0, 100)
+
+  const ms = runMilestones(life, content, rng)
+  life = ms.life
+  const logs = [...ms.logs]
+
+  // Due chains: eligible ones go to the front of pending, ineligible are dropped.
+  const chained: string[] = []
+  const remaining: GameState['chains'] = []
+  for (const c of state.chains) {
+    if (c.atAge > life.age) {
+      remaining.push(c)
+      continue
+    }
+    const ev = content.eventsById.get(c.id)
+    if (ev && meetsRequires(life, ev.requires, content) && !chained.includes(c.id)) {
+      chained.push(c.id)
+    }
+  }
+
+  const draft: GameState = { ...state, life, chains: remaining, pending: chained }
+  const extra = Math.max(0, rng.int(1, 3) - chained.length)
+  const picked = pickEvents(draft, content, rng, extra).filter((id) => !chained.includes(id))
+  const pending = [...chained, ...picked]
+
+  if (pending.length === 0) logs.push('A quiet year passes.')
+  life = { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] }
+
+  return { ...state, life, chains: remaining, pending, rngState: rng.state() }
+}

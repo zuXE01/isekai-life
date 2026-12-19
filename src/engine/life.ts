@@ -1,0 +1,74 @@
+import { createRng } from './rng'
+import type { Content, FamilyTier, GameState, Life, Meta, StatKey } from './types'
+
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
+
+const RARITY_WEIGHT = { common: 50, rare: 30, epic: 15, legendary: 5 } as const
+const TIER_WEIGHT: { item: FamilyTier; weight: number }[] = [
+  { item: 'peasant', weight: 55 },
+  { item: 'merchant', weight: 25 },
+  { item: 'noble', weight: 15 },
+  { item: 'royal', weight: 5 },
+]
+const TIER_GOLD: Record<FamilyTier, number> = { peasant: 0, merchant: 50, noble: 300, royal: 2000 }
+
+const STAT_KEYS: StatKey[] = ['str', 'mag', 'cha', 'luk']
+
+export function newGame(seed: number, content: Content, meta?: Meta): GameState {
+  const m: Meta = meta ?? { endingsUnlocked: [], recentEvents: [], totalLives: 0 }
+  const rng = createRng(seed)
+
+  const earthDeath = content.names.earthDeaths[rng.int(0, content.names.earthDeaths.length - 1)]
+  const cheat = rng.pickWeighted(
+    content.skills
+      .filter((s) => s.cheat)
+      .map((s) => ({ item: s, weight: RARITY_WEIGHT[s.rarity ?? 'common'] })),
+  )
+  if (!cheat) throw new Error('newGame: content has no cheat skills')
+  const race = rng.pickWeighted(content.races.map((r) => ({ item: r, weight: r.weight })))
+  if (!race) throw new Error('newGame: content has no selectable races')
+  const sex: 'm' | 'f' = rng.chance(0.5) ? 'm' : 'f'
+  const givenNames = content.names.given[sex]
+  const name = givenNames[rng.int(0, givenNames.length - 1)]
+  const kingdom = content.names.kingdoms[rng.int(0, content.names.kingdoms.length - 1)]
+  const familyTier = rng.pickWeighted(TIER_WEIGHT) ?? 'peasant'
+
+  const stats = { str: 0, mag: 0, cha: 0, luk: 0, kar: 0 }
+  for (const k of STAT_KEYS) {
+    stats[k] = clamp(rng.int(5, 30) + (race.statMods[k] ?? 0), 0, 100)
+  }
+  stats.kar = 0
+
+  const life: Life = {
+    id: `life-${seed}-${m.totalLives}`,
+    name,
+    sex,
+    raceId: race.id,
+    raceLevels: race.raceLevels,
+    age: 0,
+    alive: true,
+    origin: { earthDeath: earthDeath.id, kingdom, familyTier },
+    stats,
+    health: 100,
+    happiness: 70,
+    gold: TIER_GOLD[familyTier],
+    cheatSkill: cheat.id,
+    jobs: [],
+    xp: 0,
+    skills: [{ skillId: cheat.id, tier: cheat.tier }],
+    flags: { [earthDeath.flag]: true },
+    cooldowns: {},
+    seenEvents: [],
+    log: [{ age: 0, text: `You were reborn as a ${race.name} in ${kingdom}.` }],
+  }
+
+  return {
+    version: 1,
+    seed,
+    rngState: rng.state(),
+    life,
+    meta: m,
+    pending: [],
+    chains: [],
+  }
+}
