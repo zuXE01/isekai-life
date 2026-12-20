@@ -1,0 +1,82 @@
+import type { Rng } from './rng'
+import type { Content, Life, Person, Role } from './types'
+
+export const ROLES: readonly Role[] = ['parent', 'sibling', 'friend', 'rival', 'lover', 'spouse', 'child']
+
+const DEFAULT_AFFINITY: Partial<Record<Role, number>> = { friend: 30, rival: -30, lover: 50 }
+
+export function personAge(life: Life, p: Person): number {
+  return life.age - p.bornAt
+}
+
+/** Living people of a role, highest affinity first (stable for ties). */
+export function livingWithRole(life: Life, role: Role): Person[] {
+  return life.people
+    .map((p, i) => ({ p, i }))
+    .filter(({ p }) => p.alive && p.role === role)
+    .sort((a, b) => b.p.affinity - a.p.affinity || a.i - b.i)
+    .map(({ p }) => p)
+}
+
+function pickName(life: Life, content: Content, rng: Rng, sex: 'm' | 'f'): string {
+  const list = content.names.given[sex]
+  const taken = new Set([life.name, ...life.people.filter((p) => p.alive).map((p) => p.name)])
+  let name = list[rng.int(0, list.length - 1)]
+  for (let i = 0; i < 5 && taken.has(name); i++) name = list[rng.int(0, list.length - 1)]
+  return name
+}
+
+/** A new person in this life's frame. The id is the next free `p<n>`. */
+export function makePerson(
+  life: Life,
+  content: Content,
+  rng: Rng,
+  role: Role,
+  opts: { age?: number; raceId?: string; affinity?: number; sex?: 'm' | 'f' } = {},
+): Person {
+  const sex = opts.sex ?? (rng.chance(0.5) ? 'm' : 'f')
+  const raceId =
+    opts.raceId ??
+    (rng.chance(0.7) ? life.raceId : (rng.pickWeighted(content.races.map((r) => ({ item: r.id, weight: r.weight }))) ?? life.raceId))
+  const age = opts.age ?? Math.max(0, life.age + rng.int(-3, 3))
+  return {
+    id: `p${life.people.length + 1}`,
+    name: pickName(life, content, rng, sex),
+    sex,
+    raceId,
+    role,
+    bornAt: life.age - age,
+    affinity: opts.affinity ?? DEFAULT_AFFINITY[role] ?? 0,
+    alive: true,
+    power: rng.int(10, 50),
+    inParty: false,
+  }
+}
+
+/** Two parents and 0–2 older siblings, all of the player's race. */
+export function birthFamily(life: Life, content: Content, rng: Rng): Person[] {
+  let draft: Life = { ...life, people: [] }
+  const add = (p: Person) => {
+    draft = { ...draft, people: [...draft.people, p] }
+  }
+  for (const sex of ['m', 'f'] as const) {
+    add(makePerson(draft, content, rng, 'parent', { sex, raceId: life.raceId, age: rng.int(20, 35), affinity: rng.int(40, 80) }))
+  }
+  const siblings = rng.int(0, 2)
+  for (let i = 0; i < siblings; i++) {
+    add(makePerson(draft, content, rng, 'sibling', { raceId: life.raceId, age: rng.int(1, 8), affinity: rng.int(20, 60) }))
+  }
+  return draft.people
+}
+
+export function partyBonus(life: Life): number {
+  return life.people.filter((p) => p.alive && p.inParty).reduce((n, p) => n + Math.floor(p.power / 4), 0)
+}
+
+/** Replace {role} placeholders with the name of the closest living person of that role, or "someone". */
+export function fillNames(text: string, life: Life): string {
+  return text.replace(/\{(\w+)\}/g, (whole, role: string) => {
+    if (!(ROLES as readonly string[]).includes(role)) return whole
+    return livingWithRole(life, role as Role)[0]?.name ?? 'someone'
+  })
+}

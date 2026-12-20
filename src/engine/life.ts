@@ -1,5 +1,6 @@
-import { createRng } from './rng'
-import type { Content, FamilyTier, GameState, Life, Meta, StatKey } from './types'
+import { birthFamily } from './people'
+import { createRng, type Rng } from './rng'
+import type { Content, FamilyTier, GameState, Life, Meta, Race, StatKey } from './types'
 
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
@@ -13,6 +14,15 @@ const TIER_WEIGHT: { item: FamilyTier; weight: number }[] = [
 const TIER_GOLD: Record<FamilyTier, number> = { peasant: 0, merchant: 50, noble: 300, royal: 2000 }
 
 const STAT_KEYS: StatKey[] = ['str', 'mag', 'cha', 'luk']
+
+/** Starting stats: 5–30 plus race mods (and any bloodline bonus), clamped; karma 0. */
+export function rollStats(race: Race, rng: Rng, bonus: Partial<Record<StatKey, number>> = {}): Life['stats'] {
+  const stats = { str: 0, mag: 0, cha: 0, luk: 0, kar: 0 }
+  for (const k of STAT_KEYS) {
+    stats[k] = clamp(rng.int(5, 30) + (race.statMods[k] ?? 0) + (bonus[k] ?? 0), 0, 100)
+  }
+  return stats
+}
 
 export function newGame(seed: number, content: Content, meta?: Meta): GameState {
   const m: Meta = meta ?? { endingsUnlocked: [], recentEvents: [], totalLives: 0 }
@@ -33,11 +43,7 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
   const kingdom = content.names.kingdoms[rng.int(0, content.names.kingdoms.length - 1)]
   const familyTier = rng.pickWeighted(TIER_WEIGHT) ?? 'peasant'
 
-  const stats = { str: 0, mag: 0, cha: 0, luk: 0, kar: 0 }
-  for (const k of STAT_KEYS) {
-    stats[k] = clamp(rng.int(5, 30) + (race.statMods[k] ?? 0), 0, 100)
-  }
-  stats.kar = 0
+  const stats = rollStats(race, rng)
 
   const life: Life = {
     id: `life-${seed}-${m.totalLives}`,
@@ -70,12 +76,16 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     people: [],
   }
 
+  life.people = birthFamily(life, content, rng)
+  const surnames = content.names.surnames
+  const surname = surnames.length > 0 ? surnames[rng.int(0, surnames.length - 1)] : ''
+
   return {
     version: 4,
     seed,
     rngState: rng.state(),
     life,
-    bloodline: { name: '', generation: 1, inheritedBonus: {}, ancestors: [] },
+    bloodline: { name: surname, generation: 1, inheritedBonus: {}, ancestors: [] },
     meta: m,
     pending: [],
     chains: [],

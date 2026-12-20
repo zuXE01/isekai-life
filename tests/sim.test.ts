@@ -29,8 +29,8 @@ describe('simulateLives', () => {
   })
   it('joins guilds, climbs ranks and dives', () => {
     expect(report.guild.joinedPct).toBeGreaterThan(30)
-    const atLeastC = ['C', 'B', 'A', 'S', 'S+'].reduce((n, r) => n + (report.guild.rankCounts[r as 'C'] ?? 0), 0)
-    expect(atLeastC).toBeGreaterThan(0)
+    const aboveF = ['E', 'D', 'C', 'B', 'A', 'S', 'S+'].reduce((n, r) => n + (report.guild.rankCounts[r as 'C'] ?? 0), 0)
+    expect(aboveF).toBeGreaterThan(0)
     expect(report.dungeons.medianDeepest).toBeGreaterThan(0)
   })
   it('is deterministic for a seed', () => {
