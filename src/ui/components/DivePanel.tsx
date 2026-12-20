@@ -6,12 +6,14 @@ interface Props {
   dungeon: Dungeon | undefined
   options: ActionOption[]
   power: number
+  /** Power the party adds on top (0 when alone). */
+  party: number
   results: string[]
   onAct: (action: Action) => void
 }
 
 /** Shown over the life screen for the whole dive; it cannot be closed, only left by retreating. */
-export default function DivePanel({ life, dungeon, options, power, results, onAct }: Props) {
+export default function DivePanel({ life, dungeon, options, power, party, results, onAct }: Props) {
   const dive = life.dive!
   return (
     <div className="overlay">
@@ -20,6 +22,7 @@ export default function DivePanel({ life, dungeon, options, power, results, onAc
         <p className="dive-floor">Floor {dive.floor}</p>
         <p>
           Loot {dive.loot} gold · Health {life.health} · Power {power}
+          {party > 0 && ` (+${party} party)`}
         </p>
         <p className="result" role="status" aria-live="polite">
           {results.join(' ')}

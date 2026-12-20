@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { availableActions, type Action } from '../../engine/actions'
 import { combatPower } from '../../engine/combat'
+import { partyBonus } from '../../engine/people'
 import { ACTION_POINTS_PER_YEAR } from '../../engine/training'
 import type { Content, GameState } from '../../engine/types'
 import AdventureSheet from '../components/AdventureSheet'
@@ -9,6 +10,7 @@ import EventCard from '../components/EventCard'
 import GuildBadge from '../components/GuildBadge'
 import MasteryList from '../components/MasteryList'
 import StatBars from '../components/StatBars'
+import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 
 interface Props {
@@ -23,6 +25,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
   const { life } = game
   const [training, setTraining] = useState(false)
   const [adventuring, setAdventuring] = useState(false)
+  const [socialising, setSocialising] = useState(false)
   // Log length when the player last acted from a sheet or the dive panel; the lines after it are "what just happened".
   const [mark, setMark] = useState<number | null>(null)
   const results = mark === null ? [] : life.log.slice(mark).map((l) => l.text)
@@ -33,6 +36,10 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
   const openAdventure = () => {
     setMark(null)
     setAdventuring(true)
+  }
+  const openPeople = () => {
+    setMark(null)
+    setSocialising(true)
   }
   const race = content.races.find((r) => r.id === life.raceId)?.name ?? life.raceId
   const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
@@ -49,7 +56,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
   return (
     <div className="life">
       <header className="life-header">
-        <h1>{life.name}</h1>
+        <h1>{game.bloodline.name ? `${life.name} ${game.bloodline.name}` : life.name}</h1>
         <p>
           <span data-testid="age">Age {life.age}</span> · {race} · {jobName ? `${jobName} Lv ${focus.level}` : 'No job yet'}
         </p>
@@ -82,6 +89,9 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           >
             Adventure
           </button>
+          <button className="big-button secondary" onClick={openPeople} disabled={busy}>
+            People
+          </button>
           <button className="big-button" onClick={onAgeUp} disabled={busy}>
             Age +1
           </button>
@@ -99,12 +109,22 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           onClose={() => setAdventuring(false)}
         />
       )}
+      {socialising && !event && !diving && (
+        <PeopleSheet
+          life={life}
+          options={availableActions(game, content)}
+          results={results}
+          onAct={actHere}
+          onClose={() => setSocialising(false)}
+        />
+      )}
       {diving && (
         <DivePanel
           life={life}
           dungeon={content.dungeons.find((d) => d.id === life.dive!.dungeonId)}
           options={availableActions(game, content)}
           power={combatPower(life, content)}
+          party={partyBonus(life)}
           results={results}
           onAct={actHere}
         />

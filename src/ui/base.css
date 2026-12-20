@@ -27,7 +27,8 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .loading { padding: 24px; text-align: center; }
 .mastery { list-style: none; margin: 0; padding: 0 16px 6px; font-size: .8rem; color: #c9c2e6; display: grid; gap: 2px; }
 .ap { text-align: center; letter-spacing: 6px; color: #b5aaff; font-size: 1rem; margin-bottom: 6px; }
-.footer-buttons { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+.footer-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; gap: 6px; }
+.footer-buttons .big-button { font-size: .95rem; padding: 0 4px; }
 .big-button.secondary { background: transparent; border: 2px solid #7c6cf0; color: #d8d2ff; }
 .choice:disabled { opacity: .45; }
 .choice .reason { font-size: .85rem; color: #f0b56c; }
@@ -43,3 +44,6 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .dive-floor { font-size: 1.4rem; font-weight: 700; margin: 4px 0; }
 .result { margin: 8px 0 0; padding: 8px 10px; border-left: 3px solid #e8b532; background: rgba(232,181,50,.08); line-height: 1.4; }
 .result:empty { display: none; }
+.roster { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; color: #d8d2e6; font-variant-numeric: tabular-nums; }
+.roster li { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+.lineage { margin: 0; color: #b9b3c8; }

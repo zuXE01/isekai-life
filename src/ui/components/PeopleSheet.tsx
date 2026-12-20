@@ -1,0 +1,53 @@
+import type { Action, ActionOption } from '../../engine/actions'
+import { personAge } from '../../engine/people'
+import type { Life } from '../../engine/types'
+import ActionSheet, { type ActionGroup } from './ActionSheet'
+
+const GROUPS: ActionGroup[] = [
+  { title: 'Meet', types: ['meet'] },
+  { title: 'Talk', types: ['talk'] },
+  { title: 'Gifts', types: ['gift'] },
+  { title: 'Romance and family', types: ['confess', 'marry', 'family'] },
+  { title: 'Party', types: ['invite', 'dismiss'] },
+]
+
+interface Props {
+  life: Life
+  options: ActionOption[]
+  results: string[]
+  onAct: (action: Action) => void
+  onClose: () => void
+}
+
+/** Everyone in the player's life, and what they can do with them. */
+export default function PeopleSheet({ life, options, results, onAct, onClose }: Props) {
+  const living = life.people.filter((p) => p.alive)
+  return (
+    <ActionSheet
+      id="people-title"
+      title="People"
+      groups={GROUPS}
+      options={options}
+      onAct={onAct}
+      onClose={onClose}
+      header={
+        <>
+          {living.length > 0 && (
+            <ul className="roster" role="list">
+              {living.map((p) => (
+                <li key={p.id}>
+                  {`${p.name} · ${p.role} · age ${personAge(life, p)} · affinity ${p.affinity}${p.inParty ? ' · in party' : ''}`}
+                </li>
+              ))}
+            </ul>
+          )}
+          {results.length > 0 && (
+            <p className="result" role="status" aria-live="polite">
+              {results.join(' ')}
+            </p>
+          )}
+        </>
+      }
+    />
+  )
+}
