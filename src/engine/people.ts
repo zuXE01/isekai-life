@@ -1,3 +1,4 @@
+import { oldAgeChance } from './death'
 import type { Rng } from './rng'
 import type { Content, Life, Person, Role } from './types'
 
@@ -79,4 +80,42 @@ export function fillNames(text: string, life: Life): string {
     if (!(ROLES as readonly string[]).includes(role)) return whole
     return livingWithRole(life, role as Role)[0]?.name ?? 'someone'
   })
+}
+
+const clampAffinity = (n: number) => Math.max(-100, Math.min(100, Math.round(n)))
+
+/** Change one person's affinity; a rival who reaches 20 becomes a friend. */
+export function withAffinity(p: Person, delta: number): { person: Person; logs: string[] } {
+  const affinity = clampAffinity(p.affinity + delta)
+  if (p.role === 'rival' && affinity >= 20) {
+    return { person: { ...p, affinity, role: 'friend' }, logs: [`${p.name} is no longer your rival.`] }
+  }
+  return { person: { ...p, affinity }, logs: [] }
+}
+
+/** Every living person's affinity moves toward 0 by `years`, never past it. */
+export function driftAffinity(people: Person[], years: number): Person[] {
+  return people.map((p) => {
+    if (!p.alive || p.affinity === 0) return p
+    const step = Math.min(Math.abs(p.affinity), years)
+    return { ...p, affinity: p.affinity - Math.sign(p.affinity) * step }
+  })
+}
+
+const CLOSE: Role[] = ['parent', 'spouse', 'child']
+
+/** Old age comes for the people around you too (ageless races excepted). */
+export function agePeople(life: Life, content: Content, rng: Rng): { life: Life; logs: string[] } {
+  const logs: string[] = []
+  let happiness = life.happiness
+  const people = life.people.map((p) => {
+    if (!p.alive) return p
+    const lifespan = content.races.find((r) => r.id === p.raceId)?.lifespan ?? 75
+    const chance = oldAgeChance(personAge(life, p), lifespan)
+    if (chance <= 0 || !rng.chance(chance)) return p
+    logs.push(`${p.name}, your ${p.role}, died.`)
+    happiness -= CLOSE.includes(p.role) ? 15 : 5
+    return { ...p, alive: false, inParty: false, diedAt: life.age }
+  })
+  return { life: { ...life, people, happiness: Math.max(0, Math.min(100, happiness)) }, logs }
 }

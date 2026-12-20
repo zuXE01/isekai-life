@@ -1,3 +1,5 @@
+import { makePerson, withAffinity } from './people'
+import type { Rng } from './rng'
 import type { Content, Effects, Life } from './types'
 
 export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
@@ -29,6 +31,7 @@ export function applyEffects(
   life: Life,
   effects: Effects,
   content: Content,
+  rng?: Rng,
 ): { life: Life; logs: string[]; chain?: { id: string; inYears: number }; death?: string; unlockEnding?: string } {
   let next: Life = {
     ...life,
@@ -57,6 +60,19 @@ export function applyEffects(
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)
     if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })
+  }
+  if (effects.addPerson) {
+    if (!rng) throw new Error('applyEffects: addPerson needs an rng')
+    next.people = [...next.people, makePerson(next, content, rng, effects.addPerson.role)]
+  }
+  if (effects.affinity) {
+    const { role, delta } = effects.affinity
+    next.people = next.people.map((p) => {
+      if (!p.alive || p.role !== role) return p
+      const r = withAffinity(p, delta)
+      logs.push(...r.logs)
+      return r.person
+    })
   }
   if (effects.xp) {
     const r = gainXp(next, effects.xp, content)

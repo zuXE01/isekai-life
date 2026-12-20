@@ -3,6 +3,7 @@ import { meetsRequires } from './conditions'
 import { clamp } from './effects'
 import { pickEvents } from './events'
 import { rollQuestBoard } from './guild'
+import { agePeople, driftAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { ACTION_POINTS_PER_YEAR } from './training'
 import type { Content, GameState, Life } from './types'
@@ -60,11 +61,14 @@ export function advanceYear(state: GameState, content: Content): GameState {
     mana: state.life.manaMax,
   }
   life.health = clamp(life.health - agingLoss(life, race?.lifespan ?? 75), 0, 100)
+  life = { ...life, people: driftAffinity(life.people, step) }
+  const aged = agePeople(life, content, rng)
+  life = aged.life
 
   const ms = runMilestones(life, content, rng)
   life = ms.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...ms.logs]
+  const logs = [...aged.logs, ...ms.logs]
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.
   const chained: string[] = []

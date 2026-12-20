@@ -41,6 +41,9 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
       if ((life.deepestFloor[d] ?? 0) < floor) return false
     }
   }
+  if (req.hasRole && !req.hasRole.every((r) => life.people.some((p) => p.alive && p.role === r))) return false
+  if (req.minChildren !== undefined && life.people.filter((p) => p.alive && p.role === 'child').length < req.minChildren) return false
+  if (req.minBonds !== undefined && life.people.filter((p) => p.alive && p.affinity >= 60).length < req.minBonds) return false
   return true
 }
 
@@ -79,6 +82,16 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
       const d = content.dungeons.find((x) => x.id === id)
       return d ? `Needs floor ${floor} of ${d.name}` : 'Locked'
     }
+  }
+  if (req.hasRole) {
+    const missing = req.hasRole.find((r) => !life.people.some((p) => p.alive && p.role === r))
+    if (missing !== undefined) return `Needs a ${missing}`
+  }
+  if (req.minChildren !== undefined && life.people.filter((p) => p.alive && p.role === 'child').length < req.minChildren) {
+    return `Needs ${req.minChildren} children`
+  }
+  if (req.minBonds !== undefined && life.people.filter((p) => p.alive && p.affinity >= 60).length < req.minBonds) {
+    return `Needs ${req.minBonds} close bonds`
   }
   return meetsRequires(life, req, content) ? null : 'Locked'
 }
