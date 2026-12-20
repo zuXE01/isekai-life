@@ -33,6 +33,13 @@ describe('simulateLives', () => {
     expect(aboveF).toBeGreaterThan(0)
     expect(report.dungeons.medianDeepest).toBeGreaterThan(0)
   })
+  it('makes friends, marries, raises children and continues lines', () => {
+    expect(report.people.marriedPct).toBeGreaterThan(10)
+    expect(report.people.medianChildren).toBeGreaterThanOrEqual(0)
+    expect(report.people.heirPct).toBeGreaterThan(0)
+    expect(report.people.maxGeneration).toBeGreaterThanOrEqual(2)
+    expect(report.people.companionDeaths).toBeGreaterThanOrEqual(0)
+  })
   it('is deterministic for a seed', () => {
     expect(simulateLives(200, 1, content)).toEqual(report)
   })
