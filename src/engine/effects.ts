@@ -63,7 +63,10 @@ export function applyEffects(
   }
   if (effects.addPerson) {
     if (!rng) throw new Error('applyEffects: addPerson needs an rng')
-    next.people = [...next.people, makePerson(next, content, rng, effects.addPerson.role)]
+    // Someone already with a lover or spouse gains a friend instead of a second partner.
+    const partnered = next.people.some((p) => p.alive && (p.role === 'lover' || p.role === 'spouse'))
+    const role = effects.addPerson.role === 'lover' && partnered ? 'friend' : effects.addPerson.role
+    next.people = [...next.people, makePerson(next, content, rng, role)]
   }
   if (effects.affinity) {
     const { role, delta } = effects.affinity

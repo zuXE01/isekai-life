@@ -39,7 +39,10 @@ export function makePerson(
   const raceId =
     opts.raceId ??
     (rng.chance(0.7) ? life.raceId : (rng.pickWeighted(content.races.map((r) => ({ item: r.id, weight: r.weight }))) ?? life.raceId))
-  const age = opts.age ?? Math.max(0, life.age + rng.int(-3, 3))
+  // Near the player's age, but no older than a grown adult of their own race (a short-lived friend of an elf is not 150).
+  const lifespan = content.races.find((r) => r.id === raceId)?.lifespan ?? 0
+  const near = Math.max(0, life.age + rng.int(-3, 3))
+  const age = opts.age ?? (lifespan > 0 ? Math.min(near, Math.floor(0.7 * lifespan)) : near)
   return {
     id: `p${life.people.length + 1}`,
     name: pickName(life, content, rng, sex),

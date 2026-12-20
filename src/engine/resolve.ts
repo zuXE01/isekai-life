@@ -35,7 +35,8 @@ export function resolveChoice(
   }
 
   const logs: string[] = []
-  if (branchLog) logs.push(branchLog)
+  // Names in the choice's own log refer to the people as they were before its effects (a won-over rival is still named).
+  if (branchLog) logs.push(fillNames(branchLog, state.life))
 
   let life = { ...state.life, mana: state.life.mana - (choice.manaCost ?? 0) }
   const chains = [...state.chains]

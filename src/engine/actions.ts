@@ -172,7 +172,8 @@ function peopleOptions(
       out.push(opt({ type: 'confess', person: p.id }, `Confess to ${p.name}`, young(16, personAge(life, p)) ?? (p.affinity < 50 ? 'Not close enough' : undefined)))
     }
   }
-  for (const p of living.filter((x) => x.role === 'lover')) {
+  const married = living.some((p) => p.role === 'spouse')
+  for (const p of married ? [] : living.filter((x) => x.role === 'lover')) {
     const reason = young(18, personAge(life, p)) ?? (p.affinity < 70 ? 'Not close enough' : life.gold < WEDDING_COST ? 'Not enough gold' : undefined)
     out.push(opt({ type: 'marry', person: p.id }, `Marry ${p.name} (${WEDDING_COST} gold)`, reason))
   }
