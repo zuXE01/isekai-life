@@ -1,0 +1,108 @@
+import { rollStats } from './life'
+import { personAge } from './people'
+import { rngFromState } from './rng'
+import type { Content, GameState, Life, Person, StatKey } from './types'
+
+const INHERIT_STATS: StatKey[] = ['str', 'mag', 'cha', 'luk']
+const MAX_PER_LIFE = 10
+const MAX_TOTAL = 20
+
+/** Add 10% of the parent's top stat (ties: str, mag, cha, luk) to the line's bonus: ≤ 10 per life, ≤ 20 per stat. */
+export function inheritBonus(parent: Life, current: Partial<Record<StatKey, number>>): Partial<Record<StatKey, number>> {
+  const top = INHERIT_STATS.reduce((best, k) => (parent.stats[k] > parent.stats[best] ? k : best))
+  const gain = Math.min(MAX_PER_LIFE, Math.floor(parent.stats[top] / 10))
+  return { ...current, [top]: Math.min(MAX_TOTAL, (current[top] ?? 0) + gain) }
+}
+
+/** The living children of a finished life, who can carry the line on. */
+export function heirCandidates(state: GameState): Person[] {
+  if (state.life.alive || state.endingId === undefined) return []
+  return state.life.people.filter((p) => p.alive && p.role === 'child')
+}
+
+/** Start the next life as one of the dead player's living children. Pure. */
+export function continueAsHeir(state: GameState, childId: string, content: Content): GameState {
+  const parent = state.life
+  if (parent.alive) throw new Error('continueAsHeir: the life is not over')
+  if (state.endingId === undefined) throw new Error('continueAsHeir: the life is not finished')
+  const child = heirCandidates(state).find((p) => p.id === childId)
+  if (!child) throw new Error('continueAsHeir: not an heir')
+  const race = content.races.find((r) => r.id === child.raceId)
+  if (!race) throw new Error(`continueAsHeir: unknown race ${child.raceId}`)
+
+  const rng = rngFromState(state.rngState)
+  const inheritedBonus = inheritBonus(parent, state.bloodline.inheritedBonus)
+  const stats = rollStats(race, rng, inheritedBonus)
+  const age = personAge(parent, child)
+  const shift = -child.bornAt
+
+  // The heir's family: the dead player, the surviving spouse, and the other living children.
+  const kin: Omit<Person, 'id'>[] = [
+    {
+      name: parent.name, sex: parent.sex, raceId: parent.raceId, role: 'parent', bornAt: age - parent.age,
+      affinity: child.affinity, alive: false, power: 0, inParty: false, diedAt: age,
+    },
+  ]
+  for (const p of parent.people) {
+    if (!p.alive || p.id === child.id) continue
+    if (p.role !== 'spouse' && p.role !== 'child') continue
+    const { id: _id, ...rest } = p
+    kin.push({ ...rest, role: p.role === 'spouse' ? 'parent' : 'sibling', bornAt: p.bornAt + shift, inParty: false })
+  }
+  const people: Person[] = kin.map((p, i) => ({ ...p, id: `p${i + 1}` }))
+
+  const surname = state.bloodline.name
+  const cheat = parent.skills.find((s) => s.skillId === parent.cheatSkill)
+  const tier = cheat?.tier ?? content.skills.find((s) => s.id === parent.cheatSkill)?.tier ?? 'unique'
+  const manaMax = 5 + Math.floor(stats.mag / 10)
+  const first = surname
+    ? `You are ${child.name} ${surname}, child of ${parent.name}. The ${surname} line continues.`
+    : `You are ${child.name}, child of ${parent.name}. Your family line continues.`
+
+  const life: Life = {
+    id: `life-${state.seed}-${state.meta.totalLives}`,
+    name: child.name,
+    sex: child.sex,
+    raceId: race.id,
+    raceLevels: race.raceLevels,
+    age,
+    alive: true,
+    origin: { earthDeath: '', kingdom: parent.origin.kingdom, familyTier: parent.origin.familyTier },
+    stats,
+    health: 100,
+    happiness: 70,
+    gold: Math.floor(parent.gold / 2),
+    cheatSkill: parent.cheatSkill,
+    jobs: [],
+    xp: 0,
+    skills: [{ skillId: parent.cheatSkill, tier }],
+    flags: { heir: true },
+    cooldowns: {},
+    seenEvents: [],
+    log: [{ age, text: first }],
+    actionPoints: 3,
+    manaMax,
+    mana: manaMax,
+    mastery: {},
+    techniques: [],
+    questBoard: [],
+    deepestFloor: {},
+    people,
+  }
+
+  return {
+    version: 4,
+    seed: state.seed,
+    rngState: rng.state(),
+    life,
+    bloodline: {
+      name: surname,
+      generation: state.bloodline.generation + 1,
+      inheritedBonus,
+      ancestors: [...state.bloodline.ancestors, { name: parent.name, raceId: parent.raceId, age: parent.age, endingId: state.endingId }],
+    },
+    meta: state.meta,
+    pending: [],
+    chains: [],
+  }
+}

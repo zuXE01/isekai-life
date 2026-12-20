@@ -1,6 +1,7 @@
 import { createStore } from 'zustand/vanilla'
 import { performAction, type Action } from '../engine/actions'
 import { finishLife } from '../engine/death'
+import { continueAsHeir } from '../engine/heir'
 import { newGame } from '../engine/life'
 import { resolveChoice } from '../engine/resolve'
 import type { Content, GameState } from '../engine/types'
@@ -18,6 +19,8 @@ export interface GameStoreState {
   choose(i: number): Promise<void>
   act(action: Action): Promise<void>
   newLife(): Promise<void>
+  /** Continue the line as one of the dead player's living children. */
+  continueAs(childId: string): Promise<void>
 }
 
 export interface GameStoreOptions {
@@ -113,6 +116,18 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
         const { status, game } = get()
         if (status !== 'dead' || !game) return
         await commit(newGame(seedSource(), content, game.meta))
+      },
+
+      async continueAs(childId) {
+        const { status, game } = get()
+        if (status !== 'dead' || !game) return
+        let next: GameState
+        try {
+          next = continueAsHeir(game, childId, content)
+        } catch {
+          return
+        }
+        await commit(next)
       },
     }
   })

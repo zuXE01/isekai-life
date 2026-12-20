@@ -280,3 +280,29 @@ describe('Plan 3 store behaviour', () => {
     expect(store.getState().game!.life.age).toBe(1)
   })
 })
+
+describe('Plan 4: continuing the line', () => {
+  it('offers a dead life’s living child after a reload and continues as them', async () => {
+    const { finishLife } = await import('../../src/engine/death')
+    const { heirCandidates } = await import('../../src/engine/heir')
+    const g = newGame(21, content)
+    const kid = { id: `p${g.life.people.length + 1}`, name: 'Tamsel', sex: 'f' as const, raceId: g.life.raceId, role: 'child' as const, bornAt: 30, affinity: 60, alive: true, power: 20, inParty: false }
+    const deadKid = { ...kid, id: `p${g.life.people.length + 2}`, name: 'Lost', alive: false, diedAt: 35 }
+    const over = finishLife({ ...g, life: { ...g.life, age: 50, alive: false, deathCause: 'old_age', people: [...g.life.people, kid, deadKid] } }, content)
+    const save = memorySaveStore()
+    await save.save(serialize(over))
+    const store = mk(save)
+    await store.getState().init()
+    expect(store.getState().status).toBe('dead')
+    expect(heirCandidates(store.getState().game!).map((p) => p.name)).toEqual(['Tamsel'])
+    await store.getState().continueAs(deadKid.id)
+    expect(store.getState().status).toBe('dead')
+    await store.getState().continueAs(kid.id)
+    expect(store.getState().status).toBe('playing')
+    expect(store.getState().game!.life).toMatchObject({ name: 'Tamsel', age: 20 })
+    expect(store.getState().game!.bloodline.generation).toBe(2)
+    const again = mk(save)
+    await again.getState().init()
+    expect(again.getState().game!.life.name).toBe('Tamsel')
+  })
+})
