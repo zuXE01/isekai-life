@@ -165,5 +165,37 @@
         "duel"
       ]
     }
+  },
+  {
+    "id": "married_till_the_end",
+    "title": "Grew Old Together",
+    "text": "You grew old beside {spouse}, arguing about the roof and laughing about it after.",
+    "priority": 50,
+    "requires": {
+      "hasRole": [
+        "spouse"
+      ],
+      "deathCause": [
+        "old_age"
+      ]
+    }
+  },
+  {
+    "id": "a_full_house",
+    "title": "A Full House",
+    "text": "There was never a quiet supper again, and you would not have traded one of them.",
+    "priority": 30,
+    "requires": {
+      "minChildren": 4
+    }
+  },
+  {
+    "id": "remembered_by_many",
+    "title": "Remembered by Many",
+    "text": "So many people came to say goodbye that they had to hold it in the market square.",
+    "priority": 28,
+    "requires": {
+      "minBonds": 5
+    }
   }
 ]

@@ -1,0 +1,732 @@
+[
+  {
+    "id": "people_sibling_squabble",
+    "title": "The Stolen Sword",
+    "text": "{sibling} has taken your wooden sword and is waving it around the yard like a knight.",
+    "ageRange": [
+      4,
+      12
+    ],
+    "weight": 6,
+    "once": false,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take it back",
+        "check": {
+          "stat": "str",
+          "dc": 20
+        },
+        "success": {
+          "effects": {
+            "affinity": {
+              "role": "sibling",
+              "delta": -5
+            }
+          },
+          "log": "You got the sword back. {sibling} sulked until supper."
+        },
+        "failure": {
+          "effects": {
+            "affinity": {
+              "role": "sibling",
+              "delta": -5
+            },
+            "happiness": -5
+          },
+          "log": "{sibling} held it over your head the whole afternoon."
+        }
+      },
+      {
+        "label": "Let them have a turn",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "sibling",
+                "delta": 12
+              },
+              "kar": 2
+            },
+            "log": "{sibling} made you the dragon. It was the best game all week."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_parent_lesson",
+    "title": "A Lesson at the Table",
+    "text": "{parent} clears the table and says it is time you learned something useful.",
+    "ageRange": [
+      5,
+      14
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Listen carefully",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "parent",
+                "delta": 6
+              },
+              "cha": 1,
+              "luk": 1
+            },
+            "log": "You learned how to count coins and when to stop talking."
+          }
+        ]
+      },
+      {
+        "label": "Sneak off to play",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "parent",
+                "delta": -6
+              },
+              "happiness": 6
+            },
+            "log": "You were gone before the second sentence."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_first_crush",
+    "title": "Someone Keeps Walking By",
+    "text": "Someone at the market keeps finding reasons to pass your door. Today they stopped.",
+    "ageRange": [
+      16,
+      40
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "notFlag": [
+        "married"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Say hello properly",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "addPerson": {
+              "role": "lover"
+            },
+            "happiness": 10
+          },
+          "log": "You talked until the lamps were lit. You have someone now."
+        },
+        "failure": {
+          "effects": {
+            "happiness": -5
+          },
+          "log": "You said something about the weather. Twice."
+        }
+      },
+      {
+        "label": "Pretend you didn't notice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "They walked on. Maybe that was for the best."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_schoolyard_rival",
+    "title": "Someone Has It Out for You",
+    "text": "A new kid at the training yard has decided you are their rival. Nobody asked you.",
+    "ageRange": [
+      8,
+      16
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "choices": [
+      {
+        "label": "Accept the rivalry",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "addPerson": {
+                "role": "rival"
+              },
+              "str": 1
+            },
+            "log": "Now you have someone to beat. You trained a little harder."
+          }
+        ]
+      },
+      {
+        "label": "Offer to be friends",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "addPerson": {
+                "role": "friend"
+              },
+              "kar": 2
+            },
+            "log": "They looked confused, then shook your hand."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_festival_stranger",
+    "title": "The Lantern Festival",
+    "text": "At the lantern festival a stranger asks you to help them light theirs. The wick is stubborn.",
+    "ageRange": [
+      10,
+      80
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "choices": [
+      {
+        "label": "Help them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "addPerson": {
+                "role": "friend"
+              },
+              "happiness": 5
+            },
+            "log": "The lantern rose and so did a friendship."
+          }
+        ]
+      },
+      {
+        "label": "Point them to someone else",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You watched the lanterns alone. They were still pretty."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_friend_in_trouble",
+    "title": "A Friend in Debt",
+    "text": "{friend} owes money to people who do not send polite letters.",
+    "ageRange": [
+      16,
+      80
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Lend 50 gold",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -50,
+              "affinity": {
+                "role": "friend",
+                "delta": 20
+              }
+            },
+            "log": "{friend} cried a little and promised to pay you back."
+          }
+        ]
+      },
+      {
+        "label": "Help them disappear for a while",
+        "check": {
+          "stat": "luk",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "affinity": {
+              "role": "friend",
+              "delta": 15
+            },
+            "kar": -2
+          },
+          "log": "{friend} spent a season in a cousin's barn. It worked."
+        },
+        "failure": {
+          "effects": {
+            "affinity": {
+              "role": "friend",
+              "delta": -5
+            },
+            "health": -10
+          },
+          "log": "The collectors found you both. You took a bruise for it."
+        }
+      },
+      {
+        "label": "Stay out of it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "friend",
+                "delta": -20
+              }
+            },
+            "log": "{friend} stopped writing after that."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_spouse_dream",
+    "title": "A Dream Over Breakfast",
+    "text": "Over breakfast, {spouse} admits they have always wanted to open a small bakery.",
+    "ageRange": [
+      20,
+      90
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Back the dream (100 gold)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -100,
+              "happiness": 10,
+              "affinity": {
+                "role": "spouse",
+                "delta": 15
+              }
+            },
+            "log": "The bakery smells like cinnamon and {spouse} is up before dawn, happy."
+          }
+        ]
+      },
+      {
+        "label": "Laugh it off",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "spouse",
+                "delta": -10
+              }
+            },
+            "log": "{spouse} laughed too, a little late."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_spouse_argument",
+    "title": "An Argument About Money",
+    "text": "You and {spouse} are arguing about money again. The dog has left the room.",
+    "ageRange": [
+      20,
+      90
+    ],
+    "weight": 6,
+    "once": false,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Talk it through",
+        "check": {
+          "stat": "cha",
+          "dc": 30
+        },
+        "success": {
+          "effects": {
+            "affinity": {
+              "role": "spouse",
+              "delta": 10
+            }
+          },
+          "log": "You found the problem together. It was the roof."
+        },
+        "failure": {
+          "effects": {
+            "affinity": {
+              "role": "spouse",
+              "delta": -10
+            }
+          },
+          "log": "It got louder before it got quieter."
+        }
+      },
+      {
+        "label": "Sleep on it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "spouse",
+                "delta": -4
+              }
+            },
+            "log": "By morning it felt smaller, but not gone."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_child_gift",
+    "title": "A Gift From Your Child",
+    "text": "{child} hands you something made with great care and very little skill.",
+    "ageRange": [
+      18,
+      100
+    ],
+    "weight": 6,
+    "once": false,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "child"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Treasure it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "child",
+                "delta": 10
+              },
+              "happiness": 6
+            },
+            "log": "You kept it on the shelf for years. {child} noticed."
+          }
+        ]
+      },
+      {
+        "label": "Point out how to do it better",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "child",
+                "delta": -10
+              },
+              "cha": 1
+            },
+            "log": "{child} took it back to fix it and never quite finished."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_teach_child",
+    "title": "Teach Me What You Know",
+    "text": "{child} asks you to teach them everything you know about the world.",
+    "ageRange": [
+      25,
+      100
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "child"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Teach them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "child",
+                "delta": 10
+              },
+              "kar": 2
+            },
+            "log": "{child} learned fast. Faster than you did."
+          }
+        ]
+      },
+      {
+        "label": "Say you're too busy",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "child",
+                "delta": -10
+              },
+              "gold": 20
+            },
+            "log": "You earned a little more that season. {child} learned it elsewhere."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_parent_frail",
+    "title": "Slower These Days",
+    "text": "{parent} is slower these days and pretends not to be.",
+    "ageRange": [
+      25,
+      90
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Visit often",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "parent",
+                "delta": 15
+              },
+              "gold": -20,
+              "happiness": -2
+            },
+            "log": "You made the long walk every week. {parent} always had tea ready."
+          }
+        ]
+      },
+      {
+        "label": "Send coin instead",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "parent",
+                "delta": 5
+              },
+              "gold": -50
+            },
+            "log": "The coin arrived. A letter came back, short and proud."
+          }
+        ]
+      },
+      {
+        "label": "Keep your distance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": -3
+            },
+            "log": "You told yourself there would be time later."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_rival_challenge",
+    "title": "Called Out in the Square",
+    "text": "{rival} calls you out in front of the whole square. People are already picking sides.",
+    "ageRange": [
+      12,
+      70
+    ],
+    "weight": 6,
+    "once": false,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "hasRole": [
+        "rival"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Accept the challenge",
+        "check": {
+          "stat": "str",
+          "dc": 35
+        },
+        "success": {
+          "effects": {
+            "affinity": {
+              "role": "rival",
+              "delta": 25
+            },
+            "happiness": 5
+          },
+          "log": "You won, and {rival} shook your hand like they meant it."
+        },
+        "failure": {
+          "effects": {
+            "affinity": {
+              "role": "rival",
+              "delta": -5
+            },
+            "health": -10
+          },
+          "log": "{rival} won and made sure everyone saw."
+        }
+      },
+      {
+        "label": "Laugh and walk away",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "affinity": {
+                "role": "rival",
+                "delta": -10
+              },
+              "happiness": 2
+            },
+            "log": "{rival} shouted something after you. You didn't catch it."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_old_letter",
+    "title": "A Letter From an Old Friend",
+    "text": "A letter arrives in handwriting you would know anywhere.",
+    "ageRange": [
+      20,
+      100
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "people"
+    ],
+    "requires": {
+      "minBonds": 1
+    },
+    "choices": [
+      {
+        "label": "Write back at length",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 10,
+              "cha": 1
+            },
+            "log": "You wrote six pages. You were not sorry."
+          }
+        ]
+      },
+      {
+        "label": "Save it for later",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            },
+            "log": "It sits on the shelf, still warm somehow."
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,6 +1,7 @@
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContent } from '../src/content/index'
+import { ROLES } from '../src/engine/people'
 import { tapStep } from '../src/engine/year'
 import type { Content, Effects, Requires } from '../src/schemas/content'
 
@@ -63,6 +64,39 @@ export function checkContent(content: Content): string[] {
     else if (t.circle > school.maxRank) problems.push(`technique "${t.id}": circle ${t.circle} is above ${school.id} maxRank ${school.maxRank}`)
   }
 
+  const roles = new Set<string>(ROLES)
+  const placeholderRoles = (text: string | undefined) =>
+    [...(text ?? '').matchAll(/\{(\w+)\}/g)].map((m) => m[1]).filter((r) => roles.has(r))
+  for (const { eventId, effects } of allEffects(content)) {
+    if (effects.addPerson && !['friend', 'rival', 'lover'].includes(effects.addPerson.role)) {
+      problems.push(`event "${eventId}": addPerson role "${effects.addPerson.role}" must be friend, rival or lover`)
+    }
+    if (effects.affinity && !roles.has(effects.affinity.role)) {
+      problems.push(`event "${eventId}": affinity names unknown role "${effects.affinity.role}"`)
+    }
+  }
+  for (const e of content.events) {
+    const eventRoles = new Set<string>(e.requires?.hasRole ?? [])
+    const check = (where: string, text: string | undefined, extra: string[] = []) => {
+      for (const r of placeholderRoles(text)) {
+        if (!eventRoles.has(r) && !extra.includes(r)) problems.push(`event "${e.id}": ${where} uses {${r}} but requires.hasRole lacks "${r}"`)
+      }
+    }
+    check('title', e.title)
+    check('text', e.text)
+    for (const ch of e.choices) {
+      const own = ch.requires?.hasRole ?? []
+      check(`choice "${ch.label}"`, ch.label, own)
+      for (const log of [ch.success?.log, ch.failure?.log, ...(ch.outcomes ?? []).map((o) => o.log)]) check(`choice "${ch.label}" log`, log, own)
+    }
+  }
+  for (const en of content.endings) {
+    const has = new Set<string>(en.requires?.hasRole ?? [])
+    for (const r of placeholderRoles(en.text)) {
+      if (!has.has(r)) problems.push(`ending "${en.id}": text uses {${r}} but requires.hasRole lacks "${r}"`)
+    }
+  }
+
   const chained = new Set<string>()
   for (const { eventId, effects } of allEffects(content)) {
     if (effects.chainEvent) {
@@ -89,6 +123,7 @@ export function checkContent(content: Content): string[] {
     for (const id of req.knowsTechnique ?? []) if (!techniqueIds.has(id)) problems.push(`${owner}: requires missing technique "${id}"`)
     for (const id of req.inGuild ?? []) if (!guildIds.has(id)) problems.push(`${owner}: requires missing guild "${id}"`)
     for (const id of Object.keys(req.minFloor ?? {})) if (!dungeonIds.has(id)) problems.push(`${owner}: requires missing dungeon "${id}"`)
+    for (const r of req.hasRole ?? []) if (!roles.has(r)) problems.push(`${owner}: hasRole names unknown role "${r}"`)
   }
   for (const e of content.events) {
     checkRequires(`event "${e.id}"`, e.requires)

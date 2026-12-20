@@ -127,8 +127,38 @@ describe('training content', () => {
   it('uses no titles borrowed from well-known fiction', () => {
     const c = loadContent()
     const borrowed = ['sword-saint', 'sword saint', 'kensei']
-    const text = JSON.stringify([c.duelists, c.guilds, c.dungeons, c.quests]).toLowerCase()
+    const text = JSON.stringify([c.duelists, c.guilds, c.dungeons, c.quests, c.names.surnames]).toLowerCase()
     for (const b of borrowed) expect(text).not.toContain(b)
   })
-})
 
+  it('has surnames, people events and family endings', () => {
+    const c = loadContent()
+    expect(c.names.surnames.length).toBeGreaterThanOrEqual(30)
+    expect(new Set(c.names.surnames).size).toBe(c.names.surnames.length)
+    expect(c.events.length).toBeGreaterThanOrEqual(87)
+    expect(c.endings.length).toBeGreaterThanOrEqual(18)
+    const people = c.events.filter((e) => e.id.startsWith('people_'))
+    expect(people.length).toBeGreaterThanOrEqual(12)
+    const json = (x: unknown) => JSON.stringify(x)
+    expect(people.filter((e) => json(e).includes('"hasRole"')).length).toBeGreaterThanOrEqual(4)
+    expect(people.filter((e) => json(e).includes('"addPerson"')).length).toBeGreaterThanOrEqual(2)
+    expect(people.filter((e) => /\{(parent|sibling|friend|rival|lover|spouse|child)\}/.test(json(e))).length).toBeGreaterThanOrEqual(3)
+    for (const id of ['married_till_the_end', 'a_full_house', 'remembered_by_many']) expect(c.endings.some((e) => e.id === id)).toBe(true)
+  })
+  it('reports placeholders without the role, and unknown roles', () => {
+    const c = loadContent()
+    const base = c.events[0]
+    const noRole = { ...base, id: 'loose_spouse', text: '{spouse} waves.' }
+    const badRole = { ...base, id: 'cousin_ev', requires: { hasRole: ['cousin'] } } as unknown as typeof base
+    const badAdd = {
+      ...base, id: 'bad_add',
+      choices: [...base.choices, { label: 'Z', outcomes: [{ chance: 1, effects: { addPerson: { role: 'spouse' } } }] }],
+    } as unknown as typeof base
+    const ending = { id: 'loose_end', title: 'T', text: 'With {child}.', priority: 1, requires: { minAge: 1 } }
+    const p = checkContent({ ...c, events: [...c.events, noRole, badRole, badAdd], endings: [...c.endings, ending] })
+    expect(p.some((x) => x.includes('loose_spouse') && x.includes('spouse'))).toBe(true)
+    expect(p.some((x) => x.includes('cousin_ev') && x.includes('cousin'))).toBe(true)
+    expect(p.some((x) => x.includes('bad_add') && x.includes('addPerson'))).toBe(true)
+    expect(p.some((x) => x.includes('loose_end') && x.includes('child'))).toBe(true)
+  })
+})
