@@ -1,0 +1,17 @@
+{
+  "frame": {
+    "w": 16,
+    "h": 16
+  },
+  "cols": 8,
+  "order": [
+    "strength",
+    "magic",
+    "charm",
+    "luck",
+    "karma",
+    "health",
+    "happiness",
+    "mana"
+  ]
+}

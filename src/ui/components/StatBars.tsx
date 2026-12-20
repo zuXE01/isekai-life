@@ -2,6 +2,9 @@ import type { Life } from '../../engine/types'
 
 interface Row { label: string; value: number; min: number; max: number; text?: string }
 
+// 16x16 pixel icons in public/art/icons/stats, named after the lower-case label
+const iconSrc = (label: string) => `${import.meta.env.BASE_URL}art/icons/stats/${label.toLowerCase()}.png`
+
 export default function StatBars({ life }: { life: Life }) {
   const rows: Row[] = [
     { label: 'Strength', value: life.stats.str, min: 0, max: 100 },
@@ -19,7 +22,10 @@ export default function StatBars({ life }: { life: Life }) {
         const pct = ((r.value - r.min) / (r.max - r.min)) * 100
         return (
           <div className="bar" key={r.label}>
-            <span>{r.label}</span>
+            <span className="bar-label">
+              <img className="bar-icon" src={iconSrc(r.label)} alt="" width={16} height={16} />
+              {r.label}
+            </span>
             <div className="bar-track" role="progressbar" aria-label={r.label} aria-valuemin={r.min} aria-valuemax={r.max} aria-valuenow={r.value}>
               <div className="bar-fill" style={{ width: `${Math.max(0, Math.min(100, pct))}%` }} />
             </div>
