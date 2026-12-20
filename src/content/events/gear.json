@@ -1,0 +1,157 @@
+[
+  {
+    "id": "gear_blacksmith",
+    "title": "A Patient Apprentice",
+    "text": "A blacksmith?s apprentice asks if you can identify a proper edge.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 1,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the moment as it comes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 5
+            },
+            "log": "You came away with a little more than you expected."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_pawnbroker",
+    "title": "The Pawnbroker?s Scale",
+    "text": "A pawnbroker weighs a ring of old adventurer?s gear.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 1,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the moment as it comes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 5
+            },
+            "log": "You came away with a little more than you expected."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_humming_blade",
+    "title": "A Blade at Midnight",
+    "text": "Your weapon hums softly in the dark, as though remembering a song.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 1,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the moment as it comes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 5
+            },
+            "log": "You came away with a little more than you expected."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "flag": [
+        "soul_forged"
+      ]
+    }
+  },
+  {
+    "id": "gear_inn_thief",
+    "title": "A Hand in the Inn",
+    "text": "A stranger?s hand reaches toward your pack.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 1,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the moment as it comes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 5
+            },
+            "log": "You came away with a little more than you expected."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_merchant_caravan",
+    "title": "A Merchant Caravan",
+    "text": "A traveling merchant lays out wares beneath a striped awning.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 1,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the moment as it comes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 5
+            },
+            "log": "You came away with a little more than you expected."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_rusted_well",
+    "title": "The Rusted Blade",
+    "text": "A rusted blade glints at the bottom of an old well.",
+    "ageRange": [
+      15,
+      100
+    ],
+    "weight": 1,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the moment as it comes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": 5
+            },
+            "log": "You came away with a little more than you expected."
+          }
+        ]
+      }
+    ]
+  }
+]

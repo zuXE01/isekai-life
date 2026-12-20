@@ -49,24 +49,29 @@ describe('saves', () => {
     await m.clear()
     expect(await m.load()).toBeNull()
   })
-  it('localSaveStore never throws when storage throws', async () => {
+  it('surfaces local storage save failures while load and clear remain defensive', async () => {
     const boom = () => {
       throw new Error('blocked')
     }
     vi.stubGlobal('localStorage', { getItem: boom, setItem: boom, removeItem: boom })
     await expect(localSaveStore.load()).resolves.toBeNull()
-    await expect(localSaveStore.save('x')).resolves.toBeUndefined()
+    await expect(localSaveStore.save('x')).rejects.toThrow('blocked')
     await expect(localSaveStore.clear()).resolves.toBeUndefined()
   })
   afterEach(() => vi.unstubAllGlobals())
 
   it('migrates a Plan 1 (version 1) save with an open event card', () => {
     const { s } = stateWithPending()
-    const { actionPoints: _a, mana: _m, manaMax: _mm, mastery: _ms, techniques: _t, ...v1life } = s.life
-    const v1 = { ...s, version: 1, life: v1life }
+    const {
+      actionPoints: _a, mana: _m, manaMax: _mm, mastery: _ms, techniques: _t,
+      questBoard: _q, deepestFloor: _d, guild: _g, dive: _v, people: _p,
+      inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v1life
+    } = s.life
+    const { bloodline: _b, ...oldState } = s
+    const v1 = { ...oldState, version: 1, life: v1life }
     const re = deserialize(JSON.stringify(v1))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(4)
+    expect(re.version).toBe(5)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.actionPoints).toBe(3)
     expect(re.life.mastery).toEqual({})
@@ -77,11 +82,15 @@ describe('saves', () => {
 
   it('migrates a Plan 2 (version 2) save with an open event card', () => {
     const { s } = stateWithPending()
-    const { questBoard: _q, deepestFloor: _d, guild: _g, dive: _v, ...v2life } = s.life
-    const v2 = { ...s, version: 2, life: v2life }
+    const {
+      questBoard: _q, deepestFloor: _d, guild: _g, dive: _v, people: _p,
+      inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v2life
+    } = s.life
+    const { bloodline: _b, ...oldState } = s
+    const v2 = { ...oldState, version: 2, life: v2life }
     const re = deserialize(JSON.stringify(v2))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(4)
+    expect(re.version).toBe(5)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.questBoard).toEqual([])
     expect(re.life.deepestFloor).toEqual({})
@@ -91,12 +100,12 @@ describe('saves', () => {
 
   it('migrates a Plan 3 (version 3) save to no people and an empty bloodline', () => {
     const { s } = stateWithPending()
-    const { people: _p, ...v3life } = s.life
+    const { people: _p, inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v3life } = s.life
     const { bloodline: _b, ...rest } = s
     const v3 = { ...rest, version: 3, life: v3life }
     const re = deserialize(JSON.stringify(v3))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(4)
+    expect(re.version).toBe(5)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.people).toEqual([])
     expect(re.bloodline).toEqual({ name: '', generation: 1, inheritedBonus: {}, ancestors: [] })
@@ -107,6 +116,25 @@ describe('saves', () => {
     expect(saveVersion('{nope')).toBeNull()
     expect(saveVersion(null)).toBeNull()
     expect(saveVersion('{"version":"x"}')).toBeNull()
+  })
+  it('migrates a version 4 save with and without a mid-dive state', () => {
+    const current = newGame(123, loadContent())
+    const toV4 = (life: typeof current.life) => {
+      const { inventory: _inventory, equipped: _equipped, nextItemUid: _uid, dive, ...oldLife } = life
+      const oldDive = dive ? (({ items: _items, ...rest }) => rest)(dive) : undefined
+      return { ...current, version: 4, life: { ...oldLife, dive: oldDive } }
+    }
+    for (const old of [
+      toV4(current.life),
+      toV4({ ...current.life, dive: { dungeonId: 'old_ruins', floor: 4, loot: 20, xp: 60, items: [] } }),
+    ]) {
+      const result = deserialize(JSON.stringify(old))
+      expect(result?.version).toBe(5)
+      expect(result?.life.inventory).toEqual([])
+      expect(result?.life.equipped).toEqual({})
+      expect(result?.life.nextItemUid).toBe(1)
+      if (result?.life.dive) expect(result.life.dive.items).toEqual([])
+    }
   })
   it('local backup never throws', async () => {
     const boom = () => {

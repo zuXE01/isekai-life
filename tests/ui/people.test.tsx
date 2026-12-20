@@ -45,7 +45,7 @@ describe('names on screen', () => {
 
 describe('People sheet', () => {
   it('is disabled during a dive', async () => {
-    await start({ ...adult, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 1, loot: 5, xp: 0 } })
+    await start({ ...adult, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 1, loot: 5, xp: 0, items: [] } })
     expect((screen.getByRole('button', { name: 'People' }) as HTMLButtonElement).disabled).toBe(true)
   })
   it('lists the roster, and Talk spends a point and says what happened', async () => {
@@ -65,7 +65,7 @@ describe('People sheet', () => {
     expect(within(sheet).getAllByRole('button').map((b) => b.textContent)).toEqual(['Close', 'Meet someone'])
   })
   it('shows the party bonus on the dive panel', async () => {
-    await start({ ...adult, people: [pal({ inParty: true, power: 40 })], guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 1, loot: 5, xp: 0 } })
+    await start({ ...adult, people: [pal({ inParty: true, power: 40 })], guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 1, loot: 5, xp: 0, items: [] } })
     const panel = screen.getByRole('dialog', { name: 'Mossgrave Hollow' })
     expect(within(panel).getByText(/Power \d+ \(\+10 party\)/)).toBeTruthy()
   })

@@ -73,6 +73,9 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
     people: [],
   }
 
@@ -81,7 +84,7 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
   const surname = surnames.length > 0 ? surnames[rng.int(0, surnames.length - 1)] : ''
 
   return {
-    version: 4,
+    version: 5,
     seed,
     rngState: rng.state(),
     life,

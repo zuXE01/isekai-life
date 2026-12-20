@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema } from '../src/schemas/content'
+import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema, ItemSchema, BossSchema } from '../src/schemas/content'
 import { makeContent, makeLife, makePerson, makeState } from './helpers/fixtures'
 import { GameStateSchema } from '../src/schemas/state'
 import type { GameState, GameEvent } from '../src/engine/types'
@@ -24,7 +24,7 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 4,
+  version: 5,
   seed: 42,
   rngState: 123456,
   life: {
@@ -55,6 +55,9 @@ const state: GameState = {
     techniques: ['ember_spark'],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
     people: [],
   },
   bloodline: { name: 'Vale', generation: 1, inheritedBonus: {}, ancestors: [] },
@@ -172,6 +175,17 @@ describe('Plan 3 schemas', () => {
     const d = { ...c.dungeons[0], bosses: { '11': 'Too Deep' } }
     expect(DungeonSchema.safeParse(d).success).toBe(false)
   })
+  it('validates slot-specific item data and boss floors', () => {
+    const weapon = { id: 'sword', name: 'Iron Sword', slot: 'weapon', text: 'Plain.', price: 26, shop: true, weaponType: 'sword', material: 'iron', grade: 'common', stat: 'str', power: 4 }
+    const armor = { id: 'shirt', name: 'Iron Shirt', slot: 'armor', text: 'Sturdy.', price: 20, shop: true, guard: 3 }
+    const potion = { id: 'draught', name: 'Draught', slot: 'consumable', text: 'Restores health.', price: 20, shop: true, use: { health: 30 } }
+    expect(ItemSchema.safeParse(weapon).success).toBe(true)
+    expect(ItemSchema.safeParse({ ...weapon, weaponType: undefined }).success).toBe(false)
+    expect(ItemSchema.safeParse({ ...armor, guard: undefined }).success).toBe(false)
+    expect(ItemSchema.safeParse({ ...potion, use: { str: 5 } }).success).toBe(false)
+    expect(ItemSchema.safeParse({ ...weapon, minRank: 'Z' }).success).toBe(false)
+    expect(BossSchema.safeParse({ id: 'boss', dungeon: 'test_cave', floor: 0, name: 'Boss', text: 'A foe.', power: 70, gold: 100, trick: { label: 'Outwit it', stat: 'luk', dc: 40 } }).success).toBe(false)
+  })
   it('rejects an unknown guild rank', () => {
     const life = makeLife({ guild: { guildId: 'adventurers', rank: 'Z' as 'F', reputation: 0 } })
     expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(false)
@@ -181,7 +195,7 @@ describe('Plan 3 schemas', () => {
       guild: { guildId: 'adventurers', rank: 'S+', reputation: 10 },
       questBoard: [{ templateId: 'rats', rank: 'F' }],
       deepestFloor: { test_cave: 3 },
-      dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45 },
+      dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45, items: [] },
     })
     expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(true)
   })

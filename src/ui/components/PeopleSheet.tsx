@@ -17,10 +17,11 @@ interface Props {
   results: string[]
   onAct: (action: Action) => void
   onClose: () => void
+  busy?: boolean
 }
 
 /** Everyone in the player's life, and what they can do with them. */
-export default function PeopleSheet({ life, options, results, onAct, onClose }: Props) {
+export default function PeopleSheet({ life, options, results, onAct, onClose, busy }: Props) {
   const living = life.people.filter((p) => p.alive)
   return (
     <ActionSheet
@@ -31,6 +32,7 @@ export default function PeopleSheet({ life, options, results, onAct, onClose }: 
       options={options}
       onAct={onAct}
       onClose={onClose}
+      busy={busy}
       header={
         <>
           {living.length > 0 && (

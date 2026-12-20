@@ -5,6 +5,7 @@ import type { GameState } from '../../src/engine/types'
 import { makeContent, makeLife, makePerson, makeState } from '../helpers/fixtures'
 
 const content = makeContent({ skills: [{ id: 'cheat1', name: 'Cheat One', tier: 'unique', text: 't', cheat: true }] })
+const heirloom = { id: 'soul_blade', name: 'Soul Blade', slot: 'weapon' as const, text: '.', price: 20, shop: true, weaponType: 'sword' as const, material: 'iron' as const, grade: 'common' as const, stat: 'str' as const, power: 4 }
 const kids = [
   makePerson({ id: 'p1', name: 'Spouse', role: 'spouse', bornAt: -2, affinity: 80 }),
   makePerson({ id: 'p2', name: 'Ava', role: 'child', bornAt: 30, affinity: 70, inParty: true }),
@@ -64,11 +65,39 @@ describe('heirs', () => {
     expect(life.log).toEqual([{ age: 30, text: 'You are Ava Testwood, child of Rook. The Testwood line continues.' }])
     expect(s.bloodline).toEqual({ name: 'Testwood', generation: 2, inheritedBonus: { mag: 7 }, ancestors: [{ name: 'Rook', raceId: 'human', age: 60, endingId: 'fallback' }] })
     expect(s.meta.endingsUnlocked).toEqual(['fallback'])
-    expect(s.version).toBe(4)
+    expect(s.version).toBe(5)
   })
   it('works for a line with no surname', () => {
     const s = continueAsHeir(dead({ bloodline: { name: '', generation: 1, inheritedBonus: {}, ancestors: [] } }), 'p3', content)
     expect(s.life.log[0].text).toBe('You are Bex, child of Rook. Your family line continues.')
+  })
+  it('passes the equipped soul-forged weapon to an heir with a fresh uid', () => {
+    const c = makeContent({ ...content, items: [heirloom] })
+    const parent = dead({
+      life: makeLife({
+        ...dead().life,
+        inventory: [{ uid: 'i8', itemId: 'soul_blade', years: 28, soulName: 'Northwind' }],
+        equipped: { weapon: 'i8' },
+        nextItemUid: 9,
+      }),
+    })
+    const result = continueAsHeir(parent, 'p2', c)
+    expect(result.life.inventory).toEqual([{ uid: 'i1', itemId: 'soul_blade', years: 28, soulName: 'Northwind' }])
+    expect(result.life.equipped).toEqual({ weapon: 'i1' })
+    expect(result.life.nextItemUid).toBe(2)
+    expect(result.life.log[0].text.endsWith(' You carry Northwind.')).toBe(true)
+  })
+  it('skips an heirloom whose item id is missing from content', () => {
+    const parent = dead({
+      life: makeLife({
+        ...dead().life,
+        inventory: [{ uid: 'i8', itemId: 'removed_blade', years: 28, soulName: 'Northwind' }],
+        equipped: { weapon: 'i8' },
+      }),
+    })
+    const result = continueAsHeir(parent, 'p2', content)
+    expect(result.life.inventory).toEqual([])
+    expect(result.life.equipped).toEqual({})
   })
   it('adds the bonus to the heir’s stats, clamped at 100', () => {
     const strong = makeContent({ ...content, races: [{ id: 'human', name: 'Human', family: 'kin', lifespan: 75, raceLevels: 0, statMods: { mag: 95 }, weight: 1 }] })

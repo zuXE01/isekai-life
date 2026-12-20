@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import {
-  DuelistSchema, DungeonSchema, EndingSchema, GameEventSchema, GuildSchema, QuestTemplateSchema, JobSchema, NameListsSchema, RaceSchema, SchoolSchema, SkillSchema, TechniqueSchema,
+  BossSchema, ItemSchema, DuelistSchema, DungeonSchema, EndingSchema, GameEventSchema, GuildSchema, QuestTemplateSchema, JobSchema, NameListsSchema, RaceSchema, SchoolSchema, SkillSchema, TechniqueSchema,
   type Content,
 } from '../schemas/content'
 import races from './races.json'
@@ -14,6 +14,8 @@ import guilds from './guilds.json'
 import dungeons from './dungeons.json'
 import quests from './quests.json'
 import duelists from './duelists.json'
+import items from './items.json'
+import bosses from './bosses.json'
 import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
@@ -21,6 +23,7 @@ import elder from './events/elder.json'
 import training from './events/training.json'
 import guildEvents from './events/guild.json'
 import peopleEvents from './events/people.json'
+import gearEvents from './events/gear.json'
 
 function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
   const r = schema.safeParse(data)
@@ -32,7 +35,7 @@ function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
 }
 
 export function loadContent(): Content {
-  const events = [
+  const parsedEvents = [
     ...parse('events/childhood.json', z.array(GameEventSchema), childhood),
     ...parse('events/teen.json', z.array(GameEventSchema), teen),
     ...parse('events/adult.json', z.array(GameEventSchema), adult),
@@ -40,7 +43,12 @@ export function loadContent(): Content {
     ...parse('events/training.json', z.array(GameEventSchema), training),
     ...parse('events/guild.json', z.array(GameEventSchema), guildEvents),
     ...parse('events/people.json', z.array(GameEventSchema), peopleEvents),
+    ...parse('events/gear.json', z.array(GameEventSchema), gearEvents),
   ]
+  const events = parsedEvents.map((event) => ({
+    ...event,
+    choices: event.choices.map((choice, index) => ({ ...choice, id: choice.id ?? `${event.id}_${index + 1}` })),
+  }))
   return {
     events,
     eventsById: new Map(events.map((e) => [e.id, e])),
@@ -55,5 +63,7 @@ export function loadContent(): Content {
     dungeons: parse('dungeons.json', z.array(DungeonSchema), dungeons),
     quests: parse('quests.json', z.array(QuestTemplateSchema), quests),
     duelists: parse('duelists.json', z.array(DuelistSchema), duelists),
+    items: parse('items.json', z.array(ItemSchema), items),
+    bosses: parse('bosses.json', z.array(BossSchema), bosses),
   }
 }

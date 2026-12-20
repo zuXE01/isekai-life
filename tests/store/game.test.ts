@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { loadContent } from '../../src/content'
 import { createGameStore } from '../../src/store/game'
 import { newGame } from '../../src/engine/life'
@@ -107,11 +107,84 @@ describe('game store', () => {
     await s.getState().init()
     await s.getState().ageUp()
     expect(s.getState().status).toBe('playing')
+    expect(s.getState().saveError).toBe(true)
+    await s.getState().retrySave()
+    expect(s.getState().saveError).toBe(true)
     const corrupt = memorySaveStore()
     await corrupt.save('{nope')
     const c = mk(corrupt)
     await c.getState().init()
     expect(c.getState().game!.life.age).toBe(0)
+  })
+
+  it('rejects overlapping transitions and stale event choices', async () => {
+    let delayed = false
+    let release!: () => void
+    const save: SaveStore = {
+      load: async () => null,
+      save: async () => {
+        if (delayed) await new Promise<void>((resolve) => { release = resolve })
+      },
+      clear: async () => {},
+      backup: async () => {},
+    }
+    const store = mk(save)
+    await store.getState().init()
+    delayed = true
+    const first = store.getState().ageUp()
+    const second = store.getState().ageUp()
+    await second
+    expect(store.getState().game!.life.age).toBe(1)
+    expect(store.getState().actionInProgress).toBe(true)
+    release()
+    await first
+    expect(store.getState().actionInProgress).toBe(false)
+
+    delayed = false
+    let game = store.getState().game!
+    for (let i = 0; i < 200 && game.pending.length === 0; i++) {
+      await store.getState().ageUp()
+      game = store.getState().game!
+    }
+    if (game.pending.length > 0) {
+      const oldEventId = game.pending[0]
+      const event = content.eventsById.get(oldEventId)!
+      const choiceId = event.choices[0].id ?? '0'
+      delayed = true
+      const firstChoice = store.getState().choose(oldEventId, choiceId)
+      const duplicateChoice = store.getState().choose(oldEventId, choiceId)
+      await duplicateChoice
+      expect(store.getState().actionInProgress).toBe(true)
+      release()
+      await firstChoice
+      const after = store.getState().game
+      delayed = false
+      await store.getState().choose(oldEventId, choiceId)
+      expect(store.getState().game).toBe(after)
+    }
+  })
+
+  it('retries the latest in-memory save after a failed write', async () => {
+    let fails = true
+    let latest = ''
+    const save: SaveStore = {
+      load: async () => null,
+      save: async (raw) => {
+        if (fails) throw new Error('quota')
+        latest = raw
+      },
+      clear: async () => {},
+      backup: async () => {},
+    }
+    const store = mk(save)
+    await store.getState().init()
+    expect(store.getState().saveError).toBe(true)
+    await store.getState().ageUp()
+    const newest = store.getState().game
+    fails = false
+    await store.getState().retrySave()
+    expect(store.getState().saveError).toBe(false)
+    expect(deserialize(latest)).toEqual(newest)
   })
 
   it('autosaves after actions', async () => {
@@ -135,6 +208,26 @@ describe('game store', () => {
     expect(s.getState().status).toBe('playing')
     await s.getState().ageUp()
     expect(s.getState().game!.life.age).toBe(1)
+  })
+  it('drops unknown saved item ids and warns instead of crashing', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const save = memorySaveStore()
+    const game = newGame(44, content)
+    await save.save(serialize({
+      ...game,
+      life: {
+        ...game.life,
+        inventory: [{ uid: 'i1', itemId: 'missing_blade', years: 10, soulName: 'Northwind' }],
+        equipped: { weapon: 'i1' },
+        nextItemUid: 2,
+      },
+    }))
+    const store = mk(save)
+    await store.getState().init()
+    expect(store.getState().game!.life.inventory).toEqual([])
+    expect(store.getState().game!.life.equipped).toEqual({})
+    expect(warn).toHaveBeenCalledWith('Dropped unknown saved item \"missing_blade\".')
+    warn.mockRestore()
   })
 
   describe('train actions', () => {
@@ -200,8 +293,13 @@ describe('game store', () => {
     it('loads a Plan 1 save and keeps playing', async () => {
       const save = memorySaveStore()
       const g = newGame(3, content)
-      const { actionPoints: _a, mana: _m, manaMax: _mm, mastery: _ms, techniques: _t, ...v1life } = g.life
-      await save.save(JSON.stringify({ ...g, version: 1, life: v1life }))
+      const {
+        actionPoints: _a, mana: _m, manaMax: _mm, mastery: _ms, techniques: _t,
+        questBoard: _q, deepestFloor: _d, guild: _guild, dive: _dive, people: _people,
+        inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v1life
+      } = g.life
+      const { bloodline: _bloodline, ...v1state } = g
+      await save.save(JSON.stringify({ ...v1state, version: 1, life: v1life }))
       const store = mk(save)
       await store.getState().init()
       expect(store.getState().game!.life.name).toBe(g.life.name)
@@ -218,9 +316,9 @@ describe('Plan 3 store behaviour', () => {
     return {
       ...g,
       life: {
-        ...g.life, age: 20,
+        ...g.life, age: 20, gold: 0,
         guild: { guildId: 'lantern_guild', rank: 'F' as const, reputation: 0 },
-        dive: { dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30 },
+        dive: { dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30, items: [] },
         deepestFloor: { mossgrave_hollow: 2 },
       },
     }
@@ -231,13 +329,28 @@ describe('Plan 3 store behaviour', () => {
     await save.save(serialize(diving()))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.life.dive).toEqual({ dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30 })
+    expect(store.getState().game!.life.dive).toEqual({ dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30, items: [] })
     await store.getState().ageUp()
     expect(store.getState().game!.life.age).toBe(20)
     await store.getState().act({ type: 'dive_retreat' })
     expect(store.getState().game!.life.dive).toBeUndefined()
     await store.getState().ageUp()
     expect(store.getState().game!.life.age).toBe(21)
+  })
+
+  it('migrates a version 4 mid-dive save, then retreats with its empty found-item list', async () => {
+    const save = memorySaveStore()
+    const game = diving()
+    const { inventory: _inventory, equipped: _equipped, nextItemUid: _uid, dive, ...oldLife } = game.life
+    const { items: _items, ...oldDive } = dive!
+    await save.save(JSON.stringify({ ...game, version: 4, life: { ...oldLife, dive: oldDive } }))
+    const store = mk(save)
+    await store.getState().init()
+    expect(store.getState().game!.version).toBe(5)
+    expect(store.getState().game!.life.dive).toEqual({ dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30, items: [] })
+    await store.getState().act({ type: 'dive_retreat' })
+    expect(store.getState().game!.life).toMatchObject({ gold: 10, inventory: [] })
+    expect(store.getState().game!.life.dive).toBeUndefined()
   })
 
   it('settles a death inside an action into an ending', async () => {
@@ -274,7 +387,7 @@ describe('Plan 3 store behaviour', () => {
     await save.save(JSON.stringify({ ...v2, version: 2, life: v2life }))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.version).toBe(4)
+    expect(store.getState().game!.version).toBe(5)
     expect(store.getState().game!.life.age).toBe(0)
     await store.getState().ageUp()
     expect(store.getState().game!.life.age).toBe(1)

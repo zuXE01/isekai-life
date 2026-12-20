@@ -87,11 +87,23 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
     people,
+  }
+  const inherited = parent.inventory.find(
+    (item) => item.uid === parent.equipped.weapon && item.soulName && content.items.some((x) => x.id === item.itemId),
+  )
+  if (inherited) {
+    life.inventory = [{ ...inherited, uid: 'i1' }]
+    life.equipped = { weapon: 'i1' }
+    life.nextItemUid = 2
+    life.log[0].text += ` You carry ${inherited.soulName}.`
   }
 
   return {
-    version: 4,
+    version: 5,
     seed: state.seed,
     rngState: rng.state(),
     life,

@@ -6,10 +6,11 @@ interface Props {
   event: GameEvent
   life: Life
   content: Content
-  onChoose: (i: number) => void
+  onChoose: (eventId: string, choiceId: string) => void
+  busy?: boolean
 }
 
-export default function EventCard({ event, life, content, onChoose }: Props) {
+export default function EventCard({ event, life, content, onChoose, busy = false }: Props) {
   return (
     <div className="overlay">
       <div className="card" role="dialog" aria-modal="true" aria-labelledby="event-title">
@@ -18,7 +19,7 @@ export default function EventCard({ event, life, content, onChoose }: Props) {
         {event.choices.map((c, i) => {
           const reason = choiceBlockReason(life, c, content)
           return (
-            <button key={i} className="choice" disabled={reason !== null} onClick={() => onChoose(i)}>
+            <button key={c.id ?? i} className="choice" disabled={busy || reason !== null} onClick={() => onChoose(event.id, c.id ?? String(i))}>
               {fillNames(c.label, life)}
               {reason !== null && <span className="reason"> — {reason}</span>}
             </button>

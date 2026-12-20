@@ -55,6 +55,31 @@ describe('training content', () => {
     expect(usesNew.length).toBeGreaterThanOrEqual(4)
     expect(c.events.filter((e) => e.choices.some((ch) => ch.requires?.minMastery)).length).toBeGreaterThanOrEqual(2)
   })
+  it('ships a complete item catalog, soul names, loot tables, and one boss per marked floor', () => {
+    const c = loadContent()
+    expect(c.items.length).toBeGreaterThanOrEqual(30)
+    expect(c.items.filter((item) => item.slot === 'weapon').length).toBeGreaterThanOrEqual(18)
+    expect(c.bosses).toHaveLength(Object.values(c.dungeons).reduce((n, d) => n + Object.keys(d.bosses).length, 0))
+    expect(c.names.soulNames.length).toBeGreaterThanOrEqual(20)
+    expect(c.events.filter((event) => event.id.startsWith('gear_')).length).toBeGreaterThanOrEqual(6)
+    expect(c.endings.some((ending) => ending.id === 'bound_to_the_blade')).toBe(true)
+    expect(c.endings.some((ending) => ending.id === 'the_dragon_collector')).toBe(true)
+  })
+  it('reports invalid gear references and boss mappings by id', () => {
+    const c = loadContent()
+    const badWeapon = { ...c.items.find((item) => item.slot === 'weapon')!, id: 'bad_power', power: 999 }
+    const brokenDungeon = { ...c.dungeons[0], loot: ['missing_item'], bosses: { ...c.dungeons[0].bosses, '5': 'Wrong Name' } }
+    const problems = checkContent({
+      ...c,
+      items: [...c.items, badWeapon],
+      dungeons: [brokenDungeon, ...c.dungeons.slice(1)],
+    })
+    expect(problems.some((problem) => problem.includes('bad_power') && problem.includes('weapon power'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('missing_item'))).toBe(true)
+    expect(problems.some((problem) => problem.includes(c.dungeons[0].id) && problem.includes('boss name mismatch'))).toBe(true)
+    const invalidBoss = { ...c, bosses: [...c.bosses, { ...c.bosses[0], id: 'outside_floor', floor: 999 }] }
+    expect(checkContent(invalidBoss).some((problem) => problem.includes('outside_floor') && problem.includes('outside'))).toBe(true)
+  })
   it('reports an event whose only choice needs mana', () => {
     const c = loadContent()
     const ev = { ...c.events[0], id: 'mana_only', choices: [{ label: 'Cast', manaCost: 5, outcomes: [{ chance: 1, effects: {} }] }] }

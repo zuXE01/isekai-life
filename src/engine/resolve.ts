@@ -25,7 +25,7 @@ export function resolveChoice(
   let branchLog: string | undefined
 
   if (choice.check) {
-    const branch = rollCheck(state.life, choice.check, rng).success ? choice.success : choice.failure
+    const branch = rollCheck(state.life, choice.check, rng, content).success ? choice.success : choice.failure
     effects = branch?.effects
     branchLog = branch?.log
   } else {

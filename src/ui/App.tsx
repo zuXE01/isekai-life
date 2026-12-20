@@ -13,8 +13,22 @@ export default function App({ store, content }: { store: GameStore; content: Con
   const newLife = useStore(store, (s) => s.newLife)
   const continueAs = useStore(store, (s) => s.continueAs)
   const act = useStore(store, (s) => s.act)
+  const actionInProgress = useStore(store, (s) => s.actionInProgress)
+  const saveError = useStore(store, (s) => s.saveError)
+  const retrySave = useStore(store, (s) => s.retrySave)
 
   if (status === 'loading' || !game) return <main className="loading">Loading…</main>
-  if (status === 'dead') return <DeathScreen game={game} content={content} onNewLife={() => void newLife()} onContinueAs={(id) => void continueAs(id)} />
-  return <LifeScreen game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(i) => void choose(i)} onAct={(a) => void act(a)} />
+  return (
+    <>
+      {saveError && (
+        <div className="save-error" role="alert">
+          Save failed. Your progress is still available in memory.
+          <button onClick={() => void retrySave()}>Retry save</button>
+        </div>
+      )}
+      {status === 'dead'
+        ? <DeathScreen game={game} content={content} onNewLife={() => void newLife()} onContinueAs={(id) => void continueAs(id)} />
+        : <LifeScreen game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(eventId, choiceId) => void choose(eventId, choiceId)} onAct={(a) => void act(a)} busy={actionInProgress} />}
+    </>
+  )
 }

@@ -11,7 +11,7 @@ export interface SaveStore {
 
 const KEY = 'isekai-life/save'
 const BACKUP_KEY = 'isekai-life/save-backup'
-export const CURRENT_VERSION = 4
+export const CURRENT_VERSION = 5
 
 function hasLS(): boolean {
   try {
@@ -32,8 +32,8 @@ export const localSaveStore: SaveStore = {
   async save(raw) {
     try {
       if (hasLS()) localStorage.setItem(KEY, raw)
-    } catch {
-      /* quota or blocked storage: ignore */
+    } catch (error) {
+      throw error
     }
   },
   async clear() {
@@ -101,6 +101,26 @@ function migrateV3(data: unknown): unknown {
 }
 
 export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1, 2: migrateV2, 3: migrateV3 }
+
+/** v4 → v5: gear, inventory, and found items in active dives start empty. */
+function migrateV4(data: unknown): unknown {
+  const s = data as { life?: Record<string, unknown> } & Record<string, unknown>
+  if (!s.life || typeof s.life !== 'object') return { ...s, version: 5 }
+  const dive = s.life.dive
+  return {
+    ...s,
+    version: 5,
+    life: {
+      inventory: [],
+      equipped: {},
+      nextItemUid: 1,
+      ...s.life,
+      dive: dive && typeof dive === 'object' ? { items: [], ...(dive as Record<string, unknown>) } : dive,
+    },
+  }
+}
+
+migrations[4] = migrateV4
 
 /** The version field of a raw save, or null if it can't be read. */
 export function saveVersion(raw: string | null): number | null {

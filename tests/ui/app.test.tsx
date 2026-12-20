@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { afterEach, describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { memorySaveStore } from '../../src/platform/save'
+import type { SaveStore } from '../../src/platform/save'
 import { createGameStore } from '../../src/store/game'
 import App from '../../src/ui/App'
 import { openChoice } from '../helpers/fixtures'
@@ -69,5 +70,28 @@ describe('App', () => {
     const { findByText } = render(<App store={store} content={content} />)
     expect((await findByText(ending.title))).toBeTruthy()
     expect(screen.getByRole('button', { name: 'New Life' })).toBeTruthy()
+  })
+
+  it('surfaces a save failure and retries the latest in-memory state', async () => {
+    let failing = true
+    let stored = ''
+    const save: SaveStore = {
+      load: async () => null,
+      save: async (raw) => {
+        if (failing) throw new Error('quota')
+        stored = raw
+      },
+      clear: async () => {},
+      backup: async () => {},
+    }
+    const store = createGameStore(save, content, { seedSource: () => 42 })
+    await store.getState().init()
+    render(<App store={store} content={content} />)
+    expect(screen.getByRole('alert').textContent).toContain('Save failed')
+    failing = false
+    fireEvent.click(screen.getByRole('button', { name: 'Retry save' }))
+    await waitFor(() => expect(store.getState().saveError).toBe(false))
+    expect(stored).toContain('\"version\":5')
+    expect(screen.queryByRole('alert')).toBeNull()
   })
 })

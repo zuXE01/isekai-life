@@ -32,6 +32,9 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
     people: [],
   }
   return { ...base, ...overrides, stats: { ...base.stats, ...overrides.stats } }
@@ -60,6 +63,7 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       kingdoms: ['Test Kingdom'],
       earthDeaths: [{ id: 'ed1', text: 'You died.', flag: 'ed1' }],
       surnames: ['Testwood', 'Oakrow'],
+      soulNames: ['Kindling', 'Quietus'],
     },
     schools: parts.schools ?? [
       { id: 'flame', name: 'Flame', kind: 'magic', stat: 'mag', maxRank: 7, titles: MAGIC_TITLES, text: 'Fire.' },
@@ -74,8 +78,8 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'tower', name: 'Test Tower', stat: 'mag', text: 'Mages.', requires: { minStat: { mag: 30 } } },
     ],
     dungeons: parts.dungeons ?? [
-      { id: 'test_cave', name: 'Test Cave', text: 'Damp.', minRank: 'F', floors: 10, dangerPerFloor: 10, goldPerFloor: 5, bosses: { '5': 'Cave Warden', '10': 'Old Root' } },
-      { id: 'deep_vault', name: 'Deep Vault', text: 'Deep.', minRank: 'B', floors: 20, dangerPerFloor: 12, goldPerFloor: 20, bosses: {} },
+      { id: 'test_cave', name: 'Test Cave', text: 'Damp.', minRank: 'F', floors: 10, dangerPerFloor: 10, goldPerFloor: 5, bosses: { '5': 'Cave Warden', '10': 'Old Root' }, loot: [] },
+      { id: 'deep_vault', name: 'Deep Vault', text: 'Deep.', minRank: 'B', floors: 20, dangerPerFloor: 12, goldPerFloor: 20, bosses: {}, loot: [] },
     ],
     quests: parts.quests ?? [
       { id: 'rats', title: 'Rats in the Granary', text: 'Squeak.', stat: 'str', guilds: ['adventurers', 'tower'] },
@@ -86,6 +90,11 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'tempest_ace', name: 'Varo', title: 'the Gust', rank: 'D', school: 'tempest', power: 40, purse: 50, rep: 20, text: 'Fast.' },
       { id: 'still_kid', name: 'Pell', title: 'the Pond', rank: 'F', school: 'still_water', power: 10, purse: 5, rep: 5, text: 'Calm.' },
     ],
+    items: parts.items ?? [],
+    bosses: parts.bosses ?? [
+      { id: 'test_cave_5', dungeon: 'test_cave', floor: 5, name: 'Cave Warden', text: 'A stone keeper.', power: 70, gold: 75, trick: { label: 'Turn aside its gaze', stat: 'luk', dc: 40 } },
+      { id: 'test_cave_10', dungeon: 'test_cave', floor: 10, name: 'Old Root', text: 'A tangled guardian.', power: 120, gold: 150, trick: { label: 'Cut the root', stat: 'str', dc: 45 } },
+    ],
   }
 }
 
@@ -95,7 +104,7 @@ export function makePerson(overrides: Partial<Person> = {}): Person {
 
 export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
   return {
-    version: 4,
+    version: 5,
     seed: 1,
     rngState: 1,
     life: makeLife(),

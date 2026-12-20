@@ -40,6 +40,7 @@ export function checkContent(content: Content): string[] {
   const techniqueIds = new Set(content.techniques.map((t) => t.id))
   const guildIds = new Set(content.guilds.map((g) => g.id))
   const dungeonIds = new Set(content.dungeons.map((d) => d.id))
+  const itemIds = new Set(content.items.map((item) => item.id))
 
   for (const q of content.quests) {
     for (const g of q.guilds) if (!guildIds.has(g)) problems.push(`quest "${q.id}": guild "${g}" does not exist`)
@@ -53,6 +54,56 @@ export function checkContent(content: Content): string[] {
   }
   for (const s of content.schools) {
     if (s.beats !== undefined && !schoolIds.has(s.beats)) problems.push(`school "${s.id}": beats missing school "${s.beats}"`)
+  }
+  const itemNames = new Set<string>()
+  for (const item of content.items) {
+    if (itemNames.has(item.name)) problems.push(`duplicate item name "${item.name}"`)
+    itemNames.add(item.name)
+    if (item.slot === 'weapon') {
+      const materialPower = [4, 8, 12, 18, 26, 36][['iron', 'steel', 'silversteel', 'starmetal', 'dragonbone', 'aetherite'].indexOf(item.material!)]
+      const gradeBonus = [0, 3, 7, 12][['common', 'fine', 'rare', 'heroic'].indexOf(item.grade!)]
+      if (item.power !== materialPower + gradeBonus) problems.push(`item "${item.id}": weapon power does not match material and grade`)
+    }
+  }
+  if (content.items.length < 30) problems.push(`items: needs at least 30, has ${content.items.length}`)
+  if (content.names.soulNames.length < 20) problems.push(`names.soulNames: needs at least 20, has ${content.names.soulNames.length}`)
+  for (const dungeon of content.dungeons) {
+    if (dungeon.loot.length < 4 || dungeon.loot.length > 8) problems.push(`dungeon "${dungeon.id}": loot needs 4–8 items`)
+    for (const id of dungeon.loot) if (!itemIds.has(id)) problems.push(`dungeon "${dungeon.id}": loot item "${id}" does not exist`)
+  }
+  const bossNames = new Set<string>()
+  const bossFloors = new Set<string>()
+  for (const boss of content.bosses) {
+    if (bossNames.has(boss.name)) problems.push(`duplicate boss name "${boss.name}"`)
+    bossNames.add(boss.name)
+    const floorKey = `${boss.dungeon}:${boss.floor}`
+    if (bossFloors.has(floorKey)) problems.push(`duplicate boss record "${floorKey}"`)
+    bossFloors.add(floorKey)
+    const dungeon = content.dungeons.find((d) => d.id === boss.dungeon)
+    if (!dungeon) {
+      problems.push(`boss "${boss.id}": dungeon "${boss.dungeon}" does not exist`)
+      continue
+    }
+    if (boss.floor > dungeon.floors) problems.push(`boss "${boss.id}": floor ${boss.floor} is outside ${dungeon.id}`)
+    if (boss.power !== boss.floor * dungeon.dangerPerFloor + 20) problems.push(`boss "${boss.id}": power does not match floor danger`)
+    if (boss.gold !== dungeon.goldPerFloor * boss.floor * 3) problems.push(`boss "${boss.id}": gold does not match floor reward`)
+    if (dungeon.bosses[String(boss.floor)] !== boss.name) {
+      problems.push(`boss "${boss.id}": name/floor does not match dungeon "${boss.dungeon}"`)
+    }
+    if (boss.item && !itemIds.has(boss.item)) problems.push(`boss "${boss.id}": item "${boss.item}" does not exist`)
+    if (boss.floor % 15 === 0 || boss.floor === dungeon.floors) {
+      const drop = content.items.find((item) => item.id === boss.item)
+      if (!drop || drop.slot !== 'weapon' || drop.grade !== 'heroic') {
+        problems.push(`boss "${boss.id}": milestone drop must be a heroic weapon`)
+      }
+    }
+  }
+  for (const dungeon of content.dungeons) {
+    for (const [floor, name] of Object.entries(dungeon.bosses)) {
+      const boss = content.bosses.find((entry) => entry.dungeon === dungeon.id && entry.floor === Number(floor))
+      if (!boss) problems.push(`dungeon "${dungeon.id}": boss floor ${floor} has no boss record`)
+      else if (boss.name !== name) problems.push(`dungeon "${dungeon.id}": boss name mismatch at floor ${floor}`)
+    }
   }
 
   for (const s of content.schools) {

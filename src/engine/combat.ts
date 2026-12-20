@@ -2,6 +2,7 @@ import { partyBonus } from './people'
 import { characterLevel } from './effects'
 import type { Rng } from './rng'
 import { maxCircle, rankIn } from './training'
+import { effectiveStat, weaponPower } from './gear'
 import type { Content, Duelist, Dungeon, Life, Rank } from './types'
 
 /** Id of the life's highest-rank martial school (content order breaks ties), or undefined at rank 0. */
@@ -19,17 +20,17 @@ export function bestMartialSchool(life: Life, content: Content): string | undefi
   return best
 }
 
-/** power = characterLevel + primaryStat + 5 × bestMartialRank + 5 × bestSpellCircle (gear and party come later). */
+/** power = characterLevel + primaryStat + mastery + equipped weapon power. */
 export function combatPower(life: Life, content: Content): number {
   const job = content.jobs.find((j) => j.id === life.focusJob)
-  const primary = job ? life.stats[job.primary] : Math.max(life.stats.str, life.stats.mag)
+  const primary = job ? effectiveStat(life, job.primary, content) : Math.max(effectiveStat(life, 'str', content), effectiveStat(life, 'mag', content))
   let martial = 0
   let circle = 0
   for (const s of content.schools) {
     if (s.kind === 'martial') martial = Math.max(martial, rankIn(life, s.id))
     else circle = Math.max(circle, maxCircle(life, s, content))
   }
-  return characterLevel(life) + primary + 5 * martial + 5 * circle
+  return characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content)
 }
 
 export type Threat = Rank | 'Calamity' | 'Cataclysm'

@@ -1,0 +1,275 @@
+[
+  {
+    "id": "mossgrave_hollow_5",
+    "dungeon": "mossgrave_hollow",
+    "floor": 5,
+    "name": "the Fungal Matron",
+    "text": "the Fungal Matron guards the path onward, its presence filling the chamber.",
+    "power": 60,
+    "gold": 75,
+    "trick": {
+      "label": "Hold your breath and cut the stalk",
+      "stat": "str",
+      "dc": 41
+    }
+  },
+  {
+    "id": "mossgrave_hollow_10",
+    "dungeon": "mossgrave_hollow",
+    "floor": 10,
+    "name": "Grubking Olm",
+    "text": "Grubking Olm guards the path onward, its presence filling the chamber.",
+    "power": 100,
+    "gold": 150,
+    "trick": {
+      "label": "Turn the furnace draft",
+      "stat": "luk",
+      "dc": 42
+    }
+  },
+  {
+    "id": "mossgrave_hollow_15",
+    "dungeon": "mossgrave_hollow",
+    "floor": 15,
+    "name": "the Hollow Heart",
+    "text": "the Hollow Heart guards the path onward, its presence filling the chamber.",
+    "power": 140,
+    "gold": 225,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Follow the ashfall backward",
+      "stat": "luk",
+      "dc": 43
+    }
+  },
+  {
+    "id": "drowned_archive_5",
+    "dungeon": "drowned_archive",
+    "floor": 5,
+    "name": "the Ink Eel",
+    "text": "the Ink Eel guards the path onward, its presence filling the chamber.",
+    "power": 65,
+    "gold": 225,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 41
+    }
+  },
+  {
+    "id": "drowned_archive_10",
+    "dungeon": "drowned_archive",
+    "floor": 10,
+    "name": "Chief Librarian Vesk",
+    "text": "Chief Librarian Vesk guards the path onward, its presence filling the chamber.",
+    "power": 110,
+    "gold": 450,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 42
+    }
+  },
+  {
+    "id": "drowned_archive_15",
+    "dungeon": "drowned_archive",
+    "floor": 15,
+    "name": "the Wet Index",
+    "text": "the Wet Index guards the path onward, its presence filling the chamber.",
+    "power": 155,
+    "gold": 675,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 43
+    }
+  },
+  {
+    "id": "drowned_archive_20",
+    "dungeon": "drowned_archive",
+    "floor": 20,
+    "name": "a Choir of Pages",
+    "text": "a Choir of Pages guards the path onward, its presence filling the chamber.",
+    "power": 200,
+    "gold": 900,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 44
+    }
+  },
+  {
+    "id": "drowned_archive_25",
+    "dungeon": "drowned_archive",
+    "floor": 25,
+    "name": "the Margin Beast",
+    "text": "the Margin Beast guards the path onward, its presence filling the chamber.",
+    "power": 245,
+    "gold": 1125,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 45
+    }
+  },
+  {
+    "id": "drowned_archive_30",
+    "dungeon": "drowned_archive",
+    "floor": 30,
+    "name": "the Last Reader",
+    "text": "the Last Reader guards the path onward, its presence filling the chamber.",
+    "power": 290,
+    "gold": 1350,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 46
+    }
+  },
+  {
+    "id": "cinderdeep_5",
+    "dungeon": "cinderdeep",
+    "floor": 5,
+    "name": "the Ash Warden",
+    "text": "the Ash Warden guards the path onward, its presence filling the chamber.",
+    "power": 70,
+    "gold": 600,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 41
+    }
+  },
+  {
+    "id": "cinderdeep_10",
+    "dungeon": "cinderdeep",
+    "floor": 10,
+    "name": "Twin Kilns",
+    "text": "Twin Kilns guards the path onward, its presence filling the chamber.",
+    "power": 120,
+    "gold": 1200,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 42
+    }
+  },
+  {
+    "id": "cinderdeep_15",
+    "dungeon": "cinderdeep",
+    "floor": 15,
+    "name": "the Slag Knight",
+    "text": "the Slag Knight guards the path onward, its presence filling the chamber.",
+    "power": 170,
+    "gold": 1800,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 43
+    }
+  },
+  {
+    "id": "cinderdeep_20",
+    "dungeon": "cinderdeep",
+    "floor": 20,
+    "name": "Mother of Embers",
+    "text": "Mother of Embers guards the path onward, its presence filling the chamber.",
+    "power": 220,
+    "gold": 2400,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 44
+    }
+  },
+  {
+    "id": "cinderdeep_25",
+    "dungeon": "cinderdeep",
+    "floor": 25,
+    "name": "the Forgotten Forge",
+    "text": "the Forgotten Forge guards the path onward, its presence filling the chamber.",
+    "power": 270,
+    "gold": 3000,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 45
+    }
+  },
+  {
+    "id": "cinderdeep_30",
+    "dungeon": "cinderdeep",
+    "floor": 30,
+    "name": "the Glass Wyrm",
+    "text": "the Glass Wyrm guards the path onward, its presence filling the chamber.",
+    "power": 320,
+    "gold": 3600,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 46
+    }
+  },
+  {
+    "id": "cinderdeep_35",
+    "dungeon": "cinderdeep",
+    "floor": 35,
+    "name": "Ninefold Bell",
+    "text": "Ninefold Bell guards the path onward, its presence filling the chamber.",
+    "power": 370,
+    "gold": 4200,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 47
+    }
+  },
+  {
+    "id": "cinderdeep_40",
+    "dungeon": "cinderdeep",
+    "floor": 40,
+    "name": "the Sleeping Crown",
+    "text": "the Sleeping Crown guards the path onward, its presence filling the chamber.",
+    "power": 420,
+    "gold": 4800,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 48
+    }
+  },
+  {
+    "id": "cinderdeep_45",
+    "dungeon": "cinderdeep",
+    "floor": 45,
+    "name": "the Burnt Saint",
+    "text": "the Burnt Saint guards the path onward, its presence filling the chamber.",
+    "power": 470,
+    "gold": 5400,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 49
+    }
+  },
+  {
+    "id": "cinderdeep_50",
+    "dungeon": "cinderdeep",
+    "floor": 50,
+    "name": "the Heart of Cinderdeep",
+    "text": "the Heart of Cinderdeep guards the path onward, its presence filling the chamber.",
+    "power": 520,
+    "gold": 6000,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 50
+    }
+  }
+]

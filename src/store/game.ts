@@ -14,10 +14,13 @@ export type GameStatus = 'loading' | 'playing' | 'dead'
 export interface GameStoreState {
   status: GameStatus
   game: GameState | null
+  actionInProgress: boolean
+  saveError: boolean
   init(): Promise<void>
   ageUp(): Promise<void>
-  choose(i: number): Promise<void>
+  choose(eventIdOrIndex: string | number, choiceId?: string): Promise<void>
   act(action: Action): Promise<void>
+  retrySave(): Promise<void>
   newLife(): Promise<void>
   /** Continue the line as one of the dead player's living children. */
   continueAs(childId: string): Promise<void>
@@ -33,12 +36,23 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
   const seedSource = opts.seedSource ?? defaultSeed
 
   return createStore<GameStoreState>()((set, get) => {
+    let writeSequence = 0
+    let latestGame: GameState | null = null
+    let writes = Promise.resolve()
     const persist = async (game: GameState) => {
-      try {
-        await save.save(serialize(game))
-      } catch {
-        /* a failed save must never break play */
-      }
+      latestGame = game
+      const sequence = ++writeSequence
+      const write = writes.then(async () => {
+        if (sequence !== writeSequence) return
+        try {
+          await save.save(serialize(game))
+          if (sequence === writeSequence) set({ saveError: false })
+        } catch {
+          if (sequence === writeSequence) set({ saveError: true })
+        }
+      })
+      writes = write.then(() => undefined, () => undefined)
+      await write
     }
 
     // Settle a state: if the life ended, finish it now so pending/chains are cleared.
@@ -47,10 +61,21 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
       set({ game: settled, status: settled.life.alive ? 'playing' : 'dead' })
       await persist(settled)
     }
+    const transition = async (fn: () => Promise<void>) => {
+      if (get().actionInProgress) return
+      set({ actionInProgress: true })
+      try {
+        await fn()
+      } finally {
+        set({ actionInProgress: false })
+      }
+    }
 
     return {
       status: 'loading',
       game: null,
+      actionInProgress: false,
+      saveError: false,
 
       async init() {
         let raw: string | null = null
@@ -68,48 +93,92 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
           }
         }
         const known = (id: string) => content.eventsById.has(id)
+        const knownItems = new Set(content.items.map((item) => item.id))
+        const clean = loaded ? {
+          ...loaded,
+          pending: loaded.pending.filter(known),
+          chains: loaded.chains.filter((c) => known(c.id)),
+          life: (() => {
+            const inventory = loaded.life.inventory.filter((item) => {
+              const exists = knownItems.has(item.itemId)
+              if (!exists) console.warn(`Dropped unknown saved item "${item.itemId}".`)
+              return exists
+            })
+            const equipped: GameState['life']['equipped'] = { ...loaded.life.equipped }
+            for (const slot of ['weapon', 'armor', 'accessory'] as const) {
+              const owned = inventory.find((item) => item.uid === equipped[slot])
+              const definition = owned && content.items.find((item) => item.id === owned.itemId)
+              if (!owned || definition?.slot !== slot) delete equipped[slot]
+            }
+            const dive = loaded.life.dive
+            const diveItems = dive?.items.filter((id) => {
+              const exists = knownItems.has(id)
+              if (!exists) console.warn(`Dropped unknown dive item "${id}".`)
+              return exists
+            })
+            return { ...loaded.life, inventory, equipped, dive: dive ? { ...dive, items: diveItems ?? [] } : undefined }
+          })(),
+        } : null
         await commit(
-          loaded
-            ? { ...loaded, pending: loaded.pending.filter(known), chains: loaded.chains.filter((c) => known(c.id)) }
+          clean
+            ? clean
             : newGame(seedSource(), content),
         )
       },
 
       async ageUp() {
-        const { status, game } = get()
-        if (status !== 'playing' || !game || game.pending.length > 0) return
-        let next: GameState
-        try {
-          next = advanceYear(game, content)
-        } catch {
-          return
-        }
-        await commit(next)
+        await transition(async () => {
+          const { status, game } = get()
+          if (status !== 'playing' || !game || game.pending.length > 0) return
+          let next: GameState
+          try {
+            next = advanceYear(game, content)
+          } catch {
+            return
+          }
+          await commit(next)
+        })
       },
 
-      async choose(i) {
-        const { status, game } = get()
-        if (status !== 'playing' || !game || game.pending.length === 0) return
-        let next: GameState
-        try {
-          next = resolveChoice(game, content, i).state
-        } catch {
-          if (content.eventsById.has(game.pending[0])) return
-          next = { ...game, pending: game.pending.slice(1) }
-        }
-        await commit(next)
+      async choose(eventIdOrIndex, choiceId) {
+        await transition(async () => {
+          const { status, game } = get()
+          if (status !== 'playing' || !game || game.pending.length === 0) return
+          const eventId = game.pending[0]
+          if (typeof eventIdOrIndex === 'string' && eventIdOrIndex !== eventId) return
+          const event = content.eventsById.get(eventId)
+          if (!event) return
+          const index = typeof eventIdOrIndex === 'number'
+            ? eventIdOrIndex
+            : event.choices.findIndex((choice, i) => choice.id === choiceId || String(i) === choiceId)
+          if (!Number.isInteger(index) || index < 0 || !event.choices[index]) return
+          let next: GameState
+          try {
+            next = resolveChoice(game, content, index).state
+          } catch {
+            return
+          }
+          await commit(next)
+        })
       },
 
       async act(action) {
-        const { status, game } = get()
-        if (status !== 'playing' || !game) return
-        let next: GameState
-        try {
-          next = performAction(game, content, action).state
-        } catch {
-          return
-        }
-        await commit(next)
+        await transition(async () => {
+          const { status, game } = get()
+          if (status !== 'playing' || !game) return
+          let next: GameState
+          try {
+            next = performAction(game, content, action).state
+          } catch {
+            return
+          }
+          await commit(next)
+        })
+      },
+
+      async retrySave() {
+        if (!latestGame) return
+        await persist(latestGame)
       },
 
       async newLife() {

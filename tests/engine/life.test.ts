@@ -14,7 +14,7 @@ const content = makeContent({
 describe('newGame', () => {
   it('starts a v4 life with no guild, board, records or dive', () => {
     const g = newGame(7, content)
-    expect(g.version).toBe(4)
+    expect(g.version).toBe(5)
     expect(g.life.people.length).toBeGreaterThanOrEqual(0)
     expect(g.bloodline.generation).toBe(1)
     expect(g.life.questBoard).toEqual([])

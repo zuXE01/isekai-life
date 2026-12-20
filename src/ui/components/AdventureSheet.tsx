@@ -14,9 +14,10 @@ interface Props {
   results: string[]
   onAct: (action: Action) => void
   onClose: () => void
+  busy?: boolean
 }
 
-export default function AdventureSheet({ options, power, results, onAct, onClose }: Props) {
+export default function AdventureSheet({ options, power, results, onAct, onClose, busy }: Props) {
   return (
     <ActionSheet
       id="adventure-title"
@@ -26,6 +27,7 @@ export default function AdventureSheet({ options, power, results, onAct, onClose
       options={options}
       onAct={onAct}
       onClose={onClose}
+      busy={busy}
       header={
         <>
           <p className="sheet-note">Power {power}</p>

@@ -11,7 +11,16 @@
       "5": "the Fungal Matron",
       "10": "Grubking Olm",
       "15": "the Hollow Heart"
-    }
+    },
+    "loot": [
+      "iron_short_sword",
+      "travelers_leather",
+      "captains_pin",
+      "healing_draught",
+      "iron_ore",
+      "steel_ingot",
+      "foxfire_charm"
+    ]
   },
   {
     "id": "drowned_archive",
@@ -28,7 +37,16 @@
       "20": "a Choir of Pages",
       "25": "the Margin Beast",
       "30": "the Last Reader"
-    }
+    },
+    "loot": [
+      "steel_dagger",
+      "silversteel_spear",
+      "ringmail_vest",
+      "deepwell_orb",
+      "mana_tonic",
+      "silversteel_shard",
+      "starmetal_fragment"
+    ]
   },
   {
     "id": "cinderdeep",
@@ -49,6 +67,16 @@
       "40": "the Sleeping Crown",
       "45": "the Burnt Saint",
       "50": "the Heart of Cinderdeep"
-    }
+    },
+    "loot": [
+      "starmetal_axe",
+      "dragonbone_hammer",
+      "aetherite_gauntlets",
+      "scale_hauberk",
+      "strong_draught",
+      "dragonbone_piece",
+      "aetherite_crystal",
+      "heroic_starmetal_sword"
+    ]
   }
 ]

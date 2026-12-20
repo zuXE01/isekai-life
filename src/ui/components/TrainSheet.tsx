@@ -14,8 +14,9 @@ interface Props {
   options: ActionOption[]
   onAct: (action: Action) => void
   onClose: () => void
+  busy?: boolean
 }
 
-export default function TrainSheet({ options, onAct, onClose }: Props) {
-  return <ActionSheet id="train-title" title="Train" icon="train" groups={GROUPS} options={options} onAct={onAct} onClose={onClose} />
+export default function TrainSheet({ options, onAct, onClose, busy }: Props) {
+  return <ActionSheet id="train-title" title="Train" icon="train" groups={GROUPS} options={options} onAct={onAct} onClose={onClose} busy={busy} />
 }

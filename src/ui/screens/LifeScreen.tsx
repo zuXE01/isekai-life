@@ -13,20 +13,23 @@ import MasteryList from '../components/MasteryList'
 import StatBars from '../components/StatBars'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
+import GearSheet from '../components/GearSheet'
 
 interface Props {
   game: GameState
   content: Content
   onAgeUp: () => void
-  onChoose: (i: number) => void
+  onChoose: (eventId: string, choiceId: string) => void
   onAct: (action: Action) => void
+  busy?: boolean
 }
 
-export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: Props) {
+export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, busy = false }: Props) {
   const { life } = game
   const [training, setTraining] = useState(false)
   const [adventuring, setAdventuring] = useState(false)
   const [socialising, setSocialising] = useState(false)
+  const [gearing, setGearing] = useState(false)
   // Log length when the player last acted from a sheet or the dive panel; the lines after it are "what just happened".
   const [mark, setMark] = useState<number | null>(null)
   const results = mark === null ? [] : life.log.slice(mark).map((l) => l.text)
@@ -47,7 +50,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
   const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : undefined
   const event = game.pending.length > 0 ? content.eventsById.get(game.pending[0]) : undefined
   const diving = life.dive !== undefined
-  const busy = game.pending.length > 0 || diving
+  const occupied = game.pending.length > 0 || diving
 
   const logEnd = useRef<HTMLLIElement>(null)
   useEffect(() => {
@@ -79,30 +82,33 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           {Array.from({ length: ACTION_POINTS_PER_YEAR }, (_, i) => (i < life.actionPoints ? '●' : '○')).join('')}
         </div>
         <div className="footer-buttons">
-          <button className="big-button secondary" onClick={() => setTraining(true)} disabled={busy}>
+          <button className="big-button secondary" onClick={() => setTraining(true)} disabled={busy || occupied}>
             <ActivityIcon name="train" size={32} />
             Train
           </button>
           <button
             className="big-button secondary"
             onClick={openAdventure}
-            disabled={busy || life.age < 15}
+            disabled={busy || occupied || life.age < 15}
             title={life.age < 15 ? 'From age 15' : undefined}
           >
             <ActivityIcon name="dungeon" size={32} />
             Adventure
           </button>
-          <button className="big-button secondary" onClick={openPeople} disabled={busy}>
+          <button className="big-button secondary" onClick={openPeople} disabled={busy || occupied}>
             <ActivityIcon name="relationships" size={32} />
             People
           </button>
-          <button className="big-button" onClick={onAgeUp} disabled={busy}>
-            Age +1
+          <button className="big-button secondary" onClick={() => setGearing(true)} disabled={busy || occupied}>
+            Gear
           </button>
         </div>
+        <button className="big-button age-plate" onClick={onAgeUp} disabled={busy || occupied}>
+          Age +1
+        </button>
       </div>
       {training && !event && !diving && (
-        <TrainSheet options={availableActions(game, content)} onAct={onAct} onClose={() => setTraining(false)} />
+        <TrainSheet options={availableActions(game, content)} onAct={onAct} onClose={() => setTraining(false)} busy={busy} />
       )}
       {adventuring && !event && !diving && (
         <AdventureSheet
@@ -111,6 +117,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           results={results}
           onAct={actHere}
           onClose={() => setAdventuring(false)}
+          busy={busy}
         />
       )}
       {socialising && !event && !diving && (
@@ -120,7 +127,11 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           results={results}
           onAct={actHere}
           onClose={() => setSocialising(false)}
+          busy={busy}
         />
+      )}
+      {gearing && !event && !diving && (
+        <GearSheet life={life} content={content} options={availableActions(game, content)} results={results} onAct={actHere} onClose={() => setGearing(false)} busy={busy} />
       )}
       {diving && (
         <DivePanel
@@ -131,9 +142,11 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
           party={partyBonus(life)}
           results={results}
           onAct={actHere}
+          content={content}
+          busy={busy}
         />
       )}
-      {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} />}
+      {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} busy={busy} />}
     </div>
   )
 }

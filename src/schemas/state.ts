@@ -35,6 +35,19 @@ export const LifeSchema = z.object({
   name: z.string(),
   sex: z.enum(['m', 'f']),
   raceId: z.string(),
+  class: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
+  standing: z.number().int().min(-100).max(100),
+  magic: z.object({
+    awakened: z.boolean(),
+    knownSchools: z.array(z.string()),
+    awakenRolls: z.number().int().min(0),
+  }),
+  evolution: z.object({
+    stage: z.number().int().min(0).max(3),
+    form: z.string().nullable(),
+    guise: z.boolean(),
+  }),
+  tribeRank: z.number().int().min(0).max(5).optional(),
   raceLevels: z.number().int().min(0),
   age: z.number().int().min(0),
   alive: z.boolean(),
@@ -76,13 +89,32 @@ export const LifeSchema = z.object({
     .optional(),
   questBoard: z.array(z.object({ templateId: z.string(), rank: RankSchema })).max(3),
   deepestFloor: z.record(z.string(), z.number().int().min(0)),
+  inventory: z.array(z.object({
+    uid: z.string().min(1),
+    itemId: z.string().min(1),
+    years: z.number().int().min(0),
+    soulName: z.string().optional(),
+  })).max(20),
+  equipped: z.object({
+    weapon: z.string().optional(),
+    armor: z.string().optional(),
+    accessory: z.string().optional(),
+  }),
+  nextItemUid: z.number().int().positive(),
   dive: z
     .object({
       dungeonId: z.string(),
       floor: z.number().int().min(0),
       loot: z.number().finite().min(0),
       xp: z.number().finite().min(0),
+      items: z.array(z.string()),
     })
+      .superRefine((life, ctx) => {
+        const monster = life.raceId === 'slime' || life.raceId === 'goblin'
+        if (monster && life.class !== undefined) ctx.addIssue({ code: 'custom', path: ['class'], message: 'monsters do not have a class' })
+        if (!monster && life.class === undefined) ctx.addIssue({ code: 'custom', path: ['class'], message: 'humanoids require a class' })
+        if (life.raceId === 'goblin' && life.tribeRank === undefined) ctx.addIssue({ code: 'custom', path: ['tribeRank'], message: 'goblins require a tribe rank' })
+      })
     .optional(),
   people: z.array(PersonSchema),
 })
@@ -101,7 +133,7 @@ export const MetaSchema = z.object({
 export type Meta = z.infer<typeof MetaSchema>
 
 export const GameStateSchema = z.object({
-  version: z.literal(4),
+  version: z.literal(6),
   seed: z.number().int().min(0),
   rngState: z.number().int().min(0),
   life: LifeSchema,

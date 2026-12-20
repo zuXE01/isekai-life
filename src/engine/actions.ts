@@ -7,10 +7,12 @@ import {
 } from './guild'
 import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
+import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
+import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
-import type { Content, GameState, Life, Person, Role, School } from './types'
+import type { Boss, Content, GameState, Item, Life, Person, Role, School } from './types'
 
 export type TrainStat = 'str' | 'mag' | 'cha' | 'luk'
 
@@ -36,12 +38,24 @@ export type Action =
   | { type: 'family' }
   | { type: 'invite'; person: string }
   | { type: 'dismiss'; person: string }
+  | { type: 'buy'; item: string }
+  | { type: 'sell'; uid: string }
+  | { type: 'equip'; uid: string }
+  | { type: 'unequip'; slot: 'weapon' | 'armor' | 'accessory' }
+  | { type: 'use_item'; uid: string }
+  | { type: 'boss_fight' }
+  | { type: 'boss_trick' }
 
 export interface ActionOption {
   action: Action
   label: string
   enabled: boolean
   reason?: string
+}
+
+export const AP_COST: Partial<Record<Action['type'], number>> = {
+  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0,
+  use_item: 0, boss_fight: 0, boss_trick: 0,
 }
 
 const STAT_NAMES: Record<TrainStat, string> = { str: 'Strength', mag: 'Magic', cha: 'Charm', luk: 'Luck' }
@@ -58,20 +72,28 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const d = content.dungeons.find((x) => x.id === life.dive!.dungeonId)
     const next = life.dive.floor + 1
     const threat = d ? threatRank(floorDanger(d, next)) : '?'
-    return [
-      { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})`, enabled: true },
-      { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
-    ]
+    const boss = bossAhead(life, content)
+    const actions: ActionOption[] = boss
+      ? [
+          { action: { type: 'boss_fight' }, label: `Fight ${boss.name} (threat ${threatRank(floorDanger(d!, boss.floor))})`, enabled: true },
+          { action: { type: 'boss_trick' }, label: boss.trick.label, enabled: true },
+          { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
+        ]
+      : [
+          { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})`, enabled: true },
+          { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
+        ]
+    actions.push(...useItemOptions(life, content))
+    return actions
   }
   const blocked = !life.alive
     ? 'Life is over'
     : state.pending.length > 0
       ? 'Finish the event first'
-      : life.actionPoints <= 0
-        ? 'No action points left'
-        : undefined
-  const opt = (action: Action, label: string, reason?: string): ActionOption => {
-    const r = blocked ?? reason
+      : undefined
+  const noPoints = life.actionPoints <= 0 ? 'No action points left' : undefined
+  const opt = (action: Action, label: string, reason?: string, free = false): ActionOption => {
+    const r = blocked ?? (!free ? noPoints : undefined) ?? reason
     return r === undefined ? { action, label, enabled: true } : { action, label, enabled: false, reason: r }
   }
   const tooYoung = (min: number) => (life.age < min ? 'Too young' : undefined)
@@ -133,8 +155,50 @@ export function availableActions(state: GameState, content: Content): ActionOpti
             : undefined)
     out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1}${deepest > 0 ? ` · best ${deepest}` : ''})`, reason))
   }
-  out.push(...peopleOptions(life, content, opt, blocked === 'No action points left' ? undefined : blocked))
+  out.push(...peopleOptions(life, content, opt, blocked))
+  const tooYoungForShop = tooYoung(6)
+  for (const item of shopStock(life, content)) {
+    out.push(opt({ type: 'buy', item: item.id }, `Buy ${item.name} (${item.price} gold)`,
+      tooYoungForShop ?? (life.gold < item.price ? 'Not enough gold' : life.inventory.length >= INVENTORY_MAX ? 'Your bags are full' : undefined), true))
+  }
+  for (const owned of life.inventory) {
+    const item = itemOf(owned, content)
+    if (!item) continue
+    const sale = Math.floor(item.price / 2)
+    const reason = owned.soulName ? 'It would not forgive you' : tooYoungForShop
+    out.push(opt({ type: 'sell', uid: owned.uid }, `Sell ${item.name} (${sale} gold)`, reason, true))
+  }
+  for (const owned of life.inventory) {
+    const item = itemOf(owned, content)
+    if (!item || !['weapon', 'armor', 'accessory'].includes(item.slot)) continue
+    const slot = item.slot as 'weapon' | 'armor' | 'accessory'
+    if (life.equipped[slot] !== owned.uid) out.push(opt({ type: 'equip', uid: owned.uid }, `Equip ${item.name}`, tooYoungForShop, true))
+  }
+  for (const slot of ['weapon', 'armor', 'accessory'] as const) {
+    if (life.equipped[slot]) out.push(opt({ type: 'unequip', slot }, `Put away ${slot === 'armor' ? 'armour' : slot}`, tooYoungForShop, true))
+  }
+  out.push(...useItemOptions(life, content, opt, tooYoungForShop))
   return out
+}
+
+export function shopStock(life: Life, content: Content): Item[] {
+  const rank = life.guild ? rankIndex(life.guild.rank) : -1
+  return content.items.filter((item) => item.shop && (item.minRank === undefined || rank >= rankIndex(item.minRank)))
+}
+
+function useItemOptions(
+  life: Life,
+  content: Content,
+  opt?: (action: Action, label: string, reason?: string, free?: boolean) => ActionOption,
+  reason?: string,
+): ActionOption[] {
+  return life.inventory.flatMap((owned) => {
+    const item = itemOf(owned, content)
+    if (!item || item.slot !== 'consumable') return []
+    return [opt
+      ? opt({ type: 'use_item', uid: owned.uid }, `Use ${item.name}`, reason, true)
+      : { action: { type: 'use_item', uid: owned.uid }, label: `Use ${item.name}`, enabled: life.alive }]
+  })
 }
 
 const GIFT_COST = 20
@@ -215,9 +279,50 @@ function bankDive(life: Life, content: Content, logs: string[]): Life {
   const dive = life.dive!
   const d = content.dungeons.find((x) => x.id === dive.dungeonId)
   logs.push(`You left ${d?.name ?? dive.dungeonId} with ${dive.loot} gold.`)
-  const r = gainXp({ ...life, gold: life.gold + dive.loot, dive: undefined }, dive.xp, content)
+  let banked: Life = { ...life, gold: life.gold + dive.loot, dive: undefined }
+  for (const itemId of dive.items) {
+    const item = content.items.find((candidate) => candidate.id === itemId)
+    if (!item) continue
+    const added = addItem(banked, itemId, content)
+    if (added.added) banked = added.life
+    else {
+      const gold = Math.floor(item.price / 2)
+      banked = { ...banked, gold: banked.gold + gold }
+      logs.push(`Your bags were full, so you sold ${item.name} for ${gold} gold.`)
+    }
+  }
+  const r = gainXp(banked, dive.xp, content)
   logs.push(...r.logs)
   return r.life
+}
+
+function deadlyDive(life: Life, content: Content, logs: string[]): Life {
+  const saved = life.skills.some((x) => x.skillId === 'second_wind') && !life.flags.second_wind_used
+  if (saved) {
+    logs.push('Second Wind pulled you back from death.')
+    return bankDive({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }, content, logs)
+  }
+  const party = life.people.filter((p) => p.alive && p.inParty)
+  if (party.length === 0) return { ...life, health: 0 }
+  const fallen = party.reduce((best, p) => (p.affinity > best.affinity ? p : best))
+  logs.push(`${fallen.name} fell holding the line so you could escape.`)
+  const spared: Life = {
+    ...updatePerson(life, fallen.id, (p) => ({ ...p, alive: false, inParty: false, diedAt: life.age })),
+    health: 10,
+    happiness: clamp(life.happiness - 20, 0, 100),
+  }
+  return bankDive(spared, content, logs)
+}
+
+function rollLoot(life: Life, content: Content, rng: Rng, floor: number, logs: string[]): Life {
+  const dive = life.dive!
+  const dungeon = content.dungeons.find((d) => d.id === dive.dungeonId)!
+  if (dungeon.loot.length === 0 || !rng.chance(Math.min(0.3, 0.08 + 0.01 * floor))) return life
+  const itemId = dungeon.loot[rng.int(0, dungeon.loot.length - 1)]
+  const item = content.items.find((candidate) => candidate.id === itemId)
+  if (!item) return life
+  logs.push(`You found ${item.name}.`)
+  return { ...life, dive: { ...dive, items: [...dive.items, itemId] } }
 }
 
 /** Resolve the next floor of the current dive. */
@@ -226,31 +331,15 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life
   const d = content.dungeons.find((x) => x.id === dive.dungeonId)!
   const floor = dive.floor + 1
   const r = resolveFloor(life, content, d, floor, rng)
-  if (r.kind === 'deadly') {
-    const saved = life.skills.some((x) => x.skillId === 'second_wind') && !life.flags.second_wind_used
-    if (saved) {
-      logs.push('Second Wind pulled you back from death.')
-      return bankDive({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }, content, logs)
-    }
-    const party = life.people.filter((p) => p.alive && p.inParty)
-    if (party.length === 0) return { ...life, health: 0 }
-    const fallen = party.reduce((best, p) => (p.affinity > best.affinity ? p : best))
-    logs.push(`${fallen.name} fell holding the line so you could escape.`)
-    const spared: Life = {
-      ...updatePerson(life, fallen.id, (p) => ({ ...p, alive: false, inParty: false, diedAt: life.age })),
-      health: 10,
-      happiness: clamp(life.happiness - 20, 0, 100),
-    }
-    return bankDive(spared, content, logs)
-  }
+  if (r.kind === 'deadly') return deadlyDive(life, content, logs)
   if (r.kind === 'retreat') {
     logs.push(`Floor ${floor}: you were driven back.`)
-    const hurt = { ...life, health: clamp(life.health - r.healthLoss, 0, 100) }
+    const hurt = { ...life, health: clamp(life.health - reduceLoss(r.healthLoss, life, content), 0, 100) }
     return hurt.health <= 0 ? hurt : bankDive(hurt, content, logs)
   }
   let next: Life = {
     ...life,
-    health: clamp(life.health - r.healthLoss, 0, 100),
+    health: clamp(life.health - reduceLoss(r.healthLoss, life, content), 0, 100),
     dive: { ...dive, floor, loot: dive.loot + r.gold, xp: dive.xp + r.xp },
     people: life.people.map((p) =>
       p.alive && p.inParty ? { ...withAffinity(p, 2).person, power: Math.min(150, p.power + 1) } : p,
@@ -261,12 +350,7 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life
     next.deepestFloor = { ...next.deepestFloor, [d.id]: floor }
     if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * floor }
   }
-  const boss = d.bosses[String(floor)]
-  const bossFlag = `boss_${d.id}_${floor}`
-  if (boss && !next.flags[bossFlag]) {
-    next.flags = { ...next.flags, [bossFlag]: true }
-    logs.push(`You defeated ${boss} on floor ${floor}!`)
-  }
+  next = rollLoot(next, content, rng, floor, logs)
   if (next.health <= 0) return next
   if (floor >= d.floors) {
     next.flags = { ...next.flags, [`conquered_${d.id}`]: true, conquered_any: true }
@@ -276,12 +360,57 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life
   return next
 }
 
+function winBoss(life: Life, content: Content, boss: Boss, rng: Rng, logs: string[]): Life {
+  const dive = life.dive!
+  const dungeon = content.dungeons.find((x) => x.id === dive.dungeonId)!
+  const baseGold = dungeon.goldPerFloor * boss.floor
+  let next: Life = {
+    ...life,
+    dive: {
+      ...dive,
+      floor: boss.floor,
+      loot: dive.loot + baseGold + boss.gold,
+      xp: dive.xp + 15 * boss.floor,
+      items: boss.item ? [...dive.items, boss.item] : dive.items,
+    },
+    flags: { ...life.flags, [`boss_${boss.dungeon}_${boss.floor}`]: true },
+    people: life.people.map((p) => p.alive && p.inParty ? { ...withAffinity(p, 2).person, power: Math.min(150, p.power + 1) } : p),
+  }
+  logs.push(`You defeated ${boss.name} on floor ${boss.floor}!`)
+  logs.push(`Floor ${boss.floor} cleared (+${baseGold} gold).`)
+  if (boss.floor > (life.deepestFloor[dungeon.id] ?? 0)) {
+    next.deepestFloor = { ...next.deepestFloor, [dungeon.id]: boss.floor }
+    if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * boss.floor }
+  }
+  if (boss.item) {
+    const item = content.items.find((candidate) => candidate.id === boss.item)
+    if (item) logs.push(`You found ${item.name}.`)
+    else next = { ...next, dive: { ...next.dive!, items: next.dive!.items.filter((id) => id !== boss.item) } }
+  }
+  next = rollLoot(next, content, rng, boss.floor, logs)
+  if (boss.floor >= dungeon.floors) {
+    next.flags = { ...next.flags, [`conquered_${dungeon.id}`]: true, conquered_any: true }
+    logs.push(`You conquered ${dungeon.name}!`)
+    next = bankDive(next, content, logs)
+  }
+  return next
+}
+
+function bossAction(life: Life, content: Content, boss: Boss, type: 'fight' | 'trick', rng: Rng, logs: string[]): Life {
+  const result = type === 'fight'
+    ? resolveBossFight(life, content, boss, rng)
+    : resolveBossTrick(life, content, boss, rng)
+  if (result.kind === 'win') return winBoss(life, content, boss, rng, logs)
+  if (result.kind === 'deadly') return deadlyDive(life, content, logs)
+  logs.push(`You were driven back by ${boss.name}.`)
+  const hurt = { ...life, health: clamp(life.health - reduceLoss(result.healthLoss, life, content), 0, 100) }
+  return bankDive(hurt, content, logs)
+}
+
 /** Health 0 after an action ends the life with this cause. */
 const DEATH_CAUSE: Partial<Record<Action['type'], string>> = {
-  quest: 'quest', duel: 'duel', dive: 'dungeon', dive_deeper: 'dungeon',
+  quest: 'quest', duel: 'duel', dive: 'dungeon', dive_deeper: 'dungeon', boss_fight: 'dungeon', boss_trick: 'dungeon',
 }
-/** Action points each action costs (default 1). */
-const AP_COST: Partial<Record<Action['type'], number>> = { dive_deeper: 0, dive_retreat: 0, dismiss: 0 }
 
 const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
 
@@ -324,7 +453,7 @@ export function performAction(
       const m = progressOf(life, school!)
       const rng = rngFromState(rngState)
       const title = masteryTitle(school!, m.rank + 1)
-      if (rollCheck(life, { stat: school!.stat, dc: trialDc(m.rank) }, rng).success) {
+      if (rollCheck(life, { stat: school!.stat, dc: trialDc(m.rank) }, rng, content).success) {
         life.mastery[school!.id] = { rank: m.rank + 1, progress: 0 }
         logs.push(`You passed the trial: ${school!.name} ${title}!`)
       } else {
@@ -336,7 +465,7 @@ export function performAction(
     }
     case 'level_job': {
       const job = content.jobs.find((j) => j.id === life.focusJob)!
-      const gain = 40 + Math.floor(life.stats[job.primary] / 2)
+      const gain = 40 + Math.floor(effectiveStat(life, job.primary, content) / 2)
       logs.push(`You worked as a ${job.name} (+${gain} xp).`)
       const r = gainXp(life, gain, content)
       life = r.life
@@ -363,7 +492,7 @@ export function performAction(
       const n = questNumbers(q.rank, life.guild!.rank)
       const rng = rngFromState(rngState)
       life.questBoard = life.questBoard.filter((_, i) => i !== action.slot)
-      if (rollCheck(life, { stat: t.stat, dc: n.dc }, rng).success) {
+      if (rollCheck(life, { stat: t.stat, dc: n.dc }, rng, content).success) {
         life.gold += n.gold
         life.guild = { ...life.guild!, reputation: life.guild!.reputation + n.rep }
         logs.push(`Quest done: ${t.title} (+${n.gold} gold, +${n.rep} rep).`)
@@ -371,7 +500,7 @@ export function performAction(
         life = r.life
         logs.push(...r.logs)
       } else {
-        life.health = clamp(life.health - n.risk, 0, 100)
+        life.health = clamp(life.health - reduceLoss(n.risk, life, content), 0, 100)
         logs.push(`Quest failed: ${t.title}.`)
       }
       rngState = rng.state()
@@ -381,7 +510,7 @@ export function performAction(
       const guild = life.guild!
       const g = content.guilds.find((x) => x.id === guild.guildId)!
       const rng = rngFromState(rngState)
-      if (rollCheck(life, { stat: g.stat, dc: promotionDc(guild.rank) }, rng).success) {
+      if (rollCheck(life, { stat: g.stat, dc: promotionDc(guild.rank) }, rng, content).success) {
         life.guild = { ...guild, rank: nextRank(guild.rank) }
         logs.push(`Promoted to rank ${life.guild.rank}!`)
       } else {
@@ -405,14 +534,14 @@ export function performAction(
         }
         logs.push(`You beat ${d.name} in a duel (+${d.purse} gold).`)
       } else {
-        life.health = clamp(life.health - r.healthLoss, 0, 100)
+        life.health = clamp(life.health - reduceLoss(r.healthLoss, life, content), 0, 100)
         logs.push(`${d.name} beat you in a duel.`)
       }
       break
     }
     case 'dive': {
       const d = content.dungeons.find((x) => x.id === action.dungeon)!
-      life.dive = { dungeonId: d.id, floor: checkpoint(life.deepestFloor[d.id] ?? 0), loot: 0, xp: 0 }
+      life.dive = { dungeonId: d.id, floor: checkpoint(life.deepestFloor[d.id] ?? 0), loot: 0, xp: 0, items: [] }
       const rng = rngFromState(rngState)
       life = diveFloor(life, content, rng, logs)
       rngState = rng.state()
@@ -451,7 +580,7 @@ export function performAction(
     case 'confess': {
       const rng = rngFromState(rngState)
       const p = life.people.find((x) => x.id === action.person)!
-      const ok = rollCheck(life, { stat: 'cha', dc: 40 - Math.floor(p.affinity / 5) }, rng).success
+      const ok = rollCheck(life, { stat: 'cha', dc: 40 - Math.floor(p.affinity / 5) }, rng, content).success
       life = updatePerson(life, p.id, (x) =>
         ok ? { ...withAffinity(x, 10).person, role: 'lover' } : withAffinity(x, -15).person,
       )
@@ -491,6 +620,60 @@ export function performAction(
       const p = life.people.find((x) => x.id === action.person)!
       life = updatePerson(life, p.id, (x) => ({ ...x, inParty: false }))
       logs.push(`${p.name} left your party.`)
+      break
+    }
+    case 'buy': {
+      const item = content.items.find((candidate) => candidate.id === action.item)!
+      const added = addItem({ ...life, gold: life.gold - item.price }, item.id, content)
+      life = added.life
+      logs.push(`You bought ${item.name}.`)
+      break
+    }
+    case 'sell': {
+      const owned = life.inventory.find((item) => item.uid === action.uid)!
+      const item = itemOf(owned, content)!
+      const equipped = { ...life.equipped }
+      for (const slot of ['weapon', 'armor', 'accessory'] as const) if (equipped[slot] === owned.uid) delete equipped[slot]
+      const gold = Math.floor(item.price / 2)
+      life = { ...life, gold: life.gold + gold, equipped, inventory: life.inventory.filter((item) => item.uid !== owned.uid) }
+      logs.push(`You sold ${item.name} for ${gold} gold.`)
+      break
+    }
+    case 'equip': {
+      const owned = life.inventory.find((item) => item.uid === action.uid)!
+      const item = itemOf(owned, content)!
+      const slot = item.slot as 'weapon' | 'armor' | 'accessory'
+      life = { ...life, equipped: { ...life.equipped, [slot]: owned.uid } }
+      logs.push(`You equipped ${item.name}.`)
+      break
+    }
+    case 'unequip': {
+      const equipped = { ...life.equipped }
+      delete equipped[action.slot]
+      life = { ...life, equipped }
+      logs.push(`You put away ${action.slot}.`)
+      break
+    }
+    case 'use_item': {
+      const owned = life.inventory.find((item) => item.uid === action.uid)!
+      const item = itemOf(owned, content)!
+      const use = item.use!
+      life = {
+        ...life,
+        health: clamp(life.health + (use.health ?? 0), 0, 100),
+        mana: clamp(life.mana + (use.mana ?? 0), 0, life.manaMax),
+        happiness: clamp(life.happiness + (use.happiness ?? 0), 0, 100),
+        inventory: life.inventory.filter((entry) => entry.uid !== owned.uid),
+      }
+      logs.push(`You used ${item.name}.`)
+      break
+    }
+    case 'boss_fight':
+    case 'boss_trick': {
+      const boss = bossAhead(life, content)!
+      const rng = rngFromState(rngState)
+      life = bossAction(life, content, boss, action.type === 'boss_fight' ? 'fight' : 'trick', rng, logs)
+      rngState = rng.state()
       break
     }
   }

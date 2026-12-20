@@ -1,6 +1,7 @@
 import { checkDeath } from './death'
 import { meetsRequires } from './conditions'
 import { clamp } from './effects'
+import { ageGear } from './gear'
 import { pickEvents } from './events'
 import { rollQuestBoard } from './guild'
 import { agePeople, driftAffinity } from './people'
@@ -64,11 +65,13 @@ export function advanceYear(state: GameState, content: Content): GameState {
   life = { ...life, people: driftAffinity(life.people, step) }
   const aged = agePeople(life, content, rng)
   life = aged.life
+  const gear = ageGear(life, content, step, rng)
+  life = gear.life
 
   const ms = runMilestones(life, content, rng)
   life = ms.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...aged.logs, ...ms.logs]
+  const logs = [...aged.logs, ...gear.logs, ...ms.logs]
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.
   const chained: string[] = []

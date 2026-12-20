@@ -197,5 +197,27 @@
     "requires": {
       "minBonds": 5
     }
+  },
+  {
+    "id": "bound_to_the_blade",
+    "title": "Bound to the Blade",
+    "text": "Your soul-forged weapon stayed beside you to the very end.",
+    "priority": 8,
+    "requires": {
+      "flag": [
+        "soul_forged_30"
+      ]
+    }
+  },
+  {
+    "id": "the_dragon_collector",
+    "title": "The Dragon Collector",
+    "text": "Your collection of heroic treasures became a legend of its own.",
+    "priority": 7,
+    "requires": {
+      "flag": [
+        "heroic_hoard"
+      ]
+    }
   }
 ]

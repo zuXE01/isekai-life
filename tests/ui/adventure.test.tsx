@@ -51,7 +51,7 @@ describe('Adventure sheet', () => {
     expect((screen.getByRole('button', { name: 'Age +1' }) as HTMLButtonElement).disabled).toBe(false)
   })
   it('shows the dive panel again after a reload', async () => {
-    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 3, loot: 30, xp: 0 } })
+    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 3, loot: 30, xp: 0, items: [] } })
     const panel = screen.getByRole('dialog', { name: 'Mossgrave Hollow' })
     expect(within(panel).getByText('Floor 3')).toBeTruthy()
     expect(within(panel).getByRole('button', { name: /^Go deeper \(floor 4, threat E\)/ })).toBeTruthy()

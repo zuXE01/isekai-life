@@ -33,6 +33,11 @@ describe('simulateLives', () => {
     expect(aboveF).toBeGreaterThan(0)
     expect(report.dungeons.medianDeepest).toBeGreaterThan(0)
   })
+  it('uses gear, awakens soul-forged weapons, and beats scripted bosses', () => {
+    expect(report.gear.equippedPct).toBeGreaterThan(30)
+    expect(report.gear.soulForgedPct).toBeGreaterThan(0)
+    expect(report.gear.bossesBeaten).toBeGreaterThan(0)
+  })
   it('makes friends, marries, raises children and continues lines', () => {
     expect(report.people.marriedPct).toBeGreaterThan(10)
     expect(report.people.medianChildren).toBeGreaterThanOrEqual(0)
