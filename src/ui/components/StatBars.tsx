@@ -14,7 +14,7 @@ export default function StatBars({ life }: { life: Life }) {
     { label: 'Karma', value: life.stats.kar, min: -100, max: 100 },
     { label: 'Health', value: life.health, min: 0, max: 100 },
     { label: 'Happiness', value: life.happiness, min: 0, max: 100 },
-    { label: 'Mana', value: life.mana, min: 0, max: Math.max(1, life.manaMax), text: `${Math.round(life.mana)}/${life.manaMax}` },
+    ...(life.magic.awakened ? [{ label: 'Mana', value: life.mana, min: 0, max: Math.max(1, life.manaMax), text: `${Math.round(life.mana)}/${life.manaMax}` }] : []),
   ]
   return (
     <div className="bars">

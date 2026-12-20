@@ -91,7 +91,7 @@ describe('App', () => {
     failing = false
     fireEvent.click(screen.getByRole('button', { name: 'Retry save' }))
     await waitFor(() => expect(store.getState().saveError).toBe(false))
-    expect(stored).toContain('\"version\":5')
+    expect(stored).toContain('\"version\":7')
     expect(screen.queryByRole('alert')).toBeNull()
   })
 })

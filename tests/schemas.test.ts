@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema, ItemSchema, BossSchema } from '../src/schemas/content'
+import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema, ItemSchema, BossSchema, PathSchema } from '../src/schemas/content'
 import { makeContent, makeLife, makePerson, makeState } from './helpers/fixtures'
 import { GameStateSchema } from '../src/schemas/state'
 import type { GameState, GameEvent } from '../src/engine/types'
@@ -24,18 +24,22 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 5,
+  version: 7,
   seed: 42,
   rngState: 123456,
   life: {
     id: 'life_1',
     name: 'Alden',
     sex: 'm',
-    raceId: 'kin',
+    raceId: 'human',
+    class: 'noble',
+    standing: 40,
+    magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 2 },
+    evolution: { stage: 0, form: null, guise: false },
     raceLevels: 1,
     age: 0,
     alive: true,
-    origin: { earthDeath: 'bus', kingdom: 'Varnoth', familyTier: 'peasant' },
+    origin: { earthDeath: 'bus', kingdom: 'Varnoth' },
     stats: { str: 10, mag: 10, cha: 10, luk: 10, kar: 0 },
     health: 100,
     happiness: 50,
@@ -69,6 +73,29 @@ const state: GameState = {
 describe('schemas', () => {
   it('parses a valid event', () => {
     expect(GameEventSchema.parse(event)).toEqual(event)
+  })
+  it('validates complete Arcane Paths and sanity/digestion effects', () => {
+    const path = {
+      id: 'test_path',
+      name: 'Test Path',
+      stat: 'mag',
+      text: 'A test.',
+      steps: [9, 8, 7, 6, 5].map((step) => ({
+        step,
+        title: `Step ${step}`,
+        role: 'Witness',
+        roleTags: ['study', 'record'],
+        ingredients: ['iron_ore'],
+        ...(step === 5 ? { ritual: true } : {}),
+      })),
+    }
+    expect(PathSchema.safeParse(path).success).toBe(true)
+    expect(PathSchema.safeParse({ ...path, steps: path.steps.filter((step) => step.step !== 8) }).success).toBe(false)
+    expect(PathSchema.safeParse({
+      ...path,
+      steps: path.steps.map((step) => step.step === 9 ? { ...step, step: 10 } : step),
+    }).success).toBe(false)
+    expect(EffectsSchema.safeParse({ sanity: -10, digestion: 15 }).success).toBe(true)
   })
   it('rejects a choice with both check and outcomes', () => {
     const bad = { label: 'x', check: { stat: 'str', dc: 1 }, success: { effects: {} }, outcomes: [{ chance: 1, effects: {} }] }
@@ -122,6 +149,20 @@ describe('schemas', () => {
       expect(bad((l) => (l.health = 101))).toBe(false)
       expect(bad((l) => (l.gold = -1))).toBe(false)
       expect(bad((l) => (l.jobs = [{ jobId: 'j', level: 16 }]))).toBe(false)
+      expect(bad((l) => (l.standing = 101))).toBe(false)
+      expect(bad((l) => (l.evolution.stage = 4))).toBe(false)
+      expect(bad((l) => (l.sanity = 101))).toBe(false)
+    })
+    it('requires class for humanoids and forbids it for monsters', () => {
+      expect(GameStateSchema.safeParse({ ...state, life: { ...state.life, class: undefined } }).success).toBe(false)
+      expect(GameStateSchema.safeParse({
+        ...state,
+        life: { ...state.life, raceId: 'slime', class: 'commoner', standing: -60, tribeRank: undefined },
+      }).success).toBe(false)
+      expect(GameStateSchema.safeParse({
+        ...state,
+        life: { ...state.life, raceId: 'goblin', class: undefined, standing: -60, tribeRank: 1 },
+      }).success).toBe(true)
     })
     it('rejects a level budget over 100', () => {
       expect(bad((l) => {
@@ -140,7 +181,7 @@ describe('schemas', () => {
 
   describe('v2 life fields', () => {
     const withLife = (patch: Partial<GameState['life']>) => ({ ...state, life: { ...state.life, ...patch } })
-    it('parses a v2 state', () => {
+    it('parses a version 7 state', () => {
       expect(GameStateSchema.safeParse(state).success).toBe(true)
     })
     it('rejects mana above manaMax', () => {

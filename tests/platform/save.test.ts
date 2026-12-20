@@ -67,11 +67,16 @@ describe('saves', () => {
       questBoard: _q, deepestFloor: _d, guild: _g, dive: _v, people: _p,
       inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v1life
     } = s.life
+    delete (v1life as Record<string, unknown>).class
+    delete (v1life as Record<string, unknown>).standing
+    delete (v1life as Record<string, unknown>).magic
+    delete (v1life as Record<string, unknown>).evolution
+    delete (v1life as Record<string, unknown>).tribeRank
     const { bloodline: _b, ...oldState } = s
     const v1 = { ...oldState, version: 1, life: v1life }
     const re = deserialize(JSON.stringify(v1))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(5)
+    expect(re.version).toBe(7)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.actionPoints).toBe(3)
     expect(re.life.mastery).toEqual({})
@@ -86,11 +91,16 @@ describe('saves', () => {
       questBoard: _q, deepestFloor: _d, guild: _g, dive: _v, people: _p,
       inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v2life
     } = s.life
+    delete (v2life as Record<string, unknown>).class
+    delete (v2life as Record<string, unknown>).standing
+    delete (v2life as Record<string, unknown>).magic
+    delete (v2life as Record<string, unknown>).evolution
+    delete (v2life as Record<string, unknown>).tribeRank
     const { bloodline: _b, ...oldState } = s
     const v2 = { ...oldState, version: 2, life: v2life }
     const re = deserialize(JSON.stringify(v2))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(5)
+    expect(re.version).toBe(7)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.questBoard).toEqual([])
     expect(re.life.deepestFloor).toEqual({})
@@ -101,11 +111,16 @@ describe('saves', () => {
   it('migrates a Plan 3 (version 3) save to no people and an empty bloodline', () => {
     const { s } = stateWithPending()
     const { people: _p, inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v3life } = s.life
+    delete (v3life as Record<string, unknown>).class
+    delete (v3life as Record<string, unknown>).standing
+    delete (v3life as Record<string, unknown>).magic
+    delete (v3life as Record<string, unknown>).evolution
+    delete (v3life as Record<string, unknown>).tribeRank
     const { bloodline: _b, ...rest } = s
     const v3 = { ...rest, version: 3, life: v3life }
     const re = deserialize(JSON.stringify(v3))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(5)
+    expect(re.version).toBe(7)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.people).toEqual([])
     expect(re.bloodline).toEqual({ name: '', generation: 1, inheritedBonus: {}, ancestors: [] })
@@ -121,6 +136,11 @@ describe('saves', () => {
     const current = newGame(123, loadContent())
     const toV4 = (life: typeof current.life) => {
       const { inventory: _inventory, equipped: _equipped, nextItemUid: _uid, dive, ...oldLife } = life
+      delete (oldLife as Record<string, unknown>).class
+      delete (oldLife as Record<string, unknown>).standing
+      delete (oldLife as Record<string, unknown>).magic
+      delete (oldLife as Record<string, unknown>).evolution
+      delete (oldLife as Record<string, unknown>).tribeRank
       const oldDive = dive ? (({ items: _items, ...rest }) => rest)(dive) : undefined
       return { ...current, version: 4, life: { ...oldLife, dive: oldDive } }
     }
@@ -129,7 +149,7 @@ describe('saves', () => {
       toV4({ ...current.life, dive: { dungeonId: 'old_ruins', floor: 4, loot: 20, xp: 60, items: [] } }),
     ]) {
       const result = deserialize(JSON.stringify(old))
-      expect(result?.version).toBe(5)
+      expect(result?.version).toBe(7)
       expect(result?.life.inventory).toEqual([])
       expect(result?.life.equipped).toEqual({})
       expect(result?.life.nextItemUid).toBe(1)
@@ -143,5 +163,63 @@ describe('saves', () => {
     vi.stubGlobal('localStorage', { getItem: boom, setItem: boom, removeItem: boom })
     await expect(localSaveStore.backup('x')).resolves.toBeUndefined()
     vi.unstubAllGlobals()
+  })
+  it('migrates a v5 monster without losing its people, magic or studied schools', () => {
+    const current = newGame(81, loadContent())
+    const v5Life = {
+      ...current.life,
+      raceId: 'slime',
+      origin: { ...current.life.origin, familyTier: 'peasant' },
+      mana: 12,
+      manaMax: 12,
+      mastery: { flame: { rank: 2, progress: 10 } },
+      people: [{ id: 'p1', name: 'Old Parent', sex: 'f', raceId: 'slime', role: 'parent', bornAt: -30, affinity: 70, alive: true, power: 0, inParty: false }],
+    }
+    const migrated = deserialize(JSON.stringify({
+      ...current, version: 5, life: { ...v5Life, class: undefined, standing: undefined, magic: undefined, evolution: undefined, tribeRank: undefined },
+    }))!
+    expect(migrated.version).toBe(7)
+    expect(migrated.life.class).toBeUndefined()
+    expect(migrated.life.standing).toBe(-60)
+    expect(migrated.life.magic).toEqual({ awakened: true, knownSchools: ['flame'], awakenRolls: 0 })
+    expect(migrated.life.people[0].name).toBe('Old Parent')
+  })
+
+  it('migrates a v5 human noble into class without retaining origin.familyTier', () => {
+    const current = newGame(82, loadContent())
+    const migrated = deserialize(JSON.stringify({
+      ...current,
+      version: 5,
+      life: {
+        ...current.life,
+        raceId: 'human',
+        origin: { ...current.life.origin, familyTier: 'noble' },
+        class: undefined,
+        standing: undefined,
+        magic: undefined,
+        evolution: undefined,
+      },
+    }))!
+    expect(migrated.life.class).toBe('noble')
+    expect(migrated.life.origin).not.toHaveProperty('familyTier')
+  })
+
+  it('migrates a v6 save into version 7 without losing gear or pending events', () => {
+    const current = newGame(83, loadContent())
+    const v6 = {
+      ...current,
+      version: 6,
+      pending: ['adult_guild_quest'],
+      life: {
+        ...current.life,
+        inventory: [{ uid: 'i1', itemId: 'iron_short_sword', years: 4, soulName: 'Kindling' }],
+        equipped: { weapon: 'i1' },
+      },
+    }
+    const migrated = deserialize(JSON.stringify(v6))
+    expect(migrated?.version).toBe(7)
+    expect(migrated?.pending).toEqual(['adult_guild_quest'])
+    expect(migrated?.life.inventory[0]).toEqual(v6.life.inventory[0])
+    expect(migrated?.life.equipped.weapon).toBe('i1')
   })
 })

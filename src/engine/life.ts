@@ -41,7 +41,10 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
   const givenNames = content.names.given[sex]
   const name = givenNames[rng.int(0, givenNames.length - 1)]
   const kingdom = content.names.kingdoms[rng.int(0, content.names.kingdoms.length - 1)]
-  const familyTier = rng.pickWeighted(TIER_WEIGHT) ?? 'peasant'
+  const path = content.racePaths.find((entry) => entry.raceId === race.id)
+  const raceFamily = race.family
+  const familyTier = raceFamily === 'monstrous' ? 'peasant' : rng.pickWeighted(TIER_WEIGHT) ?? 'peasant'
+  const className = familyTier === 'peasant' ? 'commoner' : familyTier
 
   const stats = rollStats(race, rng)
 
@@ -53,11 +56,11 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     raceLevels: race.raceLevels,
     age: 0,
     alive: true,
-    origin: { earthDeath: earthDeath.id, kingdom, familyTier },
+    origin: { earthDeath: earthDeath.id, kingdom },
     stats,
     health: 100,
     happiness: 70,
-    gold: TIER_GOLD[familyTier],
+    gold: raceFamily === 'monstrous' ? 0 : TIER_GOLD[familyTier],
     cheatSkill: cheat.id,
     jobs: [],
     xp: 0,
@@ -65,10 +68,21 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     flags: { [earthDeath.flag]: true },
     cooldowns: {},
     seenEvents: [],
-    log: [{ age: 0, text: `You were reborn as a ${race.name} in ${kingdom}.` }],
+    log: [{
+      age: 0,
+      text: (path?.rebirthLine ?? `You were reborn as a ${race.name} in ${kingdom}.`)
+        .replace(/\{race\}/g, race.name)
+        .replace(/\{kingdom\}/g, kingdom)
+        .replace(/\{class\}/g, className),
+    }],
     actionPoints: 3,
-    manaMax: 5 + Math.floor(stats.mag / 10),
-    mana: 5 + Math.floor(stats.mag / 10),
+    manaMax: 0,
+    mana: 0,
+    magic: { awakened: false, knownSchools: [], awakenRolls: 0 },
+    evolution: { stage: 0, form: null, guise: false },
+    standing: raceFamily === 'kin' ? 40 : raceFamily === 'beastblood' ? 10 : -60,
+    ...(raceFamily === 'monstrous' ? {} : { class: className }),
+    ...(race.id === 'goblin' ? { tribeRank: 1 } : {}),
     mastery: {},
     techniques: [],
     questBoard: [],
@@ -84,7 +98,7 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
   const surname = surnames.length > 0 ? surnames[rng.int(0, surnames.length - 1)] : ''
 
   return {
-    version: 5,
+    version: 7,
     seed,
     rngState: rng.state(),
     life,

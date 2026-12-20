@@ -421,5 +421,21 @@
     "text": "A useful crafting material.",
     "price": 180,
     "shop": false
+  },
+  {
+    "id": "elixir",
+    "name": "Arcane Elixir",
+    "slot": "vial",
+    "text": "A brewed preparation for a hidden Arcane Path.",
+    "price": 1,
+    "shop": false
+  },
+  {
+    "id": "essence",
+    "name": "Path Essence",
+    "slot": "vial",
+    "text": "A parent's Arcane Path, preserved for an heir.",
+    "price": 1,
+    "shop": false
   }
 ]

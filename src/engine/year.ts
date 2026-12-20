@@ -6,7 +6,13 @@ import { pickEvents } from './events'
 import { rollQuestBoard } from './guild'
 import { agePeople, driftAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
+import { pickCalling } from './callings'
+import { rollAwakening } from './magic'
+import { characterLevel, nextForms } from './evolution'
 import { ACTION_POINTS_PER_YEAR } from './training'
+import { adjustHealthLoss, hasSkill, tryEvolve } from './skills'
+import { tickPath } from './paths'
+import { ascensionOfferEvents, eligibleAscensionEvents } from './ascension'
 import type { Content, GameState, Life } from './types'
 
 /** Years one tap advances for a race of this lifespan at this age (lifespan 0 = ageless). */
@@ -26,22 +32,18 @@ export function runMilestones(
   rng: Rng,
 ): { life: Life; logs: string[] } {
   if (life.age < 12 || life.jobs.length > 0) return { life, logs: [] }
-  const candidates = content.jobs.filter(
-    (j) => j.tier === 'base' && j.awakenable && meetsRequires(life, j.requires, content),
-  )
-  const job = rng.pickWeighted(
-    candidates.map((j) => ({ item: j, weight: 1 + life.stats[j.primary] / 10 })),
-  )
+  if (content.races.find((race) => race.id === life.raceId)?.family === 'monstrous') return { life, logs: [] }
+  const { job, faint } = pickCalling(life, content, rng)
   if (!job) return { life, logs: [] }
   return {
     life: { ...life, jobs: [{ jobId: job.id, level: 1 }], focusJob: job.id },
-    logs: [`At the Awakening Ceremony, your Calling is revealed: ${job.name}.`],
+    logs: [faint ? `Your Calling is faint, but it is there: ${job.name}.` : `At the Awakening Ceremony, your Calling is revealed: ${job.name}.`],
   }
 }
 
 function agingLoss(life: Life, lifespan: number): number {
   // Ageless: 5 per tap from 200, +5 more each century, so Rest cannot outpace it forever.
-  if (lifespan === 0) return life.age >= 200 ? 5 * (1 + Math.floor((life.age - 200) / 100)) : 0
+  if (lifespan === 0 || life.flags.demon_sovereign) return life.age >= 200 ? 5 * (1 + Math.floor((life.age - 200) / 100)) : 0
   const base = Math.max(0, life.age - 50) / 10
   return Math.round(lifespan <= 150 ? base : (base * 75) / lifespan)
 }
@@ -60,8 +62,29 @@ export function advanceYear(state: GameState, content: Content): GameState {
     age: state.life.age + step,
     actionPoints: ACTION_POINTS_PER_YEAR,
     mana: state.life.manaMax,
+    flags: { ...state.life.flags, fates_favor_used: false },
   }
-  life.health = clamp(life.health - agingLoss(life, race?.lifespan ?? 75), 0, 100)
+  if (
+    hasSkill(life, 'unending_breath') &&
+    Math.floor(state.life.age / 10) < Math.floor(life.age / 10)
+  ) {
+    life.flags = { ...life.flags, second_wind_used: false }
+  }
+  life = tickPath(life)
+  const awakeningEvents: string[] = []
+  for (let age = state.life.age + 1; age <= life.age && !life.magic.awakened; age++) {
+    const atAge = { ...life, age }
+    if (!race) break
+    const rolled = rollAwakening(atAge, race, rng)
+    life = { ...life, magic: rolled.life.magic }
+    if (rolled.awakened) {
+      awakeningEvents.push('magic_mana_stirs')
+      break
+    }
+  }
+  const magicGift = life.skills.some((skill) => content.skills.find((entry) => entry.id === skill.skillId)?.magicGift)
+  if (magicGift && !life.magic.awakened && life.age >= 6) awakeningEvents.push('magic_mana_stirs')
+  life.health = clamp(life.health - adjustHealthLoss(life, agingLoss(life, race?.lifespan ?? 75)), 0, 100)
   life = { ...life, people: driftAffinity(life.people, step) }
   const aged = agePeople(life, content, rng)
   life = aged.life
@@ -70,8 +93,10 @@ export function advanceYear(state: GameState, content: Content): GameState {
 
   const ms = runMilestones(life, content, rng)
   life = ms.life
+  const evolvedSkill = tryEvolve(life, content, rng)
+  life = evolvedSkill.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...aged.logs, ...gear.logs, ...ms.logs]
+  const logs = [...aged.logs, ...gear.logs, ...ms.logs, ...evolvedSkill.logs]
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.
   const chained: string[] = []
@@ -87,10 +112,36 @@ export function advanceYear(state: GameState, content: Content): GameState {
     }
   }
 
-  const draft: GameState = { ...state, life, chains: remaining, pending: chained }
-  const extra = Math.max(0, rng.int(1, 3) - chained.length)
-  const picked = pickEvents(draft, content, rng, extra).filter((id) => !chained.includes(id))
-  let pending = [...chained, ...picked]
+  const newPathEvents: string[] = []
+  if (life.age >= 16 && !life.magic.awakened && life.health <= 10 && !life.flags.magic_near_death_queued) {
+    newPathEvents.push('magic_near_death')
+    life.flags = { ...life.flags, magic_near_death_queued: true }
+  }
+  const monstrous = race && race.family === 'monstrous'
+  if (monstrous && !life.flags.monster_calling) newPathEvents.push(`${life.raceId}_instinct`)
+  const forms = monstrous ? nextForms(life, content) : []
+  if (forms.some(({ form }) => characterLevel(life) >= form.minLevel)) newPathEvents.push(`evolve_${life.raceId}`)
+  if (!life.magic.awakened && life.age >= 16 && !life.flags.magic_goddess_queued && rng.chance(0.001)) {
+    newPathEvents.push('magic_goddess_whisper')
+    life.flags = { ...life.flags, magic_goddess_queued: true }
+  }
+  const controlEvent = life.path && (life.sanity ?? 100) <= 0 && !life.flags.path_losing_control_queued
+    ? 'path_losing_control'
+    : undefined
+  if (controlEvent) life.flags = { ...life.flags, path_losing_control_queued: true }
+  const priorityEvents = [
+    ...(controlEvent ? [controlEvent] : []),
+    ...awakeningEvents,
+    ...newPathEvents,
+    ...ascensionOfferEvents(life, content),
+    ...eligibleAscensionEvents(life, content),
+  ].filter((id, i, all) =>
+    all.indexOf(id) === i && !state.pending.includes(id),
+  )
+  const draft: GameState = { ...state, life, chains: remaining, pending: [...priorityEvents, ...chained] }
+  const extra = Math.max(0, rng.int(1, 3) - chained.length - priorityEvents.length)
+  const picked = pickEvents(draft, content, rng, extra).filter((id) => !chained.includes(id) && !priorityEvents.includes(id))
+  let pending = [...priorityEvents, ...chained, ...picked]
 
   const cause = checkDeath(life, content, rng)
   if (cause) {

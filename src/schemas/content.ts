@@ -15,7 +15,7 @@ export type Rank = z.infer<typeof RankSchema>
 export const SkillTierSchema = z.enum(['common', 'extra', 'unique', 'sovereign'])
 export type SkillTier = z.infer<typeof SkillTierSchema>
 
-export const SlotSchema = z.enum(['weapon', 'armor', 'accessory', 'consumable', 'material'])
+export const SlotSchema = z.enum(['weapon', 'armor', 'accessory', 'consumable', 'material', 'vial'])
 export type Slot = z.infer<typeof SlotSchema>
 export const WeaponTypeSchema = z.enum(['sword', 'greatsword', 'dagger', 'spear', 'axe', 'hammer', 'bow', 'crossbow', 'staff', 'wand', 'grimoire', 'gauntlets', 'scythe', 'whip'])
 export const MaterialSchema = z.enum(['iron', 'steel', 'silversteel', 'starmetal', 'dragonbone', 'aetherite'])
@@ -45,12 +45,12 @@ export const RequiresSchema = z.object({
   noJob: z.boolean().optional(),
   flag: z.array(z.string()).optional(),
   notFlag: z.array(z.string()).optional(),
-  familyTier: z.array(FamilyTierSchema).optional(),
   hasSkill: z.array(z.string()).optional(),
   cheatSkill: z.array(z.string()).optional(),
   /** School id → minimum mastery rank (a missing school counts as rank 0). */
   minMastery: z.record(z.string(), z.number().int().min(0).max(7)).optional(),
   knowsTechnique: z.array(z.string()).optional(),
+  minJobLevel: z.record(z.string(), z.number().int().min(0)).optional(),
   minMana: z.number().finite().min(0).optional(),
   inGuild: z.array(z.string()).optional(),
   minGuildRank: RankSchema.optional(),
@@ -62,6 +62,7 @@ export const RequiresSchema = z.object({
   minChildren: z.number().int().min(0).optional(),
   /** At least this many living people with affinity >= 60. */
   minBonds: z.number().int().min(0).optional(),
+  minGold: z.number().finite().min(0).optional(),
   minClass: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
   maxClass: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
   hasClass: z.boolean().optional(),
@@ -72,6 +73,10 @@ export const RequiresSchema = z.object({
   minTribeRank: z.number().int().min(0).max(5).optional(),
   evolutionStage: z.number().int().min(0).max(3).optional(),
   form: z.array(z.string()).optional(),
+  onPath: z.array(z.string()).optional(),
+  maxStep: z.number().int().min(5).max(9).optional(),
+  minSanity: z.number().finite().min(0).max(100).optional(),
+  maxSanity: z.number().finite().min(0).max(100).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 
@@ -104,6 +109,9 @@ export const EffectsSchema = z.object({
   unmask: z.boolean().optional(),
   tribeRank: z.number().int().optional(),
   evolve: z.string().optional(),
+  assignCalling: z.boolean().optional(),
+  sanity: z.number().finite().optional(),
+  digestion: z.number().finite().optional(),
 })
 export type Effects = z.infer<typeof EffectsSchema>
 
@@ -185,8 +193,36 @@ export const SkillSchema = z.object({
   cheat: z.boolean(),
   rarity: z.enum(['common', 'rare', 'epic', 'legendary']).optional(),
   magicGift: z.boolean().optional(),
+  evolvesTo: z.string().optional(),
 })
 export type Skill = z.infer<typeof SkillSchema>
+
+export const PathStepSchema = z.object({
+  step: z.number().int().min(5).max(9),
+  title: z.string(),
+  role: z.string(),
+  roleTags: z.array(z.string()).min(2).max(3),
+  ingredients: z.array(z.string()).min(1).max(3),
+  ritual: z.boolean().optional(),
+})
+export type PathStep = z.infer<typeof PathStepSchema>
+
+export const PathSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  stat: StatKeySchema,
+  text: z.string(),
+  steps: z.array(PathStepSchema).length(5).superRefine((steps, ctx) => {
+    const numbers = steps.map((step) => step.step)
+    if ([5, 6, 7, 8, 9].some((step) => numbers.filter((value) => value === step).length !== 1)) {
+      ctx.addIssue({ code: 'custom', message: 'path must contain steps 9 through 5 exactly once' })
+    }
+    if (steps.filter((step) => step.ritual).length !== 1 || !steps.some((step) => step.step === 5 && step.ritual)) {
+      ctx.addIssue({ code: 'custom', message: 'only step 5 is a ritual step' })
+    }
+  }),
+})
+export type Path = z.infer<typeof PathSchema>
 
 export const RacePathSchema = z.object({
   raceId: z.string(),
@@ -321,6 +357,7 @@ export const ItemSchema = ItemBaseSchema.superRefine((item, ctx) => {
     accessory: ['bonus'],
     consumable: ['use'],
     material: [],
+    vial: [],
   }
   for (const field of requireFields[item.slot]) {
     if (item[field] === undefined) ctx.addIssue({ code: 'custom', path: [field], message: `${item.slot} requires ${field}` })
@@ -331,6 +368,7 @@ export const ItemSchema = ItemBaseSchema.superRefine((item, ctx) => {
     accessory: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'bonus'],
     consumable: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'use'],
     material: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank'],
+    vial: ['id', 'name', 'slot', 'text', 'price', 'shop'],
   }
   for (const field of Object.keys(item) as (keyof typeof item)[]) {
     if (!allowed[item.slot].includes(field)) ctx.addIssue({ code: 'custom', path: [field], message: `${field} is not valid for ${item.slot}` })
@@ -397,4 +435,5 @@ export type Content = {
   bosses: Boss[]
   racePaths: RacePath[]
   evolutions: Evolution[]
+  paths: Path[]
 }

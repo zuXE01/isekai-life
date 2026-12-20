@@ -415,6 +415,7 @@
       16
     ],
     "weight": 8,
+    "requires": { "raceFamily": ["kin", "beastblood"] },
     "cooldown": 4,
     "choices": [
       {
@@ -520,6 +521,8 @@
       "cleric"
     ],
     "requires": {
+      "raceFamily": ["kin", "beastblood"],
+      "awakened": true,
       "job": [
         "mage",
         "cleric"

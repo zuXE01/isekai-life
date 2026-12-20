@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { FamilyTierSchema, RankSchema, RoleSchema, SkillTierSchema, StatKeySchema } from './content'
+import { RankSchema, RoleSchema, SkillTierSchema, StatKeySchema } from './content'
 
 const FlagsSchema = z.record(z.string(), z.union([z.boolean(), z.number()]))
 
@@ -18,6 +18,9 @@ export const PersonSchema = z.object({
   alive: z.boolean(),
   power: z.number().int().min(0).max(150),
   inParty: z.boolean(),
+  tribeMember: z.boolean().optional(),
+  bud: z.boolean().optional(),
+  bonded: z.boolean().optional(),
   diedAt: z.number().optional(),
 })
 export type Person = z.infer<typeof PersonSchema>
@@ -54,7 +57,6 @@ export const LifeSchema = z.object({
   origin: z.object({
     earthDeath: z.string(),
     kingdom: z.string(),
-    familyTier: FamilyTierSchema,
   }),
   stats: z.object({
     str: Stat,
@@ -94,7 +96,10 @@ export const LifeSchema = z.object({
     itemId: z.string().min(1),
     years: z.number().int().min(0),
     soulName: z.string().optional(),
+    arcane: z.object({ pathId: z.string(), step: z.number().int().min(5).max(9) }).optional(),
   })).max(20),
+  path: z.object({ pathId: z.string(), step: z.number().int().min(5).max(9), digestion: Pct }).optional(),
+  sanity: Pct.optional(),
   equipped: z.object({
     weapon: z.string().optional(),
     armor: z.string().optional(),
@@ -109,15 +114,18 @@ export const LifeSchema = z.object({
       xp: z.number().finite().min(0),
       items: z.array(z.string()),
     })
-      .superRefine((life, ctx) => {
-        const monster = life.raceId === 'slime' || life.raceId === 'goblin'
-        if (monster && life.class !== undefined) ctx.addIssue({ code: 'custom', path: ['class'], message: 'monsters do not have a class' })
-        if (!monster && life.class === undefined) ctx.addIssue({ code: 'custom', path: ['class'], message: 'humanoids require a class' })
-        if (life.raceId === 'goblin' && life.tribeRank === undefined) ctx.addIssue({ code: 'custom', path: ['tribeRank'], message: 'goblins require a tribe rank' })
-      })
     .optional(),
   people: z.array(PersonSchema),
 })
+  .superRefine((life, ctx) => {
+    const monster = life.raceId === 'slime' || life.raceId === 'goblin'
+    if (monster && life.class !== undefined) ctx.addIssue({ code: 'custom', path: ['class'], message: 'monsters do not have a class' })
+    if (!monster && life.class === undefined) ctx.addIssue({ code: 'custom', path: ['class'], message: 'humanoids require a class' })
+    if (life.raceId === 'goblin' && life.tribeRank === undefined) ctx.addIssue({ code: 'custom', path: ['tribeRank'], message: 'goblins require a tribe rank' })
+    if (!life.magic.awakened && (life.mana !== 0 || life.manaMax !== 0)) {
+      ctx.addIssue({ code: 'custom', path: ['magic'], message: 'unawakened lives have no visible mana reserve' })
+    }
+  })
   .refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
     message: 'character level (raceLevels + job levels) must be <= 100',
   })
@@ -133,7 +141,7 @@ export const MetaSchema = z.object({
 export type Meta = z.infer<typeof MetaSchema>
 
 export const GameStateSchema = z.object({
-  version: z.literal(6),
+  version: z.literal(7),
   seed: z.number().int().min(0),
   rngState: z.number().int().min(0),
   life: LifeSchema,

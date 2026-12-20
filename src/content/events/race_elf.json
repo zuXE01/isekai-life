@@ -1,0 +1,245 @@
+[
+  {
+    "id": "elf_canopy_class",
+    "title": "Lessons in the Canopy",
+    "text": "Your lessons take place among living branches where every page smells of cedar.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Study the leaf-script",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_gale_leaves",
+    "title": "Leaves in a Spiral",
+    "text": "A gust circles you without bending a single stem.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Follow its path",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_slow_song",
+    "title": "A Song with Room",
+    "text": "An old song leaves a pause long enough for the forest to answer.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Listen to the silence",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_bowstring",
+    "title": "The Bowstring",
+    "text": "Your first practice bow is too tall and the string is too proud.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Draw carefully",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_moon_pool",
+    "title": "The Moon Pool",
+    "text": "At night the pool holds a second sky, brighter than the one above.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Trace a star",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_bark_letters",
+    "title": "Letters in Bark",
+    "text": "A tutor asks you to find the old letters hidden in a fallen tree.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Read the rings",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "mag": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_forest_path",
+    "title": "The Unmarked Path",
+    "text": "A path appears where you remember only ferns yesterday.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Walk it gently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "elf_first_blossom",
+    "title": "A Patient Blossom",
+    "text": "You wait through a long spring morning for a flower to open.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Wait and watch",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3,
+              "mag": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  }
+]

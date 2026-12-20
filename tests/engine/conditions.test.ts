@@ -32,7 +32,7 @@ describe('meetsRequires', () => {
     expect(meetsRequires(makeLife(), { noJob: true }, content)).toBe(true)
     expect(meetsRequires(makeLife({ jobs: [{ jobId: 'swordsman', level: 1 }] }), { noJob: true }, content)).toBe(false)
   })
-  it('job, race, familyTier, hasSkill, cheatSkill', () => {
+  it('job, race, class, hasSkill, cheatSkill', () => {
     const life = makeLife({
       jobs: [{ jobId: 'swordsman', level: 1 }],
       skills: [{ skillId: 's1', tier: 'common' }],
@@ -40,7 +40,8 @@ describe('meetsRequires', () => {
     expect(meetsRequires(life, { job: ['swordsman'] }, content)).toBe(true)
     expect(meetsRequires(life, { job: ['mage'] }, content)).toBe(false)
     expect(meetsRequires(life, { race: ['human'] }, content)).toBe(true)
-    expect(meetsRequires(life, { familyTier: ['noble'] }, content)).toBe(false)
+    expect(meetsRequires(life, { minClass: 'merchant' }, content)).toBe(false)
+    expect(meetsRequires(makeLife({ class: 'noble' }), { minClass: 'noble' }, content)).toBe(true)
     expect(meetsRequires(life, { hasSkill: ['s1'] }, content)).toBe(true)
     expect(meetsRequires(life, { cheatSkill: ['cheat1'] }, content)).toBe(true)
     expect(meetsRequires(life, { cheatSkill: ['other'] }, content)).toBe(false)

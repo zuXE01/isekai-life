@@ -9,6 +9,12 @@
     ],
     "weight": 10,
     "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Babble like a baby",
@@ -294,6 +300,10 @@
           }
         ]
       }
+    ],
+    "tags": [
+      "study",
+      "travel"
     ]
   },
   {
@@ -360,6 +370,10 @@
           "log": "He heard you out, then took the turnip."
         }
       }
+    ],
+    "tags": [
+      "debate",
+      "protect"
     ]
   },
   {
@@ -372,10 +386,12 @@
     ],
     "weight": 9,
     "requires": {
-      "familyTier": [
-        "peasant",
-        "merchant"
-      ]
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "minClass": "commoner",
+      "maxClass": "merchant"
     },
     "cooldown": 3,
     "choices": [
@@ -418,11 +434,11 @@
     ],
     "weight": 8,
     "requires": {
-      "familyTier": [
-        "merchant",
-        "noble",
-        "royal"
-      ]
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "minClass": "merchant"
     },
     "choices": [
       {
@@ -471,6 +487,11 @@
     "weight": 8,
     "once": true,
     "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "awakened": true,
       "minStat": {
         "mag": 15
       }
@@ -539,6 +560,11 @@
           }
         ]
       }
+    ],
+    "tags": [
+      "record",
+      "teach",
+      "listen"
     ]
   }
 ]

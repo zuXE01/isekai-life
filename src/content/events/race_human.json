@@ -1,0 +1,247 @@
+[
+  {
+    "id": "human_market_errand",
+    "title": "The Market Lesson",
+    "text": "A small coin and a long list begin your education in the streets of {kingdom}.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Learn the prices",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "flag": {
+                "marketwise": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_school_bell",
+    "title": "The First Bell",
+    "text": "A bell rings over the schoolyard, calling every child inside.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take a seat",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_river_bridge",
+    "title": "A Bridge of Planks",
+    "text": "You and the other children cross the river on a bridge that complains at every step.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Go first",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_old_story",
+    "title": "A Story by Lamplight",
+    "text": "An elder tells how the first human cartographer drew a road where none existed.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Remember the map",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_courtyard_game",
+    "title": "The Courtyard Game",
+    "text": "A game of stones grows into a small argument about rules and fairness.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Make a fair rule",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_first_trade",
+    "title": "A Useful Swap",
+    "text": "A neighbor offers a wooden top for the ribbon you no longer want.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Make the trade",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1,
+              "happiness": 3
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_roof_watch",
+    "title": "The Roof at Dusk",
+    "text": "From a low roof, you watch the town turn gold beneath the evening sky.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Watch a little longer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "human_helper_day",
+    "title": "A Day of Helping",
+    "text": "Someone needs an extra pair of hands before the rain arrives.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Carry what you can",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "cha": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  }
+]

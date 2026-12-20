@@ -219,5 +219,38 @@
         "heroic_hoard"
       ]
     }
-  }
+  },
+  {
+    "id": "the_slime_who_became_someone",
+    "title": "The Slime Who Became Someone",
+    "text": "You began as a ripple in a spring and left as a name spoken with affection.",
+    "priority": 26,
+    "requires": { "race": ["slime"], "minStanding": 40, "flag": ["has_name"] }
+  },
+  {
+    "id": "goblin_highlord",
+    "title": "Goblin Highlord",
+    "text": "The clans gathered beneath your banner, and none mistook a small beginning for a small future.",
+    "priority": 32,
+    "requires": { "race": ["goblin"], "minTribeRank": 5 }
+  },
+  {
+    "id": "from_dirt_to_crown_court",
+    "title": "From Dirt to Crown Court",
+    "text": "You began with little and rose to stand among the highest houses.",
+    "priority": 24,
+    "requires": { "raceFamily": ["kin", "beastblood"], "flag": ["class_rose"], "minClass": "noble" }
+  },
+  {
+    "id": "never_touched_magic_never_needed_it",
+    "title": "Never Touched Magic, Never Needed It",
+    "text": "You never awakened the gift, yet your life was full in every way that mattered.",
+    "priority": 22,
+    "requires": { "awakened": false, "minAge": 60, "job": ["swordsman", "lancer", "archer", "brawler", "scout", "tamer", "merchant", "smith", "farmer", "bard"] }
+  },
+  { "id": "the_hero_who_answered", "title": "The Hero Who Answered", "text": "The Calamity fell, and when the world called, you answered.", "priority": 90, "requires": { "flag": ["ascended_hero"] } },
+  { "id": "the_demon_sovereign", "title": "The Demon Sovereign", "text": "You took the crown that should have destroyed you, and the world learned to fear your name.", "priority": 95, "requires": { "flag": ["demon_sovereign"] } },
+  { "id": "the_saint_of_small_mercies", "title": "The Saint of Small Mercies", "text": "The kindness you gave in quiet moments became the miracle people remembered.", "priority": 85, "requires": { "flag": ["saint"] } },
+  { "id": "the_thing_in_the_bell_tower", "title": "The Thing in the Bell Tower", "text": "The bells rang for a name that no longer belonged to the world.", "priority": 80, "requires": { "deathCause": ["lost_control"] } },
+  { "id": "a_step_from_godhood", "title": "A Step from Godhood", "text": "You reached the final step. What came next remains beyond every witness.", "priority": 78, "requires": { "onPath": ["chronicler", "masked_one", "gambler", "ember"], "maxStep": 5 } }
 ]

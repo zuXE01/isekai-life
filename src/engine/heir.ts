@@ -2,6 +2,7 @@ import { rollStats } from './life'
 import { personAge } from './people'
 import { rngFromState } from './rng'
 import type { Content, GameState, Life, Person, StatKey } from './types'
+import { inheritEssence } from './paths'
 
 const INHERIT_STATS: StatKey[] = ['str', 'mag', 'cha', 'luk']
 const MAX_PER_LIFE = 10
@@ -54,20 +55,24 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
   const surname = state.bloodline.name
   const cheat = parent.skills.find((s) => s.skillId === parent.cheatSkill)
   const tier = cheat?.tier ?? content.skills.find((s) => s.id === parent.cheatSkill)?.tier ?? 'unique'
-  const manaMax = 5 + Math.floor(stats.mag / 10)
   const first = surname
     ? `You are ${child.name} ${surname}, child of ${parent.name}. The ${surname} line continues.`
     : `You are ${child.name}, child of ${parent.name}. Your family line continues.`
 
-  const life: Life = {
+  let life: Life = {
     id: `life-${state.seed}-${state.meta.totalLives}`,
     name: child.name,
     sex: child.sex,
     raceId: race.id,
+    ...(race.family === 'monstrous' ? {} : { class: parent.class ?? 'commoner' }),
+    standing: race.family === 'monstrous' ? Math.trunc(parent.standing / 2) : parent.standing,
+    magic: { awakened: false, knownSchools: [], awakenRolls: 0 },
+    evolution: { stage: 0, form: null, guise: false },
+    ...(race.id === 'goblin' ? { tribeRank: parent.raceId === 'goblin' ? parent.tribeRank ?? 1 : 1 } : {}),
     raceLevels: race.raceLevels,
     age,
     alive: true,
-    origin: { earthDeath: '', kingdom: parent.origin.kingdom, familyTier: parent.origin.familyTier },
+    origin: { earthDeath: '', kingdom: parent.origin.kingdom },
     stats,
     health: 100,
     happiness: 70,
@@ -81,8 +86,8 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     seenEvents: [],
     log: [{ age, text: first }],
     actionPoints: 3,
-    manaMax,
-    mana: manaMax,
+    manaMax: 0,
+    mana: 0,
     mastery: {},
     techniques: [],
     questBoard: [],
@@ -91,6 +96,10 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     equipped: {},
     nextItemUid: 1,
     people,
+  }
+  if (child.bud) {
+    life.flags = { ...life.flags, bud_memory: true }
+    life.log[0].text += ' A memory of budding stayed with you.'
   }
   const inherited = parent.inventory.find(
     (item) => item.uid === parent.equipped.weapon && item.soulName && content.items.some((x) => x.id === item.itemId),
@@ -101,9 +110,13 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     life.nextItemUid = 2
     life.log[0].text += ` You carry ${inherited.soulName}.`
   }
+  if (parent.path) {
+    life = inheritEssence(life, parent.path.pathId, parent.path.step)
+    life.log[0].text += " Your parent's power waits in a vial."
+  }
 
   return {
-    version: 5,
+    version: 7,
     seed: state.seed,
     rngState: rng.state(),
     life,

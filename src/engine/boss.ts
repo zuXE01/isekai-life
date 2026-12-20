@@ -3,10 +3,11 @@ import { combatPower } from './combat'
 import { partyBonus } from './people'
 import type { Rng } from './rng'
 import type { Boss, Content, Life } from './types'
+import { hasSkill } from './skills'
 
 export type BossResult =
-  | { kind: 'win' }
-  | { kind: 'driven'; healthLoss: number }
+  | { kind: 'win'; fateUsed?: true }
+  | { kind: 'driven'; healthLoss: number; fateUsed?: true }
   | { kind: 'deadly' }
 
 export function bossAhead(life: Life, content: Content): Boss | undefined {
@@ -24,6 +25,11 @@ export function resolveBossFight(life: Life, content: Content, boss: Boss, rng: 
 }
 
 export function resolveBossTrick(life: Life, content: Content, boss: Boss, rng: Rng): BossResult {
-  return rollCheck(life, boss.trick, rng, content).success ? { kind: 'win' } : { kind: 'driven', healthLoss: rng.int(20, 40) }
+  const check = rollCheck(life, {
+    ...boss.trick,
+    bonus: hasSkill(life, 'monster_whisperer') ? 15 : 0,
+  }, rng, content)
+  const result: BossResult = check.success ? { kind: 'win' } : { kind: 'driven', healthLoss: rng.int(20, 40) }
+  return check.fateUsed ? { ...result, fateUsed: true } : result
 }
 

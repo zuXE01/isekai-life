@@ -2,11 +2,12 @@ import type { Action, ActionOption } from '../../engine/actions'
 import ActionSheet, { type ActionGroup } from './ActionSheet'
 
 const GROUPS: ActionGroup[] = [
-  { title: 'Mana', types: ['train_mana'] },
+  { title: 'Magic', types: ['train_mana'] },
   { title: 'Stats', types: ['train_stat'] },
   { title: 'Schools', types: ['study'], icon: 'magicStudy' },
   { title: 'Trials', types: ['trial'] },
-  { title: 'Job', types: ['level_job'] },
+  { title: 'Jobs', types: ['learn_job', 'focus_job', 'level_job'] },
+  { title: 'Path', types: ['brew', 'embody'] },
   { title: 'Rest', types: ['rest'] },
 ]
 

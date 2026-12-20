@@ -7,6 +7,7 @@ const GROUPS: ActionGroup[] = [
   { title: 'Shop', types: ['buy'] },
   { title: 'Equipment', types: ['equip', 'unequip'] },
   { title: 'Potions', types: ['use_item'] },
+  { title: 'Vials', types: ['drink'] },
   { title: 'Sell', types: ['sell'] },
 ]
 

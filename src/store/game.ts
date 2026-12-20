@@ -94,6 +94,8 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
         }
         const known = (id: string) => content.eventsById.has(id)
         const knownItems = new Set(content.items.map((item) => item.id))
+        const knownPathStep = (pathId: string, step: number) =>
+          content.paths.some((path) => path.id === pathId && path.steps.some((entry) => entry.step === step))
         const clean = loaded ? {
           ...loaded,
           pending: loaded.pending.filter(known),
@@ -102,7 +104,9 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
             const inventory = loaded.life.inventory.filter((item) => {
               const exists = knownItems.has(item.itemId)
               if (!exists) console.warn(`Dropped unknown saved item "${item.itemId}".`)
-              return exists
+              const knownArcane = !item.arcane || knownPathStep(item.arcane.pathId, item.arcane.step)
+              if (!knownArcane) console.warn(`Dropped vial with unknown saved path "${item.arcane?.pathId}".`)
+              return exists && knownArcane
             })
             const equipped: GameState['life']['equipped'] = { ...loaded.life.equipped }
             for (const slot of ['weapon', 'armor', 'accessory'] as const) {
@@ -116,7 +120,11 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
               if (!exists) console.warn(`Dropped unknown dive item "${id}".`)
               return exists
             })
-            return { ...loaded.life, inventory, equipped, dive: dive ? { ...dive, items: diveItems ?? [] } : undefined }
+            const path = loaded.life.path && knownPathStep(loaded.life.path.pathId, loaded.life.path.step)
+              ? loaded.life.path
+              : undefined
+            if (loaded.life.path && !path) console.warn(`Dropped unknown saved path "${loaded.life.path.pathId}".`)
+            return { ...loaded.life, inventory, equipped, path, dive: dive ? { ...dive, items: diveItems ?? [] } : undefined }
           })(),
         } : null
         await commit(

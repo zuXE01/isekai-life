@@ -11,7 +11,7 @@ export interface SaveStore {
 
 const KEY = 'isekai-life/save'
 const BACKUP_KEY = 'isekai-life/save-backup'
-export const CURRENT_VERSION = 5
+export const CURRENT_VERSION = 7
 
 function hasLS(): boolean {
   try {
@@ -121,6 +121,54 @@ function migrateV4(data: unknown): unknown {
 }
 
 migrations[4] = migrateV4
+
+/** v5 → v6: race paths add class, standing, discovered magic and evolution state. */
+function migrateV5(data: unknown): unknown {
+  const s = data as { life?: Record<string, unknown> } & Record<string, unknown>
+  if (!s.life || typeof s.life !== 'object') return { ...s, version: 6 }
+  const life = s.life
+  const raceId = typeof life.raceId === 'string' ? life.raceId : ''
+  const monster = raceId === 'slime' || raceId === 'goblin'
+  const origin = life.origin as { earthDeath?: string; kingdom?: string; familyTier?: string } | undefined
+  const familyTier = origin?.familyTier
+  const className = typeof life.class === 'string'
+    ? life.class
+    : familyTier === 'peasant' ? 'commoner' : familyTier
+  const mastery = life.mastery && typeof life.mastery === 'object'
+    ? life.mastery as Record<string, { rank?: number }>
+    : {}
+  const manaMax = typeof life.manaMax === 'number' ? life.manaMax : 0
+  const learned = Object.entries(mastery).filter(([, m]) => (m?.rank ?? 0) > 0).map(([id]) => id)
+  return {
+    ...s,
+    version: 6,
+    life: {
+      standing: raceId === 'human' || raceId === 'elf' || raceId === 'dwarf' ? 40 : monster ? -60 : 10,
+      magic: { awakened: manaMax > 0 || learned.length > 0, knownSchools: learned, awakenRolls: 0 },
+      evolution: { stage: 0, form: null, guise: false },
+      ...life,
+      origin: { earthDeath: origin?.earthDeath ?? '', kingdom: origin?.kingdom ?? '' },
+      ...(monster ? { class: undefined } : { class: className ?? 'commoner' }),
+      ...(raceId === 'goblin' ? { tribeRank: typeof life.tribeRank === 'number' ? life.tribeRank : 1 } : {}),
+    },
+  }
+}
+
+migrations[5] = migrateV5
+
+/** v6 → v7: jobs, skills, Arcane Paths and Ascensions add optional life and vial state. */
+function migrateV6(data: unknown): unknown {
+  const s = data as { life?: Record<string, unknown> } & Record<string, unknown>
+  return {
+    ...s,
+    version: 7,
+    ...(s.life && typeof s.life === 'object'
+      ? { life: { ...s.life, inventory: (s.life.inventory ?? []) } }
+      : {}),
+  }
+}
+
+migrations[6] = migrateV6
 
 /** The version field of a raw save, or null if it can't be read. */
 export function saveVersion(raw: string | null): number | null {

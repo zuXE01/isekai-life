@@ -9,10 +9,14 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     name: 'Test',
     sex: 'm',
     raceId: 'human',
+    class: 'commoner',
+    standing: 40,
+    magic: { awakened: true, knownSchools: ['flame', 'tempest'], awakenRolls: 0 },
+    evolution: { stage: 0, form: null, guise: false },
     raceLevels: 0,
     age: 0,
     alive: true,
-    origin: { earthDeath: 'ed1', kingdom: 'Test Kingdom', familyTier: 'peasant' },
+    origin: { earthDeath: 'ed1', kingdom: 'Test Kingdom' },
     stats: { str: 10, mag: 10, cha: 10, luk: 10, kar: 0 },
     health: 80,
     happiness: 50,
@@ -53,8 +57,8 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'slime', name: 'Slime', family: 'monstrous', lifespan: 0, raceLevels: 15, statMods: {}, weight: 1 },
     ],
     jobs: parts.jobs ?? [
-      { id: 'swordsman', name: 'Swordsman', tier: 'base', maxLevel: 15, primary: 'str', kind: 'combat', awakenable: true },
-      { id: 'mage', name: 'Mage', tier: 'base', maxLevel: 15, primary: 'mag', kind: 'combat', awakenable: true, caster: true },
+        { id: 'swordsman', name: 'Swordsman', tier: 'base', maxLevel: 15, primary: 'str', minStats: { str: 25 }, kind: 'combat', awakenable: true },
+        { id: 'mage', name: 'Mage', tier: 'base', maxLevel: 15, primary: 'mag', minStats: { mag: 25 }, kind: 'combat', awakenable: true, caster: true },
     ],
     skills: parts.skills ?? [],
     endings: parts.endings ?? [{ id: 'fallback', title: 'A Life Lived', text: 'It ended.', priority: 0 }],
@@ -95,6 +99,12 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'test_cave_5', dungeon: 'test_cave', floor: 5, name: 'Cave Warden', text: 'A stone keeper.', power: 70, gold: 75, trick: { label: 'Turn aside its gaze', stat: 'luk', dc: 40 } },
       { id: 'test_cave_10', dungeon: 'test_cave', floor: 10, name: 'Old Root', text: 'A tangled guardian.', power: 120, gold: 150, trick: { label: 'Cut the root', stat: 'str', dc: 45 } },
     ],
+    racePaths: parts.racePaths ?? [
+      { raceId: 'human', rebirthLine: 'Born in {kingdom} as a {class}.', birthFamily: 'family', youth: 'school', callings: ['swordsman', 'mage'], stirText: 'A spark stirs.' },
+      { raceId: 'slime', rebirthLine: 'Gathered in {kingdom}.', birthFamily: 'none', youth: 'feeding', callings: ['mage'], stirText: 'A ripple stirs.' },
+    ],
+    evolutions: parts.evolutions ?? [],
+    paths: parts.paths ?? [],
   }
 }
 
@@ -104,7 +114,7 @@ export function makePerson(overrides: Partial<Person> = {}): Person {
 
 export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
   return {
-    version: 5,
+    version: 7,
     seed: 1,
     rngState: 1,
     life: makeLife(),

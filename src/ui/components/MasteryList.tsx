@@ -2,9 +2,10 @@ import { masteryTitle } from '../../engine/training'
 import type { Content, Life } from '../../engine/types'
 
 export default function MasteryList({ life, content }: { life: Life; content: Content }) {
+  if (!life.magic.awakened) return null
   const rows = content.schools
     .map((s) => ({ s, m: life.mastery[s.id] }))
-    .filter((x) => x.m && x.m.rank >= 1)
+    .filter((x) => life.magic.knownSchools.includes(x.s.id) && x.m && x.m.rank >= 1)
   if (rows.length === 0 && life.techniques.length === 0) return null
   return (
     <ul className="mastery">

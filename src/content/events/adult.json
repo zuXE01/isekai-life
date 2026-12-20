@@ -63,6 +63,10 @@
           }
         ]
       }
+    ],
+    "tags": [
+      "travel",
+      "lead"
     ]
   },
   {
@@ -137,7 +141,9 @@
     ],
     "weight": 15,
     "tags": [
-      "merchant"
+      "merchant",
+      "gamble",
+      "deceive"
     ],
     "requires": {
       "job": [
@@ -192,7 +198,9 @@
     ],
     "weight": 15,
     "tags": [
-      "smith"
+      "smith",
+      "craft",
+      "protect"
     ],
     "requires": {
       "job": [
@@ -247,7 +255,9 @@
     ],
     "weight": 15,
     "tags": [
-      "farmer"
+      "farmer",
+      "aid",
+      "teach"
     ],
     "requires": {
       "job": [
@@ -304,7 +314,9 @@
     ],
     "weight": 15,
     "tags": [
-      "bard"
+      "bard",
+      "perform",
+      "gamble"
     ],
     "requires": {
       "job": [
@@ -420,7 +432,9 @@
     "weight": 15,
     "tags": [
       "scout",
-      "archer"
+      "archer",
+      "travel",
+      "deceive"
     ],
     "requires": {
       "job": [
@@ -476,7 +490,9 @@
     ],
     "weight": 15,
     "tags": [
-      "tamer"
+      "tamer",
+      "aid",
+      "protect"
     ],
     "requires": {
       "job": [
@@ -535,7 +551,9 @@
     "tags": [
       "brawler",
       "swordsman",
-      "lancer"
+      "lancer",
+      "perform",
+      "lead"
     ],
     "requires": {
       "job": [
@@ -731,6 +749,10 @@
           "log": "You found a mistake in your own math."
         }
       }
+    ],
+    "tags": [
+      "debate",
+      "lead"
     ]
   },
   {

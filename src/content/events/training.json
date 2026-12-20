@@ -12,6 +12,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Push it around",
@@ -19,7 +25,7 @@
           {
             "chance": 1,
             "effects": {
-              "manaMax": 2,
+              "mag": 1,
               "flag": {
                 "mana_hint": true
               }
@@ -55,6 +61,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Light it with a spark",
@@ -100,8 +112,16 @@
     "weight": 14,
     "once": true,
     "tags": [
-      "training"
+      "training",
+      "study",
+      "record"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Cast for the examiners",
@@ -190,6 +210,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Answer with Gale Rush",
@@ -254,6 +280,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Show your Ripple Parry",
@@ -318,6 +350,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Show your Coil Feint",

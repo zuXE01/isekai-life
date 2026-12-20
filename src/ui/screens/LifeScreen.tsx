@@ -14,6 +14,8 @@ import StatBars from '../components/StatBars'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 import GearSheet from '../components/GearSheet'
+import { raceName } from '../../engine/evolution'
+import { standingTier } from '../../engine/society'
 
 interface Props {
   game: GameState
@@ -45,9 +47,12 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
     setMark(null)
     setSocialising(true)
   }
-  const race = content.races.find((r) => r.id === life.raceId)?.name ?? life.raceId
+  const race = raceName(life, content)
+  const pathLabel = life.class ? life.class[0].toUpperCase() + life.class.slice(1) : undefined
   const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
   const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : undefined
+  const activePath = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
+  const activeStep = activePath?.steps.find((step) => step.step === life.path?.step)
   const event = game.pending.length > 0 ? content.eventsById.get(game.pending[0]) : undefined
   const diving = life.dive !== undefined
   const occupied = game.pending.length > 0 || diving
@@ -62,8 +67,16 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
       <header className="life-header">
         <h1>{game.bloodline.name ? `${life.name} ${game.bloodline.name}` : life.name}</h1>
         <p>
-          <span data-testid="age">Age {life.age}</span> · {race} · {jobName ? `${jobName} Lv ${focus.level}` : 'No job yet'}
+          <span data-testid="age">Age {life.age}</span> · {pathLabel ? `${pathLabel} · ` : ''}{race} · {jobName ? `${jobName} Lv ${focus.level}` : 'No job yet'}
+          {content.races.find((entry) => entry.id === life.raceId)?.family === 'monstrous' && (
+            <> · <span className="standing">{standingTier(life.standing)}</span></>
+          )}
         </p>
+        {activePath && activeStep && (
+          <p data-testid="path-state">
+            {activePath.name} · Step {activeStep.step}, {activeStep.title} · Digestion {life.path!.digestion}% · Sanity {life.sanity ?? 100}
+          </p>
+        )}
       </header>
       <GuildBadge life={life} content={content} />
       <StatBars life={life} />

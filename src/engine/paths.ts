@@ -1,0 +1,142 @@
+import { addItem, itemOf } from './gear'
+import type { Content, GameState, Life, Path } from './types'
+
+export function nextStep(life: Life): number {
+  return life.path ? life.path.step - 1 : 9
+}
+
+export function pathBonus(life: Life): number {
+  return life.path ? (10 - life.path.step) * 4 : 0
+}
+
+export function pathStep(life: Life, content: Content) {
+  if (!life.path) return undefined
+  const path = content.paths.find((entry) => entry.id === life.path!.pathId)
+  return path?.steps.find((step) => step.step === life.path!.step)
+}
+
+export function pathStatBonus(life: Life, stat: string, content: Content): number {
+  const path = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
+  return path?.stat === stat ? pathBonus(life) : 0
+}
+
+export function brewReason(life: Life, path: Path, content: Content): string | undefined {
+  const step = path.steps.find((entry) => entry.step === nextStep(life))
+  if (!step) return 'No further step'
+  if (!life.flags[`path_known_${path.id}`]) return 'Path not discovered'
+  if (!life.flags[`recipe_${path.id}_${step.step}`]) return 'Recipe unknown'
+  for (const id of step.ingredients) {
+    if (!life.inventory.some((entry) => entry.itemId === id)) {
+      return `Needs ${content.items.find((item) => item.id === id)?.name ?? id}`
+    }
+  }
+  return undefined
+}
+
+export function brewPath(life: Life, pathId: string, content: Content): { life: Life; logs: string[] } {
+  const path = content.paths.find((entry) => entry.id === pathId)
+  const step = path?.steps.find((entry) => entry.step === nextStep(life))
+  if (!path || !step || brewReason(life, path, content)) throw new Error('Recipe unavailable')
+  let inventory = [...life.inventory]
+  for (const ingredient of step.ingredients) {
+    const index = inventory.findIndex((entry) => entry.itemId === ingredient)
+    if (index >= 0) inventory.splice(index, 1)
+  }
+  const owned = { uid: `i${life.nextItemUid}`, itemId: 'elixir', years: 0, arcane: { pathId, step: step.step } }
+  return {
+    life: { ...life, inventory: [...inventory, owned], nextItemUid: life.nextItemUid + 1 },
+    logs: [`You brewed the ${step.title} elixir.`],
+  }
+}
+
+export function drinkReason(life: Life, uid: string, content: Content): string | undefined {
+  const owned = life.inventory.find((entry) => entry.uid === uid)
+  const item = owned && itemOf(owned, content)
+  if (!owned || !item || item.slot !== 'vial' || !owned.arcane) return 'Unknown vial'
+  const { pathId, step } = owned.arcane
+  const path = content.paths.find((entry) => entry.id === pathId)
+  const stepData = path?.steps.find((entry) => entry.step === step)
+  if (!path || !stepData) return 'Unknown path'
+  if (item.id === 'essence') return life.path ? 'Your path will not mix' : undefined
+  if (item.id !== 'elixir') return 'Unknown vial'
+  if (life.path && life.path.pathId !== pathId) return 'Your path will not mix'
+  if (!life.path && step !== 9) return 'Needs Step 9'
+  if (life.path && step !== nextStep(life)) return `Needs Step ${nextStep(life)}`
+  if (stepData.ritual && !life.flags[`ritual_${pathId}_${step}`]) return 'Needs a ritual'
+  return undefined
+}
+
+export function drinkVial(
+  life: Life,
+  uid: string,
+  content: Content,
+): { life: Life; logs: string[] } {
+  const reason = drinkReason(life, uid, content)
+  if (reason) throw new Error(reason)
+  const owned = life.inventory.find((entry) => entry.uid === uid)!
+  const item = itemOf(owned, content)!
+  const pathId = owned.arcane!.pathId
+  const step = owned.arcane!.step
+  const path = content.paths.find((entry) => entry.id === pathId)!
+  const stepData = path.steps.find((entry) => entry.step === step)!
+  const inventory = life.inventory.filter((entry) => entry.uid !== uid)
+  if (item.id === 'essence') {
+    const next = {
+      ...life,
+      inventory,
+      path: { pathId, step, digestion: 0 },
+      sanity: 60,
+      flags: { ...life.flags, on_path: true },
+    }
+    return { life: next, logs: [`You drank the essence. You are now ${stepData.title} of the ${path.name}.`] }
+  }
+  const firstStep = !life.path
+  const sanity = firstStep ? 100 : Math.max(0, (life.sanity ?? 100) - Math.floor((100 - life.path!.digestion) / 2))
+  const next = {
+    ...life,
+    inventory,
+    path: { pathId, step, digestion: 0 },
+    sanity,
+    flags: { ...life.flags, ...(firstStep ? { on_path: true } : {}) },
+  }
+  return { life: next, logs: [`You drank the elixir. You are now ${stepData.title} of the ${path.name}.`] }
+}
+
+export function embody(life: Life): Life {
+  if (!life.path) throw new Error('Not on a path')
+  return { ...life, path: { ...life.path, digestion: Math.min(100, life.path.digestion + 10) } }
+}
+
+export function digestEvent(life: Life, tags: string[] | undefined, content: Content): Life {
+  if (!life.path || !tags?.length) return life
+  const step = pathStep(life, content)
+  if (!step || !tags.some((tag) => step.roleTags.includes(tag))) return life
+  return { ...life, path: { ...life.path, digestion: Math.min(100, life.path.digestion + 15) } }
+}
+
+export function queueLosingControl(state: GameState): GameState {
+  if (!state.life.path || (state.life.sanity ?? 100) > 0 || state.life.flags.path_losing_control_queued) return state
+  return {
+    ...state,
+    life: { ...state.life, flags: { ...state.life.flags, path_losing_control_queued: true } },
+    pending: ['path_losing_control', ...state.pending.filter((event) => event !== 'path_losing_control')],
+  }
+}
+
+export function tickPath(life: Life): Life {
+  if (!life.path || life.path.digestion < 100) return life
+  return { ...life, sanity: Math.min(100, (life.sanity ?? 100) + 5) }
+}
+
+export function inheritEssence(life: Life, pathId: string, step: number): Life {
+  const added = addItem(life, 'essence')
+  if (!added.added) {
+    const uid = `i${life.nextItemUid}`
+    return { ...life, inventory: [...life.inventory, { uid, itemId: 'essence', years: 0, arcane: { pathId, step } }], nextItemUid: life.nextItemUid + 1 }
+  }
+  const entry = added.life.inventory[added.life.inventory.length - 1]
+  return {
+    ...added.life,
+    inventory: added.life.inventory.map((item) => item.uid === entry.uid ? { ...item, arcane: { pathId, step } } : item),
+  }
+}

@@ -1,0 +1,24 @@
+import type { Life, Race } from './types'
+import type { Rng } from './rng'
+
+export const AWAKEN_BASE: Record<string, number> = {
+  human: 0.07,
+  elf: 0.12,
+  dwarf: 0.05,
+  wolfkin: 0.06,
+  catkin: 0.07,
+  slime: 0.12,
+  goblin: 0.05,
+}
+
+export function awakenChance(race: Race, mag: number): number {
+  return Math.min(0.25, (AWAKEN_BASE[race.id] ?? 0.08) * (1 + mag / 50))
+}
+
+export function rollAwakening(life: Life, race: Race, rng: Rng): { life: Life; awakened: boolean } {
+  if (life.magic.awakened || life.age < 5 || life.age > 15) return { life, awakened: false }
+  const chance = awakenChance(race, life.stats.mag)
+  const rolls = life.magic.awakenRolls + 1
+  if (!rng.chance(chance)) return { life: { ...life, magic: { ...life.magic, awakenRolls: rolls } }, awakened: false }
+  return { life: { ...life, magic: { ...life.magic, awakenRolls: rolls } }, awakened: true }
+}

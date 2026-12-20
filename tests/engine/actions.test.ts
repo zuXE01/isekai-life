@@ -37,7 +37,8 @@ describe('availableActions', () => {
   it('lists actions in menu order', () => {
     const s = at({ age: 20, jobs: [{ jobId: 'mage', level: 1 }], focusJob: 'mage', mastery: { flame: { rank: 0, progress: 100 } } })
     expect(availableActions(s, content).map((o) => o.action.type)).toEqual([
-      'train_mana', 'train_stat', 'train_stat', 'train_stat', 'train_stat', 'study', 'study', 'trial', 'level_job', 'rest',
+      'train_mana', 'train_stat', 'train_stat', 'train_stat', 'train_stat', 'study', 'study', 'trial', 'level_job',
+      'learn_job', 'learn_job', 'focus_job', 'rest',
       'join_guild', 'join_guild', 'duel', 'dive', 'dive', 'meet',
     ])
   })
@@ -68,7 +69,7 @@ describe('availableActions', () => {
   })
   it('level job is disabled at the job top level or character level 100', () => {
     expect(option(at({ age: 20, jobs: [{ jobId: 'mage', level: 15 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Max level')
-    expect(option(at({ age: 20, raceLevels: 90, jobs: [{ jobId: 'mage', level: 10 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Max level')
+    expect(option(at({ age: 20, raceLevels: 90, jobs: [{ jobId: 'mage', level: 10 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Level budget full')
     expect(option(at({ age: 20, jobs: [{ jobId: 'mage', level: 14 }], focusJob: 'mage' }), { type: 'level_job' })?.enabled).toBe(true)
   })
   it('level job needs a job', () => {
@@ -156,11 +157,12 @@ describe('year refresh', () => {
     expect(out.life.actionPoints).toBe(3)
     expect(out.life.mana).toBe(30)
   })
-  it('newGame starts with full points and mana', () => {
+  it('newGame starts with full points and hidden, unawakened mana', () => {
     const g = newGame(5, { ...content, skills: [{ id: 'c1', name: 'C', tier: 'unique', text: '.', cheat: true }] })
     expect(g.life.actionPoints).toBe(3)
-    expect(g.life.manaMax).toBe(5 + Math.floor(g.life.stats.mag / 10))
-    expect(g.life.mana).toBe(g.life.manaMax)
+    expect(g.life.magic.awakened).toBe(false)
+    expect(g.life.manaMax).toBe(0)
+    expect(g.life.mana).toBe(0)
     expect(g.life.mastery).toEqual({})
   })
 })

@@ -13,7 +13,7 @@ describe('simulateLives', () => {
   })
 
   it('runs 200 lives without getting stuck', () => {
-    expect(report.lives).toBe(200)
+    expect(report.lives.count).toBe(200)
     expect(report.deathCauses.stuck).toBeUndefined()
   })
   it('keeps lives within a mobile session', () => {
@@ -26,6 +26,15 @@ describe('simulateLives', () => {
     expect(report.mastery.reachedRank3Pct).toBeGreaterThan(0)
     expect(report.medianManaMax).toBeGreaterThan(10)
     expect(report.mastery.medianTopRank).toBeGreaterThanOrEqual(0)
+  })
+  it('reports the Phase 9A race-path and awakening outcomes', () => {
+    expect(report.lives.neverAwakenedPct).toBeGreaterThanOrEqual(15)
+    expect(report.lives.neverAwakenedPct).toBeLessThanOrEqual(25)
+    expect(report.lives.classChangePct).toBeGreaterThan(0)
+    expect(report.lives.monsterStage2Pct).toBeGreaterThan(0)
+    expect(report.lives.monsterStage3Pct).toBeGreaterThan(0)
+    expect(report.lives.raceSpecificShareFirst15.slime).toBeGreaterThanOrEqual(0.5)
+    expect(Object.values(report.lives.raceSpecificShareFirst15).every((share) => share >= 0.5)).toBe(true)
   })
   it('joins guilds, climbs ranks and dives', () => {
     expect(report.guild.joinedPct).toBeGreaterThan(30)

@@ -6,7 +6,7 @@ describe('starter content', () => {
   it('loads and parses', () => {
     const c = loadContent()
     expect(c.races).toHaveLength(7)
-    expect(c.jobs.filter((j) => j.awakenable)).toHaveLength(12)
+    expect(c.jobs.filter((j) => j.tier === 'base' && j.awakenable)).toHaveLength(12)
     expect(c.skills.filter((s) => s.cheat)).toHaveLength(8)
     expect(c.events.length).toBeGreaterThanOrEqual(30)
     expect(c.endings.length).toBeGreaterThanOrEqual(10)
@@ -23,6 +23,23 @@ describe('starter content', () => {
     const bad = { ...c, events: [...c.events, ev] }
     const problems = checkContent(bad)
     expect(problems.some((p) => p.includes('broken_event') && p.includes('ghost'))).toBe(true)
+  })
+
+  it('checks Path ingredients, recipe flags and role-tag coverage', () => {
+    const c = loadContent()
+    const paths = c.paths.map((path) => path.id !== 'chronicler' ? path : {
+      ...path,
+      steps: path.steps.map((step) => step.step !== 9 ? step : {
+        ...step,
+        ingredients: ['missing_path_ingredient'],
+        roleTags: ['study', 'orphan_role'],
+      }),
+    })
+    const events = c.events.filter((event) => event.id !== 'power_recipe_chronicler_9')
+    const problems = checkContent({ ...c, paths, events })
+    expect(problems.some((problem) => problem.includes('missing_path_ingredient'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('recipe_chronicler_9'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('orphan_role'))).toBe(true)
   })
 
   it('reports duplicate ids, orphan chainOnly events and missing fallback', () => {
@@ -49,7 +66,7 @@ describe('training content', () => {
         expect(c.techniques.some((t) => t.school === s.id && t.circle === circle)).toBe(true)
       }
     }
-    expect(c.jobs.filter((j) => j.caster).map((j) => j.id).sort()).toEqual(['bard', 'cleric', 'mage'])
+    expect(c.jobs.filter((j) => j.tier === 'base' && j.caster).map((j) => j.id).sort()).toEqual(['bard', 'cleric', 'mage'])
     expect(c.events.length).toBeGreaterThanOrEqual(63)
     const usesNew = c.events.filter((e) => e.choices.some((ch) => ch.manaCost || ch.requires?.knowsTechnique))
     expect(usesNew.length).toBeGreaterThanOrEqual(4)
@@ -84,6 +101,24 @@ describe('training content', () => {
     const c = loadContent()
     const ev = { ...c.events[0], id: 'mana_only', choices: [{ label: 'Cast', manaCost: 5, outcomes: [{ chance: 1, effects: {} }] }] }
     expect(checkContent({ ...c, events: [...c.events, ev] }).some((p) => p.includes('mana_only') && p.includes('always-open'))).toBe(true)
+  })
+  it('checks race youth coverage, school discovery, and evolution flags', () => {
+    const c = loadContent()
+    const ungated = { ...c.events[0], id: 'ungated_parents', title: 'Parents nearby', requires: undefined }
+    const noFlameDiscovery = c.events.filter((event) => !JSON.stringify(event).includes('"learnSchool":"flame"'))
+    const elfYouth = noFlameDiscovery.find((event) => event.requires?.race?.includes('elf') && event.ageRange[1] < 15 && !event.chainOnly)
+    const missingElfYouth = noFlameDiscovery.filter((event) => event.id !== elfYouth?.id)
+    const form = c.evolutions[0]
+    const unknownFlagForm = { ...form, id: 'unknown_flag_form', requiresFlags: ['never_set_flag'] }
+    const problems = checkContent({
+      ...c,
+      events: [...missingElfYouth, ungated],
+      evolutions: [...c.evolutions, unknownFlagForm],
+    })
+    expect(problems.some((problem) => problem.includes('ungated_parents') && problem.includes('race gate'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('race path "elf"') && problem.includes('youth cards'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('school "flame": no event teaches it'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('unknown_flag_form') && problem.includes('never_set_flag'))).toBe(true)
   })
   it('reports an elf-only event between two 10-year taps as unreachable', () => {
     const c = loadContent()

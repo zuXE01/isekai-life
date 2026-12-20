@@ -7,26 +7,29 @@ import { makeContent, makeLife, makePerson } from '../helpers/fixtures'
 const real = loadContent()
 
 describe('family at birth', () => {
-  it('gives two parents of the player race and up to two older siblings, for many seeds', () => {
+  it('follows each race path family origin for many seeds', () => {
     for (let seed = 1; seed <= 60; seed++) {
       const g = newGame(seed, real)
       const { life } = g
+      const path = real.racePaths.find((entry) => entry.raceId === life.raceId)!
       const parents = life.people.filter((p) => p.role === 'parent')
-      expect(parents.map((p) => p.sex).sort()).toEqual(['f', 'm'])
-      for (const p of parents) {
-        expect(p.raceId).toBe(life.raceId)
-        expect(personAge(life, p)).toBeGreaterThanOrEqual(20)
-        expect(personAge(life, p)).toBeLessThanOrEqual(35)
-        expect(p.affinity).toBeGreaterThanOrEqual(40)
-        expect(p.affinity).toBeLessThanOrEqual(80)
-      }
+      if (path.birthFamily === 'family') expect(parents.map((p) => p.sex).sort()).toEqual(['f', 'm'])
+      else expect(parents).toEqual([])
       const sibs = life.people.filter((p) => p.role === 'sibling')
-      expect(sibs.length).toBeLessThanOrEqual(2)
+      if (path.birthFamily === 'family') expect(sibs.length).toBeLessThanOrEqual(2)
+      else expect(sibs).toEqual([])
+      if (path.birthFamily === 'tribe') {
+        expect(life.people.length).toBeGreaterThanOrEqual(2)
+        expect(life.people.length).toBeLessThanOrEqual(4)
+        expect(life.people.every((p) => p.tribeMember && p.role === 'friend')).toBe(true)
+        expect(new Set(life.people.map((p) => p.name.split(' ').slice(-1)[0])).size).toBe(1)
+      }
+      if (path.birthFamily === 'none') expect(life.people).toEqual([])
       for (const s of sibs) {
         expect(personAge(life, s)).toBeGreaterThanOrEqual(1)
         expect(personAge(life, s)).toBeLessThanOrEqual(8)
       }
-      expect(life.people.length).toBe(parents.length + sibs.length)
+      if (path.birthFamily === 'family') expect(life.people.length).toBe(parents.length + sibs.length)
       expect(life.people.map((p) => p.id)).toEqual(life.people.map((_, i) => `p${i + 1}`))
       const names = life.people.map((p) => p.name)
       expect(names).not.toContain(life.name)

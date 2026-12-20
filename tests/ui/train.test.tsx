@@ -49,13 +49,13 @@ describe('Train sheet', () => {
     await waitFor(() => expect(screen.getByLabelText('Action points: 3 of 3')).toBeTruthy())
   })
   it('shows a mana bar', async () => {
-    await start({ mana: 4, manaMax: 9 })
+    await start({ mana: 4, manaMax: 9, magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 0 } })
     expect(screen.getByRole('progressbar', { name: 'Mana' }).getAttribute('aria-valuenow')).toBe('4')
     expect(screen.getByText('4/9')).toBeTruthy()
   })
   it('shows a mastery line after a passed trial', async () => {
     const store = await start(
-      { age: 20, stats: { ...newGame(42, content).life.stats, mag: 100 }, mastery: { flame: { rank: 0, progress: 100 } } },
+      { age: 20, stats: { ...newGame(42, content).life.stats, mag: 100 }, magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 0 }, mana: 10, manaMax: 10, mastery: { flame: { rank: 0, progress: 100 } } },
       { rngState: createRng(passSeed()).state(), pending: [] },
     )
     await store.getState().act({ type: 'trial', school: 'flame' })
@@ -66,7 +66,7 @@ describe('Train sheet', () => {
 
 describe('locked choices', () => {
   it('render disabled with a reason and do nothing when clicked', async () => {
-    const store = await start({ age: 8, mana: 0 }, { pending: ['tr_candle'] })
+    const store = await start({ age: 8, mana: 0, manaMax: 0, magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 0 } }, { pending: ['tr_candle'] })
     const locked = screen.getByRole('button', { name: /Light it with a spark/ }) as HTMLButtonElement
     expect(locked.disabled).toBe(true)
     expect(locked.textContent).toContain('Needs 3 mana')

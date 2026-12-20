@@ -298,6 +298,11 @@ describe('game store', () => {
         questBoard: _q, deepestFloor: _d, guild: _guild, dive: _dive, people: _people,
         inventory: _inventory, equipped: _equipped, nextItemUid: _uid, ...v1life
       } = g.life
+      delete (v1life as Record<string, unknown>).class
+      delete (v1life as Record<string, unknown>).standing
+      delete (v1life as Record<string, unknown>).magic
+      delete (v1life as Record<string, unknown>).evolution
+      delete (v1life as Record<string, unknown>).tribeRank
       const { bloodline: _bloodline, ...v1state } = g
       await save.save(JSON.stringify({ ...v1state, version: 1, life: v1life }))
       const store = mk(save)
@@ -346,7 +351,7 @@ describe('Plan 3 store behaviour', () => {
     await save.save(JSON.stringify({ ...game, version: 4, life: { ...oldLife, dive: oldDive } }))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.version).toBe(5)
+    expect(store.getState().game!.version).toBe(7)
     expect(store.getState().game!.life.dive).toEqual({ dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30, items: [] })
     await store.getState().act({ type: 'dive_retreat' })
     expect(store.getState().game!.life).toMatchObject({ gold: 10, inventory: [] })
@@ -387,7 +392,7 @@ describe('Plan 3 store behaviour', () => {
     await save.save(JSON.stringify({ ...v2, version: 2, life: v2life }))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.version).toBe(5)
+    expect(store.getState().game!.version).toBe(7)
     expect(store.getState().game!.life.age).toBe(0)
     await store.getState().ageUp()
     expect(store.getState().game!.life.age).toBe(1)

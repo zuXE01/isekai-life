@@ -47,7 +47,10 @@ export function armorGuard(life: Life, content: Content): number {
 }
 
 export function reduceLoss(loss: number, life: Life, content: Content): number {
-  return loss > 0 ? Math.max(1, loss - armorGuard(life, content)) : 0
+  const reduced = loss > 0 && (life.cheatSkill === 'iron_body' || life.skills.some((skill) => skill.skillId === 'iron_body'))
+    ? Math.ceil(loss * 0.75)
+    : loss
+  return reduced > 0 ? Math.max(1, reduced - armorGuard(life, content)) : 0
 }
 
 export function addItem(life: Life, itemId: string, content?: Content): { life: Life; added: boolean } {

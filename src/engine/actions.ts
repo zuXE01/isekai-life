@@ -9,6 +9,10 @@ import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
+import { effectiveStanding } from './society'
+import { jobBlockReason, jobCost } from './jobs'
+import { brewPath, brewReason, drinkReason, drinkVial, embody, queueLosingControl } from './paths'
+import { adjustGold, hasSkill, shake } from './skills'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
@@ -22,6 +26,11 @@ export type Action =
   | { type: 'study'; school: string }
   | { type: 'trial'; school: string }
   | { type: 'level_job' }
+  | { type: 'learn_job'; job: string }
+  | { type: 'focus_job'; job: string }
+  | { type: 'brew'; pathId: string }
+  | { type: 'drink'; uid: string }
+  | { type: 'embody' }
   | { type: 'rest' }
   | { type: 'join_guild'; guild: string }
   | { type: 'quest'; slot: 0 | 1 | 2 }
@@ -36,6 +45,8 @@ export type Action =
   | { type: 'confess'; person: string }
   | { type: 'marry'; person: string }
   | { type: 'family' }
+  | { type: 'bud' }
+  | { type: 'soul_bond'; person: string }
   | { type: 'invite'; person: string }
   | { type: 'dismiss'; person: string }
   | { type: 'buy'; item: string }
@@ -54,7 +65,7 @@ export interface ActionOption {
 }
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
-  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0,
+  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
 }
 
@@ -98,18 +109,20 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   const tooYoung = (min: number) => (life.age < min ? 'Too young' : undefined)
 
-  const out: ActionOption[] = [opt({ type: 'train_mana' }, 'Train Mana', tooYoung(MIN_AGE.train_mana))]
+  const out: ActionOption[] = []
+  if (life.magic.awakened) out.push(opt({ type: 'train_mana' }, 'Train Mana', tooYoung(MIN_AGE.train_mana)))
   for (const stat of Object.keys(STAT_NAMES) as TrainStat[]) {
     out.push(opt({ type: 'train_stat', stat }, `Train ${STAT_NAMES[stat]}`, tooYoung(MIN_AGE.train_stat)))
   }
-  for (const school of content.schools) {
+  for (const school of content.schools.filter((entry) => life.magic.awakened && life.magic.knownSchools.includes(entry.id))) {
     const m = progressOf(life, school)
     const reason =
       tooYoung(MIN_AGE[school.kind]) ??
+      (effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
       (m.rank >= school.maxRank ? 'Already at the top rank' : m.progress >= 100 ? 'Take the trial first' : undefined)
     out.push(opt({ type: 'study', school: school.id }, `Study ${school.name}`, reason))
   }
-  for (const school of content.schools) {
+  for (const school of content.schools.filter((entry) => life.magic.awakened && life.magic.knownSchools.includes(entry.id))) {
     const m = progressOf(life, school)
     if (m.progress < 100 || m.rank >= school.maxRank) continue
     out.push(opt({ type: 'trial', school: school.id }, `${school.name} trial: ${masteryTitle(school, m.rank + 1)}`))
@@ -118,22 +131,56 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const job = content.jobs.find((j) => j.id === life.focusJob)
   const jobReason = !focus || !job
     ? 'No job yet'
-    : focus.level >= job.maxLevel || characterLevel(life) >= 100
+    : focus.level >= job.maxLevel
       ? 'Max level'
+      : characterLevel(life) >= 100
+        ? 'Level budget full'
       : undefined
   out.push(opt({ type: 'level_job' }, job ? `Work as ${job.name}` : 'Level Job', jobReason))
+  if (life.jobs.length > 0) {
+    for (const candidate of content.jobs) {
+      if (candidate.tier === 'apex' && !life.flags[`apex_${candidate.id}_offered`]) continue
+      out.push(opt(
+        { type: 'learn_job', job: candidate.id },
+        `Learn ${candidate.name} (${jobCost(candidate)} gold)`,
+        jobBlockReason(life, candidate, content),
+      ))
+    }
+    for (const known of life.jobs) {
+      const focusedJob = content.jobs.find((entry) => entry.id === known.jobId)
+      if (!focusedJob) continue
+      out.push(opt(
+        { type: 'focus_job', job: known.jobId },
+        `Focus on ${focusedJob.name} (Lv ${known.level}/${focusedJob.maxLevel})`,
+        life.focusJob === known.jobId ? 'Already focused' : undefined,
+        true,
+      ))
+    }
+  }
+  if (life.path) {
+    out.push(opt({ type: 'embody' }, 'Embody', life.path.digestion >= 100 ? 'Fully digested' : undefined))
+  }
+  for (const path of content.paths) {
+    if (!life.flags[`path_known_${path.id}`]) continue
+    out.push(opt({ type: 'brew', pathId: path.id }, `Brew ${path.name} elixir`, brewReason(life, path, content)))
+  }
+  for (const owned of life.inventory) {
+    if (itemOf(owned, content)?.slot !== 'vial') continue
+    out.push(opt({ type: 'drink', uid: owned.uid }, `Drink ${itemOf(owned, content)!.name}`, drinkReason(life, owned.uid, content)))
+  }
   out.push(opt({ type: 'rest' }, 'Rest'))
 
   const young = tooYoung(MIN_AGE.adventure)
   if (!life.guild) {
     for (const g of content.guilds) {
-      const reason = young ?? (meetsRequires(life, g.requires, content) ? undefined : 'Requirements not met')
+      const reason = young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
+        (meetsRequires(life, g.requires, content) ? undefined : 'Requirements not met')
       out.push(opt({ type: 'join_guild', guild: g.id }, `Join ${g.name}`, reason))
     }
   }
   life.questBoard.forEach((q, i) => {
     const t = content.quests.find((x) => x.id === q.templateId)
-    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}`, young))
+    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}`, young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined)))
   })
   if (life.guild && canRequestPromotion(life.guild)) {
     out.push(opt({ type: 'rank_trial' }, `Promotion trial: rank ${nextRank(life.guild.rank)}`, young))
@@ -159,7 +206,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const tooYoungForShop = tooYoung(6)
   for (const item of shopStock(life, content)) {
     out.push(opt({ type: 'buy', item: item.id }, `Buy ${item.name} (${item.price} gold)`,
-      tooYoungForShop ?? (life.gold < item.price ? 'Not enough gold' : life.inventory.length >= INVENTORY_MAX ? 'Your bags are full' : undefined), true))
+      tooYoungForShop ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
+        (life.gold < item.price ? 'Not enough gold' : life.inventory.length >= INVENTORY_MAX ? 'Your bags are full' : undefined), true))
   }
   for (const owned of life.inventory) {
     const item = itemOf(owned, content)
@@ -178,6 +226,19 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (life.equipped[slot]) out.push(opt({ type: 'unequip', slot }, `Put away ${slot === 'armor' ? 'armour' : slot}`, tooYoungForShop, true))
   }
   out.push(...useItemOptions(life, content, opt, tooYoungForShop))
+  if (life.raceId === 'slime') {
+    const budCount = life.people.filter((person) => person.alive && person.bud).length
+    const reason = life.evolution.stage < 1 ? 'Needs evolution stage 1' :
+      (life.cooldowns.bud ?? 0) > life.age ? `Available at age ${life.cooldowns.bud}` :
+        budCount >= 6 ? 'You already have six living buds' : undefined
+    out.push(opt({ type: 'bud' }, 'Bud', reason))
+  }
+  if (content.races.find((race) => race.id === life.raceId)?.family === 'monstrous' && !life.flags.soul_bonded) {
+    for (const person of life.people.filter((entry) => entry.alive)) {
+      out.push(opt({ type: 'soul_bond', person: person.id }, `Form a soul bond with ${person.name}`,
+        person.affinity < 80 ? 'Needs affinity 80' : undefined))
+    }
+  }
   return out
 }
 
@@ -225,20 +286,32 @@ function peopleOptions(
   const living = life.people.filter((p) => p.alive)
   const young = (min: number, ...ages: number[]) => ([life.age, ...ages].some((a) => a < min) ? 'Too young' : undefined)
   const acquaintances = living.filter((p) => SOCIAL.includes(p.role)).length
+  const giftCost = hasSkill(life, 'infinite_pantry') ? 0 : GIFT_COST
   out.push(opt({ type: 'meet' }, 'Meet someone', young(6) ?? (acquaintances >= MAX_ACQUAINTANCES ? 'Too many friends to keep up with' : undefined)))
   for (const p of living) out.push(opt({ type: 'talk', person: p.id }, `Talk with ${p.name} (${p.role}, ${p.affinity})`, young(3)))
   for (const p of living) {
-    out.push(opt({ type: 'gift', person: p.id }, `Give ${p.name} a gift (${GIFT_COST} gold)`, young(3) ?? (life.gold < GIFT_COST ? 'Not enough gold' : undefined)))
+    out.push(opt({ type: 'gift', person: p.id }, `Give ${p.name} a gift (${giftCost} gold)`, young(3) ?? (life.gold < giftCost ? 'Not enough gold' : undefined)))
   }
   const partnered = living.some((p) => p.role === 'lover' || p.role === 'spouse')
   if (!partnered) {
     for (const p of living.filter((x) => x.role === 'friend')) {
-      out.push(opt({ type: 'confess', person: p.id }, `Confess to ${p.name}`, young(16, personAge(life, p)) ?? (p.affinity < 50 ? 'Not close enough' : undefined)))
+      const stranger = life.raceId === 'goblin'
+        ? !p.tribeMember
+        : content.races.find((race) => race.id === p.raceId)?.family !== content.races.find((race) => race.id === life.raceId)?.family
+      out.push(opt({ type: 'confess', person: p.id }, `Confess to ${p.name}`, young(16, personAge(life, p)) ??
+        (stranger && effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
+        (p.affinity < 50 ? 'Not close enough' : undefined)))
     }
   }
   const married = living.some((p) => p.role === 'spouse')
   for (const p of married ? [] : living.filter((x) => x.role === 'lover')) {
-    const reason = young(18, personAge(life, p)) ?? (p.affinity < 70 ? 'Not close enough' : life.gold < WEDDING_COST ? 'Not enough gold' : undefined)
+    const outsider = life.raceId === 'goblin'
+      ? !p.tribeMember
+      : content.races.find((race) => race.id === p.raceId)?.family !== content.races.find((race) => race.id === life.raceId)?.family
+    const tribalMarriage = life.raceId === 'goblin' && p.tribeMember
+    const reason = young(18, personAge(life, p)) ??
+      (outsider && !tribalMarriage && effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
+      (p.affinity < 70 ? 'Not close enough' : life.gold < WEDDING_COST ? 'Not enough gold' : undefined)
     out.push(opt({ type: 'marry', person: p.id }, `Marry ${p.name} (${WEDDING_COST} gold)`, reason))
   }
   const spouse = living.find((p) => p.role === 'spouse')
@@ -279,7 +352,7 @@ function bankDive(life: Life, content: Content, logs: string[]): Life {
   const dive = life.dive!
   const d = content.dungeons.find((x) => x.id === dive.dungeonId)
   logs.push(`You left ${d?.name ?? dive.dungeonId} with ${dive.loot} gold.`)
-  let banked: Life = { ...life, gold: life.gold + dive.loot, dive: undefined }
+  let banked: Life = { ...life, gold: life.gold + adjustGold(life, dive.loot), dive: undefined }
   for (const itemId of dive.items) {
     const item = content.items.find((candidate) => candidate.id === itemId)
     if (!item) continue
@@ -287,7 +360,7 @@ function bankDive(life: Life, content: Content, logs: string[]): Life {
     if (added.added) banked = added.life
     else {
       const gold = Math.floor(item.price / 2)
-      banked = { ...banked, gold: banked.gold + gold }
+      banked = { ...banked, gold: banked.gold + adjustGold(banked, gold) }
       logs.push(`Your bags were full, so you sold ${item.name} for ${gold} gold.`)
     }
   }
@@ -297,10 +370,10 @@ function bankDive(life: Life, content: Content, logs: string[]): Life {
 }
 
 function deadlyDive(life: Life, content: Content, logs: string[]): Life {
-  const saved = life.skills.some((x) => x.skillId === 'second_wind') && !life.flags.second_wind_used
+  const saved = hasSkill(life, 'second_wind') && !life.flags.second_wind_used
   if (saved) {
     logs.push('Second Wind pulled you back from death.')
-    return bankDive({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }, content, logs)
+    return bankDive(shake({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }), content, logs)
   }
   const party = life.people.filter((p) => p.alive && p.inParty)
   if (party.length === 0) return { ...life, health: 0 }
@@ -311,7 +384,7 @@ function deadlyDive(life: Life, content: Content, logs: string[]): Life {
     health: 10,
     happiness: clamp(life.happiness - 20, 0, 100),
   }
-  return bankDive(spared, content, logs)
+  return bankDive(shake(spared), content, logs)
 }
 
 function rollLoot(life: Life, content: Content, rng: Rng, floor: number, logs: string[]): Life {
@@ -351,6 +424,9 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life
     if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * floor }
   }
   next = rollLoot(next, content, rng, floor, logs)
+  if (!next.magic.awakened && !next.flags.magic_spring_queued && rng.chance(0.02)) {
+    next.flags = { ...next.flags, magic_spring_ready: true }
+  }
   if (next.health <= 0) return next
   if (floor >= d.floors) {
     next.flags = { ...next.flags, [`conquered_${d.id}`]: true, conquered_any: true }
@@ -373,7 +449,11 @@ function winBoss(life: Life, content: Content, boss: Boss, rng: Rng, logs: strin
       xp: dive.xp + 15 * boss.floor,
       items: boss.item ? [...dive.items, boss.item] : dive.items,
     },
-    flags: { ...life.flags, [`boss_${boss.dungeon}_${boss.floor}`]: true },
+    flags: {
+      ...life.flags,
+      [`boss_${boss.dungeon}_${boss.floor}`]: true,
+      ...(threatRank(boss.power) === 'Calamity' || threatRank(boss.power) === 'Cataclysm' ? { slew_calamity: true } : {}),
+    },
     people: life.people.map((p) => p.alive && p.inParty ? { ...withAffinity(p, 2).person, power: Math.min(150, p.power + 1) } : p),
   }
   logs.push(`You defeated ${boss.name} on floor ${boss.floor}!`)
@@ -400,10 +480,13 @@ function bossAction(life: Life, content: Content, boss: Boss, type: 'fight' | 't
   const result = type === 'fight'
     ? resolveBossFight(life, content, boss, rng)
     : resolveBossTrick(life, content, boss, rng)
-  if (result.kind === 'win') return winBoss(life, content, boss, rng, logs)
-  if (result.kind === 'deadly') return deadlyDive(life, content, logs)
+  const resolvedLife = 'fateUsed' in result && result.fateUsed
+    ? { ...life, flags: { ...life.flags, fates_favor_used: true } }
+    : life
+  if (result.kind === 'win') return winBoss(resolvedLife, content, boss, rng, logs)
+  if (result.kind === 'deadly') return deadlyDive(resolvedLife, content, logs)
   logs.push(`You were driven back by ${boss.name}.`)
-  const hurt = { ...life, health: clamp(life.health - reduceLoss(result.healthLoss, life, content), 0, 100) }
+  const hurt = { ...resolvedLife, health: clamp(resolvedLife.health - reduceLoss(result.healthLoss, resolvedLife, content), 0, 100) }
   return bankDive(hurt, content, logs)
 }
 
@@ -430,6 +513,36 @@ export function performAction(
   const school = 'school' in action ? content.schools.find((s) => s.id === action.school)! : undefined
 
   switch (action.type) {
+    case 'learn_job': {
+      const learned = content.jobs.find((entry) => entry.id === action.job)!
+      life = {
+        ...life,
+        gold: Math.max(0, life.gold - jobCost(learned)),
+        jobs: [...life.jobs, { jobId: learned.id, level: 0 }],
+      }
+      logs.push(`You began training as a ${learned.name}.`)
+      break
+    }
+    case 'focus_job': {
+      life.focusJob = action.job
+      break
+    }
+    case 'brew': {
+      const result = brewPath(life, action.pathId, content)
+      life = result.life
+      logs.push(...result.logs)
+      break
+    }
+    case 'drink': {
+      const result = drinkVial(life, action.uid, content)
+      life = result.life
+      logs.push(...result.logs)
+      break
+    }
+    case 'embody': {
+      life = embody(life)
+      break
+    }
     case 'train_mana': {
       const gain = manaTrainGain(life)
       life.manaMax = clamp(life.manaMax + gain, 0, 999)
@@ -453,7 +566,9 @@ export function performAction(
       const m = progressOf(life, school!)
       const rng = rngFromState(rngState)
       const title = masteryTitle(school!, m.rank + 1)
-      if (rollCheck(life, { stat: school!.stat, dc: trialDc(m.rank) }, rng, content).success) {
+      const check = rollCheck(life, { stat: school!.stat, dc: trialDc(m.rank) }, rng, content)
+      if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
+      if (check.success) {
         life.mastery[school!.id] = { rank: m.rank + 1, progress: 0 }
         logs.push(`You passed the trial: ${school!.name} ${title}!`)
       } else {
@@ -492,8 +607,10 @@ export function performAction(
       const n = questNumbers(q.rank, life.guild!.rank)
       const rng = rngFromState(rngState)
       life.questBoard = life.questBoard.filter((_, i) => i !== action.slot)
-      if (rollCheck(life, { stat: t.stat, dc: n.dc }, rng, content).success) {
-        life.gold += n.gold
+      const check = rollCheck(life, { stat: t.stat, dc: n.dc }, rng, content)
+      if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
+      if (check.success) {
+        life.gold += adjustGold(life, n.gold)
         life.guild = { ...life.guild!, reputation: life.guild!.reputation + n.rep }
         logs.push(`Quest done: ${t.title} (+${n.gold} gold, +${n.rep} rep).`)
         const r = gainXp(life, n.xp, content)
@@ -510,7 +627,9 @@ export function performAction(
       const guild = life.guild!
       const g = content.guilds.find((x) => x.id === guild.guildId)!
       const rng = rngFromState(rngState)
-      if (rollCheck(life, { stat: g.stat, dc: promotionDc(guild.rank) }, rng, content).success) {
+      const check = rollCheck(life, { stat: g.stat, dc: promotionDc(guild.rank) }, rng, content)
+      if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
+      if (check.success) {
         life.guild = { ...guild, rank: nextRank(guild.rank) }
         logs.push(`Promoted to rank ${life.guild.rank}!`)
       } else {
@@ -526,7 +645,7 @@ export function performAction(
       const r = resolveDuel(life, content, d, rng)
       rngState = rng.state()
       if (r.won) {
-        life.gold += d.purse
+        life.gold += adjustGold(life, d.purse)
         const flag = `beat_${d.id}`
         if (!life.flags[flag]) {
           life.flags = { ...life.flags, [flag]: true }
@@ -568,7 +687,7 @@ export function performAction(
     case 'gift': {
       const rng = rngFromState(rngState)
       const gain = action.type === 'talk' ? rng.int(3, 8) : rng.int(8, 15)
-      if (action.type === 'gift') life.gold -= GIFT_COST
+      if (action.type === 'gift') life.gold -= (hasSkill(life, 'infinite_pantry') ? 0 : GIFT_COST)
       life = updatePerson(life, action.person, (p) => {
         const r = withAffinity(p, gain)
         logs.push(action.type === 'talk' ? `You spent time with ${p.name}.` : `You gave ${p.name} a gift.`, ...r.logs)
@@ -580,11 +699,13 @@ export function performAction(
     case 'confess': {
       const rng = rngFromState(rngState)
       const p = life.people.find((x) => x.id === action.person)!
-      const ok = rollCheck(life, { stat: 'cha', dc: 40 - Math.floor(p.affinity / 5) }, rng, content).success
+      const check = rollCheck(life, { stat: 'cha', dc: 40 - Math.floor(p.affinity / 5) }, rng, content)
+      const ok = check.success
       life = updatePerson(life, p.id, (x) =>
         ok ? { ...withAffinity(x, 10).person, role: 'lover' } : withAffinity(x, -15).person,
       )
       logs.push(ok ? `${p.name} said yes.` : `${p.name} let you down gently.`)
+      if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       rngState = rng.state()
       break
     }
@@ -600,14 +721,35 @@ export function performAction(
       const rng = rngFromState(rngState)
       if (rng.chance(0.5)) {
         const spouse = life.people.find((p) => p.alive && p.role === 'spouse')!
-        const raceId = rng.chance(0.5) ? life.raceId : spouse.raceId
-        const child = makePerson(life, content, rng, 'child', { age: 0, raceId, affinity: 60 })
+        const raceId = life.raceId === 'goblin' ? 'goblin' : rng.chance(0.5) ? life.raceId : spouse.raceId
+        const child = makePerson(life, content, rng, 'child', {
+          age: 0,
+          raceId,
+          affinity: 60,
+          ...(life.raceId === 'goblin' ? { tribeMember: true } : {}),
+        })
         life.people = [...life.people, child]
         logs.push(`A child joined your family: ${child.name}.`)
       } else {
         logs.push('Not this year.')
       }
       rngState = rng.state()
+      break
+    }
+    case 'bud': {
+      const rng = rngFromState(rngState)
+      const bud = makePerson(life, content, rng, 'child', { age: 0, raceId: 'slime', affinity: 60 })
+      life.people = [...life.people, { ...bud, bud: true }]
+      life.cooldowns = { ...life.cooldowns, bud: life.age + 5 }
+      logs.push('A small piece of you broke away and looked back at you. A bud.')
+      rngState = rng.state()
+      break
+    }
+    case 'soul_bond': {
+      const person = life.people.find((entry) => entry.id === action.person)!
+      life = updatePerson(life, person.id, (entry) => ({ ...entry, bonded: true }))
+      life.flags = { ...life.flags, soul_bonded: true }
+      logs.push(`You and ${person.name} formed a soul bond.`)
       break
     }
     case 'invite': {
@@ -635,7 +777,7 @@ export function performAction(
       const equipped = { ...life.equipped }
       for (const slot of ['weapon', 'armor', 'accessory'] as const) if (equipped[slot] === owned.uid) delete equipped[slot]
       const gold = Math.floor(item.price / 2)
-      life = { ...life, gold: life.gold + gold, equipped, inventory: life.inventory.filter((item) => item.uid !== owned.uid) }
+      life = { ...life, gold: life.gold + adjustGold(life, gold), equipped, inventory: life.inventory.filter((item) => item.uid !== owned.uid) }
       logs.push(`You sold ${item.name} for ${gold} gold.`)
       break
     }
@@ -694,6 +836,14 @@ export function performAction(
     pending = []
     logs.push(`You died (${cause}).`)
   }
+  if (life.alive && life.age >= 16 && !life.magic.awakened && life.health <= 10 && !life.flags.magic_near_death_queued) {
+    life.flags = { ...life.flags, magic_near_death_queued: true }
+    pending = ['magic_near_death', ...pending.filter((id) => id !== 'magic_near_death')]
+  }
+  if (life.alive && life.flags.magic_spring_ready && !life.flags.magic_spring_queued) {
+    life.flags = { ...life.flags, magic_spring_ready: false, magic_spring_queued: true }
+    pending = ['magic_spring', ...pending.filter((id) => id !== 'magic_spring')]
+  }
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
-  return { state: { ...state, life, rngState, pending }, logs }
+  return { state: queueLosingControl({ ...state, life, rngState, pending }), logs }
 }

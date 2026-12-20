@@ -7,7 +7,8 @@ const GROUPS: ActionGroup[] = [
   { title: 'Meet', types: ['meet'] },
   { title: 'Talk', types: ['talk'] },
   { title: 'Gifts', types: ['gift'] },
-  { title: 'Romance and family', types: ['confess', 'marry', 'family'], icon: 'relationships' },
+  { title: 'Romance and family', types: ['confess', 'marry', 'family', 'bud'], icon: 'relationships' },
+  { title: 'Bonds', types: ['soul_bond'], icon: 'relationships' },
   { title: 'Party', types: ['invite', 'dismiss'] },
 ]
 
@@ -39,7 +40,7 @@ export default function PeopleSheet({ life, options, results, onAct, onClose, bu
             <ul className="roster" role="list">
               {living.map((p) => (
                 <li key={p.id}>
-                  {`${p.name} · ${p.role} · age ${personAge(life, p)} · affinity ${p.affinity}${p.inParty ? ' · in party' : ''}`}
+                  {`${p.name} · ${p.bud ? 'Bud' : p.tribeMember ? 'Tribe' : p.role} · age ${personAge(life, p)} · affinity ${p.affinity}${p.inParty ? ' · in party' : ''}`}
                 </li>
               ))}
             </ul>

@@ -41,10 +41,45 @@ export function checkContent(content: Content): string[] {
   const guildIds = new Set(content.guilds.map((g) => g.id))
   const dungeonIds = new Set(content.dungeons.map((d) => d.id))
   const itemIds = new Set(content.items.map((item) => item.id))
+  const pathIds = new Set<string>()
+  const arcanePathIds = new Set<string>()
 
   for (const q of content.quests) {
     for (const g of q.guilds) if (!guildIds.has(g)) problems.push(`quest "${q.id}": guild "${g}" does not exist`)
   }
+  for (const job of content.jobs) {
+    if (!job.minStats || Object.keys(job.minStats).length === 0) problems.push(`job "${job.id}": needs minStats`)
+    for (const id of Object.keys(job.requires?.minJobLevel ?? {})) {
+      if (!jobIds.has(id)) problems.push(`job "${job.id}": requires missing job level "${id}"`)
+    }
+  }
+  for (const path of content.paths) {
+    if (arcanePathIds.has(path.id)) problems.push(`duplicate Arcane Path "${path.id}"`)
+    arcanePathIds.add(path.id)
+    if (path.steps.length !== 5 || [5, 6, 7, 8, 9].some((n) => path.steps.filter((step) => step.step === n).length !== 1)) {
+      problems.push(`path "${path.id}": needs steps 9 through 5 exactly once`)
+    }
+    for (const step of path.steps) {
+      for (const ingredient of step.ingredients) {
+        const item = content.items.find((entry) => entry.id === ingredient)
+        if (!item) problems.push(`path "${path.id}" step ${step.step}: missing ingredient "${ingredient}"`)
+        else if (item.slot !== 'material') problems.push(`path "${path.id}" step ${step.step}: ingredient "${ingredient}" is not a material`)
+      }
+    }
+  }
+  if (content.paths.length !== 4) problems.push(`paths: needs 4 Arcane Paths, has ${content.paths.length}`)
+  for (const path of content.racePaths) {
+    if (pathIds.has(path.raceId)) problems.push(`duplicate race path "${path.raceId}"`)
+    pathIds.add(path.raceId)
+    if (!raceIds.has(path.raceId)) problems.push(`race path "${path.raceId}": race does not exist`)
+    for (const id of path.callings) if (!jobIds.has(id)) problems.push(`race path "${path.raceId}": calling "${id}" does not exist`)
+    const youthCount = content.events.filter((event) =>
+      event.requires?.race?.includes(path.raceId) && event.ageRange[1] < 15 && !event.chainOnly,
+    ).length
+    const expected = path.raceId === 'slime' || path.raceId === 'goblin' ? 12 : 8
+    if (youthCount !== expected) problems.push(`race path "${path.raceId}": needs ${expected} youth cards, has ${youthCount}`)
+  }
+  for (const race of content.races) if (!pathIds.has(race.id)) problems.push(`race "${race.id}": no race path`)
   for (const g of content.guilds) {
     const n = content.quests.filter((q) => q.guilds.includes(g.id)).length
     if (n < 3) problems.push(`guild "${g.id}": needs at least 3 quest templates for a full board, has ${n}`)
@@ -149,7 +184,9 @@ export function checkContent(content: Content): string[] {
   }
 
   const chained = new Set<string>()
+  const setFlags = new Set<string>()
   for (const { eventId, effects } of allEffects(content)) {
+    for (const [flag, value] of Object.entries(effects.flag ?? {})) if (value) setFlags.add(flag)
     if (effects.chainEvent) {
       chained.add(effects.chainEvent.id)
       if (!eventIds.has(effects.chainEvent.id)) {
@@ -162,6 +199,45 @@ export function checkContent(content: Content): string[] {
     if (effects.unlockEnding && !endingIds.has(effects.unlockEnding)) {
       problems.push(`event "${eventId}": unlockEnding references missing ending "${effects.unlockEnding}"`)
     }
+    if (effects.learnSchool && !schoolIds.has(effects.learnSchool)) problems.push(`event "${eventId}": learnSchool references missing school "${effects.learnSchool}"`)
+    if (effects.learnTechnique && !techniqueIds.has(effects.learnTechnique)) problems.push(`event "${eventId}": learnTechnique references missing technique "${effects.learnTechnique}"`)
+    if (effects.evolve && !content.evolutions.some((form) => form.id === effects.evolve)) problems.push(`event "${eventId}": evolve references missing form "${effects.evolve}"`)
+  }
+  for (const skill of content.skills) {
+    if (skill.evolvesTo && !skillIds.has(skill.evolvesTo)) problems.push(`skill "${skill.id}": evolves to missing skill "${skill.evolvesTo}"`)
+  }
+  for (const path of content.paths) {
+    if (!setFlags.has(`path_known_${path.id}`)) problems.push(`path "${path.id}": no event sets its discovery flag`)
+    for (const step of path.steps) {
+      const recipeFlag = `recipe_${path.id}_${step.step}`
+      if (!setFlags.has(recipeFlag)) problems.push(`path "${path.id}" step ${step.step}: no event sets recipe flag "${recipeFlag}"`)
+      if (step.ritual && !setFlags.has(`ritual_${path.id}_${step.step}`)) {
+        problems.push(`path "${path.id}" step ${step.step}: no event sets its ritual flag`)
+      }
+      for (const tag of step.roleTags) {
+        const count = content.events.filter((event) => event.tags?.includes(tag)).length
+        if (count < 2) problems.push(`path "${path.id}" step ${step.step}: role tag "${tag}" appears on fewer than 2 events`)
+      }
+    }
+  }
+  const phase5bEvents = content.events.filter((event) => event.id.startsWith('power_'))
+  if (phase5bEvents.length < 24) problems.push(`power events: needs at least 24, has ${phase5bEvents.length}`)
+  const pathTags = new Set(content.paths.flatMap((path) => path.steps.flatMap((step) => step.roleTags)))
+  const taggedExisting = content.events.filter((event) =>
+    !event.id.startsWith('power_') && event.tags?.some((tag) => pathTags.has(tag)),
+  ).length
+  if (taggedExisting < 15) problems.push(`events: needs role tags on 15 existing events, has ${taggedExisting}`)
+  setFlags.add('soul_bonded')
+  setFlags.add('evolved')
+  for (const form of content.evolutions) {
+    if (!raceIds.has(form.raceId)) problems.push(`evolution "${form.id}": race "${form.raceId}" does not exist`)
+    if (!skillIds.has(form.skill)) problems.push(`evolution "${form.id}": skill "${form.skill}" does not exist`)
+    for (const flag of form.requiresFlags ?? []) if (!setFlags.has(flag)) problems.push(`evolution "${form.id}": required flag "${flag}" is never set`)
+  }
+  for (const school of content.schools) {
+    if (!content.events.some((event) => allEffects({ ...content, events: [event] }).some(({ effects }) => effects.learnSchool === school.id))) {
+      problems.push(`school "${school.id}": no event teaches it`)
+    }
   }
 
   const checkRequires = (owner: string, req: Requires | undefined) => {
@@ -171,12 +247,27 @@ export function checkContent(content: Content): string[] {
     for (const id of req.hasSkill ?? []) if (!skillIds.has(id)) problems.push(`${owner}: requires missing skill "${id}"`)
     for (const id of req.cheatSkill ?? []) if (!skillIds.has(id)) problems.push(`${owner}: requires missing cheat skill "${id}"`)
     for (const id of Object.keys(req.minMastery ?? {})) if (!schoolIds.has(id)) problems.push(`${owner}: requires missing school "${id}"`)
+    for (const id of Object.keys(req.minJobLevel ?? {})) if (!jobIds.has(id)) problems.push(`${owner}: requires missing job "${id}"`)
+    for (const id of req.onPath ?? []) if (!arcanePathIds.has(id)) problems.push(`${owner}: requires missing path "${id}"`)
     for (const id of req.knowsTechnique ?? []) if (!techniqueIds.has(id)) problems.push(`${owner}: requires missing technique "${id}"`)
     for (const id of req.inGuild ?? []) if (!guildIds.has(id)) problems.push(`${owner}: requires missing guild "${id}"`)
     for (const id of Object.keys(req.minFloor ?? {})) if (!dungeonIds.has(id)) problems.push(`${owner}: requires missing dungeon "${id}"`)
     for (const r of req.hasRole ?? []) if (!roles.has(r)) problems.push(`${owner}: hasRole names unknown role "${r}"`)
   }
   for (const e of content.events) {
+    const searchable = [
+      e.title,
+      e.text,
+      ...e.choices.flatMap((choice) => [
+        choice.label,
+        choice.success?.log ?? '',
+        choice.failure?.log ?? '',
+        ...(choice.outcomes ?? []).map((outcome) => outcome.log ?? ''),
+      ]),
+    ].join(' ')
+    if (/\b(parents?|school|family)\b/i.test(searchable) && !e.requires?.race?.length && !e.requires?.raceFamily?.length) {
+      problems.push(`event "${e.id}": parents, school or family text needs a race gate`)
+    }
     checkRequires(`event "${e.id}"`, e.requires)
     for (const c of e.choices) checkRequires(`event "${e.id}" choice "${c.label}"`, c.requires)
   }
@@ -185,7 +276,8 @@ export function checkContent(content: Content): string[] {
   for (const e of content.endings) checkRequires(`ending "${e.id}"`, e.requires)
 
   for (const e of content.events) {
-    if (e.chainOnly && !chained.has(e.id)) problems.push(`event "${e.id}" is chainOnly but no chainEvent references it`)
+    const engineQueued = /^(magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|evolve_(slime|goblin)|(slime|goblin)_instinct)$/.test(e.id)
+    if (e.chainOnly && !chained.has(e.id) && !engineQueued) problems.push(`event "${e.id}" is chainOnly but no chainEvent references it`)
     if (!e.chainOnly) {
       const candidates = content.races.filter(
         (r) =>

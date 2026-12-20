@@ -1,0 +1,660 @@
+[
+  {
+    "id": "magic_mana_stirs",
+    "title": "A Stirring Within",
+    "text": "{raceStir} Your body has learned the first shape of mana.",
+    "ageRange": [
+      5,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Follow the feeling",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic_near_death",
+    "title": "The Last Breath Turns",
+    "text": "At the edge of collapse, a hidden reserve answers your need.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Reach for it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic_spring",
+    "title": "The Mana Spring",
+    "text": "A spring hums beneath the dungeon floor, bright with unclaimed power.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Drink from the spring",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic_elder_blessing",
+    "title": "An Elder's Blessing",
+    "text": "An elder rests a hand over your heart and names the power sleeping there.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0.1,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "minAge": 16
+    },
+    "choices": [
+      {
+        "label": "Accept the blessing",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic_goddess_whisper",
+    "title": "A Whisper Beyond",
+    "text": "A familiar voice reaches you between one heartbeat and the next.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Listen",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magic_cheat_flare",
+    "title": "A Familiar Flare",
+    "text": "Your gift flashes through you and opens a door you had not noticed.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Let it through",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_flame_teacher",
+    "title": "The Hearth Teacher",
+    "text": "A patient teacher shows you how to borrow a spark without burning your sleeve.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Flame",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "flame"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_flame_tome",
+    "title": "The Ember Margins",
+    "text": "A well-used book explains why a flame bends toward the open window.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Study the Flame notes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "flame"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_tide_teacher",
+    "title": "The Water Reader",
+    "text": "A ferryman teaches you to feel the current before it touches your boots.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Tide",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "tide"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_tide_ruin",
+    "title": "The Flooded Tablet",
+    "text": "A ruin's tablet describes water as a patient road.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Tide from the marks",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "tide"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_gale_teacher",
+    "title": "The Wind Listener",
+    "text": "A traveler teaches you to feel the space between leaves.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Gale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "gale"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_gale_tome",
+    "title": "A Feather in the Book",
+    "text": "A pressed feather marks a lesson about air and direction.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Gale from the lesson",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "gale"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_stone_teacher",
+    "title": "The Quarry Keeper",
+    "text": "A quarry keeper shows you how stone remembers every blow.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Stone",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "stone"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_stone_ruin",
+    "title": "The Deep Rune",
+    "text": "A rune carved below the old road records the patience of the earth.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn from the rune",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "stone"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_radiance_teacher",
+    "title": "The Lantern Healer",
+    "text": "A healer teaches you to make light that comforts instead of blinds.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Radiance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "radiance"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_radiance_ruin",
+    "title": "The Sunken Shrine",
+    "text": "A quiet shrine holds a lesson in light beneath its dust.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn the shrine's lesson",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "radiance"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_umbral_teacher",
+    "title": "The Quiet Guide",
+    "text": "A guide shows you how shadows can conceal without swallowing.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn Umbral",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "umbral"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_umbral_ruin",
+    "title": "The Shaded Archive",
+    "text": "A hidden archive keeps a careful account of darkness and shelter.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "awakened": true
+    },
+    "choices": [
+      {
+        "label": "Learn from the archive",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "umbral"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_academy_flame",
+    "title": "The Academy's Three Doors",
+    "text": "A noble academy offers lessons in Flame, Tide or Gale to one promising student.",
+    "ageRange": [
+      12,
+      500
+    ],
+    "weight": 1,
+    "once": true,
+    "requires": {
+      "awakened": true,
+      "minClass": "noble",
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Choose Flame",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "flame"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Choose Tide",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "tide"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Choose Gale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "gale"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_academy_stone",
+    "title": "The Academy's Foundation",
+    "text": "A noble academy offers lessons in Stone, Radiance or Umbral to a careful student.",
+    "ageRange": [
+      12,
+      500
+    ],
+    "weight": 1,
+    "once": true,
+    "requires": {
+      "awakened": true,
+      "minClass": "noble",
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Choose Stone",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "stone"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Choose Radiance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "radiance"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Choose Umbral",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "umbral"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_tempest_master",
+    "title": "The Fastest Hand",
+    "text": "A traveling master teaches you to strike before the wind has finished turning.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Learn the Tempest form",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "tempest_school"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_still_water_master",
+    "title": "The Quiet Duelist",
+    "text": "A duelist teaches you to wait until the other person's strength has spent itself.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Learn the Still Water form",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "still_water_school"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "school_serpent_master",
+    "title": "The Unseen Angle",
+    "text": "An old fighter shows you the angle no guard is prepared to meet.",
+    "ageRange": [
+      8,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Learn the Serpent form",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "learnSchool": "serpent_school"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

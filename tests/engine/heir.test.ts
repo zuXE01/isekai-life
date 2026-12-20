@@ -65,7 +65,7 @@ describe('heirs', () => {
     expect(life.log).toEqual([{ age: 30, text: 'You are Ava Testwood, child of Rook. The Testwood line continues.' }])
     expect(s.bloodline).toEqual({ name: 'Testwood', generation: 2, inheritedBonus: { mag: 7 }, ancestors: [{ name: 'Rook', raceId: 'human', age: 60, endingId: 'fallback' }] })
     expect(s.meta.endingsUnlocked).toEqual(['fallback'])
-    expect(s.version).toBe(5)
+    expect(s.version).toBe(7)
   })
   it('works for a line with no surname', () => {
     const s = continueAsHeir(dead({ bloodline: { name: '', generation: 1, inheritedBonus: {}, ancestors: [] } }), 'p3', content)

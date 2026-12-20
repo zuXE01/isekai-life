@@ -1,0 +1,1299 @@
+[
+  {
+    "id": "power_discover_chronicler",
+    "title": "A Club of Quiet Readers",
+    "text": "A mysterious club meets after the bookshops close. Their members read the gaps between histories.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "path_known_chronicler": true
+              }
+            },
+            "log": "The mysterious club left you with a path to follow."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "study",
+      "record"
+    ]
+  },
+  {
+    "id": "power_discover_masked_one",
+    "title": "The Forbidden Book",
+    "text": "A forbidden book describes a thousand ways to disappear without leaving a room.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "path_known_masked_one": true
+              }
+            },
+            "log": "The forbidden book left you with a path to follow."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "deceive",
+      "listen"
+    ]
+  },
+  {
+    "id": "power_discover_ember",
+    "title": "The Dying Stranger",
+    "text": "A dying stranger presses a stoppered vial into your hand and asks you to keep the flame alive.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "path_known_ember": true
+              }
+            },
+            "log": "The dying stranger left you with a path to follow."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "craft",
+      "aid"
+    ]
+  },
+  {
+    "id": "power_discover_gambler",
+    "title": "The Last Table",
+    "text": "At a gambling den, an old player wagers a recipe no coin can buy.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "path_known_gambler": true
+              }
+            },
+            "log": "The gambling den left you with a path to follow."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "gamble",
+      "travel"
+    ]
+  },
+  {
+    "id": "power_recipe_chronicler_9",
+    "title": "A Recipe for Ink-Touched",
+    "text": "You find a careful set of instructions for the Ink-Touched elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_chronicler_9": true
+              }
+            },
+            "log": "You learned how to prepare Step 9."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "study",
+      "record"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_chronicler"
+      ],
+      "notFlag": [
+        "recipe_chronicler_9"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_chronicler_8",
+    "title": "A Recipe for Page-Turner",
+    "text": "You find a careful set of instructions for the Page-Turner elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_chronicler_8": true
+              }
+            },
+            "log": "You learned how to prepare Step 8."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "study",
+      "debate"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_chronicler"
+      ],
+      "notFlag": [
+        "recipe_chronicler_8"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_chronicler_7",
+    "title": "A Recipe for Memory Keeper",
+    "text": "You find a careful set of instructions for the Memory Keeper elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_chronicler_7": true
+              }
+            },
+            "log": "You learned how to prepare Step 7."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "record",
+      "listen"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_chronicler"
+      ],
+      "notFlag": [
+        "recipe_chronicler_7"
+      ],
+      "minFloor": {
+        "drowned_archive": 1
+      }
+    }
+  },
+  {
+    "id": "power_recipe_chronicler_6",
+    "title": "A Recipe for Living Index",
+    "text": "You find a careful set of instructions for the Living Index elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_chronicler_6": true
+              }
+            },
+            "log": "You learned how to prepare Step 6."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "study",
+      "teach"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_chronicler"
+      ],
+      "notFlag": [
+        "recipe_chronicler_6"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_chronicler_5",
+    "title": "Chronicler Ritual",
+    "text": "A quiet ceremony gives shape to the final preparation of the Chronicler.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Complete the ritual",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_chronicler_5": true,
+                "ritual_chronicler_5": true
+              }
+            },
+            "log": "You learned how to prepare Step 5."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "record",
+      "debate"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_chronicler"
+      ],
+      "notFlag": [
+        "recipe_chronicler_5"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_masked_one_9",
+    "title": "A Recipe for Borrowed Smile",
+    "text": "You find a careful set of instructions for the Borrowed Smile elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_masked_one_9": true
+              }
+            },
+            "log": "You learned how to prepare Step 9."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "deceive",
+      "listen"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_masked_one"
+      ],
+      "notFlag": [
+        "recipe_masked_one_9"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_masked_one_8",
+    "title": "A Recipe for Quiet Double",
+    "text": "You find a careful set of instructions for the Quiet Double elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_masked_one_8": true
+              }
+            },
+            "log": "You learned how to prepare Step 8."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "deceive",
+      "perform"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_masked_one"
+      ],
+      "notFlag": [
+        "recipe_masked_one_8"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_masked_one_7",
+    "title": "A Recipe for Many-Faced",
+    "text": "You find a careful set of instructions for the Many-Faced elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_masked_one_7": true
+              }
+            },
+            "log": "You learned how to prepare Step 7."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "perform",
+      "debate"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_masked_one"
+      ],
+      "notFlag": [
+        "recipe_masked_one_7"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_masked_one_6",
+    "title": "A Recipe for Hidden Hand",
+    "text": "You find a careful set of instructions for the Hidden Hand elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_masked_one_6": true
+              }
+            },
+            "log": "You learned how to prepare Step 6."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "deceive",
+      "lead"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_masked_one"
+      ],
+      "notFlag": [
+        "recipe_masked_one_6"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_masked_one_5",
+    "title": "Masked One Ritual",
+    "text": "A quiet ceremony gives shape to the final preparation of the Masked One.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Complete the ritual",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_masked_one_5": true,
+                "ritual_masked_one_5": true
+              }
+            },
+            "log": "You learned how to prepare Step 5."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "perform",
+      "lead"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_masked_one"
+      ],
+      "notFlag": [
+        "recipe_masked_one_5"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_gambler_9",
+    "title": "A Recipe for Lucky Draw",
+    "text": "You find a careful set of instructions for the Lucky Draw elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_gambler_9": true
+              }
+            },
+            "log": "You learned how to prepare Step 9."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "gamble",
+      "travel"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_gambler"
+      ],
+      "notFlag": [
+        "recipe_gambler_9"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_gambler_8",
+    "title": "A Recipe for Loaded Coin",
+    "text": "You find a careful set of instructions for the Loaded Coin elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_gambler_8": true
+              }
+            },
+            "log": "You learned how to prepare Step 8."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "gamble",
+      "deceive"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_gambler"
+      ],
+      "notFlag": [
+        "recipe_gambler_8"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_gambler_7",
+    "title": "A Recipe for House Whisper",
+    "text": "You find a careful set of instructions for the House Whisper elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_gambler_7": true
+              }
+            },
+            "log": "You learned how to prepare Step 7."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "gamble",
+      "debate"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_gambler"
+      ],
+      "notFlag": [
+        "recipe_gambler_7"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_gambler_6",
+    "title": "A Recipe for Fortune's Edge",
+    "text": "You find a careful set of instructions for the Fortune's Edge elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_gambler_6": true
+              }
+            },
+            "log": "You learned how to prepare Step 6."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "travel",
+      "lead"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_gambler"
+      ],
+      "notFlag": [
+        "recipe_gambler_6"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_gambler_5",
+    "title": "Gambler Ritual",
+    "text": "A quiet ceremony gives shape to the final preparation of the Gambler.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Complete the ritual",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_gambler_5": true,
+                "ritual_gambler_5": true
+              }
+            },
+            "log": "You learned how to prepare Step 5."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "gamble",
+      "travel"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_gambler"
+      ],
+      "notFlag": [
+        "recipe_gambler_5"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_ember_9",
+    "title": "A Recipe for Ashen Spark",
+    "text": "You find a careful set of instructions for the Ashen Spark elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_ember_9": true
+              }
+            },
+            "log": "You learned how to prepare Step 9."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "craft",
+      "aid"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_ember"
+      ],
+      "notFlag": [
+        "recipe_ember_9"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_ember_8",
+    "title": "A Recipe for Coal-Bearer",
+    "text": "You find a careful set of instructions for the Coal-Bearer elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_ember_8": true
+              }
+            },
+            "log": "You learned how to prepare Step 8."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "craft",
+      "protect"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_ember"
+      ],
+      "notFlag": [
+        "recipe_ember_8"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_ember_7",
+    "title": "A Recipe for Hearth Guard",
+    "text": "You find a careful set of instructions for the Hearth Guard elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_ember_7": true
+              }
+            },
+            "log": "You learned how to prepare Step 7."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aid",
+      "protect"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_ember"
+      ],
+      "notFlag": [
+        "recipe_ember_7"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_ember_6",
+    "title": "A Recipe for Furnace Heart",
+    "text": "You find a careful set of instructions for the Furnace Heart elixir.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Copy the recipe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_ember_6": true
+              }
+            },
+            "log": "You learned how to prepare Step 6."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "craft",
+      "lead"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_ember"
+      ],
+      "notFlag": [
+        "recipe_ember_6"
+      ]
+    }
+  },
+  {
+    "id": "power_recipe_ember_5",
+    "title": "Ember Ritual",
+    "text": "A quiet ceremony gives shape to the final preparation of the Ember.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Complete the ritual",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "recipe_ember_5": true,
+                "ritual_ember_5": true
+              }
+            },
+            "log": "You learned how to prepare Step 5."
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "aid",
+      "protect"
+    ],
+    "requires": {
+      "flag": [
+        "path_known_ember"
+      ],
+      "notFlag": [
+        "recipe_ember_5"
+      ]
+    }
+  },
+  {
+    "id": "path_losing_control",
+    "title": "The World Slips Sideways",
+    "text": "Your thoughts divide into too many lives. Hold on to the name that is yours.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Hold on to your name",
+        "check": {
+          "stat": "luk",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "sanity": 30,
+            "flag": {
+              "soul_shaken": true
+            }
+          },
+          "log": "You found your name again."
+        },
+        "failure": {
+          "effects": {
+            "death": {
+              "cause": "lost_control"
+            }
+          },
+          "log": "The voices carried you away."
+        }
+      }
+    ]
+  },
+  {
+    "id": "power_church_hunters_bell_tower",
+    "title": "The Church Takes Notice",
+    "text": "A robed examiner recognizes the signs of a forbidden Path.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Slip away unseen",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "church_hunter_bell_tower": true
+              }
+            },
+            "log": "You escaped, but the church will remember you."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "onPath": [
+        "chronicler"
+      ]
+    },
+    "tags": [
+      "deceive",
+      "travel"
+    ]
+  },
+  {
+    "id": "power_church_hunters_red_hunters",
+    "title": "The Church Takes Notice",
+    "text": "A robed examiner recognizes the signs of a forbidden Path.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Slip away unseen",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "church_hunter_red_hunters": true
+              }
+            },
+            "log": "You escaped, but the church will remember you."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "onPath": [
+        "masked_one"
+      ]
+    },
+    "tags": [
+      "deceive",
+      "travel"
+    ]
+  },
+  {
+    "id": "power_church_hunters_quiet_inquest",
+    "title": "The Church Takes Notice",
+    "text": "A robed examiner recognizes the signs of a forbidden Path.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Slip away unseen",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "church_hunter_quiet_inquest": true
+              }
+            },
+            "log": "You escaped, but the church will remember you."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "onPath": [
+        "ember"
+      ]
+    },
+    "tags": [
+      "deceive",
+      "travel"
+    ]
+  },
+  {
+    "id": "power_apex_hero_paladin",
+    "title": "A Crowned Invitation",
+    "text": "The church and the crown offer you a place among the realm?s champions.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "apex_hero_offered": true
+              }
+            },
+            "log": "An apex Calling has opened to you."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "minJobLevel": {
+        "paladin": 10
+      },
+      "notFlag": [
+        "apex_hero_offered"
+      ]
+    }
+  },
+  {
+    "id": "power_apex_hero_spellblade",
+    "title": "A Crowned Invitation",
+    "text": "The court has heard of a spellblade whose blade and spell carry equal weight.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "apex_hero_offered": true
+              }
+            },
+            "log": "An apex Calling has opened to you."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "minJobLevel": {
+        "spellblade": 10
+      },
+      "minStat": {
+        "kar": 50
+      },
+      "notFlag": [
+        "apex_hero_offered"
+      ]
+    }
+  },
+  {
+    "id": "power_apex_sage",
+    "title": "The Sage?s Empty Seat",
+    "text": "The oldest circle of the academy leaves an empty chair for a master who has earned it.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "apex_sage_offered": true
+              }
+            },
+            "log": "An apex Calling has opened to you."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "minJobLevel": {
+        "mage": 15
+      },
+      "notFlag": [
+        "apex_sage_offered"
+      ]
+    }
+  },
+  {
+    "id": "ascend_heros_calling",
+    "title": "The Hero?s Calling",
+    "text": "With a Calamity defeated and the realm behind you, a final Calling answers.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "ascended_hero": true
+              }
+            },
+            "log": "You answered the Hero?s Calling."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "job": [
+        "hero"
+      ],
+      "minStat": {
+        "kar": 70
+      },
+      "flag": [
+        "slew_calamity"
+      ],
+      "notFlag": [
+        "ascended_hero"
+      ]
+    }
+  },
+  {
+    "id": "ascend_crowning",
+    "title": "The Demon Sovereign Crowning",
+    "text": "The three dungeon cores answer your claim. The world waits to see if you can bear their power.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take the crown",
+        "check": {
+          "stat": "str",
+          "dc": 70
+        },
+        "success": {
+          "effects": {
+            "str": 10,
+            "mag": 10,
+            "flag": {
+              "demon_sovereign": true,
+              "soul_shaken": true
+            }
+          },
+          "log": "You endured the Crowning. The old years can no longer claim you."
+        },
+        "failure": {
+          "effects": {
+            "death": {
+              "cause": "crowning"
+            },
+            "unlockEnding": "the_demon_sovereign"
+          },
+          "log": "The Crowning consumed you."
+        }
+      }
+    ],
+    "requires": {
+      "maxStat": {
+        "kar": -70
+      },
+      "flag": [
+        "conquered_mossgrave_hollow",
+        "conquered_drowned_archive",
+        "conquered_cinderdeep"
+      ],
+      "notFlag": [
+        "demon_sovereign"
+      ]
+    }
+  },
+  {
+    "id": "ascend_saint",
+    "title": "Saint of Small Mercies",
+    "text": "Your years of Radiance and quiet kindness gather into a single, unmistakable answer.",
+    "ageRange": [
+      40,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "choices": [
+      {
+        "label": "Accept what you have found",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "saint": true
+              }
+            },
+            "log": "You became a saint through small mercies."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "minStat": {
+        "kar": 60
+      },
+      "minMastery": {
+        "radiance": 6
+      },
+      "notFlag": [
+        "saint"
+      ]
+    }
+  }
+]

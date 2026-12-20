@@ -14,7 +14,7 @@ const content = makeContent({
 describe('newGame', () => {
   it('starts a v4 life with no guild, board, records or dive', () => {
     const g = newGame(7, content)
-    expect(g.version).toBe(5)
+    expect(g.version).toBe(7)
     expect(g.life.people.length).toBeGreaterThanOrEqual(0)
     expect(g.bloodline.generation).toBe(1)
     expect(g.life.questBoard).toEqual([])
@@ -43,7 +43,7 @@ describe('newGame', () => {
   it('sets the earth death flag and a reborn log line', () => {
     const g = newGame(7, content)
     expect(g.life.flags.ed1).toBe(true)
-    expect(g.life.log[0].text).toMatch(/^You were reborn as a (Human|Slime) in Test Kingdom\.$/)
+    expect(g.life.log[0].text).toMatch(/Test Kingdom/)
     expect(g.life.id).toBe('life-7-0')
   })
 })

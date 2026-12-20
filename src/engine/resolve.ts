@@ -3,6 +3,8 @@ import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
 import { fillNames } from './people'
 import { rngFromState } from './rng'
+import { adjustManaCost } from './skills'
+import { digestEvent, queueLosingControl } from './paths'
 import type { Content, Effects, GameState } from './types'
 
 /** Resolve state.pending[0] with the given choice. Pure: returns a new state. */
@@ -23,9 +25,12 @@ export function resolveChoice(
   const rng = rngFromState(state.rngState)
   let effects: Effects | undefined
   let branchLog: string | undefined
+  let fateUsed = false
 
   if (choice.check) {
-    const branch = rollCheck(state.life, choice.check, rng, content).success ? choice.success : choice.failure
+    const check = rollCheck(state.life, choice.check, rng, content)
+    fateUsed = Boolean(check.fateUsed)
+    const branch = check.success ? choice.success : choice.failure
     effects = branch?.effects
     branchLog = branch?.log
   } else {
@@ -38,7 +43,11 @@ export function resolveChoice(
   // Names in the choice's own log refer to the people as they were before its effects (a won-over rival is still named).
   if (branchLog) logs.push(fillNames(branchLog, state.life))
 
-  let life = { ...state.life, mana: state.life.mana - (choice.manaCost ?? 0) }
+  let life = {
+    ...state.life,
+    mana: state.life.mana - adjustManaCost(state.life, choice.manaCost ?? 0),
+    ...(fateUsed ? { flags: { ...state.life.flags, fates_favor_used: true } } : {}),
+  }
   const chains = [...state.chains]
   if (effects) {
     const r = applyEffects(life, effects, content, rng)
@@ -49,6 +58,7 @@ export function resolveChoice(
       life.alive = false
       life.deathCause = r.death
     }
+    life = digestEvent(life, event.tags, content)
     if (r.unlockEnding) life.flags = { ...life.flags, [`ending_${r.unlockEnding}`]: true }
   }
 
@@ -59,10 +69,15 @@ export function resolveChoice(
 
   life.seenEvents = life.seenEvents.includes(event.id) ? life.seenEvents : [...life.seenEvents, event.id]
   if (event.cooldown) life.cooldowns = { ...life.cooldowns, [event.id]: life.age + event.cooldown }
+  let pending = state.pending.slice(1)
+  if (life.alive && life.age >= 16 && !life.magic.awakened && life.health <= 10 && !life.flags.magic_near_death_queued) {
+    life.flags = { ...life.flags, magic_near_death_queued: true }
+    pending = ['magic_near_death', ...pending.filter((id) => id !== 'magic_near_death')]
+  }
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text: fillNames(text, life) }))]
 
   return {
-    state: { ...state, life, chains, pending: state.pending.slice(1), rngState: rng.state() },
+    state: queueLosingControl({ ...state, life, chains, pending, rngState: rng.state() }),
     logs,
   }
 }

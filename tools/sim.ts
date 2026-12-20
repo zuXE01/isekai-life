@@ -13,10 +13,18 @@ import { availableActions, performAction, type ActionOption } from '../src/engin
 import { bossAhead } from '../src/engine/boss'
 import { combatPower } from '../src/engine/combat'
 import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
+import { characterLevel } from '../src/engine/effects'
 import { partyBonus } from '../src/engine/people'
 
 export interface SimReport {
-  lives: number
+  lives: {
+    count: number
+    neverAwakenedPct: number
+    classChangePct: number
+    monsterStage2Pct: number
+    monsterStage3Pct: number
+    raceSpecificShareFirst15: Record<string, number>
+  }
   medianAge: number
   taps: { median: number; max: number }
   byRace: Record<string, number>
@@ -30,10 +38,19 @@ export interface SimReport {
   dungeons: { medianDeepest: number; conqueredPct: number }
   people: { marriedPct: number; medianChildren: number; companionDeaths: number; heirPct: number; maxGeneration: number }
   gear: { equippedPct: number; medianWeaponPower: number; soulForgedPct: number; bossesBeaten: number }
+  deep: {
+    advancedJobPct: number
+    apexPct: number
+    sovereignPct: number
+    ascendedPct: number
+    pathPct: number
+    lostControlPct: number
+    ascensionEndingsPct: number
+  }
 }
 
-const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'trial', 'level_job', 'rest'])
-const PEOPLE = new Set(['meet', 'talk', 'gift', 'confess', 'marry', 'family', 'invite', 'dismiss'])
+const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'trial', 'level_job', 'learn_job', 'focus_job', 'brew', 'embody', 'rest'])
+const PEOPLE = new Set(['meet', 'talk', 'gift', 'confess', 'marry', 'family', 'invite', 'dismiss', 'bud', 'soul_bond'])
 const ROMANCE = new Set(['confess', 'marry', 'family'])
 const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
 
@@ -46,6 +63,43 @@ const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
  */
 function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof createRng>, content: Content): ActionOption | undefined {
   const { health, age } = life
+  const advanced = life.jobs.find((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')
+  if (advanced && life.focusJob !== advanced.jobId) {
+    const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === advanced.jobId)
+    if (focus) return focus
+  }
+  const learnAdvanced = enabled.find((option) =>
+    option.action.type === 'learn_job' && content.jobs.find((job) => job.id === option.action.job)?.tier === 'advanced',
+  )
+  if (!advanced && learnAdvanced) return learnAdvanced
+  const elixir = life.inventory.find((item) => item.itemId === 'elixir')
+  if (elixir) {
+    const drink = enabled.find((option) => option.action.type === 'drink' && option.action.uid === elixir.uid)
+    if (drink) return drink
+  }
+  if (life.path && life.path.digestion < 100) {
+    const embody = enabled.find((option) => option.action.type === 'embody')
+    if (embody) return embody
+  }
+  const brew = enabled.find((option) => option.action.type === 'brew')
+  if (brew) return brew
+  const race = content.races.find((entry) => entry.id === life.raceId)
+  if (race?.family === 'monstrous' && life.jobs.length > 0) {
+    const levelThreshold = content.evolutions
+      .filter((form) => form.raceId === life.raceId && form.stage === life.evolution.stage + 1)
+      .reduce((minimum, form) => Math.min(minimum, form.minLevel), Infinity)
+    if (Number.isFinite(levelThreshold) && characterLevel(life) < levelThreshold) {
+      const work = enabled.find((option) => option.action.type === 'level_job')
+      if (work) return work
+    }
+  }
+  const preferredSchoolAction = enabled.find((option) => option.action.type === 'trial') ??
+    enabled.find((option) => option.action.type === 'study')
+  if (life.magic.awakened && preferredSchoolAction) return preferredSchoolAction
+  if (life.evolution.stage >= 1 && !life.people.some((person) => person.bud)) {
+    const bud = enabled.find((option) => option.action.type === 'bud')
+    if (bud) return bud
+  }
   const owned = life.inventory.map((item) => ({ owned: item, definition: itemOf(item, content) }))
   const buyable = enabled.flatMap((option) => {
     const action = option.action
@@ -180,19 +234,53 @@ export function simulateLives(
   const soulForged: number[] = []
   let bossesBeaten = 0
   let carry: GameState | undefined
+  let noMagicGift = 0
+  let neverAwakened = 0
+  let kinLives = 0
+  let changedClass = 0
+  let monsterLives = 0
+  let monsterStage2 = 0
+  let monsterStage3 = 0
+  let advancedJobs = 0
+  let apexJobs = 0
+  let sovereign = 0
+  let ascended = 0
+  let pathLives = 0
+  let lostControl = 0
+  let ascensionEndings = 0
+  const first15Shares: Record<string, { specific: number; total: number }> = {}
 
   for (let i = 0; i < n; i++) {
     let state = carry ?? newGame(rng.int(0, 0x7fffffff), content, meta)
     carry = undefined
     let taps = 0
     let steps = 0
+    const first15Events: string[] = []
     while (state.life.alive && taps < maxTaps && steps < maxSteps) {
       steps++
       if (state.pending.length > 0) {
         const ev = content.eventsById.get(state.pending[0])
         const life = state.life
+        if (ev && life.age <= 15) first15Events.push(ev.id)
         const open = (ev?.choices ?? []).map((c, i) => (choiceBlockReason(life, c, content) === null ? i : -1)).filter((i) => i >= 0)
-        const pick = open.length > 0 ? open[rng.int(0, open.length - 1)] : 0
+        const findEffect = (choiceIndex: number, kind: 'learnSchool' | 'evolve') => {
+          const choice = ev?.choices[choiceIndex]
+          const effects = [choice?.success?.effects, choice?.failure?.effects, ...(choice?.outcomes ?? []).map((o) => o.effects)]
+          return effects.find((entry) => entry?.[kind] !== undefined)?.[kind]
+        }
+        const schoolChoice = open.find((index) => findEffect(index, 'learnSchool') !== undefined)
+        const evolveChoices = open.filter((index) => findEffect(index, 'evolve') !== undefined)
+        const bestEvolution = evolveChoices.sort((a, b) => {
+          const getScore = (index: number) => {
+            const form = content.evolutions.find((item) => item.id === findEffect(index, 'evolve'))
+            return Object.values(form?.statMods ?? {}).reduce((sum, amount) => sum + Math.abs(amount), 0)
+          }
+          return getScore(b) - getScore(a)
+        })[0]
+        const losingControl = ev?.id === 'path_losing_control'
+          ? ev.choices.findIndex((choice) => choice.label === 'Hold on to your name')
+          : -1
+        const pick = losingControl >= 0 ? losingControl : schoolChoice ?? bestEvolution ?? (open.length > 0 ? open[rng.int(0, open.length - 1)] : 0)
         state = resolveChoice(state, content, pick).state
       } else {
         const enabled = availableActions(state, content).filter((o) => o.enabled)
@@ -208,6 +296,34 @@ export function simulateLives(
     const stuck = state.life.alive
     const finished = finishLife(state, content)
     meta = finished.meta
+    if (finished.life.jobs.some((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')) advancedJobs++
+    if (finished.life.jobs.some((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'apex')) apexJobs++
+    if (finished.life.skills.some((entry) => entry.tier === 'sovereign')) sovereign++
+    if (finished.life.flags.ascended_hero || finished.life.flags.demon_sovereign || finished.life.flags.saint) ascended++
+    if (finished.life.path) pathLives++
+    if (finished.life.deathCause === 'lost_control') lostControl++
+    if (['the_hero_who_answered', 'the_demon_sovereign', 'the_saint_of_small_mercies'].includes(finished.endingId ?? '')) {
+      ascensionEndings++
+    }
+    const pathRace = content.races.find((entry) => entry.id === finished.life.raceId)
+    if (pathRace?.family === 'kin') {
+      kinLives++
+      if (finished.life.flags.class_rose || finished.life.flags.class_fell) changedClass++
+    }
+    if (pathRace?.family === 'monstrous') {
+      monsterLives++
+      if (finished.life.evolution.stage >= 2) monsterStage2++
+      if (finished.life.evolution.stage >= 3) monsterStage3++
+    }
+    const hasMagicGift = finished.life.skills.some((skill) => content.skills.find((entry) => entry.id === skill.skillId)?.magicGift)
+    if (!hasMagicGift) {
+      noMagicGift++
+      if (!finished.life.magic.awakened) neverAwakened++
+    }
+    const share = first15Shares[finished.life.raceId] ?? { specific: 0, total: 0 }
+    share.total += first15Events.length
+    share.specific += first15Events.filter((id) => content.eventsById.get(id)?.requires?.race?.includes(finished.life.raceId)).length
+    first15Shares[finished.life.raceId] = share
     ages.push(finished.life.age)
     tapCounts.push(taps)
     bump(byRace, finished.life.raceId)
@@ -237,7 +353,16 @@ export function simulateLives(
   }
 
   return {
-    lives: n,
+    lives: {
+      count: n,
+      neverAwakenedPct: noMagicGift > 0 ? (neverAwakened / noMagicGift) * 100 : 0,
+      classChangePct: kinLives > 0 ? (changedClass / kinLives) * 100 : 0,
+      monsterStage2Pct: monsterLives > 0 ? (monsterStage2 / monsterLives) * 100 : 0,
+      monsterStage3Pct: monsterLives > 0 ? (monsterStage3 / monsterLives) * 100 : 0,
+      raceSpecificShareFirst15: Object.fromEntries(
+        Object.entries(first15Shares).map(([raceId, counts]) => [raceId, counts.total > 0 ? counts.specific / counts.total : 0]),
+      ),
+    },
     medianAge: median(ages),
     taps: { median: median(tapCounts), max: tapCounts.reduce((a, b) => Math.max(a, b), 0) },
     byRace,
@@ -265,6 +390,15 @@ export function simulateLives(
       soulForgedPct: n > 0 ? (soulForged.reduce((a, b) => a + b, 0) / n) * 100 : 0,
       bossesBeaten,
     },
+    deep: {
+      advancedJobPct: n > 0 ? (advancedJobs / n) * 100 : 0,
+      apexPct: n > 0 ? (apexJobs / n) * 100 : 0,
+      sovereignPct: n > 0 ? (sovereign / n) * 100 : 0,
+      ascendedPct: n > 0 ? (ascended / n) * 100 : 0,
+      pathPct: n > 0 ? (pathLives / n) * 100 : 0,
+      lostControlPct: n > 0 ? (lostControl / n) * 100 : 0,
+      ascensionEndingsPct: n > 0 ? (ascensionEndings / n) * 100 : 0,
+    },
   }
 }
 
@@ -286,18 +420,21 @@ if (isEntry) {
   const lives = arg('lives', 1000)
   const seed = arg('seed', 1)
   const r = simulateLives(lives, seed, loadContent())
-  console.log(`lives ${r.lives}  seed ${seed}`)
+  console.log(`lives ${r.lives.count}  seed ${seed}`)
   console.log(`median age at death ${r.medianAge}`)
   console.log(`taps median ${r.taps.median}  max ${r.taps.max}`)
-  printCounts('races', r.byRace, r.lives)
-  printCounts('first jobs', r.byJob, r.lives)
-  printCounts('endings', r.endings, r.lives)
-  printCounts('death causes', r.deathCauses, r.lives)
+  printCounts('races', r.byRace, r.lives.count)
+  printCounts('first jobs', r.byJob, r.lives.count)
+  printCounts('endings', r.endings, r.lives.count)
+  printCounts('death causes', r.deathCauses, r.lives.count)
+  console.log(`race paths: never awakened (no magic gift) ${r.lives.neverAwakenedPct.toFixed(1)}%, class change (Kin) ${r.lives.classChangePct.toFixed(1)}%, stage 2+ ${r.lives.monsterStage2Pct.toFixed(1)}%, stage 3 ${r.lives.monsterStage3Pct.toFixed(1)}%`)
+  console.log(`race-specific youth share: ${JSON.stringify(r.lives.raceSpecificShareFirst15)}`)
   console.log(`\nmastery: median top rank ${r.mastery.medianTopRank}, reached rank 3+ ${r.mastery.reachedRank3Pct.toFixed(1)}%`)
   console.log(`median manaMax ${r.medianManaMax}`)
   console.log(`guild: joined ${r.guild.joinedPct.toFixed(1)}%  final ranks ${JSON.stringify(r.guild.rankCounts)}`)
   console.log(`people: married ${r.people.marriedPct.toFixed(1)}%, median children ${r.people.medianChildren}, companion deaths ${r.people.companionDeaths}, heirs ${r.people.heirPct.toFixed(1)}%, max generation ${r.people.maxGeneration}`)
   console.log(`gear: equipped ${r.gear.equippedPct.toFixed(1)}%, median weapon power ${r.gear.medianWeaponPower}, soul-forged ${r.gear.soulForgedPct.toFixed(1)}%, bosses beaten ${r.gear.bossesBeaten}`)
+  console.log(`deep: ${JSON.stringify(r.deep)}`)
   console.log(`dungeons: median deepest floor ${r.dungeons.medianDeepest}, conquered ${r.dungeons.conqueredPct.toFixed(1)}%`)
   console.log(`\nneverSeen (${r.neverSeen.length}): ${r.neverSeen.join(', ') || '-'}`)
 }

@@ -10,7 +10,7 @@ export function oldAgeChance(age: number, lifespan: number): number {
 export function checkDeath(life: Life, content: Content, rng: Rng): string | null {
   if (life.health <= 0) return 'health'
   const race = content.races.find((r) => r.id === life.raceId)
-  if (race && race.lifespan > 0 && rng.chance(oldAgeChance(life.age, race.lifespan))) return 'old_age'
+  if (!life.flags.demon_sovereign && race && race.lifespan > 0 && rng.chance(oldAgeChance(life.age, race.lifespan))) return 'old_age'
   return null
 }
 

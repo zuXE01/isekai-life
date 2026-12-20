@@ -3,6 +3,7 @@ import { characterLevel } from './effects'
 import type { Rng } from './rng'
 import { maxCircle, rankIn } from './training'
 import { effectiveStat, weaponPower } from './gear'
+import { pathBonus } from './paths'
 import type { Content, Duelist, Dungeon, Life, Rank } from './types'
 
 /** Id of the life's highest-rank martial school (content order breaks ties), or undefined at rank 0. */
@@ -30,7 +31,7 @@ export function combatPower(life: Life, content: Content): number {
     if (s.kind === 'martial') martial = Math.max(martial, rankIn(life, s.id))
     else circle = Math.max(circle, maxCircle(life, s, content))
   }
-  return characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content)
+  return characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life)
 }
 
 export type Threat = Rank | 'Calamity' | 'Cataclysm'

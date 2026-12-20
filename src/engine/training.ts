@@ -45,13 +45,14 @@ export function masteryTitle(school: School, rank: number): string | null {
 
 /** Learn every technique the life's mastery now allows (content order). */
 export function learnTechniques(life: Life, content: Content): { life: Life; logs: string[] } {
+  if (!life.magic.awakened) return { life, logs: [] }
   const known = new Set(life.techniques)
   const learned: string[] = []
   const logs: string[] = []
   for (const t of content.techniques) {
     if (known.has(t.id)) continue
     const school = content.schools.find((s) => s.id === t.school)
-    if (!school || t.circle > maxCircle(life, school, content)) continue
+    if (!school || !life.magic.knownSchools.includes(school.id) || t.circle > maxCircle(life, school, content)) continue
     learned.push(t.id)
     logs.push(`You learned ${t.name}.`)
   }

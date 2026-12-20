@@ -33,7 +33,7 @@ export function makePerson(
   content: Content,
   rng: Rng,
   role: Role,
-  opts: { age?: number; raceId?: string; affinity?: number; sex?: 'm' | 'f' } = {},
+  opts: { age?: number; raceId?: string; affinity?: number; sex?: 'm' | 'f'; tribeMember?: boolean; bud?: boolean } = {},
 ): Person {
   const sex = opts.sex ?? (rng.chance(0.5) ? 'm' : 'f')
   const raceId =
@@ -54,14 +54,37 @@ export function makePerson(
     alive: true,
     power: rng.int(10, 50),
     inParty: false,
+    tribeMember: opts.tribeMember,
+    bud: opts.bud,
   }
 }
 
 /** Two parents and 0–2 older siblings, all of the player's race. */
 export function birthFamily(life: Life, content: Content, rng: Rng): Person[] {
+  const path = content.racePaths.find((entry) => entry.raceId === life.raceId)
+  if (path?.birthFamily === 'none') return []
   let draft: Life = { ...life, people: [] }
   const add = (p: Person) => {
     draft = { ...draft, people: [...draft.people, p] }
+  }
+  if (path?.birthFamily === 'tribe') {
+    const surname = content.names.surnames[rng.int(0, content.names.surnames.length - 1)] ?? 'Stone'
+    for (let i = 0, count = rng.int(2, 4); i < count; i++) {
+      const sex = rng.chance(0.5) ? 'm' : 'f'
+      const taken = new Set([life.name, ...draft.people.map((person) => person.name.split(' ')[0])])
+      const names = content.names.given[sex]
+      let given = names[rng.int(0, names.length - 1)]
+      for (let attempt = 0; attempt < 8 && taken.has(given); attempt++) given = names[rng.int(0, names.length - 1)]
+      const person = makePerson(draft, content, rng, 'friend', {
+        sex,
+        raceId: life.raceId,
+        age: rng.int(2, 12),
+        affinity: rng.int(20, 70),
+        tribeMember: true,
+      })
+      add({ ...person, name: `${taken.has(given) ? `${given}${i + 1}` : given} ${surname}` })
+    }
+    return draft.people
   }
   for (const sex of ['m', 'f'] as const) {
     add(makePerson(draft, content, rng, 'parent', { sex, raceId: life.raceId, age: rng.int(20, 35), affinity: rng.int(40, 80) }))
@@ -111,6 +134,7 @@ const CLOSE: Role[] = ['parent', 'spouse', 'child']
 export function agePeople(life: Life, content: Content, rng: Rng): { life: Life; logs: string[] } {
   const logs: string[] = []
   let happiness = life.happiness
+  let soulShaken = false
   const people = life.people.map((p) => {
     if (!p.alive) return p
     const lifespan = content.races.find((r) => r.id === p.raceId)?.lifespan ?? 75
@@ -118,7 +142,17 @@ export function agePeople(life: Life, content: Content, rng: Rng): { life: Life;
     if (chance <= 0 || !rng.chance(chance)) return p
     logs.push(`${p.name}, your ${p.role}, died.`)
     happiness -= CLOSE.includes(p.role) ? 15 : 5
+    if (p.role === 'spouse' || p.role === 'child') soulShaken = true
     return { ...p, alive: false, inParty: false, diedAt: life.age }
   })
-  return { life: { ...life, people, happiness: Math.max(0, Math.min(100, happiness)) }, logs }
+  const pantry = life.cheatSkill === 'infinite_pantry' || life.skills.some((skill) => skill.skillId === 'infinite_pantry')
+  return {
+    life: {
+      ...life,
+      people,
+      happiness: Math.max(pantry ? 20 : 0, Math.min(100, happiness)),
+      ...(soulShaken ? { flags: { ...life.flags, soul_shaken: true } } : {}),
+    },
+    logs,
+  }
 }
