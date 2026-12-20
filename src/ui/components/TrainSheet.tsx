@@ -4,7 +4,7 @@ import ActionSheet, { type ActionGroup } from './ActionSheet'
 const GROUPS: ActionGroup[] = [
   { title: 'Mana', types: ['train_mana'] },
   { title: 'Stats', types: ['train_stat'] },
-  { title: 'Schools', types: ['study'] },
+  { title: 'Schools', types: ['study'], icon: 'magicStudy' },
   { title: 'Trials', types: ['trial'] },
   { title: 'Job', types: ['level_job'] },
   { title: 'Rest', types: ['rest'] },
@@ -17,5 +17,5 @@ interface Props {
 }
 
 export default function TrainSheet({ options, onAct, onClose }: Props) {
-  return <ActionSheet id="train-title" title="Train" groups={GROUPS} options={options} onAct={onAct} onClose={onClose} />
+  return <ActionSheet id="train-title" title="Train" icon="train" groups={GROUPS} options={options} onAct={onAct} onClose={onClose} />
 }

@@ -1,14 +1,17 @@
 import type { ReactNode } from 'react'
 import type { Action, ActionOption } from '../../engine/actions'
+import ActivityIcon, { type ActivityIconName } from './ActivityIcon'
 
 export interface ActionGroup {
   title: string
   types: Action['type'][]
+  icon?: ActivityIconName
 }
 
 interface Props {
   id: string
   title: string
+  icon?: ActivityIconName
   groups: ActionGroup[]
   options: ActionOption[]
   onAct: (action: Action) => void
@@ -17,12 +20,15 @@ interface Props {
 }
 
 /** A bottom sheet of grouped actions; disabled options show their reason. */
-export default function ActionSheet({ id, title, groups, options, onAct, onClose, header }: Props) {
+export default function ActionSheet({ id, title, icon, groups, options, onAct, onClose, header }: Props) {
   return (
     <div className="overlay sheet-overlay" onClick={onClose}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
-          <h2 id={id}>{title}</h2>
+          <h2 id={id}>
+            {icon && <ActivityIcon name={icon} size={32} />}
+            {title}
+          </h2>
           <button className="sheet-close" onClick={onClose}>Close</button>
         </div>
         {header}
@@ -31,7 +37,10 @@ export default function ActionSheet({ id, title, groups, options, onAct, onClose
           if (items.length === 0) return null
           return (
             <section key={g.title} className="sheet-group">
-              <h3>{g.title}</h3>
+              <h3>
+                {g.icon && <ActivityIcon name={g.icon} />}
+                {g.title}
+              </h3>
               {items.map((o) => (
                 <button
                   key={JSON.stringify(o.action)}

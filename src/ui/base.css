@@ -29,6 +29,10 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .ap { text-align: center; letter-spacing: 6px; color: #b5aaff; font-size: 1rem; margin-bottom: 6px; }
 .footer-buttons { display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; gap: 6px; }
 .footer-buttons .big-button { font-size: .95rem; padding: 0 4px; }
+.footer-buttons .big-button.secondary { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px; }
+.activity-icon { flex: none; image-rendering: pixelated; }
+.sheet-head h2 { display: flex; align-items: center; gap: 10px; }
+.sheet-group h3 { display: flex; align-items: center; gap: 6px; }
 .big-button.secondary { background: transparent; border: 2px solid #7c6cf0; color: #d8d2ff; }
 .choice:disabled { opacity: .45; }
 .choice .reason { font-size: .85rem; color: #f0b56c; }

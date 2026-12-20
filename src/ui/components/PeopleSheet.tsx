@@ -7,7 +7,7 @@ const GROUPS: ActionGroup[] = [
   { title: 'Meet', types: ['meet'] },
   { title: 'Talk', types: ['talk'] },
   { title: 'Gifts', types: ['gift'] },
-  { title: 'Romance and family', types: ['confess', 'marry', 'family'] },
+  { title: 'Romance and family', types: ['confess', 'marry', 'family'], icon: 'relationships' },
   { title: 'Party', types: ['invite', 'dismiss'] },
 ]
 
@@ -26,6 +26,7 @@ export default function PeopleSheet({ life, options, results, onAct, onClose }: 
     <ActionSheet
       id="people-title"
       title="People"
+      icon="relationships"
       groups={GROUPS}
       options={options}
       onAct={onAct}

@@ -4,6 +4,7 @@ import { combatPower } from '../../engine/combat'
 import { partyBonus } from '../../engine/people'
 import { ACTION_POINTS_PER_YEAR } from '../../engine/training'
 import type { Content, GameState } from '../../engine/types'
+import ActivityIcon from '../components/ActivityIcon'
 import AdventureSheet from '../components/AdventureSheet'
 import DivePanel from '../components/DivePanel'
 import EventCard from '../components/EventCard'
@@ -79,6 +80,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
         </div>
         <div className="footer-buttons">
           <button className="big-button secondary" onClick={() => setTraining(true)} disabled={busy}>
+            <ActivityIcon name="train" size={32} />
             Train
           </button>
           <button
@@ -87,9 +89,11 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct }: 
             disabled={busy || life.age < 15}
             title={life.age < 15 ? 'From age 15' : undefined}
           >
+            <ActivityIcon name="dungeon" size={32} />
             Adventure
           </button>
           <button className="big-button secondary" onClick={openPeople} disabled={busy}>
+            <ActivityIcon name="relationships" size={32} />
             People
           </button>
           <button className="big-button" onClick={onAgeUp} disabled={busy}>
