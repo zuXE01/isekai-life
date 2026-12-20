@@ -1,6 +1,6 @@
 # Story-Driven Lives — Design
 
-Date: 2026-12-21. Status: draft for the user's approval. Becomes **Plan 9**, built after Plan 5A; Plans 5B and 6B are rewritten to fit it.
+Date: 2026-12-21. Status: draft for the user's approval. Becomes **Plans 9A and 9B** (see "Build order"); Plans 5B, 6A and 6B are rewritten to fit them. The user asked for all ten story-depth ideas to be part of Plan 9.
 
 ## Intent and why
 
@@ -170,6 +170,103 @@ Content `arcs.json`: each arc has:
 - **Callbacks:** later cards can require a memory (`requires.memory`). Text can name one (`{memory:<id>}` placeholder). People's talk cards can bring up a shared memory.
 - **Epitaph:** on death, 2–4 sentences built from the strongest memories, the arc outcomes, class or form, and the ending. Shown on the Death screen and in the Bloodline list.
 
+## Story depth additions (all ten added by the user)
+
+### 9. People with their own lives
+
+- **Traits:** each Person gains `traits` (1–2 from a list of about 12: proud, greedy, loyal, reckless, kind, jealous, ambitious, timid, pious, cunning, honest, restless). Traits weight which cards involve them, and change how they react to your choices; e.g. a loyal friend loses less affinity when you fail them, a jealous one gains a grudge when you rise.
+- **Ambition:** each Person gains `ambition: { kind, progress 0..100, outcome? }`. Kinds include knight, shop, marriage, revenge, scholar, wander, power and faith.
+  - A yearly people step advances ambitions (seeded, faster with the person's power and traits).
+  - At 100 the ambition succeeds; a failure roll can end it badly.
+  - Either way the outcome is logged as news (`"Mira opened her bakery."`), at most 2 news lines per tap.
+- **Memory of you:** each Person records `remembers: memory ids` and a `debt` (−3..3: they owe you, or you owe them). Cards can require a person who remembers a given memory, and talk cards bring it up by name.
+- **Your feelings can be wrong:** affinity stays yours, but a person's private view (`regard`) can differ, and it is revealed by events (a secret enemy smiling at your wedding).
+
+### 10. Choices that come back years later
+
+- **The effect:** a new effect `seed: { id, inYears: [min, max], carry: 'life' | 'bloodline' }` plants a delayed consequence.
+- **How seeds differ from the existing chains** (which fire once at an exact age and are dropped if not eligible):
+  - **Waiting:** a seed fires its chain-only event at the first eligible tap inside its window.
+  - **Expiry:** a seed expires only after `max + 10` years.
+  - **Inheritance:** a `bloodline` seed passes to the heir ("Your father's old debt finds you").
+- **Planting:** every arc and every `dilemma` card plants at least one seed on at least one branch.
+
+### 11. A world with a history your bloodline shares
+
+- **State:** `state.world = { year, events: [{ id, kingdom?, startYear, endYear? }], deeds: [{ id, by, generation, year }], flags }`.
+  - It is carried by `continueAsHeir` (and by Plan 6B's slots across new lives in the same slot).
+  - `world.year` counts years since the first life of the slot was born.
+- **World events** (`worldEvents.json`), such as a war between two kingdoms, a plague, a dragon waking, a coronation, a famine or a holy year:
+  - Each has a yearly start chance, a duration range, and effects: price changes, cards gated by `requires.worldEvent`, and danger changes for dungeons.
+  - At most 2 run at once.
+  - Their start and end are logged as news.
+- **Deeds:** an arc outcome or boss kill can record a world deed (`"The dragon of Cinderdeep was slain by Arlen Voss, generation 2"`). Deeds set world flags that change later cards and dungeons. Heirs and later lives hear songs, see statues and meet descendants of the people involved.
+
+### 12. Your Earth life as a power and a burden
+
+- **Earth ideas** (`earthIdeas.json`, 10 ideas such as soap, bookkeeping, a printing press, crop rotation, germ theory, a card game, eyeglasses, a pulley crane, vaccination and a postal service):
+  - Each is introduced through a short arc of 2–3 cards.
+  - The reward is wealth, fame or class.
+  - The risk is a witchcraft accusation, a guild's anger, or the church's anger.
+  - Introduced ideas become world deeds, so the world changes.
+- **Earth memory fades:** strong in the first life, 50% in the heir's (some cards gone), then scraps, then myth from generation 4 on ("Grandmother's stories of a world with iron birds").
+
+### 13. The goddess as a character
+
+- **Favour:** `life.goddess = { favour −50..50, boonUsed }`.
+- **New actions** (1 action point, once a year at most):
+  - `pray`: favour up, more if pious.
+  - `defy`: favour down; it opens defiance cards and a different mystery route.
+  - `bargain`: a once-per-life boon (a late awakening, a cure, a second chance in a fight) paid for with a cost she names (years of life, a memory, a person's affinity).
+- **Appearances:** she shows up in mystery chapters with moods set by favour.
+- **Carry-over:** heirs start at half the parent's favour.
+
+### 14. Hard choices with no right answer
+
+- **Dilemma cards:** at least 25 cards tagged `dilemma`. Every choice has a real cost, and the cost lands on people you know.
+- **New effect `harm: { role | personId, affinity, health?, text }`:** it names the person who pays, e.g. "your sister was taken by the guard".
+- **Checker rule:** every `dilemma` card has ≥ 2 choices and no choice without a negative effect.
+
+### 15. Secrets and hidden lineage
+
+- **Who gets one:** a rare origin secret, in about 6% of humanoid lives and 3% of monster lives. `life.secret = { id, revealed }`.
+- **Kinds:** a royal bastard, a changeling, the child of a famous villain, a monster in a borrowed body, a soul that has lived before in this world.
+- **How it plays out:** each secret has a reveal arc. Revealing it can change class, standing or relationships, and it may plant seeds.
+- **Hidden until found:** unrevealed secrets show nothing in the UI.
+
+### 16. Different kinds of text
+
+- **Card kinds:** cards gain `kind: 'card' | 'letter' | 'rumour' | 'diary' | 'dream' | 'news'`. Each kind has a short fixed frame: a letter has a signature line, a rumour starts with who said it, a diary is in first person.
+- **Dreams** foreshadow: a dream card may hint at the next beat of an active arc, or at a ripe seed.
+- **News lines** (world events, people's ambitions, deaths elsewhere) collect in a small "News" strip on the dashboard. They are not cards and need no choice.
+- **Content target:** at least 15 letters, 15 rumours, 10 diary entries and 12 dreams.
+
+### 17. Festivals and seasons
+
+- **Festivals:** each kingdom has 1–2 yearly festivals (`festivals` in kingdom content: name, text, 3–5 festival cards). A festival card has a chance each tap you live in that kingdom; the same festival repeats at most once every 3 years.
+- **Seasons:** each tap gets a season for flavour (`seasonOf(world.year)` cycles spring, summer, autumn, winter by year).
+  - Cards can open with a season line ("First snow in Highvale.") via a `{season}` placeholder.
+  - Cards can require a season.
+- **Kingdom dependency:** festivals need Plan 6A's kingdom content. Until 6A, they are absent (see build order).
+
+### 18. After death
+
+- **Epilogue cards:** a dead parent's life leaves 1–3 epilogue cards in the heir's first years: a will reading (who got what), a grave visit, the parent's last letter, or a rumour that their ghost walks.
+- **Personalised:** they are built from the parent's memories, seeds and people, using placeholders.
+- **Ghosts:** a "restless" parent (died with an unfinished arc) may become a ghost thread that the heir can lay to rest.
+
+## Build order (updated)
+
+Plan 9 is split in two, because sections 9–18 need kingdoms and slots:
+
+1. Plan 5A (gear).
+2. **Plan 9A — lives:** sections 1–5 and monster heirs (race paths, class, evolution, discovered magic, jobs by stats).
+3. Plan 5B (rewritten to fit 9A).
+4. Plan 6A (rewritten to fit 9A).
+5. **Plan 9B — story:** sections 6–18 (arcs, memory, people's lives, seeds, world history, Earth ideas, goddess, dilemmas, secrets, text kinds, festivals, after death).
+6. Plan 6B (slots and the opening; rewritten to fit; its content pass covers the rest of the arcs).
+7. Plan 7, then Plan 8.
+
 ## Changes to existing plans
 
 - **Plan 5A:** unchanged.
@@ -208,8 +305,8 @@ Content `arcs.json`: each arc has:
 
 ## Calls made after the builder check (mine; the user may override)
 
-- **Build order:** Plan 9 builds on Plan 5A only. Plans 5B, 6A and 6B are not built yet; the "Changes to existing plans" above are edits to those plan documents, applied before they are built.
-- **Content volume:** Plan 9 ships the full engine plus:
+- **Build order:** see "Build order (updated)"; 9A builds on Plan 5A only. Plans 5B, 6A and 6B are not built yet; the "Changes to existing plans" above are edits to those plan documents, applied before they are built.
+- **Content volume:** Plans 9A and 9B ship the full engine plus:
   - every race's opening and youth cards (the coverage target in section 1)
   - 6 shared arcs
   - all 7 race arcs

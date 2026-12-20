@@ -24,6 +24,27 @@
 
 **Specs:** `docs/specs/2026-12-19-power-systems.md` §1 (Monstrous Ascension), §2 (jobs, Level Budget, tiers), §5 (skill tiers, evolution), §6 (Arcane Paths), §9 (Ascensions), §11 (v1 scope); `docs/specs/2026-12-19-systems-design.md` §9 (cheat skills). Plan 5A (`docs/superpowers/plans/2026-12-21-plan5a-gear-items-bosses.md`) describes the code you are extending.
 
+## Changes from Plan 9 (these override anything below that disagrees)
+
+Build order is now 5A → 9A → 5B → 6A → 9B → 6B → 7 → 8 (`docs/specs/2026-12-21-story-driven-lives-design.md`, "Build order").
+
+- **Save version 7, not 6** (9A takes 6): `GameState.version` becomes `7`, `migrateV6` adds this plan's fields.
+- **`learn_job`:**
+  - It lists jobs from 9A's `jobsOpen(life, content)`.
+  - A job needs its `minStats` met (reason `"Needs <Stat> <n>"`) *and* its `minJobLevel`.
+  - Advanced and apex jobs get `minStats` too (advanced: primary ≥ 45; apex: primary ≥ 70; tuned by the sim).
+  - Class gates: `grand_merchant` needs `minClass: 'merchant'`; `paladin` needs `minStanding` accepted.
+- **Monstrous Ascension is removed.** 9A's branching evolution replaces it. Delete from this plan:
+  - `life.ascension`
+  - the `soul_bond` and `ascend` actions (9A owns `soul_bond`)
+  - the slime and goblin stages in `races.json`
+  - Task 4 entirely
+  - Review Focus 1's `ascend` part
+  - the sim's `ascendedPct`
+- **Skill evolution's `soul_shaken`** is also set by 9A's evolution.
+- **Caster jobs and techniques** require 9A's `awakened`. `silent_casting` is a `magicGift` skill (9A).
+- **Arcane Paths need no magic awakening.** Their discovery cards are gated only by their own flags.
+
 ## Global Constraints
 
 - **Earlier plans still hold** (engine purity, `Rng` with `rngState` written back, clamps, level budget ≤ 100, 3 action points, dive-only actions, originality).

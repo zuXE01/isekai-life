@@ -18,6 +18,17 @@
 - `docs/specs/2026-12-19-systems-design.md` §18 (screens)
 - Plans 5A–6B, which describe what each screen must show
 
+## Changes from Plan 9 (these override anything below that disagrees)
+
+- **The heraldry reads class and form** (`armsFor`):
+  - a noble life gets a helm above the shield
+  - a royal life gets a crown (this replaces the Ascension crown, which becomes a star)
+  - a merchant life gets a coin charge
+  - an evolved monster's field pattern follows its form
+  - an unrevealed secret never shows
+- **The dashboard** (Task 4) adds Plan 9B's Threads line and News strip between the chronicle and the tab row. The name line shows class or form (Plan 9A).
+- **Event cards** (Task 5) design all five card kinds (card, letter, rumour, diary, dream) as variations of one card. The Death screen (Task 9) gives the epitaph the display face.
+
 ## Global Constraints
 
 - **The brief wins.** Use the direction contract in `.impeccable/surfaces/src-ui.md` verbatim:

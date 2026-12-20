@@ -20,6 +20,22 @@
 
 **Specs:** `docs/specs/2026-12-19-systems-design.md` §1 (goals: 5–15 min lives, no event spam), §9 (reincarnation, goddess, cheat skill), §13 (death causes incl. illness; endings), §16 (3 bloodline slots), §17 (v1 content targets, sim report), §18 (screens 1, 2, 6, 7); `docs/specs/2026-12-19-power-systems.md` §11. Plan 6A describes the code you are extending. Deferred minors: the final reports of Plans 3 and 4 (listed in Task 7).
 
+## Changes from Plan 9 (these override anything below that disagrees)
+
+Build order is now 5A → 9A → 5B → 6A → 9B → 6B → 7 → 8 (`docs/specs/2026-12-21-story-driven-lives-design.md`, "Build order").
+
+- **The world carries across new lives:** Plan 9B's `state.world`, `bloodline.mystery` and bloodline seeds belong to the slot. A New Life in the same slot keeps them, and the mystery continues.
+- **The opening:**
+  - The rebirth screen uses 9A's `racePath.rebirthLine` (no "to a family" for a slime).
+  - The goddess screen shows the life's goddess favour as 0 and introduces her as the character 9B built.
+- **The content pass also writes:**
+  - Plan 9B's remaining 6 shared arcs
+  - mystery chapters 3–5
+  - enough race-path cards that every race's first-15-years race-specific share is ≥ 50%
+- **More balance targets** (from the design): never awakened (no magic cheat skill) 15–25%; an arc finished ≥ 60%; 2+ arcs started ≥ 30%; Kin class changes 10–30%; monster stage 2 ≥ 30%, stage 3 ≥ 5%.
+- **Deferred minor 1** (affinity effects hit every person of a role) is solved by Plan 9B's `harm.who` plus this plan's `affinity.who`; keep both consistent (`'top'` default).
+- **Endings target:** rises from ≥ 30 to ≥ 40, because Plans 9A and 9B add 9 endings.
+
 ## Global Constraints
 
 - **Earlier plans still hold.**

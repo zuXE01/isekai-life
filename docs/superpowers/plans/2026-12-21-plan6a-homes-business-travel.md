@@ -13,6 +13,21 @@
 
 **Specs:** `docs/specs/2026-12-19-systems-design.md` §14 (gold sinks: housing; income: jobs), §6 (activity menus); `docs/specs/2026-12-19-power-systems.md` §1 (`socialStanding` per kingdom), §10 (life-sim jobs are real income); `PRODUCT.md` (properties and construction, businesses, kingdom travel confirmed 2026-12-20). Plan 5B describes the code you are extending.
 
+## Changes from Plan 9 (these override anything below that disagrees)
+
+Build order is now 5A → 9A → 5B → 6A → 9B → 6B → 7 → 8 (`docs/specs/2026-12-21-story-driven-lives-design.md`, "Build order").
+
+- **Save version 8, not 7.** `migrateV7`:
+  - It turns 9A's single `life.standing` into `life.standing: Record<kingdomId, -100..100>`, with the current kingdom's value set to the old number.
+  - Other kingdoms start at the race family's start value plus `20 × kingdom.standing[family]`.
+  - Everything that read `life.standing` reads the current kingdom's entry.
+- **Standing tiers and gates are 9A's** (feared / tolerated / accepted). This plan's happiness and quest-gold effects use `standingTier` (feared −2, tolerated 0, accepted +1) in place of the raw −2..2 standing.
+- **Property and businesses check 9A's gates:**
+  - buying property needs tolerated
+  - a business needs accepted (guise counts)
+  - the hill manor and one other top property per kingdom need `minClass: 'noble'`
+- **Births and travel:** a monster's birth kingdom is the one with the best monstrous standing. Kingdom arrival events read standing tiers.
+
 ## Global Constraints
 
 - **Earlier plans still hold.** Engine purity, `Rng`, clamps, the budget, 3 action points, dive-only actions and originality all apply. Every gold gain still goes through `adjustGold` (Golden Touch).
