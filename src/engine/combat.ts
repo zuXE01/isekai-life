@@ -1,3 +1,4 @@
+import { partyBonus } from './people'
 import { characterLevel } from './effects'
 import type { Rng } from './rng'
 import { maxCircle, rankIn } from './training'
@@ -67,7 +68,7 @@ export type FloorResult =
   | { kind: 'deadly' }
 
 export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng): FloorResult {
-  const score = rng.d100() + combatPower(life, content) - floorDanger(dungeon, floor)
+  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - floorDanger(dungeon, floor)
   const gold = dungeon.goldPerFloor * floor
   if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }
   if (score >= 40) return { kind: 'clear', gold, xp: 0, healthLoss: rng.int(5, 15) }

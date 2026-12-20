@@ -227,9 +227,20 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life
   const r = resolveFloor(life, content, d, floor, rng)
   if (r.kind === 'deadly') {
     const saved = life.skills.some((x) => x.skillId === 'second_wind') && !life.flags.second_wind_used
-    if (!saved) return { ...life, health: 0 }
-    logs.push('Second Wind pulled you back from death.')
-    return bankDive({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }, content, logs)
+    if (saved) {
+      logs.push('Second Wind pulled you back from death.')
+      return bankDive({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }, content, logs)
+    }
+    const party = life.people.filter((p) => p.alive && p.inParty)
+    if (party.length === 0) return { ...life, health: 0 }
+    const fallen = party.reduce((best, p) => (p.affinity > best.affinity ? p : best))
+    logs.push(`${fallen.name} fell holding the line so you could escape.`)
+    const spared: Life = {
+      ...updatePerson(life, fallen.id, (p) => ({ ...p, alive: false, inParty: false, diedAt: life.age })),
+      health: 10,
+      happiness: clamp(life.happiness - 20, 0, 100),
+    }
+    return bankDive(spared, content, logs)
   }
   if (r.kind === 'retreat') {
     logs.push(`Floor ${floor}: you were driven back.`)
@@ -240,6 +251,9 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life
     ...life,
     health: clamp(life.health - r.healthLoss, 0, 100),
     dive: { ...dive, floor, loot: dive.loot + r.gold, xp: dive.xp + r.xp },
+    people: life.people.map((p) =>
+      p.alive && p.inParty ? { ...withAffinity(p, 2).person, power: Math.min(150, p.power + 1) } : p,
+    ),
   }
   logs.push(`Floor ${floor} cleared (+${r.gold} gold).`)
   if (floor > (life.deepestFloor[d.id] ?? 0)) {
