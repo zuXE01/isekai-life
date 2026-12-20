@@ -38,7 +38,7 @@ describe('availableActions', () => {
     const s = at({ age: 20, jobs: [{ jobId: 'mage', level: 1 }], focusJob: 'mage', mastery: { flame: { rank: 0, progress: 100 } } })
     expect(availableActions(s, content).map((o) => o.action.type)).toEqual([
       'train_mana', 'train_stat', 'train_stat', 'train_stat', 'train_stat', 'study', 'study', 'trial', 'level_job', 'rest',
-      'join_guild', 'join_guild', 'duel', 'dive', 'dive',
+      'join_guild', 'join_guild', 'duel', 'dive', 'dive', 'meet',
     ])
   })
   it('only offers a trial at progress 100', () => {

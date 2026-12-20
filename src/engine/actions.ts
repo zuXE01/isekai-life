@@ -5,11 +5,12 @@ import { characterLevel, clamp, gainXp } from './effects'
 import {
   canRequestPromotion, nextRank, promotionDc, questNumbers, rankIndex, rollQuestBoard,
 } from './guild'
+import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
-import type { Content, GameState, Life, School } from './types'
+import type { Content, GameState, Life, Person, Role, School } from './types'
 
 export type TrainStat = 'str' | 'mag' | 'cha' | 'luk'
 
@@ -27,6 +28,14 @@ export type Action =
   | { type: 'dive'; dungeon: string }
   | { type: 'dive_deeper' }
   | { type: 'dive_retreat' }
+  | { type: 'meet' }
+  | { type: 'talk'; person: string }
+  | { type: 'gift'; person: string }
+  | { type: 'confess'; person: string }
+  | { type: 'marry'; person: string }
+  | { type: 'family' }
+  | { type: 'invite'; person: string }
+  | { type: 'dismiss'; person: string }
 
 export interface ActionOption {
   action: Action
@@ -124,8 +133,78 @@ export function availableActions(state: GameState, content: Content): ActionOpti
             : undefined)
     out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1}${deepest > 0 ? ` · best ${deepest}` : ''})`, reason))
   }
+  out.push(...peopleOptions(life, content, opt, blocked === 'No action points left' ? undefined : blocked))
   return out
 }
+
+const GIFT_COST = 20
+const WEDDING_COST = 100
+const MAX_ACQUAINTANCES = 12
+const MAX_PARTY = 3
+const MAX_CHILDREN = 6
+const SOCIAL: Role[] = ['friend', 'rival', 'lover']
+
+/** The oldest age at which someone of this race starts a family (ageless races: 300). */
+export function fertileMax(raceId: string, content: Content): number {
+  const lifespan = content.races.find((r) => r.id === raceId)?.lifespan ?? 75
+  return lifespan === 0 ? 300 : Math.floor(0.6 * lifespan)
+}
+
+/** The People menu: meet, talk, gifts, romance, family and party, in display order. */
+function peopleOptions(
+  life: Life,
+  content: Content,
+  opt: (action: Action, label: string, reason?: string) => ActionOption,
+  freeBlock: string | undefined,
+): ActionOption[] {
+  const out: ActionOption[] = []
+  const living = life.people.filter((p) => p.alive)
+  const young = (min: number, ...ages: number[]) => ([life.age, ...ages].some((a) => a < min) ? 'Too young' : undefined)
+  const acquaintances = living.filter((p) => SOCIAL.includes(p.role)).length
+  out.push(opt({ type: 'meet' }, 'Meet someone', young(6) ?? (acquaintances >= MAX_ACQUAINTANCES ? 'Too many friends to keep up with' : undefined)))
+  for (const p of living) out.push(opt({ type: 'talk', person: p.id }, `Talk with ${p.name} (${p.role}, ${p.affinity})`, young(3)))
+  for (const p of living) {
+    out.push(opt({ type: 'gift', person: p.id }, `Give ${p.name} a gift (${GIFT_COST} gold)`, young(3) ?? (life.gold < GIFT_COST ? 'Not enough gold' : undefined)))
+  }
+  const partnered = living.some((p) => p.role === 'lover' || p.role === 'spouse')
+  if (!partnered) {
+    for (const p of living.filter((x) => x.role === 'friend')) {
+      out.push(opt({ type: 'confess', person: p.id }, `Confess to ${p.name}`, young(16, personAge(life, p)) ?? (p.affinity < 50 ? 'Not close enough' : undefined)))
+    }
+  }
+  for (const p of living.filter((x) => x.role === 'lover')) {
+    const reason = young(18, personAge(life, p)) ?? (p.affinity < 70 ? 'Not close enough' : life.gold < WEDDING_COST ? 'Not enough gold' : undefined)
+    out.push(opt({ type: 'marry', person: p.id }, `Marry ${p.name} (${WEDDING_COST} gold)`, reason))
+  }
+  const spouse = living.find((p) => p.role === 'spouse')
+  if (spouse) {
+    const spouseAge = personAge(life, spouse)
+    const reason =
+      young(18, spouseAge) ??
+      (life.age > fertileMax(life.raceId, content) || spouseAge > fertileMax(spouse.raceId, content)
+        ? 'Too old'
+        : living.filter((p) => p.role === 'child').length >= MAX_CHILDREN
+          ? 'Your home is full'
+          : undefined)
+    out.push(opt({ type: 'family' }, 'Start a family', reason))
+  }
+  const partySize = living.filter((p) => p.inParty).length
+  for (const p of living) {
+    if (p.inParty || p.role === 'rival' || personAge(life, p) < 15) continue
+    const reason = young(15) ?? (p.affinity < 40 ? 'Not close enough' : partySize >= MAX_PARTY ? 'Party is full' : undefined)
+    out.push(opt({ type: 'invite', person: p.id }, `Invite ${p.name} to your party`, reason))
+  }
+  for (const p of living.filter((x) => x.inParty)) {
+    const o: ActionOption = { action: { type: 'dismiss', person: p.id }, label: `Dismiss ${p.name} from your party`, enabled: true }
+    out.push(freeBlock === undefined ? o : { ...o, enabled: false, reason: freeBlock })
+  }
+  return out
+}
+
+const updatePerson = (life: Life, id: string, fn: (p: Person) => Person): Life => ({
+  ...life,
+  people: life.people.map((p) => (p.id === id ? fn(p) : p)),
+})
 
 /** Dives restart from the last 5th floor reached. */
 const checkpoint = (deepest: number) => 5 * Math.floor(deepest / 5)
@@ -187,7 +266,7 @@ const DEATH_CAUSE: Partial<Record<Action['type'], string>> = {
   quest: 'quest', duel: 'duel', dive: 'dungeon', dive_deeper: 'dungeon',
 }
 /** Action points each action costs (default 1). */
-const AP_COST: Partial<Record<Action['type'], number>> = { dive_deeper: 0, dive_retreat: 0 }
+const AP_COST: Partial<Record<Action['type'], number>> = { dive_deeper: 0, dive_retreat: 0, dismiss: 0 }
 
 const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
 
@@ -333,6 +412,72 @@ export function performAction(
     case 'dive_retreat':
       life = bankDive(life, content, logs)
       break
+    case 'meet': {
+      const rng = rngFromState(rngState)
+      const p = makePerson(life, content, rng, 'friend')
+      life.people = [...life.people, p]
+      logs.push(`You met ${p.name}.`)
+      rngState = rng.state()
+      break
+    }
+    case 'talk':
+    case 'gift': {
+      const rng = rngFromState(rngState)
+      const gain = action.type === 'talk' ? rng.int(3, 8) : rng.int(8, 15)
+      if (action.type === 'gift') life.gold -= GIFT_COST
+      life = updatePerson(life, action.person, (p) => {
+        const r = withAffinity(p, gain)
+        logs.push(action.type === 'talk' ? `You spent time with ${p.name}.` : `You gave ${p.name} a gift.`, ...r.logs)
+        return r.person
+      })
+      rngState = rng.state()
+      break
+    }
+    case 'confess': {
+      const rng = rngFromState(rngState)
+      const p = life.people.find((x) => x.id === action.person)!
+      const ok = rollCheck(life, { stat: 'cha', dc: 40 - Math.floor(p.affinity / 5) }, rng).success
+      life = updatePerson(life, p.id, (x) =>
+        ok ? { ...withAffinity(x, 10).person, role: 'lover' } : withAffinity(x, -15).person,
+      )
+      logs.push(ok ? `${p.name} said yes.` : `${p.name} let you down gently.`)
+      rngState = rng.state()
+      break
+    }
+    case 'marry': {
+      const p = life.people.find((x) => x.id === action.person)!
+      life = updatePerson(life, p.id, (x) => ({ ...withAffinity(x, 10).person, role: 'spouse' }))
+      life.gold -= WEDDING_COST
+      life.flags = { ...life.flags, married: true }
+      logs.push(`You married ${p.name}.`)
+      break
+    }
+    case 'family': {
+      const rng = rngFromState(rngState)
+      if (rng.chance(0.5)) {
+        const spouse = life.people.find((p) => p.alive && p.role === 'spouse')!
+        const raceId = rng.chance(0.5) ? life.raceId : spouse.raceId
+        const child = makePerson(life, content, rng, 'child', { age: 0, raceId, affinity: 60 })
+        life.people = [...life.people, child]
+        logs.push(`A child joined your family: ${child.name}.`)
+      } else {
+        logs.push('Not this year.')
+      }
+      rngState = rng.state()
+      break
+    }
+    case 'invite': {
+      const p = life.people.find((x) => x.id === action.person)!
+      life = updatePerson(life, p.id, (x) => ({ ...x, inParty: true }))
+      logs.push(`${p.name} joined your party.`)
+      break
+    }
+    case 'dismiss': {
+      const p = life.people.find((x) => x.id === action.person)!
+      life = updatePerson(life, p.id, (x) => ({ ...x, inParty: false }))
+      logs.push(`${p.name} left your party.`)
+      break
+    }
   }
 
   if (action.type === 'study' || action.type === 'trial' || action.type === 'level_job') {

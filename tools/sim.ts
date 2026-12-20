@@ -39,6 +39,7 @@ function botPick(enabled: ActionOption[], health: number, rng: ReturnType<typeof
   const train = enabled.filter((o) => TRAINING.has(o.action.type))
   const adventure = health >= 70 ? enabled.filter((o) => !TRAINING.has(o.action.type)) : []
   const pool = train.length === 0 ? adventure : adventure.length === 0 ? train : rng.chance(0.5) ? train : adventure
+  if (pool.length === 0) return enabled[rng.int(0, enabled.length - 1)]
   return pool[rng.int(0, pool.length - 1)]
 }
 
