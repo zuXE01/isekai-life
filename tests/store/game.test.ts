@@ -268,12 +268,13 @@ describe('Plan 3 store behaviour', () => {
 
   it('loads a Plan 2 (version 2) save and plays on', async () => {
     const g = newGame(9, content)
-    const { questBoard: _q, deepestFloor: _d, ...v2life } = g.life
+    const { questBoard: _q, deepestFloor: _d, people: _p, ...v2life } = g.life
+    const { bloodline: _b, ...v2 } = g
     const save = memorySaveStore()
-    await save.save(JSON.stringify({ ...g, version: 2, life: v2life }))
+    await save.save(JSON.stringify({ ...v2, version: 2, life: v2life }))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.version).toBe(3)
+    expect(store.getState().game!.version).toBe(4)
     expect(store.getState().game!.life.age).toBe(0)
     await store.getState().ageUp()
     expect(store.getState().game!.life.age).toBe(1)

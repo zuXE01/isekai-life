@@ -66,7 +66,7 @@ describe('saves', () => {
     const v1 = { ...s, version: 1, life: v1life }
     const re = deserialize(JSON.stringify(v1))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(3)
+    expect(re.version).toBe(4)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.actionPoints).toBe(3)
     expect(re.life.mastery).toEqual({})
@@ -81,12 +81,25 @@ describe('saves', () => {
     const v2 = { ...s, version: 2, life: v2life }
     const re = deserialize(JSON.stringify(v2))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(3)
+    expect(re.version).toBe(4)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.questBoard).toEqual([])
     expect(re.life.deepestFloor).toEqual({})
     expect(re.life.guild).toBeUndefined()
     expect(re.life.dive).toBeUndefined()
+  })
+
+  it('migrates a Plan 3 (version 3) save to no people and an empty bloodline', () => {
+    const { s } = stateWithPending()
+    const { people: _p, ...v3life } = s.life
+    const { bloodline: _b, ...rest } = s
+    const v3 = { ...rest, version: 3, life: v3life }
+    const re = deserialize(JSON.stringify(v3))!
+    expect(re).not.toBeNull()
+    expect(re.version).toBe(4)
+    expect(re.pending[0]).toBe(s.pending[0])
+    expect(re.life.people).toEqual([])
+    expect(re.bloodline).toEqual({ name: '', generation: 1, inheritedBonus: {}, ancestors: [] })
   })
 
   it('reads the version of a raw save', () => {

@@ -67,13 +67,15 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    people: [],
   }
 
   return {
-    version: 3,
+    version: 4,
     seed,
     rngState: rng.state(),
     life,
+    bloodline: { name: '', generation: 1, inheritedBonus: {}, ancestors: [] },
     meta: m,
     pending: [],
     chains: [],

@@ -1,10 +1,34 @@
 import { z } from 'zod'
-import { FamilyTierSchema, RankSchema, SkillTierSchema } from './content'
+import { FamilyTierSchema, RankSchema, RoleSchema, SkillTierSchema, StatKeySchema } from './content'
 
 const FlagsSchema = z.record(z.string(), z.union([z.boolean(), z.number()]))
 
 const Stat = z.number().finite().min(0).max(100)
 const Pct = z.number().finite().min(0).max(100)
+
+export const PersonSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  sex: z.enum(['m', 'f']),
+  raceId: z.string(),
+  role: RoleSchema,
+  /** The player's age when this person was born (negative for older people). */
+  bornAt: z.number().int(),
+  affinity: z.number().int().min(-100).max(100),
+  alive: z.boolean(),
+  power: z.number().int().min(0).max(150),
+  inParty: z.boolean(),
+  diedAt: z.number().optional(),
+})
+export type Person = z.infer<typeof PersonSchema>
+
+export const BloodlineSchema = z.object({
+  name: z.string(),
+  generation: z.number().int().min(1),
+  inheritedBonus: z.partialRecord(StatKeySchema, z.number().int().min(0).max(20)),
+  ancestors: z.array(z.object({ name: z.string(), raceId: z.string(), age: z.number(), endingId: z.string().optional() })),
+})
+export type Bloodline = z.infer<typeof BloodlineSchema>
 
 export const LifeSchema = z.object({
   id: z.string(),
@@ -60,6 +84,7 @@ export const LifeSchema = z.object({
       xp: z.number().finite().min(0),
     })
     .optional(),
+  people: z.array(PersonSchema),
 })
   .refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
     message: 'character level (raceLevels + job levels) must be <= 100',
@@ -76,10 +101,11 @@ export const MetaSchema = z.object({
 export type Meta = z.infer<typeof MetaSchema>
 
 export const GameStateSchema = z.object({
-  version: z.literal(3),
+  version: z.literal(4),
   seed: z.number().int().min(0),
   rngState: z.number().int().min(0),
   life: LifeSchema,
+  bloodline: BloodlineSchema,
   meta: MetaSchema,
   pending: z.array(z.string()),
   chains: z.array(z.object({ id: z.string(), atAge: z.number() })),

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema } from '../src/schemas/content'
-import { makeContent, makeLife } from './helpers/fixtures'
+import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema } from '../src/schemas/content'
+import { makeContent, makeLife, makePerson, makeState } from './helpers/fixtures'
 import { GameStateSchema } from '../src/schemas/state'
 import type { GameState, GameEvent } from '../src/engine/types'
 
@@ -24,7 +24,7 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 3,
+  version: 4,
   seed: 42,
   rngState: 123456,
   life: {
@@ -55,7 +55,9 @@ const state: GameState = {
     techniques: ['ember_spark'],
     questBoard: [],
     deepestFloor: {},
+    people: [],
   },
+  bloodline: { name: 'Vale', generation: 1, inheritedBonus: {}, ancestors: [] },
   meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
   pending: [],
   chains: [],
@@ -82,6 +84,25 @@ describe('schemas', () => {
     expect(ChoiceSchema.safeParse(c).success).toBe(false)
     expect(RaceSchema.safeParse({ id: 'r', name: 'R', family: 'kin', lifespan: 80, raceLevels: 1, statMods: {}, weight: -2 }).success).toBe(false)
   })
+  describe('people', () => {
+    const withPerson = (p: Record<string, unknown>) => GameStateSchema.safeParse({ ...makeState(), life: { ...makeLife(), people: [{ ...makePerson(), ...p }] } })
+    it('accepts a person and a dead person with diedAt', () => {
+      expect(withPerson({}).success).toBe(true)
+      expect(withPerson({ alive: false, diedAt: 40 }).success).toBe(true)
+    })
+    it('rejects bad affinity, power, role and bornAt', () => {
+      expect(withPerson({ affinity: 101 }).success).toBe(false)
+      expect(withPerson({ power: 151 }).success).toBe(false)
+      expect(withPerson({ role: 'cousin' }).success).toBe(false)
+      expect(withPerson({ bornAt: 1.5 }).success).toBe(false)
+    })
+    it('rejects an affinity effect for an unknown role', () => {
+      expect(EffectsSchema.safeParse({ affinity: { role: 'cousin', delta: 5 } }).success).toBe(false)
+      expect(EffectsSchema.safeParse({ affinity: { role: 'friend', delta: 5 }, addPerson: { role: 'rival' } }).success).toBe(true)
+      expect(EffectsSchema.safeParse({ addPerson: { role: 'spouse' } }).success).toBe(false)
+    })
+  })
+
   it('round-trips a GameState through JSON', () => {
     expect(GameStateSchema.parse(JSON.parse(JSON.stringify(state)))).toEqual(state)
   })

@@ -1,5 +1,5 @@
 import { choiceBlockReason } from '../../src/engine/conditions'
-import type { Content, GameEvent, GameState, Life } from '../../src/engine/types'
+import type { Content, GameEvent, GameState, Life, Person } from '../../src/engine/types'
 
 type LifeOverrides = Omit<Partial<Life>, 'stats'> & { stats?: Partial<Life['stats']> }
 
@@ -32,6 +32,7 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    people: [],
   }
   return { ...base, ...overrides, stats: { ...base.stats, ...overrides.stats } }
 }
@@ -58,6 +59,7 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       given: { m: ['Ren'], f: ['Mia'] },
       kingdoms: ['Test Kingdom'],
       earthDeaths: [{ id: 'ed1', text: 'You died.', flag: 'ed1' }],
+      surnames: ['Testwood', 'Oakrow'],
     },
     schools: parts.schools ?? [
       { id: 'flame', name: 'Flame', kind: 'magic', stat: 'mag', maxRank: 7, titles: MAGIC_TITLES, text: 'Fire.' },
@@ -87,12 +89,17 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
   }
 }
 
+export function makePerson(overrides: Partial<Person> = {}): Person {
+  return { id: 'p1', name: 'Pal', sex: 'f', raceId: 'human', role: 'friend', bornAt: 0, affinity: 50, alive: true, power: 20, inParty: false, ...overrides }
+}
+
 export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
   return {
-    version: 3,
+    version: 4,
     seed: 1,
     rngState: 1,
     life: makeLife(),
+    bloodline: { name: 'Testwood', generation: 1, inheritedBonus: {}, ancestors: [] },
     meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
     pending: [],
     chains: [],

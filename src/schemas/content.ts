@@ -20,6 +20,9 @@ const nonNegative = z.number().finite().min(0)
 
 const StatNumbers = z.partialRecord(StatKeySchema, z.number())
 
+export const RoleSchema = z.enum(['parent', 'sibling', 'friend', 'rival', 'lover', 'spouse', 'child'])
+export type Role = z.infer<typeof RoleSchema>
+
 export const CheckSchema = z.object({
   stat: StatKeySchema,
   dc: z.number(),
@@ -47,6 +50,12 @@ export const RequiresSchema = z.object({
   minGuildRank: RankSchema.optional(),
   /** Dungeon id → minimum deepest floor cleared. */
   minFloor: z.record(z.string(), z.number().int().min(0)).optional(),
+  /** A living person of every listed role. */
+  hasRole: z.array(RoleSchema).optional(),
+  /** At least this many living children. */
+  minChildren: z.number().int().min(0).optional(),
+  /** At least this many living people with affinity >= 60. */
+  minBonds: z.number().int().min(0).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 
@@ -68,6 +77,9 @@ export const EffectsSchema = z.object({
   chainEvent: z.object({ id: z.string(), inYears: z.number() }).optional(),
   death: z.object({ cause: z.string() }).optional(),
   unlockEnding: z.string().optional(),
+  addPerson: z.object({ role: z.enum(['friend', 'rival', 'lover']) }).optional(),
+  /** Added to the affinity of every living person of this role. */
+  affinity: z.object({ role: RoleSchema, delta: z.number().finite() }).optional(),
 })
 export type Effects = z.infer<typeof EffectsSchema>
 
@@ -166,6 +178,7 @@ export const NameListsSchema = z.object({
   given: z.object({ m: z.array(z.string()), f: z.array(z.string()) }),
   kingdoms: z.array(z.string()),
   earthDeaths: z.array(z.object({ id: z.string(), text: z.string(), flag: z.string() })),
+  surnames: z.array(z.string()),
 })
 export type NameLists = z.infer<typeof NameListsSchema>
 

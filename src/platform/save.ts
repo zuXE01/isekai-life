@@ -11,7 +11,7 @@ export interface SaveStore {
 
 const KEY = 'isekai-life/save'
 const BACKUP_KEY = 'isekai-life/save-backup'
-export const CURRENT_VERSION = 3
+export const CURRENT_VERSION = 4
 
 function hasLS(): boolean {
   try {
@@ -92,7 +92,15 @@ function migrateV2(data: unknown): unknown {
   return { ...s, version: 3, life: { questBoard: [], deepestFloor: {}, ...s.life } }
 }
 
-export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1, 2: migrateV2 }
+/** v3 → v4: Plan 4 adds the people around the life and the bloodline (both start empty). */
+function migrateV3(data: unknown): unknown {
+  const s = data as { life?: Record<string, unknown> } & Record<string, unknown>
+  const bloodline = { name: '', generation: 1, inheritedBonus: {}, ancestors: [] }
+  if (!s.life || typeof s.life !== 'object') return { bloodline, ...s, version: 4 }
+  return { bloodline, ...s, version: 4, life: { people: [], ...s.life } }
+}
+
+export const migrations: Record<number, (s: unknown) => unknown> = { 1: migrateV1, 2: migrateV2, 3: migrateV3 }
 
 /** The version field of a raw save, or null if it can't be read. */
 export function saveVersion(raw: string | null): number | null {
