@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Isekai Life</string>
+    <string name="title_activity_main">Isekai Life</string>
+    <string name="package_name">com.isekailife.game</string>
+    <string name="custom_url_scheme">com.isekailife.game</string>
+</resources>

@@ -168,7 +168,9 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
       mystery: state.bloodline.mystery ?? { chapter: 0 },
     },
     meta: state.meta,
-    pending: [],
+    // Older buds have already passed the youth deck. Recall their birth at handoff.
+    pending: child.bud && race.id==='slime' && age>=14 && content.eventsById.has('slime_bud_memory')
+      ? ['slime_bud_memory'] : [],
     chains,
     seeds: state.seeds.filter((seed) => seed.carry === 'bloodline'),
     world: state.world,

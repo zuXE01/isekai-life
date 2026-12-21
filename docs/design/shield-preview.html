@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Heraldry study</title><link rel="stylesheet" href="/src/ui/tokens.css"><style>body{background:var(--sable);color:var(--argent);font:18px var(--body);text-align:center;margin:5vh auto}h1,h2{font:700 26px var(--display);color:var(--or)}main{display:flex;flex-wrap:wrap;justify-content:center;gap:36px}article{padding:18px}svg{display:block;margin:auto}h2{font-size:20px;margin-bottom:4px}p{margin:4px 0 22px}</style><h1>Arms of three lives</h1><p>32 × 36 pixels · 12 × 12 symbols · shown at 6× and 2×</p><main><article><svg data-mask="0,1536,3840,1920,960,480,244,126,60,62,63,7" viewBox="0 0 32 36" width="192" height="216" shape-rendering="crispEdges" role="img" aria-label="azure strength"></svg><h2>Mira</h2><p>Kin · Swordsman</p><svg data-mask="0,1536,3840,1920,960,480,244,126,60,62,63,7" viewBox="0 0 32 36" width="64" height="72" shape-rendering="crispEdges" role="img" aria-label="azure strength"></svg></article><article><svg data-mask="0,0,1536,608,96,504,1020,508,96,96,32,0" viewBox="0 0 32 36" width="192" height="216" shape-rendering="crispEdges" role="img" aria-label="vert magic"></svg><h2>Orin</h2><p>Beastblood · Mage</p><svg data-mask="0,0,1536,608,96,504,1020,508,96,96,32,0" viewBox="0 0 32 36" width="64" height="72" shape-rendering="crispEdges" role="img" aria-label="vert magic"></svg></article><article><svg data-mask="0,0,924,2014,4095,4095,2046,1020,504,240,96,0" viewBox="0 0 32 36" width="192" height="216" shape-rendering="crispEdges" role="img" aria-label="purpure health"></svg><h2>Pip</h2><p>Monstrous · Tamer</p><svg data-mask="0,0,924,2014,4095,4095,2046,1020,504,240,96,0" viewBox="0 0 32 36" width="64" height="72" shape-rendering="crispEdges" role="img" aria-label="purpure health"></svg></article></main>
+<script>
+for(const svg of document.querySelectorAll('svg')){
+ const field=svg.getAttribute('aria-label').split(' ')[0]
+ const mask=svg.dataset.mask.split(',').map(Number)
+ function inside(x,y){return y>=1&&y<35&&Math.abs(x-15.5)<15-Math.round(Math.pow(Math.max(0,y-17)/18,2)*15)}
+ for(let y=0;y<36;y++)for(let x=0;x<32;x++)if(inside(x,y)){
+  const symbol=x>=10&&x<22&&(mask[y-9] & (1<<(x-10)))
+  const color=!symbol&&inside(x-1,y)&&inside(x+1,y)&&inside(x,y-1)&&inside(x,y+1)?field:'argent'
+  const pixel=document.createElementNS(svg.namespaceURI,'rect')
+  for(const [name,value] of Object.entries({x,y,width:1,height:1,fill:'var(--'+color+')'})) pixel.setAttribute(name,value)
+  svg.append(pixel)
+ }
+}
+</script>

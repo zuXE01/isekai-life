@@ -69,14 +69,14 @@
   {
     "id": "elastic_hide",
     "name": "Elastic Hide",
-    "tier": "extra",
+    "tier": "uncommon",
     "text": "Your form absorbs a little more of each blow.",
     "cheat": false
   },
   {
     "id": "soft_glow",
     "name": "Soft Glow",
-    "tier": "extra",
+    "tier": "uncommon",
     "text": "You can make your surface shine softly.",
     "cheat": false
   },
@@ -90,7 +90,7 @@
   {
     "id": "rooted_form",
     "name": "Rooted Form",
-    "tier": "extra",
+    "tier": "uncommon",
     "text": "You hold your ground when the world tries to move you.",
     "cheat": false
   },
@@ -118,14 +118,14 @@
   {
     "id": "scrap_guard",
     "name": "Scrap Guard",
-    "tier": "extra",
+    "tier": "uncommon",
     "text": "A patchwork defense turns aside rough blows.",
     "cheat": false
   },
   {
     "id": "moss_step",
     "name": "Moss Step",
-    "tier": "extra",
+    "tier": "uncommon",
     "text": "You cross soft ground without leaving much trace.",
     "cheat": false
   },

@@ -1,3 +1,5 @@
+import ItemIcon from './ItemIcon'
+import { Ledger } from '../kit'
 import { useState } from 'react'
 import type { Item } from '../../schemas/content'
 import type { Action, ActionOption } from '../../engine/actions'
@@ -25,7 +27,7 @@ interface Props {
 
 function weaponLabel(item: Item, label: string) {
   return <span className="weapon-label">
-    <img src={`/art/icons/weapons/${item.id}.png`} width="32" height="32" alt="" />
+    <ItemIcon id={item.id} slot={item.slot}/>
     <span>{label}<small>{item.weaponRank ?? item.minRank} · {item.weaponType} · {item.power} power + {item.scaling ?? 10}% {item.stat?.toUpperCase()}</small></span>
   </span>
 }
@@ -45,7 +47,6 @@ export default function GearSheet({ life, content, options, results, onAct, onCl
   const accessory = equippedItem(life, 'accessory', content)
   const weaponOwned = life.inventory.find((item) => item.uid === life.equipped.weapon)
   const weaponName = weaponOwned?.soulName ? `${weaponOwned.soulName} (${weapon?.name})` : weapon?.name ?? 'none'
-  const equipped = `Weapon: ${weaponName} · Armour: ${armor?.name ?? 'none'} · Accessory: ${accessory?.name ?? 'none'}`
   return (
     <ActionSheet
       id="gear-title"
@@ -62,7 +63,14 @@ export default function GearSheet({ life, content, options, results, onAct, onCl
       header={
         <>
           <p className="sheet-note">{life.gold} gold · Power {weaponPower(life, content)}</p>
-          <p className="sheet-note">{equipped}</p>
+          <div className="equipment" aria-label="Equipped items" role="group">
+            {[weapon,armor,accessory].map((item,i)=><div key={i}>
+              {['Weapon','Armour','Accessory'][i]}
+              {item && <ItemIcon id={item.id} slot={item.slot}/>}
+              <span className={i===0 && weaponOwned?.soulName?'soul-name':''}>{i===0?weaponName:item?.name ?? 'none'}</span>
+            </div>)}
+          </div>
+          <details><summary>Prices</summary><Ledger caption="Shop prices" rows={stock.flatMap(item=>item?[[item.name,item.price+' gold'] as [string,string]]:[])}/></details>
           {results.length > 0 && <p className="result" role="status" aria-live="polite">{results.join(' ')}</p>}
           <ul className="roster" aria-label="Inventory">
             {life.inventory.map((owned) => {

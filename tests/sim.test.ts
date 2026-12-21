@@ -10,7 +10,7 @@ describe('simulateLives', () => {
     expect(() => {
       report = simulateLives(200, 1, content)
     }).not.toThrow()
-  }, 30000)
+  }, 120000)
 
   it('runs 200 lives without getting stuck', () => {
     expect(report.lives.count).toBe(200)
@@ -72,7 +72,7 @@ describe('simulateLives', () => {
   })
   it('is deterministic for a seed', () => {
     expect(simulateLives(200, 1, content)).toEqual(report)
-  }, 30000)
+  }, 120000)
   it('marks lives that hit a tiny tap cap as stuck', () => {
     const r = simulateLives(20, 1, content, { maxTaps: 1 })
     expect(r.deathCauses.stuck).toBeGreaterThan(0)

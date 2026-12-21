@@ -25,7 +25,7 @@ interface Props {
 export default function ActionSheet({ id, title, icon, groups, options, onAct, onClose, header, renderLabel, busy = false }: Props) {
   return (
     <div className="overlay sheet-overlay" onClick={onClose}>
-      <div className="sheet" role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
+      <div className="sheet" data-sheet={id} role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
           <h2 id={id}>
             {icon && <ActivityIcon name={icon} size={32} />}

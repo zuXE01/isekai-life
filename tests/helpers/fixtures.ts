@@ -88,8 +88,8 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'tempest', name: 'Tempest School', kind: 'martial', stat: 'str', maxRank: 5, titles: MARTIAL_TITLES, text: 'Wind blades.' },
     ],
     techniques: parts.techniques ?? [
-      { id: 'ember_spark', name: 'Ember Spark', school: 'flame', circle: 1, manaCost: 3, text: 'A spark.' },
-      { id: 'gale_cut', name: 'Gale Cut', school: 'tempest', circle: 1, manaCost: 0, text: 'A cut.' },
+      { id: 'ember_spark', name: 'Ember Spark', school: 'flame', circle: 1, tier: 'common', manaCost: 3, text: 'A spark.' },
+      { id: 'gale_cut', name: 'Gale Cut', school: 'tempest', circle: 1, tier: 'common', manaCost: 0, text: 'A cut.' },
     ],
     guilds: parts.guilds ?? [
       { id: 'adventurers', name: 'Test Guild', stat: 'str', text: 'Adventurers.' },

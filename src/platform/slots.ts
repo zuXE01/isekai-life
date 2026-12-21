@@ -1,24 +1,27 @@
+import { CrestSchema,type Crest } from '../schemas/heraldry'
 import { z } from 'zod'
 import { GameStateSchema, MetaSchema, type GameState } from '../schemas/state'
 import { deserialize } from './save'
 
 const shared = MetaSchema.extend({
-  settings: z.object({ largeText: z.boolean(), reducedMotion: z.boolean() })
+  crests:z.record(z.string(),CrestSchema).optional(),
+  lastSlot: z.union([z.literal(1),z.literal(2),z.literal(3),z.literal(4),z.literal(5),z.literal(6)]).optional(),
+  settings: z.object({ frame:z.string().optional(), largeText: z.boolean(), reducedMotion: z.boolean() })
 })
 const opening = z.object({
   kind: z.literal('origin'), step: z.enum(['earth','goddess','rebirth']),
   origin: z.object({ game: GameStateSchema, offers: z.array(z.string()).length(3),
-    rngState: z.number().int(), rerolls: z.number().int().min(0).max(1) }),
+    rngState: z.number().int(), rerolls: z.number().int().min(0).max(2) }),
   chosen: z.string().optional(),
 })
 export type Opening = z.infer<typeof opening>
-export type Slot = 1 | 2 | 3
-export const numbers: Slot[] = [1,2,3]
+export type Slot = 1 | 2 | 3 | 4 | 5 | 6
+export const numbers: Slot[] = [1,2,3,4,5,6]
 const key = (n: Slot) => 'isekai-life/slot/' + n
 const account = 'isekai-life/meta'
-const defaults = { endingsUnlocked: [], totalLives: 0, recentEvents: [], settings: { largeText: false, reducedMotion: false } }
+const defaults = { endingsUnlocked: [], totalLives: 0, recentEvents: [], settings: { largeText: false, reducedMotion: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } }
 
-export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'>) {
+export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'> & {flush?:()=>Promise<void>}) {
   const meta = () => shared.parse(JSON.parse(db.getItem(account) ?? JSON.stringify(defaults)))
   const setMeta = (m: z.infer<typeof shared>) => db.setItem(account, JSON.stringify(shared.parse(m)))
   // Write the marker last so an interrupted import can be retried. Keep the legacy key intact.
@@ -43,14 +46,15 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'>) 
     if (parsed.success) return parsed.data
     const game = deserialize(raw)
     if (!game) throw new Error('Unreadable slot ' + n + '. Save preserved.')
-    const { settings: _settings, ...progress } = meta()
+    const { settings: _settings, lastSlot: _lastSlot, crests:_crests, ...progress } = meta()
     return { ...game, meta: progress }
   }
-  function write(n: Slot, value: GameState | Opening) {
+  function write(n: Slot, value: GameState | Opening, crest?:Crest) {
     const valid = 'kind' in value ? opening.parse(value) : GameStateSchema.parse(value)
     if (!('kind' in valid)) {
       const current = meta()
-      setMeta({ ...current, ...valid.meta,
+      setMeta({ ...current, ...valid.meta, lastSlot:n,
+        crests:valid.endingId && crest?{...current.crests,[valid.endingId]:crest}:current.crests,
         totalLives: Math.max(current.totalLives, valid.meta.totalLives),
         endingsUnlocked: [...new Set([...current.endingsUnlocked, ...valid.meta.endingsUnlocked])],
       })
@@ -65,6 +69,6 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'>) 
     numbers.forEach(remove)
     for (const k of [account,'isekai-life/save','isekai-life/save-backup']) db.removeItem(k)
   }
-  return { meta, setMeta, read, write, remove, clearAll,
+  return { db, flush:()=>db.flush?.() ?? Promise.resolve(), meta, setMeta, read, write, remove, clearAll,
     backup: (n: Slot, raw: string) => db.setItem(key(n) + '/backup', raw) }
 }

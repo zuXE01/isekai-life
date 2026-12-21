@@ -547,7 +547,7 @@
       18,
       59
     ],
-    "weight": 15,
+    "weight": 4,
     "tags": [
       "brawler",
       "swordsman",
@@ -657,7 +657,7 @@
       20,
       50
     ],
-    "weight": 10,
+    "weight": 3,
     "cooldown": 5,
     "choices": [
       {
@@ -763,7 +763,7 @@
       18,
       59
     ],
-    "weight": 6,
+    "weight": 2,
     "once": true,
     "choices": [
       {

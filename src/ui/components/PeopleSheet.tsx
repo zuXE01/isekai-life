@@ -1,3 +1,5 @@
+import Portrait from './Portrait'
+import FamilyTree from './FamilyTree'
 import type { Action, ActionOption } from '../../engine/actions'
 import { personAge } from '../../engine/people'
 import type { Life } from '../../engine/types'
@@ -36,10 +38,14 @@ export default function PeopleSheet({ life, options, results, onAct, onClose, bu
       busy={busy}
       header={
         <>
+          <FamilyTree people={life.people}/>
           {living.length > 0 && (
             <ul className="roster" role="list">
               {living.map((p) => (
-                <li key={p.id}>
+                <li key={p.id} className="person-row">
+                  <Portrait race={p.raceId} sex={p.sex}/>
+                  {p.inParty && <span aria-label="Party member">⚑</span>}
+                  <meter min={-100} max={100} value={p.affinity} aria-label={p.name+' affinity'}/>
                   {`${p.name} · ${p.bud ? 'Bud' : p.tribeMember ? 'Tribe' : p.role} · age ${personAge(life, p)} · affinity ${p.affinity}${p.inParty ? ' · in party' : ''}`}
                 </li>
               ))}

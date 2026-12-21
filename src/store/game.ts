@@ -1,3 +1,5 @@
+import { canRevive, reviveLife } from '../engine/revive'
+import { reward,webAds,type AdService } from '../platform/ads'
 import { createStore } from 'zustand/vanilla'
 import { performAction, type Action } from '../engine/actions'
 import { finishLife } from '../engine/death'
@@ -20,6 +22,9 @@ export interface GameStoreState {
   ageUp(): Promise<void>
   choose(eventIdOrIndex: string | number, choiceId?: string): Promise<void>
   act(action: Action): Promise<void>
+  revivalPending:boolean
+  revive():Promise<void>
+  acceptDeath():Promise<void>
   retrySave(): Promise<void>
   newLife(): Promise<void>
   /** Continue the line as one of the dead player's living children. */
@@ -27,6 +32,8 @@ export interface GameStoreState {
 }
 
 export interface GameStoreOptions {
+  ads?:AdService
+  removeAds?:boolean
   seedSource?: () => number
 }
 
@@ -36,6 +43,8 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
   const seedSource = opts.seedSource ?? defaultSeed
 
   return createStore<GameStoreState>()((set, get) => {
+    const ads=opts.ads??webAds
+    let beforeDeath:GameState|null=null
     let writeSequence = 0
     let latestGame: GameState | null = null
     let writes = Promise.resolve()
@@ -59,7 +68,10 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
     const commit = async (next: GameState) => {
       const settled = !next.life.alive && next.endingId === undefined ? finishLife(next, content) : next
       set({ game: settled, status: settled.life.alive ? 'playing' : 'dead' })
-      await persist(settled)
+      // A reward may still undo this death. Never merge an unconfirmed ending into shared progress.
+      beforeDeath=!next.endingId && canRevive(settled) && (opts.removeAds || ads.ready('revive')) ? next:null
+      set({revivalPending:!!beforeDeath})
+      await persist(beforeDeath??settled)
     }
     const transition = async (fn: () => Promise<void>) => {
       if (get().actionInProgress) return
@@ -73,6 +85,18 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
 
     return {
       status: 'loading',
+      revivalPending:false,
+      async revive(){
+        await transition(async()=>{
+          if(beforeDeath && await reward(ads,'revive',!!opts.removeAds)) await commit(reviveLife(beforeDeath))
+        })
+      },
+      async acceptDeath(){
+        await transition(async()=>{
+          const game=get().game
+          if(beforeDeath && game) await commit(game)
+        })
+      },
       game: null,
       actionInProgress: false,
       saveError: false,
@@ -190,12 +214,14 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
       },
 
       async newLife() {
+        if(get().actionInProgress) return
         const { status, game } = get()
         if (status !== 'dead' || !game) return
         await commit(newGame(seedSource(), content, game.meta))
       },
 
       async continueAs(childId) {
+        if(get().actionInProgress) return
         const { status, game } = get()
         if (status !== 'dead' || !game) return
         let next: GameState

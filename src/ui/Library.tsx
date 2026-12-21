@@ -1,4 +1,16 @@
+import EndingsScreen from './screens/EndingsScreen'
+import BloodlineScreen from './screens/BloodlineScreen'
+import { useEffect } from 'react'
+import { webPurchases, type PurchaseService } from '../platform/purchases'
+import { webAds, reward, mayInterrupt, type AdService } from '../platform/ads'
+import { cached, restore, entitlementKey, type Entitlements } from '../platform/entitlements'
+import ShopScreen from './screens/ShopScreen'
+import type { CSSProperties } from 'react'
+import { motion } from './motion'
+import { armsFor, raceField } from './heraldry/arms'
+import ShieldView from './heraldry/ShieldView'
 import { useState } from 'react'
+import { tierLabel } from '../engine/tiers'
 import { useStore } from 'zustand'
 import { beginLife, rerollOffers, rollOrigin } from '../engine/origin'
 import type { Content, GameState } from '../engine/types'
@@ -8,24 +20,43 @@ import App from './App'
 
 type Slots = ReturnType<typeof createSlots>
 const resume = 'isekai-life/opening'
-type Page = 'title' | 'settings' | 'endings' | { n: Slot, opening: Opening } | { n: Slot, store: GameStore }
+type Page = 'shop' | 'title' | 'settings' | 'endings' | { n: Slot, opening: Opening } | { n: Slot, store: GameStore }
 
 function Play({ store, content, back, restart }: {
   store: GameStore, content: Content, back: () => void, restart: (game: GameState) => void
 }) {
   const locked = useStore(store, s => s.actionInProgress || s.saveError || !s.game)
+  async function leave(next:()=>void){
+    if(locked) return
+    if(store.getState().revivalPending) await store.getState().acceptDeath()
+    if(!store.getState().saveError) next()
+  }
   return <div className="session">
-    <button className="return-title" disabled={locked} onClick={back}>Bloodlines</button>
+    <button className="return-title" disabled={locked} onClick={()=>void leave(back)}>Bloodlines</button>
     <App store={store} content={content} restart={() => {
       const game = store.getState().game
-      if (!locked && game) restart(game)
+      if (game) void leave(()=>restart(game))
     }} />
   </div>
 }
 
-export default function Library({ content, slots }: { content: Content, slots: Slots }) {
+export default function Library({ content,slots,ads=webAds,purchases=webPurchases }: {
+  content:Content, slots:Slots, ads?:AdService, purchases?:PurchaseService
+}) {
+  const [rights,setRights]=useState(()=>cached(slots.db))
+  const [waiting,setWaiting]=useState(false)
+  const update=(next:Entitlements)=>{
+    slots.db.setItem(entitlementKey,JSON.stringify(next))
+    setRights(next)
+  }
+  useEffect(()=>{
+    if(purchases===webPurchases) return
+    let live=true
+    void restore(purchases,cached(slots.db)).then(next=>{if(live) update(next)}).catch(()=>setError('Restore failed'))
+    return ()=>{live=false}
+  },[purchases,slots])
   const [page, setPage] = useState<Page>(() => {
-    const n = numbers.find(n => String(n) === localStorage.getItem(resume))
+    const n = numbers.find(n => String(n) === slots.db.getItem(resume))
     if (n) {
       try {
         const value = slots.read(n)
@@ -41,54 +72,86 @@ export default function Library({ content, slots }: { content: Content, slots: S
     catch { setError('Could not access this save. Check browser storage and try again.') }
   }
   function back() {
-    localStorage.removeItem(resume)
+    slots.db.removeItem(resume)
     setMeta(slots.meta())
     setPage('title')
   }
   function opening(n: Slot, value: Opening) {
     slots.write(n, value)
-    localStorage.setItem(resume, String(n))
+    slots.db.setItem(resume, String(n))
     setPage({ n, opening: value })
   }
   function start(n: Slot, previous?: GameState) {
+    const lastKey='isekai-life/last-interstitial'
+    if(previous && mayInterrupt(previous.meta.totalLives,Number(slots.db.getItem(lastKey)),Date.now(),rights.removeAds)
+      && ads.ready('interstitial')){
+      slots.db.setItem(lastKey,String(Date.now()))
+      void ads.showInterstitial().catch(()=>{})
+    }
     const seed = crypto.getRandomValues(new Uint32Array(1))[0]
     opening(n, { kind: 'origin', step: 'earth', origin: rollOrigin(seed,content,slots.meta(),previous) })
   }
   function play(n: Slot, game: GameState) {
-    localStorage.removeItem(resume)
+    slots.db.removeItem(resume)
+    let previous=game
     const store = createGameStore({
       async load() { return JSON.stringify(game) },
-      async save(raw) { slots.write(n, JSON.parse(raw)) },
+      async save(raw) {
+        const next:GameState=JSON.parse(raw)
+        // Keep the exact arms for each ancestor even if two lives share an ending.
+        if(next.bloodline.generation===previous.bloodline.generation+1){
+          const ancestor=next.bloodline.ancestors.at(-1)
+          if(ancestor) ancestor.crest=armsFor(previous.life,previous.bloodline,content)
+        }
+        for(const [i,a] of next.bloodline.ancestors.entries()) a.crest??=previous.bloodline.ancestors[i]?.crest
+        slots.write(n,next,next.endingId?armsFor(next.life,next.bloodline,content):undefined)
+        previous=next
+        await slots.flush()
+      },
       async backup(raw) { slots.backup(n,raw) },
       async clear() { slots.remove(n) },
-    },content)
+    },content,{ads,removeAds:rights.removeAds})
     setPage({ n, store })
     void store.getState().init()
   }
   function screen() {
-    if (page === 'title') return <>
-      <h1>Isekai Life</h1><h2>Bloodlines</h2>
+    if(page==='shop') return <ShopScreen service={purchases} update={update}/>
+    if (page === 'title') {
+      let latest
+      try { latest=slots.read(meta.lastSlot ?? 1) } catch { /* Show the slot-specific warning below. */ }
+      return <>
+      {latest && !('kind' in latest) && <ShieldView scale={4} arms={armsFor(latest.life,latest.bloodline,content)}/>}
+      <h1 data-title>Isekai Life</h1><h2>Bloodlines</h2>
       {numbers.map(n => {
         let value
         try { value = slots.read(n) } catch { return <p key={n}>Slot {n} could not be read. Save preserved.</p> }
         const data = value
+        const locked=n>3+rights.extraSlots
+        if(locked && !data) return null
+        if(locked && meta.lastSlot!==n) return <p key={n}>Slot {n} · {data && !('kind' in data)?data.life.name:'Opening'} · Locked</p>
         return <section key={n}>
           <button onClick={() => attempt(() => !data ? start(n) : 'kind' in data ? opening(n,data) : play(n,data))}>
             Slot {n} · {!data ? 'New Life' : 'kind' in data ? 'Continue opening' :
               [data.life.name, data.bloodline.name, '· Age', data.life.age, data.life.alive ? '' : '· Ended'].join(' ')}
           </button>
-          {data && !('kind' in data) && <details><summary>Family history · Generation {data.bloodline.generation}</summary>
-            {data.bloodline.ancestors.map((a,i) => <p key={i}>{a.name} · Age {a.age} · {a.epitaph}</p>)}
-          </details>}
-          {data && <button onClick={() => attempt(() => {
+          {data && !('kind' in data) && <BloodlineScreen content={content} game={data}/>}
+          {data && !locked && <button onClick={() => attempt(() => {
             if (confirm('Delete slot ' + n + '? Shared endings will remain.')) { slots.remove(n); back() }
           })}>Delete slot {n}</button>}
         </section>
       })}
       <button onClick={() => setPage('endings')}>Endings · {meta.endingsUnlocked.length}/{content.endings.length}</button>
+      <button onClick={()=>setPage('shop')}>Shop</button>
       <button onClick={() => setPage('settings')}>Settings</button>
     </>
+    }
     if (page === 'settings') return <><h1>Settings</h1>
+      <button onClick={()=>setPage('shop')}>Shop</button>
+      {rights.frames.length>0 && <label>Shield frame<select value={meta.settings.frame??''}
+        onChange={e=>attempt(()=>{
+          const next={...meta,settings:{...meta.settings,frame:e.target.value}}
+          slots.setMeta(next);setMeta(next)
+        })}><option value="">None</option>{rights.frames.map(f=><option key={f}>{f}</option>)}</select></label>}
       {(['largeText','reducedMotion'] as const).map(k => <label key={k}>
         <input type="checkbox" checked={meta.settings[k]} onChange={() => attempt(() => {
           const next = { ...meta, settings: { ...meta.settings, [k]: !meta.settings[k] } }
@@ -97,8 +160,7 @@ export default function Library({ content, slots }: { content: Content, slots: S
       <button onClick={() => attempt(() => {
         if (confirm('Permanently delete all lives, backups, endings and settings?')) { slots.clearAll(); back() }
       })}>Delete everything</button></>
-    if (page === 'endings') return <><h1>Endings</h1>{content.endings.map(e =>
-      <p key={e.id}>{meta.endingsUnlocked.includes(e.id) ? e.title : 'Undiscovered'}</p>)}</>
+    if (page === 'endings') return <EndingsScreen content={content} unlocked={meta.endingsUnlocked} crests={meta.crests}/>
     if ('store' in page) return <Play content={content} store={page.store} back={() => attempt(back)}
       restart={game => attempt(() => start(page.n,game))}/>
     const { n, opening: value } = page
@@ -111,11 +173,17 @@ export default function Library({ content, slots }: { content: Content, slots: S
     if (step === 'goddess') return <><h1>The goddess offers a gift</h1><p>Favour · 0</p>
       {origin.offers.map(id => {
         const skill = content.skills.find(s => s.id === id)
-        return skill && <section key={id}><h2>{skill.name} · {skill.tier}</h2><p>{skill.text}</p>
-          <button onClick={() => change({step:'rebirth', chosen:id})}>Choose {skill.name}</button></section>
+        return skill && <section key={id}><h2>{skill.name} · Tier {tierLabel(skill.tier)}</h2><p>{skill.text}</p>
+          <button disabled={waiting} onClick={() => change({step:'rebirth', chosen:id})}>Choose {skill.name}</button></section>
       })}
-      {!origin.rerolls && <button onClick={() => change({origin:rerollOffers(origin,content)})}>Ask for other gifts (1 left)</button>}</>
-    return <><h1>Reborn as {life.name}</h1><p>{life.log[0]?.text}</p>
+      {!origin.rerolls && <button onClick={() => change({origin:rerollOffers(origin,content)})}>Ask for other gifts (1 left)</button>}
+      {origin.rerolls===1 && <button disabled={waiting || (!rights.removeAds&&!ads.ready('reroll'))} onClick={async()=>{
+        setWaiting(true)
+        if(await reward(ads,'reroll',rights.removeAds)) change({origin:rerollOffers(origin,content,{extra:true})})
+        else setError('Not available right now')
+        setWaiting(false)
+      }}>{rights.removeAds?'One extra reroll':ads.ready('reroll')?'Watch an ad to reroll':'Extra reroll · Not available right now'}</button>}</>
+    return <><h1>Reborn as {life.name}</h1><ShieldView scale={4} arms={{field:raceField(life.raceId,content),division:"plain",charges:[]}}/><p>{life.log[0]?.text}</p>
       <p>Your gift · {content.skills.find(s => s.id === value.chosen)?.name}</p>
       <button onClick={() => attempt(() => {
         const game = beginLife(origin,value.chosen!,content,slots.meta())
@@ -123,11 +191,13 @@ export default function Library({ content, slots }: { content: Content, slots: S
       })}>Begin</button></>
   }
   const playing = typeof page === 'object' && 'store' in page
-  return <div className={meta.settings.reducedMotion ? 'still' : ''}>
+  const durations=motion(meta.settings.reducedMotion)
+  const timing=Object.fromEntries(Object.entries(durations).map(([key,ms])=>['--motion-'+key,ms+'ms'])) as CSSProperties
+  return <div data-frame={rights.frames.includes(meta.settings.frame??'')?meta.settings.frame:undefined} style={timing} className={meta.settings.reducedMotion ? 'still' : ''}>
     {error && <div role="alert">{error}</div>}
     <div className={playing ? '' : 'library'}>
       {screen()}
-      {!playing && page !== 'title' && <button onClick={() => attempt(back)}>Back to title</button>}
+      {!playing && page !== 'title' && <button disabled={waiting} data-back onClick={() => attempt(back)}>Back to title</button>}
     </div>
     {meta.settings.largeText && <style>{'html { font-size: 120% }'}</style>}
   </div>

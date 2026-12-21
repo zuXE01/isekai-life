@@ -43,7 +43,7 @@ describe('starter content', () => {
     expect(c.properties).toHaveLength(12)
     expect(c.businesses).toHaveLength(8)
     expect(c.events.filter((event) => /^(world_|home_|business_)/.test(event.id))).toHaveLength(16)
-    expect(c.dungeons.map((dungeon) => dungeon.kingdom)).toEqual(['verdane', 'mistral_coast', 'ashmoor'])
+    expect(new Set(c.dungeons.map(d => d.kingdom))).toEqual(new Set(c.kingdoms.map(k => k.id)))
   })
 
   it('reports a dangling chainEvent by event id', () => {
@@ -205,8 +205,8 @@ describe('training content', () => {
   it('reports a technique above its school top rank and unknown references', () => {
     const c = loadContent()
     const martial = c.schools.find((s) => s.kind === 'martial')!
-    const t = { id: 'too_high', name: 'Too High', school: martial.id, circle: 6, manaCost: 0, text: '.' }
-    const orphan = { id: 'orphan_t', name: 'Orphan', school: 'nowhere', circle: 1, manaCost: 0, text: '.' }
+    const t = { ...c.techniques[0], id: 'too_high', name: 'Too High', school: martial.id, circle: 6 }
+    const orphan = { ...c.techniques[0], id: 'orphan_t', name: 'Orphan', school: 'nowhere', circle: 1 }
     const ev = {
       ...c.events[0],
       id: 'bad_refs',
@@ -225,7 +225,7 @@ describe('training content', () => {
   it('has guilds, dungeons, quests, duelists, guild events and endings', () => {
     const c = loadContent()
     expect(c.guilds).toHaveLength(4)
-    expect(c.dungeons).toHaveLength(3)
+    expect(c.dungeons).toHaveLength(9)
     expect(c.quests.length).toBeGreaterThanOrEqual(18)
     for (const g of c.guilds) expect(c.quests.filter((q) => q.guilds.includes(g.id)).length).toBeGreaterThanOrEqual(4)
     expect(c.duelists.length).toBeGreaterThanOrEqual(8)

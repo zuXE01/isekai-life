@@ -80,6 +80,28 @@ const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
  */
 function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof createRng>, content: Content): ActionOption | undefined {
   const { health, age } = life
+  // Keep career preferences stable across actions without consuming game RNG.
+  const goal=Number(life.id.split('-')[1])%12
+  const guildChoice=(pool:ActionOption[])=>{
+    const offers=pool.filter(o=>o.action.type==='join_guild')
+    return offers.length ? offers[goal%offers.length] : undefined
+  }
+  const apex=enabled.find(o=>o.action.type==='learn_job' && ['hero','sage'].includes(o.action.job))
+  if(apex) return apex
+  // Make time for exploration before work and study consume all three actions.
+  if (!life.guild && age >= 15 && health >= 70 && life.actionPoints === 3 && rng.chance(0.045)) {
+    const join = guildChoice(enabled)
+    if (join) return join
+  }
+  if (life.guild && health >= 75 && life.actionPoints === 3 && rng.chance(0.14)) {
+    const target = content.dungeons.find(d => rankIndex(d.minRank) <= rankIndex(life.guild!.rank) &&
+      (life.deepestFloor[d.id] ?? 0) < d.floors)
+    if (target) {
+      const trip = enabled.find(o => o.action.type === 'dive' && o.action.dungeon === target.id ||
+        o.action.type === 'travel' && o.action.kingdom === target.kingdom && life.kingdom !== target.kingdom)
+      if (trip) return trip
+    }
+  }
   // Prefer reliable contracts when building reputation. Reserve time for other pursuits.
   if (life.guild && health >= 70 && life.actionPoints === 2 && rng.chance(rankIndex(life.guild.rank) >= 2 ? 0.9 : 0.65)) {
     const contract = enabled.filter(o => o.action.type === 'quest').sort((a, b) => {
@@ -145,6 +167,23 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     const study = enabled.find(o => o.action.type === 'trial') ?? enabled.find(o => o.action.type === 'study')
     if (study) return study
   }
+  // Some characters commit to a school instead of always studying the first entry.
+  if(life.magic.awakened && goal<=2 && life.actionPoints===1){
+    const subject=life.magic.knownSchools.includes('radiance')?'radiance':
+      life.magic.knownSchools.find(id=>content.schools.some(s=>s.id===id&&s.kind==='magic'))
+    const lesson=enabled.find(o=>(o.action.type==='trial'||o.action.type==='study') && o.action.school===subject)
+    if(lesson){
+      const train=enabled.find(o=>o.action.type==='train_stat'&&o.action.stat==='mag')
+      if(train && life.stats.mag<60 && rng.chance(.35))return train
+      return lesson
+    }
+  }
+  if(goal===2 && life.jobs.some(j=>j.jobId==='mage'&&j.level<15) && life.actionPoints>=2){
+    const focus=enabled.find(o=>o.action.type==='focus_job' && o.action.job==='mage')
+    if(life.focusJob!=='mage' && focus)return focus
+    const work=enabled.find(o=>o.action.type==='level_job')
+    if(life.focusJob==='mage' && work)return work
+  }
   const advanced = life.jobs.find((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')
   if (life.businesses.length === 0 && life.actionPoints > 0 && advanced && life.focusJob !== advanced.jobId) {
     const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === advanced.jobId)
@@ -164,7 +203,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
       return { job, requirements, known, missing }
     })
     .filter((goal) => goal.known.length > 0)
-    .sort((a, b) => a.missing - b.missing || a.requirements.length - b.requirements.length)[0]
+    .sort((a, b) => (goal===3 ? Number(b.job.id==='paladin')-Number(a.job.id==='paladin'):0) || a.missing - b.missing || a.requirements.length - b.requirements.length)[0]
   if (!advanced && advancedGoal && life.actionPoints > 0) {
     const missingJob = advancedGoal.requirements.find(([id]) => !knownJobs.has(id))?.[0]
     if (missingJob) {
@@ -197,7 +236,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     const drink = enabled.find((option) => option.action.type === 'drink' && option.action.uid === elixir.uid)
     if (drink) return drink
   }
-  if (life.path && life.path.digestion < 100) {
+  if (goal!==11 && life.path && life.path.digestion < 100) {
     const embody = enabled.find((option) => option.action.type === 'embody')
     if (embody) return embody
   }
@@ -290,7 +329,14 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   const train = enabled.filter((o) => TRAINING.has(o.action.type))
   const people = enabled.filter((o) => PEOPLE.has(o.action.type))
   const considerBargain = life.goddess.favour >= 20 || life.goddess.favour <= -20
+  // Take the same safety margin on world hunts as on dungeon bosses.
+  const safeHunt = (action: Action) => {
+    if (action.type !== 'hunt') return true
+    const target = content.regions.find(r => r.kingdom === life.kingdom)?.giants.find(b => b.id === action.target)
+    return target && combatPower(life, content) + partyBonus(life) >= target.power + 10
+  }
   const adventure = health >= 70 ? enabled.filter((o) =>
+    safeHunt(o.action) &&
     (o.action.type !== 'bargain' || considerBargain) &&
     !TRAINING.has(o.action.type) && !PEOPLE.has(o.action.type) && !SHOP_ACTIONS.has(o.action.type) &&
     !HOLDINGS.has(o.action.type) && o.action.type !== 'focus_job',
@@ -304,6 +350,10 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   if (!pool) {
     const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type) && !HOLDINGS.has(option.action.type) && option.action.type !== 'focus_job')
     return useful.length > 0 ? useful[rng.int(0, useful.length - 1)] : undefined
+  }
+  if (pool === adventure && !life.guild) {
+    const guild = guildChoice(adventure)
+    if (guild) return guild
   }
   if (pool === adventure && life.age >= 15 && life.guild) {
     const rank = rankIndex(life.guild.rank)
@@ -350,7 +400,7 @@ export function simulateLives(
   n: number,
   seed: number,
   content: Content,
-  options: { maxTaps?: number } = {},
+  options: { maxTaps?: number, onFinish?: (state: GameState) => void } = {},
 ): SimReport {
   const maxTaps = options.maxTaps ?? MAX_TAPS
   const maxSteps = maxTaps * 20
@@ -459,7 +509,15 @@ export function simulateLives(
         const losingControl = ev?.id === 'path_losing_control'
           ? ev.choices.findIndex((choice) => choice.label === 'Hold on to your name')
           : -1
-        const pick = losingControl >= 0 ? losingControl : schoolChoice ?? bestEvolution ?? (open.length > 0 ? open[rng.int(0, open.length - 1)] : 0)
+        // Roleplay a minority of consistently kind or ruthless characters.
+        const temperament=state.seed%12
+        const values=open.map(i=>{
+          const c=ev!.choices[i]
+          const karma=c.success?.effects?.kar ?? c.outcomes?.[0]?.effects.kar ?? 0
+          return {i,score:temperament===11?-karma:karma}
+        })
+        const moral=temperament<=3||temperament===11?values.filter(v=>v.score>0).sort((a,b)=>b.score-a.score)[0]?.i:undefined
+        const pick = losingControl >= 0 ? losingControl : schoolChoice ?? bestEvolution ?? moral ?? (open.length > 0 ? open[rng.int(0, open.length - 1)] : 0)
         state = resolveChoice(state, content, pick).state
       } else {
         const enabled = availableActions(state, content).filter((o) => o.enabled)
@@ -484,6 +542,7 @@ export function simulateLives(
     peakGolds.push(peakGold)
     const stuck = state.life.alive
     const finished = finishLife(state, content)
+    options.onFinish?.(finished)
     if (finished.life.arcs.some((arc) => arc.ended && arc.branch.outcome !== 'faded')) finishedArcs++
     if (finished.life.arcs.length >= 2) twoArcs++
     firedSeeds += lifeSeedsFired
@@ -553,7 +612,7 @@ export function simulateLives(
     soulForged.push(finished.life.inventory.some((item) => !!item.soulName) ? 1 : 0)
     bossesBeaten += Object.keys(finished.life.flags).filter((key) => key.startsWith('boss_') && finished.life.flags[key] === true).length
     const kids = heirCandidates(finished)
-    if (!stuck && kids.length > 0 && rng.chance(0.15)) carry = continueAsHeir(finished, kids[0].id, content)
+    if (!stuck && kids.length > 0 && rng.chance(finished.bloodline.generation > 1 ? 0.55 : 0.15)) carry = continueAsHeir(finished, kids[0].id, content)
   }
 
   return {

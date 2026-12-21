@@ -12,7 +12,11 @@ export type RaceFamily = z.infer<typeof RaceFamilySchema>
 export const RankSchema = z.enum(['F', 'E', 'D', 'C', 'B', 'A', 'S', 'S+'])
 export type Rank = z.infer<typeof RankSchema>
 
-export const SkillTierSchema = z.enum(['common', 'extra', 'unique', 'sovereign'])
+export const ABILITY_TIERS = [
+  'common', 'uncommon', 'rare', 'epic', 'legendary',
+  'mythical', 'unique', 'sovereign', 'divine', 'transcendent',
+] as const
+export const SkillTierSchema = z.enum(ABILITY_TIERS)
 export type SkillTier = z.infer<typeof SkillTierSchema>
 
 export const SlotSchema = z.enum(['weapon', 'armor', 'accessory', 'consumable', 'material', 'vial'])
@@ -455,6 +459,7 @@ export const SchoolSchema = z.object({
 export type School = z.infer<typeof SchoolSchema>
 
 export const TechniqueSchema = z.object({
+  tier: SkillTierSchema,
   id: z.string(),
   name: z.string(),
   school: z.string(),
@@ -606,7 +611,7 @@ export type Content = {
   schools: School[]
   techniques: Technique[]
   guilds: Guild[]
-  regions: typeof import('../content/bestiary').regions
+  regions: import('../content/bestiary').Region[]
   dungeons: Dungeon[]
   quests: QuestTemplate[]
   duelists: Duelist[]

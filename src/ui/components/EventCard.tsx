@@ -16,6 +16,10 @@ export default function EventCard({ event, life, content, onChoose, busy = false
   const path = content.racePaths.find((item) => item.raceId === life.raceId)
   const text = fillNames(event.text, life, content, worldYear).replace(/\{raceStir\}/g, path?.stirText ?? 'Something stirs within you.')
   const kind = event.kind ?? 'card'
+  const tags=event.tags ?? []
+  const field=tags.some(t=>['people','hunted','dilemma'].includes(t))?'gules':
+    tags.some(t=>['travel','farmer','scout'].includes(t))?'vert':
+    kind==='dream'||tags.includes('mage')?'purpure':'azure'
   const speaker = event.speaker ? fillNames(event.speaker, life, content, worldYear) : undefined
   const choices = event.choices.map((choice, index) => ({ choice, index })).filter(({ choice }) =>
     (life.magic.awakened || (!choice.manaCost && !choice.requires?.knowsTechnique)) &&
@@ -23,7 +27,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
   )
   return (
     <div className="overlay">
-      <div className={`card story-card story-card--${kind}`} data-card-kind={kind} role="dialog" aria-modal="true" aria-labelledby="event-title">
+      <div className={`card story-card story-card--${kind}`} data-card-kind={kind} data-field={field} role="dialog" aria-modal="true" aria-labelledby="event-title">
         <h2 id="event-title">{fillNames(event.title, life, content, worldYear)}</h2>
         {kind === 'letter' && speaker && <p className="card-signature" aria-label={`Letter from ${speaker}`}>Letter from {speaker}</p>}
         {kind === 'rumour' && <p className="card-voice" aria-label="Rumour">They say…</p>}
@@ -37,8 +41,8 @@ export default function EventCard({ event, life, content, onChoose, busy = false
             <button key={c.id ?? i} className="choice" disabled={busy || reason !== null} onClick={() => onChoose(event.id, c.id ?? String(i))}>
               {fillNames(c.label, life, content, worldYear)}
               {c.check && (hasSkill(life, 'appraisal_eye') || hasSkill(life, 'eye_of_verdicts')) &&
-                <span className="odds"> ({Math.round(checkOdds(life, c.check, content) * 100)}%)</span>}
-              {reason !== null && <span className="reason"> — {reason}</span>}
+                <span className="odds seal"> ({Math.round(checkOdds(life, c.check, content) * 100)}%)</span>}
+              {reason !== null && <span className="reason"><span aria-hidden="true"> 🔒</span> — {reason}</span>}
             </button>
           )
         })}

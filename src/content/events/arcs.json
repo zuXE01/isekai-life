@@ -465,6 +465,31 @@
             "log": "I gave my rival a head start. They gave me both buckets."
           }
         ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Step off the track · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "the_rival",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_the_rival_fade",
+                "event": "the_rival_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Finish Line — I chose to leave it there."
+          }
+        ]
       }
     ]
   },
@@ -664,7 +689,7 @@
   {
     "id": "the_rival_fade",
     "title": "A Rival's Shadow: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "Rain has washed the finish line away. I still lean forward at the bend, half expecting a shoulder beside mine.",
     "ageRange": [
       0,
       1000
@@ -685,14 +710,15 @@
             "effects": {
               "remember": {
                 "id": "the_rival_fade",
-                "text": "The unfinished story of A Rival's Shadow.",
+                "text": "Rain has washed the finish line away. I still lean forward at the bend, half expecting a shoulder beside mine.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "Rain has washed the finish line away. I still lean forward at the bend, half expecting a shoulder beside mine."
           }
         ]
       }
@@ -746,6 +772,31 @@
               }
             },
             "log": "The Borrowed Bell — Ask a merchant about prices."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Put the bell in the attic · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "the_cursed_heirloom",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_the_cursed_heirloom_fade",
+                "event": "the_cursed_heirloom_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Borrowed Bell — I chose to leave it there."
           }
         ]
       }
@@ -933,7 +984,7 @@
   {
     "id": "the_cursed_heirloom_fade",
     "title": "The Borrowed Bell: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The bell has gone green at the lip. I told it I was glad of the silence. It made a small, accusing sound.",
     "ageRange": [
       0,
       1000
@@ -954,14 +1005,15 @@
             "effects": {
               "remember": {
                 "id": "the_cursed_heirloom_fade",
-                "text": "The unfinished story of The Borrowed Bell.",
+                "text": "The bell has gone green at the lip. I told it I was glad of the silence. It made a small, accusing sound.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The bell has gone green at the lip. I told it I was glad of the silence. It made a small, accusing sound."
           }
         ]
       }
@@ -1018,6 +1070,31 @@
               }
             },
             "log": "An Empty Bed — Question the carters."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Leave the search to the watch · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "the_missing_sibling",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_the_missing_sibling_fade",
+                "event": "the_missing_sibling_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "An Empty Bed — I chose to leave it there."
           }
         ]
       }
@@ -1214,7 +1291,7 @@
   {
     "id": "the_missing_sibling_fade",
     "title": "The Missing Sibling: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The theatre wagon came back with a different company. I watched every pair of boots step down.",
     "ageRange": [
       0,
       1000
@@ -1235,14 +1312,15 @@
             "effects": {
               "remember": {
                 "id": "the_missing_sibling_fade",
-                "text": "The unfinished story of The Missing Sibling.",
+                "text": "The theatre wagon came back with a different company. I watched every pair of boots step down.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The theatre wagon came back with a different company. I watched every pair of boots step down."
           }
         ]
       }
@@ -1296,6 +1374,31 @@
               }
             },
             "log": "A Seat of Honour — Ask who paid for dinner."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Decline their invitation · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "the_gifted_cult",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_the_gifted_cult_fade",
+                "event": "the_gifted_cult_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Seat of Honour — I chose to leave it there."
           }
         ]
       }
@@ -1483,7 +1586,7 @@
   {
     "id": "the_gifted_cult_fade",
     "title": "A Cup for the Gifted: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The hall is a bakery now. The baker uses white gloves to take the loaves out.",
     "ageRange": [
       0,
       1000
@@ -1504,14 +1607,15 @@
             "effects": {
               "remember": {
                 "id": "the_gifted_cult_fade",
-                "text": "The unfinished story of A Cup for the Gifted.",
+                "text": "The hall is a bakery now. The baker uses white gloves to take the loaves out.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The hall is a bakery now. The baker uses white gloves to take the loaves out."
           }
         ]
       }
@@ -1565,6 +1669,31 @@
               }
             },
             "log": "One Copper — Follow him to the kitchen."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Tear up the bill · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "the_growing_debt",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_the_growing_debt_fade",
+                "event": "the_growing_debt_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "One Copper — I chose to leave it there."
           }
         ]
       }
@@ -1752,7 +1881,7 @@
   {
     "id": "the_growing_debt_fade",
     "title": "Debt in the Margins: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "I found the bookkeeper’s ledger in a barrel of kindling. The page with my name on it had already burned.",
     "ageRange": [
       0,
       1000
@@ -1773,14 +1902,15 @@
             "effects": {
               "remember": {
                 "id": "the_growing_debt_fade",
-                "text": "The unfinished story of Debt in the Margins.",
+                "text": "I found the bookkeeper’s ledger in a barrel of kindling. The page with my name on it had already burned.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "I found the bookkeeper’s ledger in a barrel of kindling. The page with my name on it had already burned."
           }
         ]
       }
@@ -1834,6 +1964,31 @@
               }
             },
             "log": "Three Knocks — Hold it against the light."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Leave the envelope sealed · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "the_restless_parent",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_the_restless_parent_fade",
+                "event": "the_restless_parent_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "Three Knocks — I chose to leave it there."
           }
         ]
       }
@@ -2021,7 +2176,7 @@
   {
     "id": "the_restless_parent_fade",
     "title": "A Parent's Unquiet Letter: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The house is gone. I tried the key in the gate anyway, for the pleasure of turning it once.",
     "ageRange": [
       0,
       1000
@@ -2042,14 +2197,15 @@
             "effects": {
               "remember": {
                 "id": "the_restless_parent_fade",
-                "text": "The unfinished story of A Parent's Unquiet Letter.",
+                "text": "The house is gone. I tried the key in the gate anyway, for the pleasure of turning it once.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The house is gone. I tried the key in the gate anyway, for the pleasure of turning it once."
           }
         ]
       }
@@ -2103,6 +2259,31 @@
               }
             },
             "log": "The Blank Street — Ask who collects the taxes."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Leave the map as it is · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_human",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_human_fade",
+                "event": "race_human_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Blank Street — I chose to leave it there."
           }
         ]
       }
@@ -2237,7 +2418,7 @@
   {
     "id": "race_human_fade",
     "title": "The Unfinished Map: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "A child drew our street on the back of the royal map. She put a dog in every yard.",
     "ageRange": [
       0,
       1000
@@ -2258,14 +2439,15 @@
             "effects": {
               "remember": {
                 "id": "race_human_fade",
-                "text": "The unfinished story of The Unfinished Map.",
+                "text": "A child drew our street on the back of the royal map. She put a dog in every yard.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "A child drew our street on the back of the royal map. She put a dog in every yard."
           }
         ]
       }
@@ -2319,6 +2501,31 @@
               }
             },
             "log": "Winter Pears — Graft it onto an older tree."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Give the seed away · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_elf",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_elf_fade",
+                "event": "race_elf_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "Winter Pears — I chose to leave it there."
           }
         ]
       }
@@ -2453,7 +2660,7 @@
   {
     "id": "race_elf_fade",
     "title": "The Long Orchard: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "A stranger sent me a winter pear. It tasted of snow. I saved the seeds.",
     "ageRange": [
       0,
       1000
@@ -2474,14 +2681,15 @@
             "effects": {
               "remember": {
                 "id": "race_elf_fade",
-                "text": "The unfinished story of The Long Orchard.",
+                "text": "A stranger sent me a winter pear. It tasted of snow. I saved the seeds.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "A stranger sent me a winter pear. It tasted of snow. I saved the seeds."
           }
         ]
       }
@@ -2535,6 +2743,31 @@
               }
             },
             "log": "A Hollow Ring — Lift a flagstone."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Lay down the hammer · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_dwarf",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_dwarf_fade",
+                "event": "race_dwarf_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Hollow Ring — I chose to leave it there."
           }
         ]
       }
@@ -2669,7 +2902,7 @@
   {
     "id": "race_dwarf_fade",
     "title": "The Quiet Forge: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The forge fell quiet when the floor was relaid. Sometimes I tap twice on the new stone before I leave.",
     "ageRange": [
       0,
       1000
@@ -2690,14 +2923,15 @@
             "effects": {
               "remember": {
                 "id": "race_dwarf_fade",
-                "text": "The unfinished story of The Quiet Forge.",
+                "text": "The forge fell quiet when the floor was relaid. Sometimes I tap twice on the new stone before I leave.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The forge fell quiet when the floor was relaid. Sometimes I tap twice on the new stone before I leave."
           }
         ]
       }
@@ -2751,6 +2985,31 @@
               }
             },
             "log": "Against the Wind — Follow the scent uphill."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Take the long way home · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_wolfkin",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_wolfkin_fade",
+                "event": "race_wolfkin_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "Against the Wind — I chose to leave it there."
           }
         ]
       }
@@ -2885,7 +3144,7 @@
   {
     "id": "race_wolfkin_fade",
     "title": "The Moonlit Trail: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The pack takes the long way round now. Even the pups go quiet when the wind changes.",
     "ageRange": [
       0,
       1000
@@ -2906,14 +3165,15 @@
             "effects": {
               "remember": {
                 "id": "race_wolfkin_fade",
-                "text": "The unfinished story of The Moonlit Trail.",
+                "text": "The pack takes the long way round now. Even the pups go quiet when the wind changes.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The pack takes the long way round now. Even the pups go quiet when the wind changes."
           }
         ]
       }
@@ -2967,6 +3227,31 @@
               }
             },
             "log": "The Blue Ribbon — Wear it to the market."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Untie the ribbon · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_catkin",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_catkin_fade",
+                "event": "race_catkin_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Blue Ribbon — I chose to leave it there."
           }
         ]
       }
@@ -3101,7 +3386,7 @@
   {
     "id": "race_catkin_fade",
     "title": "The Stolen Ribbon: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The ribbon has faded to grey. A kitten stole it for a game and I let it go.",
     "ageRange": [
       0,
       1000
@@ -3122,14 +3407,15 @@
             "effects": {
               "remember": {
                 "id": "race_catkin_fade",
-                "text": "The unfinished story of The Stolen Ribbon.",
+                "text": "The ribbon has faded to grey. A kitten stole it for a game and I let it go.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The ribbon has faded to grey. A kitten stole it for a game and I let it go."
           }
         ]
       }
@@ -3183,6 +3469,31 @@
               }
             },
             "log": "One Ripple Too Many — Bounce as hard as you can."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Drift to the other shore · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_slime",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_slime_fade",
+                "event": "race_slime_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "One Ripple Too Many — I chose to leave it there."
           }
         ]
       }
@@ -3317,7 +3628,7 @@
   {
     "id": "race_slime_fade",
     "title": "The Second Ripple: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The pool dried up last summer. A bright coin lay in the cracked mud at the centre.",
     "ageRange": [
       0,
       1000
@@ -3338,14 +3649,15 @@
             "effects": {
               "remember": {
                 "id": "race_slime_fade",
-                "text": "The unfinished story of The Second Ripple.",
+                "text": "The pool dried up last summer. A bright coin lay in the cracked mud at the centre.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The pool dried up last summer. A bright coin lay in the cracked mud at the centre."
           }
         ]
       }
@@ -3399,6 +3711,31 @@
               }
             },
             "log": "The Split Hide — Beat a spoon against a pot."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Pass the drum to an elder · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "race_goblin",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_race_goblin_fade",
+                "event": "race_goblin_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Split Hide — I chose to leave it there."
           }
         ]
       }
@@ -3533,7 +3870,7 @@
   {
     "id": "race_goblin_fade",
     "title": "The Empty Drum: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "They stretched a new skin over the drum. The youngest still taps the old rhythm against a bowl.",
     "ageRange": [
       0,
       1000
@@ -3554,14 +3891,15 @@
             "effects": {
               "remember": {
                 "id": "race_goblin_fade",
-                "text": "The unfinished story of The Empty Drum.",
+                "text": "They stretched a new skin over the drum. The youngest still taps the old rhythm against a bowl.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "They stretched a new skin over the drum. The youngest still taps the old rhythm against a bowl."
           }
         ]
       }
@@ -3615,6 +3953,31 @@
               }
             },
             "log": "The Hill That Glows — Wait for moonrise."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Turn away from the hill · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "mystery_chapter_1",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_mystery_chapter_1_fade",
+                "event": "mystery_chapter_1_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Hill That Glows — I chose to leave it there."
           }
         ]
       }
@@ -3763,7 +4126,7 @@
   {
     "id": "mystery_chapter_1_fade",
     "title": "The Lantern Under the Hill: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "I watched my shadow until the sun went down. It never pointed to the hill again.",
     "ageRange": [
       0,
       1000
@@ -3784,14 +4147,15 @@
             "effects": {
               "remember": {
                 "id": "mystery_chapter_1_fade",
-                "text": "The unfinished story of The Lantern Under the Hill.",
+                "text": "I watched my shadow until the sun went down. It never pointed to the hill again.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "I watched my shadow until the sun went down. It never pointed to the hill again."
           }
         ]
       }
@@ -3845,6 +4209,31 @@
               }
             },
             "log": "A Name in Smoke — Make a stencil."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Blow out the lantern · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "mystery_chapter_2",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_mystery_chapter_2_fade",
+                "event": "mystery_chapter_2_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Name in Smoke — I chose to leave it there."
           }
         ]
       }
@@ -4039,7 +4428,7 @@
   {
     "id": "mystery_chapter_2_fade",
     "title": "The Name Behind the Lantern: A Thread Goes Quiet",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "text": "The copyist’s room smells of lamp oil. There is a clean sheet on the desk and nothing left to copy.",
     "ageRange": [
       0,
       1000
@@ -4060,14 +4449,15 @@
             "effects": {
               "remember": {
                 "id": "mystery_chapter_2_fade",
-                "text": "The unfinished story of The Name Behind the Lantern.",
+                "text": "The copyist’s room smells of lamp oil. There is a clean sheet on the desk and nothing left to copy.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The copyist’s room smells of lamp oil. There is a clean sheet on the desk and nothing left to copy."
           }
         ]
       }
@@ -4075,8 +4465,8 @@
   },
   {
     "id": "arc_secret_royal_blood_beat_1",
-    "title": "A Stranger at the Gate",
-    "text": "A stranger recognises a mark on your wrist. “I saw that same mark on a document I was paid to burn.”",
+    "title": "The Crooked Bird",
+    "text": "A tailor mending your oldest blanket unpicks a blue bird. Under it, in gold thread, is the same bird with a crooked wing. She bolts the door.",
     "ageRange": [
       0,
       1000
@@ -4092,7 +4482,7 @@
     },
     "choices": [
       {
-        "label": "Ask for the scrap",
+        "label": "Ask who taught her that stitch",
         "outcomes": [
           {
             "chance": 1,
@@ -4103,12 +4493,13 @@
                 "value": "careful",
                 "advance": "secret_royal_blood"
               }
-            }
+            },
+            "log": "She names a woman who made swaddling clothes for the palace."
           }
         ]
       },
       {
-        "label": "Follow the stranger",
+        "label": "Hold the bird up to the window",
         "outcomes": [
           {
             "chance": 1,
@@ -4119,7 +4510,33 @@
                 "value": "bold",
                 "advance": "secret_royal_blood"
               }
-            }
+            },
+            "log": "A passing guard takes off his hat before he sees your face."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Ask her to sew the bird back on · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "secret_royal_blood",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_secret_royal_blood_fade",
+                "event": "secret_royal_blood_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Crooked Bird — I chose to leave it there."
           }
         ]
       }
@@ -4127,8 +4544,8 @@
   },
   {
     "id": "arc_secret_royal_blood_beat_2",
-    "title": "The Sealed Record",
-    "text": "The stranger saved one scrap. The address leads to an archive with your name carved into a drawer.",
+    "title": "Six Blankets",
+    "text": "The palace seamstress brings out a book of orders. Six blankets went to the nursery the year you were born. Five came back for the annual blessing.",
     "ageRange": [
       0,
       1000
@@ -4144,7 +4561,7 @@
     },
     "choices": [
       {
-        "label": "Request the key",
+        "label": "Count the stitches on yours",
         "outcomes": [
           {
             "chance": 1,
@@ -4155,12 +4572,13 @@
                 "value": "careful",
                 "advance": "secret_royal_blood"
               }
-            }
+            },
+            "log": "The sixth pattern ends in exactly the knot under your thumb."
           }
         ]
       },
       {
-        "label": "Pick the lock",
+        "label": "Ask where the sixth baby went",
         "outcomes": [
           {
             "chance": 1,
@@ -4171,7 +4589,8 @@
                 "value": "bold",
                 "advance": "secret_royal_blood"
               }
-            }
+            },
+            "log": "“Milk cart,” she says. “I held the basket steady.”"
           }
         ]
       }
@@ -4179,8 +4598,8 @@
   },
   {
     "id": "arc_secret_royal_blood_beat_3",
-    "title": "The Last Witness",
-    "text": "An old clerk offers to break the seal. “Once you hear this, you get to decide who else knows.”",
+    "title": "The Nursery Door",
+    "text": "The oldest guard opens the nursery. A brass plate lies face down beside a little bed. “I promised to turn it over if you ever came home.”",
     "ageRange": [
       0,
       1000
@@ -4196,7 +4615,7 @@
     },
     "choices": [
       {
-        "label": "Hear the clerk out",
+        "label": "Let him read it to you",
         "outcomes": [
           {
             "chance": 1,
@@ -4209,12 +4628,13 @@
                 "outcome": "careful"
               },
               "revealSecret": true
-            }
+            },
+            "log": "He gets halfway through your name before his voice gives out."
           }
         ]
       },
       {
-        "label": "Read the record yourself",
+        "label": "Carry it into the hall",
         "outcomes": [
           {
             "chance": 1,
@@ -4227,7 +4647,8 @@
                 "outcome": "bold"
               },
               "revealSecret": true
-            }
+            },
+            "log": "The herald sees the seal and stops the procession."
           }
         ]
       }
@@ -4235,8 +4656,8 @@
   },
   {
     "id": "secret_royal_blood_fade",
-    "title": "A Lost Lead",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "title": "A Loose End",
+    "text": "The tailor moved away. When the blanket finally wore through, I cut the little bird out and kept it.",
     "ageRange": [
       0,
       1000
@@ -4257,14 +4678,15 @@
             "effects": {
               "remember": {
                 "id": "secret_royal_blood_fade",
-                "text": "a lead that went cold",
+                "text": "The tailor moved away. When the blanket finally wore through, I cut the little bird out and kept it.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The tailor moved away. When the blanket finally wore through, I cut the little bird out and kept it."
           }
         ]
       }
@@ -4272,8 +4694,8 @@
   },
   {
     "id": "arc_secret_borrowed_name_beat_1",
-    "title": "A Stranger at the Gate",
-    "text": "A stranger recognises a mark on your wrist. “I saw that same mark on a document I was paid to burn.”",
+    "title": "Two Library Cards",
+    "text": "A librarian demands a fine for a book you borrowed eight years before you were born. The signature looks like yours, down to the blot on the last letter.",
     "ageRange": [
       0,
       1000
@@ -4289,7 +4711,7 @@
     },
     "choices": [
       {
-        "label": "Ask for the scrap",
+        "label": "Pay a visit to the stacks",
         "outcomes": [
           {
             "chance": 1,
@@ -4300,12 +4722,13 @@
                 "value": "careful",
                 "advance": "secret_borrowed_name"
               }
-            }
+            },
+            "log": "You find a hole the shape of a key cut through the missing book’s neighbours."
           }
         ]
       },
       {
-        "label": "Follow the stranger",
+        "label": "Ask to see the other borrower",
         "outcomes": [
           {
             "chance": 1,
@@ -4316,7 +4739,33 @@
                 "value": "bold",
                 "advance": "secret_borrowed_name"
               }
-            }
+            },
+            "log": "The librarian holds your card up to the light. “Which one of you is asking?”"
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Return the card and leave · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "secret_borrowed_name",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_secret_borrowed_name_fade",
+                "event": "secret_borrowed_name_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "Two Library Cards — I chose to leave it there."
           }
         ]
       }
@@ -4324,8 +4773,8 @@
   },
   {
     "id": "arc_secret_borrowed_name_beat_2",
-    "title": "The Sealed Record",
-    "text": "The stranger saved one scrap. The address leads to an archive with your name carved into a drawer.",
+    "title": "The Printer’s Hand",
+    "text": "A retired printer knows the signature. He carved it backwards into a block of pearwood. He has been stamping it on corrections to the city record for years.",
     "ageRange": [
       0,
       1000
@@ -4341,7 +4790,7 @@
     },
     "choices": [
       {
-        "label": "Request the key",
+        "label": "Take a rubbing",
         "outcomes": [
           {
             "chance": 1,
@@ -4352,12 +4801,13 @@
                 "value": "careful",
                 "advance": "secret_borrowed_name"
               }
-            }
+            },
+            "log": "A second name shows through the ink, faint as a bruise."
           }
         ]
       },
       {
-        "label": "Pick the lock",
+        "label": "Make him print one more copy",
         "outcomes": [
           {
             "chance": 1,
@@ -4368,7 +4818,8 @@
                 "value": "bold",
                 "advance": "secret_borrowed_name"
               }
-            }
+            },
+            "log": "He prints a pardon for a person who shares your name and very little else."
           }
         ]
       }
@@ -4376,8 +4827,8 @@
   },
   {
     "id": "arc_secret_borrowed_name_beat_3",
-    "title": "The Last Witness",
-    "text": "An old clerk offers to break the seal. “Once you hear this, you get to decide who else knows.”",
+    "title": "An Erratum",
+    "text": "A woman at the print shop shows you the original conviction. She signed a bridge inspection without visiting the site. Three houses went into the river that night.",
     "ageRange": [
       0,
       1000
@@ -4393,7 +4844,7 @@
     },
     "choices": [
       {
-        "label": "Hear the clerk out",
+        "label": "Make her write to the families",
         "outcomes": [
           {
             "chance": 1,
@@ -4406,12 +4857,13 @@
                 "outcome": "careful"
               },
               "revealSecret": true
-            }
+            },
+            "log": "She crosses out your name on the first letter and signs her own."
           }
         ]
       },
       {
-        "label": "Read the record yourself",
+        "label": "Print both names on the front page",
         "outcomes": [
           {
             "chance": 1,
@@ -4424,7 +4876,8 @@
                 "outcome": "bold"
               },
               "revealSecret": true
-            }
+            },
+            "log": "In the morning, someone leaves a wet plank at the printer’s door."
           }
         ]
       }
@@ -4432,8 +4885,8 @@
   },
   {
     "id": "secret_borrowed_name_fade",
-    "title": "A Lost Lead",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "title": "A Loose End",
+    "text": "The library forgave the fine. They still send two notices whenever I have a book due.",
     "ageRange": [
       0,
       1000
@@ -4454,14 +4907,15 @@
             "effects": {
               "remember": {
                 "id": "secret_borrowed_name_fade",
-                "text": "a lead that went cold",
+                "text": "The library forgave the fine. They still send two notices whenever I have a book due.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The library forgave the fine. They still send two notices whenever I have a book due."
           }
         ]
       }
@@ -4469,8 +4923,8 @@
   },
   {
     "id": "arc_secret_quiet_heir_beat_1",
-    "title": "A Stranger at the Gate",
-    "text": "A stranger recognises a mark on your wrist. “I saw that same mark on a document I was paid to burn.”",
+    "title": "A Second Fitting",
+    "text": "A cobbler brings two pairs of boots. Both are paid for. One pair fits you perfectly. The other has a raised heel to correct a limp you never had.",
     "ageRange": [
       0,
       1000
@@ -4486,7 +4940,7 @@
     },
     "choices": [
       {
-        "label": "Ask for the scrap",
+        "label": "Keep the second pair safe",
         "outcomes": [
           {
             "chance": 1,
@@ -4497,12 +4951,13 @@
                 "value": "careful",
                 "advance": "secret_quiet_heir"
               }
-            }
+            },
+            "log": "Inside one boot is a scrap of music, folded tight."
           }
         ]
       },
       {
-        "label": "Follow the stranger",
+        "label": "Follow the delivery route",
         "outcomes": [
           {
             "chance": 1,
@@ -4513,7 +4968,33 @@
                 "value": "bold",
                 "advance": "secret_quiet_heir"
               }
-            }
+            },
+            "log": "The last stop is a conservatory with two beds in a room for one."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Give away the spare boots · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "secret_quiet_heir",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_secret_quiet_heir_fade",
+                "event": "secret_quiet_heir_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Second Fitting — I chose to leave it there."
           }
         ]
       }
@@ -4521,8 +5002,8 @@
   },
   {
     "id": "arc_secret_quiet_heir_beat_2",
-    "title": "The Sealed Record",
-    "text": "The stranger saved one scrap. The address leads to an archive with your name carved into a drawer.",
+    "title": "One Scholarship",
+    "text": "At the conservatory a teacher plays four notes. Your hand knows the next three. From behind a screen someone plays the fourth, very softly.",
     "ageRange": [
       0,
       1000
@@ -4538,7 +5019,7 @@
     },
     "choices": [
       {
-        "label": "Request the key",
+        "label": "Wait for the last note",
         "outcomes": [
           {
             "chance": 1,
@@ -4549,12 +5030,13 @@
                 "value": "careful",
                 "advance": "secret_quiet_heir"
               }
-            }
+            },
+            "log": "A musician steps out, leaning on a cane made from a broken bow."
           }
         ]
       },
       {
-        "label": "Pick the lock",
+        "label": "Pull the screen aside",
         "outcomes": [
           {
             "chance": 1,
@@ -4565,7 +5047,8 @@
                 "value": "bold",
                 "advance": "secret_quiet_heir"
               }
-            }
+            },
+            "log": "You recognise the tilt of your own chin on another face."
           }
         ]
       }
@@ -4573,8 +5056,8 @@
   },
   {
     "id": "arc_secret_quiet_heir_beat_3",
-    "title": "The Last Witness",
-    "text": "An old clerk offers to break the seal. “Once you hear this, you get to decide who else knows.”",
+    "title": "The Unplayed Part",
+    "text": "The musician puts a contract on the piano. Two children auditioned. One was given a teacher and the other was paid to disappear. The names have been switched.",
     "ageRange": [
       0,
       1000
@@ -4590,7 +5073,7 @@
     },
     "choices": [
       {
-        "label": "Hear the clerk out",
+        "label": "Read the contract together",
         "outcomes": [
           {
             "chance": 1,
@@ -4603,12 +5086,13 @@
                 "outcome": "careful"
               },
               "revealSecret": true
-            }
+            },
+            "log": "You take turns sounding out the words your family kept from you."
           }
         ]
       },
       {
-        "label": "Read the record yourself",
+        "label": "Play the duet for the trustees",
         "outcomes": [
           {
             "chance": 1,
@@ -4621,7 +5105,8 @@
                 "outcome": "bold"
               },
               "revealSecret": true
-            }
+            },
+            "log": "The trustees hear the missing part for the first time in years."
           }
         ]
       }
@@ -4629,8 +5114,8 @@
   },
   {
     "id": "secret_quiet_heir_fade",
-    "title": "A Lost Lead",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "title": "A Loose End",
+    "text": "I gave the spare boots to a travelling musician. At the gate she turned and played three familiar notes.",
     "ageRange": [
       0,
       1000
@@ -4651,14 +5136,15 @@
             "effects": {
               "remember": {
                 "id": "secret_quiet_heir_fade",
-                "text": "a lead that went cold",
+                "text": "I gave the spare boots to a travelling musician. At the gate she turned and played three familiar notes.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "I gave the spare boots to a travelling musician. At the gate she turned and played three familiar notes."
           }
         ]
       }
@@ -4666,8 +5152,8 @@
   },
   {
     "id": "arc_secret_sealed_gift_beat_1",
-    "title": "A Stranger at the Gate",
-    "text": "A stranger recognises a mark on your wrist. “I saw that same mark on a document I was paid to burn.”",
+    "title": "A Wrong Note",
+    "text": "Every time you use your gift a nearby glass hums. Today one splits cleanly in two. Inside the broken stem is a tiny brass screw.",
     "ageRange": [
       0,
       1000
@@ -4683,7 +5169,7 @@
     },
     "choices": [
       {
-        "label": "Ask for the scrap",
+        "label": "Save the screw",
         "outcomes": [
           {
             "chance": 1,
@@ -4694,12 +5180,13 @@
                 "value": "careful",
                 "advance": "secret_sealed_gift"
               }
-            }
+            },
+            "log": "It turns a quarter turn in the air whenever you hold your breath."
           }
         ]
       },
       {
-        "label": "Follow the stranger",
+        "label": "Break a second glass",
         "outcomes": [
           {
             "chance": 1,
@@ -4710,7 +5197,33 @@
                 "value": "bold",
                 "advance": "secret_sealed_gift"
               }
-            }
+            },
+            "log": "This one holds a spring wound tight enough to sing."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Throw the broken glass away · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "secret_sealed_gift",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_secret_sealed_gift_fade",
+                "event": "secret_sealed_gift_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Wrong Note — I chose to leave it there."
           }
         ]
       }
@@ -4718,8 +5231,8 @@
   },
   {
     "id": "arc_secret_sealed_gift_beat_2",
-    "title": "The Sealed Record",
-    "text": "The stranger saved one scrap. The address leads to an archive with your name carved into a drawer.",
+    "title": "The Tuning Room",
+    "text": "A cellar full of tuning forks answers when you step inside. One fork is still warm. A woman in a leather apron reaches for the ear protectors hanging beside you.",
     "ageRange": [
       0,
       1000
@@ -4735,7 +5248,7 @@
     },
     "choices": [
       {
-        "label": "Request the key",
+        "label": "Put them on",
         "outcomes": [
           {
             "chance": 1,
@@ -4746,12 +5259,13 @@
                 "value": "careful",
                 "advance": "secret_sealed_gift"
               }
-            }
+            },
+            "log": "In the sudden quiet you feel your gift ticking in time with her watch."
           }
         ]
       },
       {
-        "label": "Pick the lock",
+        "label": "Strike the warm fork",
         "outcomes": [
           {
             "chance": 1,
@@ -4762,7 +5276,8 @@
                 "value": "bold",
                 "advance": "secret_sealed_gift"
               }
-            }
+            },
+            "log": "For one impossible second, the woman uses your gift across the room."
           }
         ]
       }
@@ -4770,8 +5285,8 @@
   },
   {
     "id": "arc_secret_sealed_gift_beat_3",
-    "title": "The Last Witness",
-    "text": "An old clerk offers to break the seal. “Once you hear this, you get to decide who else knows.”",
+    "title": "The Empty Setting",
+    "text": "The craftswoman unfolds a drawing of the inside of your soul. There is a little socket in the middle. Her initials are beside it.",
     "ageRange": [
       0,
       1000
@@ -4787,7 +5302,7 @@
     },
     "choices": [
       {
-        "label": "Hear the clerk out",
+        "label": "Ask why she chose you",
         "outcomes": [
           {
             "chance": 1,
@@ -4800,12 +5315,13 @@
                 "outcome": "careful"
               },
               "revealSecret": true
-            }
+            },
+            "log": "“You were the first one to ask me what it would cost.” She looks much older now."
           }
         ]
       },
       {
-        "label": "Read the record yourself",
+        "label": "Ask for the original drawings",
         "outcomes": [
           {
             "chance": 1,
@@ -4818,7 +5334,8 @@
                 "outcome": "bold"
               },
               "revealSecret": true
-            }
+            },
+            "log": "On the back of the last sheet you find a thank-you note in your own hand."
           }
         ]
       }
@@ -4826,8 +5343,8 @@
   },
   {
     "id": "secret_sealed_gift_fade",
-    "title": "A Lost Lead",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "title": "A Loose End",
+    "text": "The cellar is empty. I keep my best glass wrapped in felt.",
     "ageRange": [
       0,
       1000
@@ -4848,14 +5365,15 @@
             "effects": {
               "remember": {
                 "id": "secret_sealed_gift_fade",
-                "text": "a lead that went cold",
+                "text": "The cellar is empty. I keep my best glass wrapped in felt.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The cellar is empty. I keep my best glass wrapped in felt."
           }
         ]
       }
@@ -4863,8 +5381,8 @@
   },
   {
     "id": "arc_secret_old_debt_beat_1",
-    "title": "A Stranger at the Gate",
-    "text": "A stranger recognises a mark on your wrist. “I saw that same mark on a document I was paid to burn.”",
+    "title": "A Small Receipt",
+    "text": "A wet slip of paper floats up in your washing bowl. It lists a basin, two clean towels and one minute of a midwife’s time. The ink is still running.",
     "ageRange": [
       0,
       1000
@@ -4880,7 +5398,7 @@
     },
     "choices": [
       {
-        "label": "Ask for the scrap",
+        "label": "Dry it by the stove",
         "outcomes": [
           {
             "chance": 1,
@@ -4891,12 +5409,13 @@
                 "value": "careful",
                 "advance": "secret_old_debt"
               }
-            }
+            },
+            "log": "A thumbprint appears beneath the faded sum."
           }
         ]
       },
       {
-        "label": "Follow the stranger",
+        "label": "Take it to the midwives’ hall",
         "outcomes": [
           {
             "chance": 1,
@@ -4907,7 +5426,33 @@
                 "value": "bold",
                 "advance": "secret_old_debt"
               }
-            }
+            },
+            "log": "The youngest midwife locks up early and walks you to a house by the weir."
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Let the ink wash away · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "secret_old_debt",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_secret_old_debt_fade",
+                "event": "secret_old_debt_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Small Receipt — I chose to leave it there."
           }
         ]
       }
@@ -4915,8 +5460,8 @@
   },
   {
     "id": "arc_secret_old_debt_beat_2",
-    "title": "The Sealed Record",
-    "text": "The stranger saved one scrap. The address leads to an archive with your name carved into a drawer.",
+    "title": "The Minute Hand",
+    "text": "The woman by the weir has a shelf of clocks. Every one is a minute slow. “That’s how I remember which children made it,” she says.",
     "ageRange": [
       0,
       1000
@@ -4932,7 +5477,7 @@
     },
     "choices": [
       {
-        "label": "Request the key",
+        "label": "Listen for your clock",
         "outcomes": [
           {
             "chance": 1,
@@ -4943,12 +5488,13 @@
                 "value": "careful",
                 "advance": "secret_old_debt"
               }
-            }
+            },
+            "log": "One clock gives a wet little cough before each chime."
           }
         ]
       },
       {
-        "label": "Pick the lock",
+        "label": "Set the nearest clock right",
         "outcomes": [
           {
             "chance": 1,
@@ -4959,7 +5505,8 @@
                 "value": "bold",
                 "advance": "secret_old_debt"
               }
-            }
+            },
+            "log": "The woman catches your wrist. “That minute belongs to somebody.”"
           }
         ]
       }
@@ -4967,8 +5514,8 @@
   },
   {
     "id": "arc_secret_old_debt_beat_3",
-    "title": "The Last Witness",
-    "text": "An old clerk offers to break the seal. “Once you hear this, you get to decide who else knows.”",
+    "title": "Paid in Full",
+    "text": "She tells you about a night when a stranger gave up the last minute of his life. The midwife spent it trying, one last time, to get a newborn breathing.",
     "ageRange": [
       0,
       1000
@@ -4984,7 +5531,7 @@
     },
     "choices": [
       {
-        "label": "Hear the clerk out",
+        "label": "Ask where he is buried",
         "outcomes": [
           {
             "chance": 1,
@@ -4997,12 +5544,13 @@
                 "outcome": "careful"
               },
               "revealSecret": true
-            }
+            },
+            "log": "You take a clean towel to the grave and wipe the moss from his name."
           }
         ]
       },
       {
-        "label": "Read the record yourself",
+        "label": "Offer to stand watch tonight",
         "outcomes": [
           {
             "chance": 1,
@@ -5015,7 +5563,8 @@
                 "outcome": "bold"
               },
               "revealSecret": true
-            }
+            },
+            "log": "At dawn you carry a basin down the hall as a child takes a first breath."
           }
         ]
       }
@@ -5023,8 +5572,8 @@
   },
   {
     "id": "secret_old_debt_fade",
-    "title": "A Lost Lead",
-    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "title": "A Loose End",
+    "text": "The paper came apart in the wash. I can still make out the shape of a thumb on the bottom of the bowl.",
     "ageRange": [
       0,
       1000
@@ -5045,14 +5594,15 @@
             "effects": {
               "remember": {
                 "id": "secret_old_debt_fade",
-                "text": "a lead that went cold",
+                "text": "The paper came apart in the wash. I can still make out the shape of a thumb on the bottom of the bowl.",
                 "tags": [
                   "arc",
                   "unfinished"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The paper came apart in the wash. I can still make out the shape of a thumb on the bottom of the bowl."
           }
         ]
       }
@@ -5158,6 +5708,31 @@
               },
               "kar": 1
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Choose another crossing · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "bell_ferry",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_bell_ferry_fade",
+                "event": "bell_ferry_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "One Fare Too Many — I chose to leave it there."
           }
         ]
       }
@@ -5381,7 +5956,7 @@
   {
     "id": "bell_ferry_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Bell Ferry”.",
+    "text": "The ferry rope rotted through. On foggy mornings the far bank still rings for a crossing.",
     "ageRange": [
       0,
       1200
@@ -5394,7 +5969,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Bell Ferry remained unfinished.",
+            "log": "The ferry rope rotted through. On foggy mornings the far bank still rings for a crossing.",
             "effects": {}
           }
         ]
@@ -5451,6 +6026,31 @@
               },
               "kar": 1
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Give up the orchard · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "salt_orchard",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_salt_orchard_fade",
+                "event": "salt_orchard_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "White Roots — I chose to leave it there."
           }
         ]
       }
@@ -5674,7 +6274,7 @@
   {
     "id": "salt_orchard_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Salt Orchard”.",
+    "text": "There is a white line on the wall where the garden used to be. Nothing grows above it.",
     "ageRange": [
       0,
       1200
@@ -5687,7 +6287,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Salt Orchard remained unfinished.",
+            "log": "There is a white line on the wall where the garden used to be. Nothing grows above it.",
             "effects": {}
           }
         ]
@@ -5744,6 +6344,31 @@
               },
               "kar": 1
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Hang up the apron · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "blue_apron",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_blue_apron_fade",
+                "event": "blue_apron_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "An Extra Apron — I chose to leave it there."
           }
         ]
       }
@@ -5967,7 +6592,7 @@
   {
     "id": "blue_apron_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Blue Apron”.",
+    "text": "Nobody finished my chores this morning. It took me until noon to remember how I liked them done.",
     "ageRange": [
       0,
       1200
@@ -5980,7 +6605,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Blue Apron remained unfinished.",
+            "log": "Nobody finished my chores this morning. It took me until noon to remember how I liked them done.",
             "effects": {}
           }
         ]
@@ -6037,6 +6662,31 @@
               },
               "kar": 1
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Leave the village off the map · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "second_map",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_second_map_fade",
+                "event": "second_map_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Blank Corner — I chose to leave it there."
           }
         ]
       }
@@ -6260,7 +6910,7 @@
   {
     "id": "second_map_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Second Map”.",
+    "text": "The road has grown over. I left that corner of the map blank when I drew the next one.",
     "ageRange": [
       0,
       1200
@@ -6273,7 +6923,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Second Map remained unfinished.",
+            "log": "The road has grown over. I left that corner of the map blank when I drew the next one.",
             "effects": {}
           }
         ]
@@ -6330,6 +6980,31 @@
               },
               "kar": 1
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Take the spare place away · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "empty_chair",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_empty_chair_fade",
+                "event": "empty_chair_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "Dinner for Three — I chose to leave it there."
           }
         ]
       }
@@ -6553,7 +7228,7 @@
   {
     "id": "empty_chair_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Empty Chair”.",
+    "text": "We put the spare chair away. At dinner I still set down an extra spoon.",
     "ageRange": [
       0,
       1200
@@ -6566,7 +7241,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Empty Chair remained unfinished.",
+            "log": "We put the spare chair away. At dinner I still set down an extra spoon.",
             "effects": {}
           }
         ]
@@ -6623,6 +7298,31 @@
               },
               "kar": 1
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Shelter indoors until it passes · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "glass_rain",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_glass_rain_fade",
+                "event": "glass_rain_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Clear Note — I chose to leave it there."
           }
         ]
       }
@@ -6846,7 +7546,7 @@
   {
     "id": "glass_rain_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “Glass Rain”.",
+    "text": "The last glass drop melted on the sill. There is a round spot on the wood that rings when I tap it.",
     "ageRange": [
       0,
       1200
@@ -6859,7 +7559,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "Glass Rain remained unfinished.",
+            "log": "The last glass drop melted on the sill. There is a round spot on the wood that rings when I tap it.",
             "effects": {}
           }
         ]
@@ -6916,6 +7616,31 @@
               },
               "favour": -2
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Leave the signature unread · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "mystery_chapter_3",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_mystery_chapter_3_fade",
+                "event": "mystery_chapter_3_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "A Familiar Hand — I chose to leave it there."
           }
         ]
       }
@@ -7094,7 +7819,7 @@
   {
     "id": "mystery_chapter_3_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Missing Signature”.",
+    "text": "I know the shape of that signature by heart. My hand will no longer make it.",
     "ageRange": [
       0,
       1200
@@ -7107,7 +7832,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Missing Signature remained unfinished.",
+            "log": "I know the shape of that signature by heart. My hand will no longer make it.",
             "effects": {}
           }
         ]
@@ -7164,6 +7889,31 @@
               },
               "favour": -2
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Let the cup fall · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "mystery_chapter_4",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_mystery_chapter_4_fade",
+                "event": "mystery_chapter_4_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "Morning Again — I chose to leave it there."
           }
         ]
       }
@@ -7342,7 +8092,7 @@
   {
     "id": "mystery_chapter_4_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “The Day That Would Not End”.",
+    "text": "This morning the cup broke. I stood in the kitchen for an hour, waiting for another chance to catch it.",
     "ageRange": [
       0,
       1200
@@ -7355,7 +8105,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "The Day That Would Not End remained unfinished.",
+            "log": "This morning the cup broke. I stood in the kitchen for an hour, waiting for another chance to catch it.",
             "effects": {}
           }
         ]
@@ -7412,6 +8162,31 @@
               },
               "favour": -2
             }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Leave the door shut · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "end": "mystery_chapter_5",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "recalled_mystery_chapter_5_fade",
+                "event": "mystery_chapter_5_fade",
+                "inYears": [
+                  10,
+                  10
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "The Last Door — I chose to leave it there."
           }
         ]
       }
@@ -7590,7 +8365,7 @@
   {
     "id": "mystery_chapter_5_fade",
     "title": "An Unfinished Page",
-    "text": "The trail has gone cold. All you have left is a page headed “Tomorrow, at Last”.",
+    "text": "The door has become a wall. Sometimes I wake with my hand curled around an invisible handle.",
     "ageRange": [
       0,
       1200
@@ -7603,7 +8378,7 @@
         "outcomes": [
           {
             "chance": 1,
-            "log": "Tomorrow, at Last remained unfinished.",
+            "log": "The door has become a wall. Sometimes I wake with my hand curled around an invisible handle.",
             "effects": {}
           }
         ]

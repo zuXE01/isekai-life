@@ -1,0 +1,21 @@
+// @vitest-environment jsdom
+import { render } from '@testing-library/react'
+import { it, expect, vi } from 'vitest'
+import { makeState } from '../helpers/fixtures'
+import { loadContent } from '../../src/content'
+import LifeScreen from '../../src/ui/screens/LifeScreen'
+import LifeLine from '../../src/ui/components/LifeLine'
+
+it('marks the current age against a finite or open lifespan',()=>{
+  const view=render(<LifeLine age={30} lifespan={75}/>)
+  expect(view.getByRole('progressbar').style.getPropertyValue('--now')).toBe('40%')
+  view.rerender(<LifeLine age={120} lifespan={0}/>)
+  expect(view.getByText('Ageless')).toBeTruthy()
+  view.unmount()
+})
+it('keeps the story, ledger, heraldry and actions accessible',()=>{
+  const view=render(<LifeScreen game={makeState()} content={loadContent()} onAct={vi.fn()} onChoose={vi.fn()} onAgeUp={vi.fn()}/>)
+  for(const name of ['Train','Adventure','People','Gear','World','Age +1']) expect(view.getByRole('button',{name})).toBeTruthy()
+  for(const name of ['Chronicle','Stat ledger','Life line']) expect(view.getByLabelText(name)).toBeTruthy()
+  expect(view.getByRole('img',{name:/Azure/}).getAttribute('width')).toBe('128')
+})

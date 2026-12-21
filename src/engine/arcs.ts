@@ -59,13 +59,13 @@ export function updateArc(
       updated = { ...updated, branch: { ...updated.branch, [effect.key]: effect.value } }
     }
     if (effect.end) {
-      completedMystery = definition.kind === 'mystery'
+      completedMystery = definition.kind === 'mystery' && effect.outcome !== 'faded'
       return { ...updated, ended: true, branch: { ...updated.branch, outcome: effect.outcome ?? 'complete' } }
     }
     if (!effect.advance) return updated
     const beat = updated.beat + 1
     if (beat >= definition.beats.length) {
-      completedMystery = definition.kind === 'mystery'
+      completedMystery = definition.kind === 'mystery' && effect.outcome !== 'faded'
       return { ...updated, beat, ended: true, branch: { ...updated.branch, outcome: 'complete' } }
     }
     const gap = definition.beats[beat]!.gap

@@ -42,7 +42,7 @@ export function storyStep(state: GameState, content: Content, rng: Rng, limit = 
     next = {
       ...next,
       seeds: next.seeds.filter((entry) => entry !== seed),
-      life: { ...next.life, flags: { ...next.life.flags, ancestor_name: seed.plantedBy } },
+      life: seed.carry==='bloodline' ? { ...next.life, flags: { ...next.life.flags, ancestor_name: seed.plantedBy } } : next.life,
     }
   }
   next = { ...next, seeds: next.seeds.filter((entry) => !seedExpired(next, entry)) }

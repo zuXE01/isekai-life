@@ -1,3 +1,4 @@
+import { CrestSchema } from './heraldry'
 import { z } from 'zod'
 import { RankSchema, RoleSchema, SkillTierSchema, StatKeySchema } from './content'
 
@@ -36,7 +37,7 @@ export const BloodlineSchema = z.object({
   name: z.string(),
   generation: z.number().int().min(1),
   inheritedBonus: z.partialRecord(StatKeySchema, z.number().int().min(0).max(20)),
-  ancestors: z.array(z.object({ name: z.string(), raceId: z.string(), age: z.number(), endingId: z.string().optional(), epitaph: z.string().optional(), memories: z.array(z.string()).optional() })),
+  ancestors: z.array(z.object({ crest:CrestSchema.optional(), name: z.string(), raceId: z.string(), age: z.number(), endingId: z.string().optional(), epitaph: z.string().optional(), memories: z.array(z.string()).optional() })),
   mystery: z.object({ chapter: z.number().int().min(0) }).optional(),
 })
 export type Bloodline = z.infer<typeof BloodlineSchema>
@@ -81,7 +82,10 @@ export const LifeSchema = z.object({
   jobs: z.array(z.object({ jobId: z.string(), level: z.number().int().min(0).max(15) })),
   focusJob: z.string().optional(),
   xp: z.number(),
-  skills: z.array(z.object({ skillId: z.string(), tier: SkillTierSchema })),
+  skills: z.array(z.object({
+    skillId: z.string(),
+    tier: z.preprocess(value => value === 'extra' ? 'uncommon' : value, SkillTierSchema),
+  })),
   flags: FlagsSchema,
   cooldowns: z.record(z.string(), z.number()),
   seenEvents: z.array(z.string()),

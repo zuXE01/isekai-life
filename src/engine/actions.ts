@@ -2,7 +2,7 @@ import { encounter } from '../content/bestiary'
 import { partyBonus } from './people'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
-import { floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
+import { combatPower, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
 import { meetsRequires } from './conditions'
 import { characterLevel, clamp, gainXp } from './effects'
 import {
@@ -224,9 +224,11 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (rankIndex(d.rank) > myRank + 1) continue
     out.push(opt({ type: 'duel', duelist: d.id }, `Duel ${d.name}, ${d.title}`, young))
   }
+  const huntingPower = combatPower(life, content) + partyBonus(life)
   for (const boss of content.regions.find(r => r.kingdom === life.kingdom)?.giants ?? []) {
     out.push(opt({ type: 'hunt', target: boss.id }, `Hunt ${boss.name} · Power ${boss.power} · ${boss.power * 3} gold`,
-      young ?? (life.flags['slain_' + boss.id] ? 'Already slain' : undefined)))
+      young ?? (life.flags['slain_' + boss.id] ? 'Already slain'
+        : huntingPower + 100 < boss.power + 50 ? `Needs party power ${boss.power - 50}` : undefined)))
   }
   for (const d of content.dungeons) {
     const deepest = life.deepestFloor[d.id] ?? 0

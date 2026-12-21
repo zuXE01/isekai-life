@@ -22,7 +22,7 @@ function draw(origin: Origin, content: Content, reroll: boolean): Origin {
     if (!id) throw new Error('Three distinct gifts required')
     offers.push(id)
   }
-  return { ...origin, offers, rngState: rng.state(), rerolls: Number(reroll) }
+  return { ...origin, offers, rngState: rng.state(), rerolls: origin.rerolls + Number(reroll) }
 }
 
 export function rollOrigin(seed: number, content: Content, meta?: Meta, previous?: GameState): Origin {
@@ -35,8 +35,8 @@ export function rollOrigin(seed: number, content: Content, meta?: Meta, previous
   return draw({ game, offers: [], rerolls: 0, rngState: game.rngState }, content, false)
 }
 
-export function rerollOffers(origin: Origin, content: Content) {
-  if (origin.rerolls) throw new Error('No rerolls left')
+export function rerollOffers(origin: Origin, content: Content, options:{extra?:boolean}={}) {
+  if (origin.rerolls >= (options.extra ? 2 : 1)) throw new Error('No rerolls left')
   return draw(origin, content, true)
 }
 

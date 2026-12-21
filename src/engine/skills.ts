@@ -1,4 +1,5 @@
 import { rollCheck } from './checks'
+import { sovereignOrHigher } from './tiers'
 import type { Check, Content, Life } from './types'
 import type { Rng } from './rng'
 
@@ -63,7 +64,7 @@ export function tryEvolve(
   if (life.raceLevels + life.jobs.reduce((total, entry) => total + entry.level, 0) < 60 || !life.flags.soul_shaken) {
     return { life, logs: [] }
   }
-  if (life.skills.some((entry) => entry.tier === 'sovereign')) {
+  if (life.skills.some((entry) => sovereignOrHigher(entry.tier))) {
     return { life, logs: [] }
   }
   const skill = life.skills.find((entry) => content.skills.some((skillDef) => skillDef.id === entry.skillId && skillDef.evolvesTo))

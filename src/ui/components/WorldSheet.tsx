@@ -1,3 +1,4 @@
+import WorldMap from './WorldMap'
 import type { Action, ActionOption } from '../../engine/actions'
 import { kingdomOf, standingOf } from '../../engine/world'
 import type { Content, Life } from '../../engine/types'
@@ -48,9 +49,12 @@ export default function WorldSheet({ life, content, options, results, onAct, onC
           <p className="sheet-note" data-testid="world-location">
             {kingdom?.name ?? life.kingdom} · standing {standingOf(life)}
           </p>
+          <WorldMap kingdoms={content.kingdoms} current={life.kingdom} options={options} onAct={onAct} busy={busy}/>
           {holdings.length > 0 && (
             <ul className="roster" aria-label="Holdings">
-              {holdings.map((holding) => <li key={holding}>{holding}</li>)}
+              {holdings.map((holding,i) => <li key={i}>
+                <span aria-hidden="true">{i<life.properties.length?'♜ ':'◆ '.repeat(life.businesses[i-life.properties.length]?.level ?? 1)}</span>{holding}
+              </li>)}
             </ul>
           )}
           {results.length > 0 && <p className="result" role="status" aria-live="polite">{results.join(' ')}</p>}

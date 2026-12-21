@@ -21,10 +21,10 @@ export default function DivePanel({ life, dungeon, options, power, party, result
   const boss = bossAhead(life, content)
   return (
     <div className="overlay">
-      <div className="card" role="dialog" aria-modal="true" aria-labelledby="dive-title">
+      <div className="card dive-card" data-field="purpure" role="dialog" aria-modal="true" aria-labelledby="dive-title">
         <h2 id="dive-title">{dungeon?.name ?? dive.dungeonId}</h2>
         <p className="dive-floor">Floor {dive.floor}</p>
-        {boss && <><h3>{boss.name}</h3><p>{boss.text}</p></>}
+        {boss && <><h3 className="boss-crest">{boss.name}</h3><p>{boss.text}</p></>}
         <p>
           Loot {dive.loot} gold · Health {life.health} · Power {power}
           {party > 0 && ` (+${party} party)`}
