@@ -44,7 +44,7 @@ describe('heirs', () => {
     expect(life).toMatchObject({ name: 'Ava', sex: 'f', raceId: 'human', age: 30, alive: true, gold: 100, health: 100 })
     expect(life.skills).toEqual([{ skillId: 'cheat1', tier: 'unique' }])
     expect(life.cheatSkill).toBe('cheat1')
-    expect(life.flags).toEqual({ heir: true })
+    expect(life.flags).toMatchObject({ heir: true, ancestor_name: 'Rook' })
     expect(life.origin.earthDeath).toBe('')
     expect(life.guild).toBeUndefined()
     expect(life.dive).toBeUndefined()
@@ -63,9 +63,13 @@ describe('heirs', () => {
     expect(life.people.some((p) => p.inParty)).toBe(false)
     expect(life.people.map((p) => p.id)).toEqual(life.people.map((_, i) => `p${i + 1}`))
     expect(life.log).toEqual([{ age: 30, text: 'You are Ava Testwood, child of Rook. The Testwood line continues.' }])
-    expect(s.bloodline).toEqual({ name: 'Testwood', generation: 2, inheritedBonus: { mag: 7 }, ancestors: [{ name: 'Rook', raceId: 'human', age: 60, endingId: 'fallback' }] })
+    expect(s.bloodline).toEqual({
+      name: 'Testwood', generation: 2, inheritedBonus: { mag: 7 },
+      ancestors: [{ name: 'Rook', raceId: 'human', age: 60, endingId: 'fallback', memories: [] }],
+      mystery: { chapter: 0 },
+    })
     expect(s.meta.endingsUnlocked).toEqual(['fallback'])
-    expect(s.version).toBe(7)
+    expect(s.version).toBe(9)
   })
   it('works for a line with no surname', () => {
     const s = continueAsHeir(dead({ bloodline: { name: '', generation: 1, inheritedBonus: {}, ancestors: [] } }), 'p3', content)

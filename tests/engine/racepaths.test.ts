@@ -20,10 +20,12 @@ describe('race-specific starts', () => {
     const game = gameOfRace('slime')
     expect(game.life.people).toEqual([])
     expect(game.life.class).toBeUndefined()
-    expect(game.life.standing).toBe(-60)
+    expect(game.life.kingdom).toBe('thornwick')
+    expect(game.life.standing[game.life.kingdom]).toBe(-40)
+    const kingdomName = content.kingdoms.find((kingdom) => kingdom.id === game.life.kingdom)!.name
     const line = content.racePaths.find((path) => path.raceId === 'slime')!.rebirthLine
       .replace('{race}', 'Slime')
-      .replace('{kingdom}', game.life.origin.kingdom)
+      .replace('{kingdom}', kingdomName)
       .replace('{class}', 'commoner')
     expect(game.life.log[0].text).toBe(line)
   })
@@ -108,7 +110,7 @@ describe('monster relationships and heirs', () => {
     const heir = continueAsHeir(state, 'bud1', content)
     expect(heir.life.raceId).toBe('slime')
     expect(heir.life.evolution.stage).toBe(0)
-    expect(heir.life.standing).toBe(-30)
+    expect(heir.life.standing[heir.life.kingdom]).toBe(-30)
     expect(heir.life.flags.bud_memory).toBe(true)
   })
 
@@ -126,7 +128,7 @@ describe('monster relationships and heirs', () => {
     })
     const heir = continueAsHeir(state, 'child2', content)
     expect(heir.life.class).toBe('noble')
-    expect(heir.life.standing).toBe(67)
+    expect(heir.life.standing[heir.life.kingdom]).toBe(67)
   })
 
   it('carries goblin tribe rank to a classless heir with half standing', () => {
@@ -145,6 +147,6 @@ describe('monster relationships and heirs', () => {
     const heir = continueAsHeir(state, 'child1', content)
     expect(heir.life.class).toBeUndefined()
     expect(heir.life.tribeRank).toBe(4)
-    expect(heir.life.standing).toBe(-30)
+    expect(heir.life.standing[heir.life.kingdom]).toBe(-30)
   })
 })

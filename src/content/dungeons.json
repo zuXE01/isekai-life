@@ -1,6 +1,7 @@
 [
   {
     "id": "mossgrave_hollow",
+    "kingdom": "verdane",
     "name": "Mossgrave Hollow",
     "text": "A cave of soft green light where beginners learn to be scared properly.",
     "minRank": "F",
@@ -24,6 +25,7 @@
   },
   {
     "id": "drowned_archive",
+    "kingdom": "mistral_coast",
     "name": "Drowned Archive",
     "text": "A library that sank with its readers. Some of them are still reading.",
     "minRank": "C",
@@ -50,6 +52,7 @@
   },
   {
     "id": "cinderdeep",
+    "kingdom": "ashmoor",
     "name": "Cinderdeep",
     "text": "The mountain's throat. Every floor is hotter and older than the last.",
     "minRank": "A",

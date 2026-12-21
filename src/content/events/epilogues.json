@@ -1,0 +1,304 @@
+[
+  {
+    "id": "epilogue_will",
+    "title": "A Note for the Heir",
+    "text": "{parent} left a small parcel with your name on it. Inside is a memory, folded carefully.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_will_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_will_2",
+    "title": "A Note for the Heir",
+    "text": "{parent} left a small parcel with your name on it. Inside is a memory, folded carefully.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_will_2_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_grave",
+    "title": "The Family Keepsake",
+    "text": "At the family grave, you find a note: “{parentMemory}”",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_grave_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_grave_2",
+    "title": "The Family Keepsake",
+    "text": "At the family grave, you find a note: “{parentMemory}”",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_grave_2_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_letter",
+    "title": "A Letter from Before",
+    "text": "A letter signed by {parent} arrives. It says the unfinished thread was called {parentArc}.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_letter_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_letter_2",
+    "title": "A Letter from Before",
+    "text": "A letter signed by {parent} arrives. It says the unfinished thread was called {parentArc}.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_letter_2_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_ghost",
+    "title": "The Unquiet Thread",
+    "text": "Something knocks from the other side of a family story. The unfinished thread was {parentArc}.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_ghost_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              },
+              "arc": {
+                "start": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "epilogue_ghost_2",
+    "title": "The Unquiet Thread",
+    "text": "Something knocks from the other side of a family story. The unfinished thread was {parentArc}.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{parent}",
+    "tags": [
+      "epilogue"
+    ],
+    "choices": [
+      {
+        "label": "Keep the words",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "epilogue_ghost_2_memory",
+                "text": "A message from {parent}.",
+                "tags": [
+                  "inheritance",
+                  "family"
+                ],
+                "weight": 2
+              },
+              "arc": {
+                "start": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

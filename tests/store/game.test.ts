@@ -351,7 +351,7 @@ describe('Plan 3 store behaviour', () => {
     await save.save(JSON.stringify({ ...game, version: 4, life: { ...oldLife, dive: oldDive } }))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.version).toBe(7)
+    expect(store.getState().game!.version).toBe(9)
     expect(store.getState().game!.life.dive).toEqual({ dungeonId: 'mossgrave_hollow', floor: 2, loot: 10, xp: 30, items: [] })
     await store.getState().act({ type: 'dive_retreat' })
     expect(store.getState().game!.life).toMatchObject({ gold: 10, inventory: [] })
@@ -392,7 +392,7 @@ describe('Plan 3 store behaviour', () => {
     await save.save(JSON.stringify({ ...v2, version: 2, life: v2life }))
     const store = mk(save)
     await store.getState().init()
-    expect(store.getState().game!.version).toBe(7)
+    expect(store.getState().game!.version).toBe(9)
     expect(store.getState().game!.life.age).toBe(0)
     await store.getState().ageUp()
     expect(store.getState().game!.life.age).toBe(1)
@@ -404,7 +404,7 @@ describe('Plan 4: continuing the line', () => {
     const { finishLife } = await import('../../src/engine/death')
     const { heirCandidates } = await import('../../src/engine/heir')
     const g = newGame(21, content)
-    const kid = { id: `p${g.life.people.length + 1}`, name: 'Tamsel', sex: 'f' as const, raceId: g.life.raceId, role: 'child' as const, bornAt: 30, affinity: 60, alive: true, power: 20, inParty: false }
+    const kid = { id: `p${g.life.people.length + 1}`, name: 'Tamsel', sex: 'f' as const, raceId: g.life.raceId, role: 'child' as const, bornAt: 30, affinity: 60, alive: true, power: 20, health: 100, inParty: false, traits: [], ambition: null, remembers: [], debt: 0, regard: 60 }
     const deadKid = { ...kid, id: `p${g.life.people.length + 2}`, name: 'Lost', alive: false, diedAt: 35 }
     const over = finishLife({ ...g, life: { ...g.life, age: 50, alive: false, deathCause: 'old_age', people: [...g.life.people, kid, deadKid] } }, content)
     const save = memorySaveStore()

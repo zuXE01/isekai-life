@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import type { Item } from '../../schemas/content'
 import type { Action, ActionOption } from '../../engine/actions'
 import { equippedItem, itemOf, weaponPower } from '../../engine/gear'
 import type { Content, Life } from '../../engine/types'
@@ -21,7 +23,23 @@ interface Props {
   busy?: boolean
 }
 
+function weaponLabel(item: Item, label: string) {
+  return <span className="weapon-label">
+    <img src={`/art/icons/weapons/${item.id}.png`} width="32" height="32" alt="" />
+    <span>{label}<small>{item.weaponRank ?? item.minRank} · {item.weaponType} · {item.power} power + {item.scaling ?? 10}% {item.stat?.toUpperCase()}</small></span>
+  </span>
+}
+
 export default function GearSheet({ life, content, options, results, onAct, onClose, busy }: Props) {
+  const [filter, setFilter] = useState('')
+  const items = new Map(content.items.map(item => [item.id, item]))
+  const stock = options.flatMap(({action}) => action.type === 'buy' ? [items.get(action.item)] : [])
+  const ranks = new Set(stock.filter(item => item?.slot === 'weapon').map(item => item?.weaponRank ?? item?.minRank))
+  const visible = options.filter(({action}) => {
+    if (!filter || action.type !== 'buy') return true
+    const item = items.get(action.item)
+    return item?.slot === 'weapon' && (item.weaponRank ?? item.minRank) === filter
+  })
   const weapon = equippedItem(life, 'weapon', content)
   const armor = equippedItem(life, 'armor', content)
   const accessory = equippedItem(life, 'accessory', content)
@@ -33,7 +51,11 @@ export default function GearSheet({ life, content, options, results, onAct, onCl
       id="gear-title"
       title="Gear"
       groups={GROUPS}
-      options={options}
+      options={visible}
+      renderLabel={({action, label}) => {
+        const item = action.type === 'buy' ? items.get(action.item) : undefined
+        return item?.slot === 'weapon' ? weaponLabel(item, label) : label
+      }}
       onAct={onAct}
       onClose={onClose}
       busy={busy}
@@ -45,9 +67,13 @@ export default function GearSheet({ life, content, options, results, onAct, onCl
           <ul className="roster" aria-label="Inventory">
             {life.inventory.map((owned) => {
               const item = itemOf(owned, content)
-              return item ? <li key={owned.uid}>{item.name}{owned.soulName ? ` · ${owned.soulName}` : ''}</li> : null
+              return item ? <li key={owned.uid}>{item.slot === 'weapon' ? weaponLabel(item, item.name) : item.name}{owned.soulName ? ` · ${owned.soulName}` : ''}</li> : null
             })}
           </ul>
+          {ranks.size > 0 && <label>Shop rank <select value={filter} onChange={e => setFilter(e.target.value)}>
+            <option value="">All stock</option>
+            {[...ranks].map(rank => <option key={rank} value={rank}>{rank}</option>)}
+          </select></label>}
         </>
       }
     />

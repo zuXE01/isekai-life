@@ -3,10 +3,13 @@ import { masteryTitle, rankIn } from './training'
 import { CLASS_RANK, effectiveStanding } from './society'
 import { evolutionChoiceReason } from './evolution'
 import { adjustManaCost } from './skills'
-import type { Choice, Content, Life, Requires, StatKey } from './types'
+import { seasonOf, tierCode } from './world'
+import type { Choice, Content, GameState, Life, Requires, StatKey } from './types'
 
-export function meetsRequires(life: Life, req: Requires | undefined, content: Content): boolean {
+export function meetsRequires(life: Life, req: Requires | undefined, content: Content, state?: GameState): boolean {
   if (!req) return true
+  if (req.minBossKills && Object.keys(life.flags).filter(k => k.startsWith('boss_') && life.flags[k]).length < req.minBossKills) return false
+  if (req.adultChild && !life.people.some(p => p.alive && p.role === 'child' && life.age - p.bornAt >= 18)) return false
 
   if (req.minStat) {
     for (const [k, v] of Object.entries(req.minStat)) {
@@ -66,6 +69,46 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.maxStep !== undefined && (!life.path || life.path.step > req.maxStep)) return false
   if (req.minSanity !== undefined && (life.sanity ?? 100) < req.minSanity) return false
   if (req.maxSanity !== undefined && (life.sanity ?? 100) > req.maxSanity) return false
+  if (req.inKingdom && !req.inKingdom.includes(life.kingdom)) return false
+  if (req.standingAtMost !== undefined && tierCode(life) > req.standingAtMost) return false
+  if (req.standingAtLeast !== undefined && tierCode(life) < req.standingAtLeast) return false
+  if (req.ownsProperty !== undefined && (life.properties.length > 0) !== req.ownsProperty) return false
+  if (req.minBusinessLevel !== undefined && !life.businesses.some((business) => business.level >= req.minBusinessLevel!)) return false
+  if (req.memory && !req.memory.every((id) => life.memories.some((memory) => memory.id === id))) return false
+  if (req.arcBranch) {
+    const arc = life.arcs.find((entry) => entry.id === req.arcBranch!.id)
+    if (!arc || arc.branch[req.arcBranch.key] !== req.arcBranch.value) return false
+  }
+  if (req.arcActive && !life.arcs.some((entry) => entry.id === req.arcActive && !entry.ended)) return false
+  if (req.personTrait && !life.people.some((person) => person.alive &&
+    person.traits.some((trait) => trait === req.personTrait!.trait) && (!req.personTrait!.role || person.role === req.personTrait!.role))) return false
+  if (req.personRemembers && !life.people.some((person) => person.alive && person.remembers.includes(req.personRemembers!))) return false
+  if (req.secretEnemy !== undefined &&
+    life.people.some((person) => person.alive && person.regard < person.affinity - 40) !== req.secretEnemy) return false
+  if (req.worldEvent && !state?.world.events.some((event) => {
+    if (event.id !== req.worldEvent) return false
+    const def = content.worldEvents.find((entry) => entry.id === event.id)
+    return def?.kingdoms === 'all' || event.kingdom === life.kingdom || event.kingdoms?.includes(life.kingdom) === true
+  })) return false
+  if (req.worldFlag && !req.worldFlag.every((id) => Boolean(state?.world.flags[id]))) return false
+  if (req.notWorldFlag && req.notWorldFlag.some((id) => Boolean(state?.world.flags[id]))) return false
+  if (req.season && seasonOf(state?.world.year ?? 0) !== req.season) return false
+  if (req.minFavour !== undefined && life.goddess.favour < req.minFavour) return false
+  if (req.maxFavour !== undefined && life.goddess.favour > req.maxFavour) return false
+  if (req.earthStrength !== undefined && life.earth.strength < req.earthStrength) return false
+  if (req.earthStrengthMax !== undefined && life.earth.strength > req.earthStrengthMax) return false
+  if (req.secret && life.secret?.id !== req.secret) return false
+  if (req.dreamOf) {
+    const arc = life.arcs.find((entry) => entry.id === req.dreamOf && !entry.ended)
+    const seed = state?.seeds.find((entry) => entry.id === req.dreamOf)
+    const dueSoon = arc ? arc.nextAt - life.age <= 3 : Boolean(seed &&
+      (seed.carry === 'bloodline' ? seed.from - state!.world.year : seed.from - life.age) <= 3)
+    if (!dueSoon) return false
+  }
+  if (req.minMemoryCount !== undefined && life.memories.length < req.minMemoryCount) return false
+  if (req.hasLivingPerson !== undefined && life.people.some((person) => person.alive) !== req.hasLivingPerson) return false
+  if (req.mysteryChapter !== undefined && (state?.bloodline.mystery?.chapter ?? 0) !== req.mysteryChapter) return false
+  if (req.minIdeas !== undefined && life.earth.introduced.length < req.minIdeas) return false
   return true
 }
 
@@ -129,7 +172,7 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
   if (req.minClass && (!life.class || CLASS_RANK[life.class] < CLASS_RANK[req.minClass])) return `Needs ${req.minClass} standing`
   if (req.maxClass && life.class && CLASS_RANK[life.class] > CLASS_RANK[req.maxClass]) return `Needs ${req.maxClass} class or lower`
   if (req.minStanding !== undefined && effectiveStanding(life) < req.minStanding) {
-    return life.standing < -20 ? 'People here fear you' : 'You are not accepted here'
+    return effectiveStanding(life) < -20 ? 'People here fear you' : 'You are not accepted here'
   }
   if (req.maxStanding !== undefined && effectiveStanding(life) > req.maxStanding) return 'You are accepted here'
   if (req.awakened !== undefined && life.magic.awakened !== req.awakened) return req.awakened ? 'Needs awakened magic' : 'Magic is already awakened'
@@ -145,8 +188,18 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
   if (req.maxStep !== undefined && (!life.path || life.path.step > req.maxStep)) return `Needs Step ${req.maxStep}`
   if (req.minSanity !== undefined && (life.sanity ?? 100) < req.minSanity) return `Needs sanity ${req.minSanity}`
   if (req.maxSanity !== undefined && (life.sanity ?? 100) > req.maxSanity) return `Needs sanity at most ${req.maxSanity}`
+  if (req.inKingdom && !req.inKingdom.includes(life.kingdom)) return 'Not in this kingdom'
+  if (req.standingAtMost !== undefined && tierCode(life) > req.standingAtMost) return 'Your standing is too high'
+  if (req.standingAtLeast !== undefined && tierCode(life) < req.standingAtLeast) return 'Your standing is too low'
+  if (req.ownsProperty === true && life.properties.length === 0) return 'You need to own a property'
+  if (req.ownsProperty === false && life.properties.length > 0) return 'You already own a property'
+  if (req.minBusinessLevel !== undefined && !life.businesses.some((business) => business.level >= req.minBusinessLevel!)) {
+    return `Needs a business at level ${req.minBusinessLevel}`
+  }
   if (req.minBonds !== undefined && life.people.filter((p) => p.alive && p.affinity >= 60).length < req.minBonds) {
     return `Needs ${req.minBonds} close bonds`
   }
+  if (req.minMemoryCount !== undefined && life.memories.length < req.minMemoryCount) return `Needs ${req.minMemoryCount} memory`
+  if (req.hasLivingPerson === true && !life.people.some((person) => person.alive)) return 'No one is here to pay the price'
   return meetsRequires(life, req, content) ? null : 'Locked'
 }

@@ -1,7 +1,10 @@
 import { choiceBlockReason } from '../../src/engine/conditions'
 import type { Content, GameEvent, GameState, Life, Person } from '../../src/engine/types'
 
-type LifeOverrides = Omit<Partial<Life>, 'stats'> & { stats?: Partial<Life['stats']> }
+type LifeOverrides = Omit<Partial<Life>, 'stats' | 'standing'> & {
+  stats?: Partial<Life['stats']>
+  standing?: Life['standing'] | number
+}
 
 export function makeLife(overrides: LifeOverrides = {}): Life {
   const base: Life = {
@@ -10,7 +13,8 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     sex: 'm',
     raceId: 'human',
     class: 'commoner',
-    standing: 40,
+    standing: { verdane: 40 },
+    kingdom: 'verdane',
     magic: { awakened: true, knownSchools: ['flame', 'tempest'], awakenRolls: 0 },
     evolution: { stage: 0, form: null, guise: false },
     raceLevels: 0,
@@ -39,9 +43,20 @@ export function makeLife(overrides: LifeOverrides = {}): Life {
     inventory: [],
     equipped: {},
     nextItemUid: 1,
+    properties: [],
+    businesses: [],
+    nextHoldingUid: 1,
     people: [],
+    memories: [],
+    arcs: [],
+    goddess: { favour: 0, boonUsed: false },
+    earth: { strength: 1, introduced: [] },
   }
-  return { ...base, ...overrides, stats: { ...base.stats, ...overrides.stats } }
+  const kingdom = overrides.kingdom ?? base.kingdom
+  const standing = typeof overrides.standing === 'number'
+    ? { ...base.standing, [kingdom]: overrides.standing }
+    : { ...base.standing, ...overrides.standing }
+  return { ...base, ...overrides, kingdom, standing, stats: { ...base.stats, ...overrides.stats } }
 }
 
 export const MAGIC_TITLES = ['Apprentice', 'Adept', 'Expert', 'Master', 'Archmage', 'Paragon', 'Mythic']
@@ -64,7 +79,6 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
     endings: parts.endings ?? [{ id: 'fallback', title: 'A Life Lived', text: 'It ended.', priority: 0 }],
     names: parts.names ?? {
       given: { m: ['Ren'], f: ['Mia'] },
-      kingdoms: ['Test Kingdom'],
       earthDeaths: [{ id: 'ed1', text: 'You died.', flag: 'ed1' }],
       surnames: ['Testwood', 'Oakrow'],
       soulNames: ['Kindling', 'Quietus'],
@@ -82,8 +96,8 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'tower', name: 'Test Tower', stat: 'mag', text: 'Mages.', requires: { minStat: { mag: 30 } } },
     ],
     dungeons: parts.dungeons ?? [
-      { id: 'test_cave', name: 'Test Cave', text: 'Damp.', minRank: 'F', floors: 10, dangerPerFloor: 10, goldPerFloor: 5, bosses: { '5': 'Cave Warden', '10': 'Old Root' }, loot: [] },
-      { id: 'deep_vault', name: 'Deep Vault', text: 'Deep.', minRank: 'B', floors: 20, dangerPerFloor: 12, goldPerFloor: 20, bosses: {}, loot: [] },
+      { id: 'test_cave', name: 'Test Cave', text: 'Damp.', minRank: 'F', floors: 10, dangerPerFloor: 10, goldPerFloor: 5, bosses: { '5': 'Cave Warden', '10': 'Old Root' }, loot: [], kingdom: 'verdane' },
+      { id: 'deep_vault', name: 'Deep Vault', text: 'Deep.', minRank: 'B', floors: 20, dangerPerFloor: 12, goldPerFloor: 20, bosses: {}, loot: [], kingdom: 'ashmoor' },
     ],
     quests: parts.quests ?? [
       { id: 'rats', title: 'Rats in the Granary', text: 'Squeak.', stat: 'str', guilds: ['adventurers', 'tower'] },
@@ -105,16 +119,41 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
     ],
     evolutions: parts.evolutions ?? [],
     paths: parts.paths ?? [],
+    kingdoms: parts.kingdoms ?? [
+      { id: 'verdane', name: 'Test Kingdom', text: '', travelCost: 25, priceMod: 1, standing: { kin: 0, beastblood: 0, monstrous: -1 } },
+      { id: 'ashmoor', name: 'Ashmoor', text: '', travelCost: 45, priceMod: 1.1, standing: { kin: 0, beastblood: -1, monstrous: -2 } },
+      { id: 'highvale', name: 'Highvale', text: '', travelCost: 40, priceMod: 1.15, standing: { kin: 1, beastblood: 0, monstrous: -1 } },
+      { id: 'sunreach', name: 'Sunreach', text: '', travelCost: 35, priceMod: 0.9, standing: { kin: 0, beastblood: 1, monstrous: 0 } },
+      { id: 'thornwick', name: 'Thornwick', text: '', travelCost: 30, priceMod: 0.95, standing: { kin: -1, beastblood: 1, monstrous: 1 } },
+      { id: 'mistral_coast', name: 'the Mistral Coast', text: '', travelCost: 55, priceMod: 1.2, standing: { kin: 0, beastblood: -1, monstrous: 0 } },
+    ],
+    properties: parts.properties ?? [],
+    businesses: parts.businesses ?? [],
+    arcs: parts.arcs ?? [],
+    worldEvents: parts.worldEvents ?? [],
+    earthIdeas: parts.earthIdeas ?? [],
+    secrets: parts.secrets ?? [],
+    ambitions: parts.ambitions ?? [],
+    epitaphs: parts.epitaphs ?? {
+      openers: { human: ['A human life.'] }, memory: ['Remembered {memory}.'],
+      arc: ['A thread ended.'], closers: { fallback: ['The story closed.'] }, fallback: ['A life was lived.'],
+    },
+    seasons: parts.seasons ?? { spring: ['Spring.'], summer: ['Summer.'], autumn: ['Autumn.'], winter: ['Winter.'] },
   }
 }
 
 export function makePerson(overrides: Partial<Person> = {}): Person {
-  return { id: 'p1', name: 'Pal', sex: 'f', raceId: 'human', role: 'friend', bornAt: 0, affinity: 50, alive: true, power: 20, inParty: false, ...overrides }
+  const affinity = overrides.affinity ?? 50
+  return {
+    id: 'p1', name: 'Pal', sex: 'f', raceId: 'human', role: 'friend', bornAt: 0,
+    affinity, alive: true, power: 20, health: 100, inParty: false, traits: [], ambition: null,
+    remembers: [], debt: 0, regard: affinity, ...overrides,
+  }
 }
 
 export function makeState(overrides: Partial<GameState> & { life?: Life } = {}): GameState {
   return {
-    version: 7,
+    version: 9,
     seed: 1,
     rngState: 1,
     life: makeLife(),
@@ -122,6 +161,9 @@ export function makeState(overrides: Partial<GameState> & { life?: Life } = {}):
     meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
     pending: [],
     chains: [],
+    seeds: [],
+    world: { year: 0, events: [], deeds: [], flags: {}, festivalsSeen: {} },
+    news: [],
     ...overrides,
   }
 }

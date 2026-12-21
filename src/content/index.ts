@@ -1,6 +1,7 @@
+import illness from './events/illness.json'
 import { z } from 'zod'
 import {
-  BossSchema, EvolutionSchema, ItemSchema, DuelistSchema, DungeonSchema, EndingSchema, GameEventSchema, GuildSchema, QuestTemplateSchema, JobSchema, NameListsSchema, PathSchema, RacePathSchema, RaceSchema, SchoolSchema, SkillSchema, TechniqueSchema,
+  AmbitionsSchema, ArcSchema, BossSchema, EarthIdeaSchema, EpitaphTemplatesSchema, EvolutionSchema, ItemSchema, DuelistSchema, DungeonSchema, EndingSchema, GameEventSchema, GuildSchema, QuestTemplateSchema, JobSchema, NameListsSchema, PathSchema, RacePathSchema, RaceSchema, SchoolSchema, SecretSchema, SeasonsSchema, SkillSchema, TechniqueSchema, WorldEventSchema, KingdomSchema, PropertySchema, BusinessSchema,
   type Content,
 } from '../schemas/content'
 import races from './races.json'
@@ -15,10 +16,21 @@ import dungeons from './dungeons.json'
 import quests from './quests.json'
 import duelists from './duelists.json'
 import items from './items.json'
+import { arsenal } from './arsenal'
 import bosses from './bosses.json'
 import racePaths from './racePaths.json'
 import evolutions from './evolutions.json'
 import paths from './paths.json'
+import kingdoms from './kingdoms.json'
+import properties from './properties.json'
+import businesses from './businesses.json'
+import arcs from './arcs.json'
+import worldHistory from './worldEvents.json'
+import earthIdeas from './earthIdeas.json'
+import secrets from './secrets.json'
+import ambitions from './ambitions.json'
+import epitaphs from './epitaphs.json'
+import seasons from './seasons.json'
 import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
@@ -37,6 +49,18 @@ import raceGoblin from './events/race_goblin.json'
 import magicEvents from './events/magic.json'
 import societyEvents from './events/society.json'
 import powerEvents from './events/power.json'
+import worldCardEvents from './events/world.json'
+import arcEvents from './events/arcs.json'
+import dilemmaEvents from './events/dilemmas.json'
+import letterEvents from './events/letters.json'
+import rumourEvents from './events/rumours.json'
+import diaryEvents from './events/diaries.json'
+import dreamEvents from './events/dreams.json'
+import festivalEvents from './events/festivals.json'
+import epilogueEvents from './events/epilogues.json'
+import goddessEvents from './events/goddess.json'
+import earthEvents from './events/earth.json'
+import secretEvents from './events/secrets.json'
 
 function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
   const r = schema.safeParse(data)
@@ -51,6 +75,7 @@ export function loadContent(): Content {
   const parsedEvents = [
     ...parse('events/childhood.json', z.array(GameEventSchema), childhood),
     ...parse('events/teen.json', z.array(GameEventSchema), teen),
+    ...parse('events/illness.json', z.array(GameEventSchema), illness),
     ...parse('events/adult.json', z.array(GameEventSchema), adult),
     ...parse('events/elder.json', z.array(GameEventSchema), elder),
     ...parse('events/training.json', z.array(GameEventSchema), training),
@@ -67,6 +92,18 @@ export function loadContent(): Content {
     ...parse('events/magic.json', z.array(GameEventSchema), magicEvents),
     ...parse('events/society.json', z.array(GameEventSchema), societyEvents),
     ...parse('events/power.json', z.array(GameEventSchema), powerEvents),
+    ...parse('events/world.json', z.array(GameEventSchema), worldCardEvents),
+    ...parse('events/arcs.json', z.array(GameEventSchema), arcEvents),
+    ...parse('events/dilemmas.json', z.array(GameEventSchema), dilemmaEvents),
+    ...parse('events/letters.json', z.array(GameEventSchema), letterEvents),
+    ...parse('events/rumours.json', z.array(GameEventSchema), rumourEvents),
+    ...parse('events/diaries.json', z.array(GameEventSchema), diaryEvents),
+    ...parse('events/dreams.json', z.array(GameEventSchema), dreamEvents),
+    ...parse('events/festivals.json', z.array(GameEventSchema), festivalEvents),
+    ...parse('events/epilogues.json', z.array(GameEventSchema), epilogueEvents),
+    ...parse('events/goddess.json', z.array(GameEventSchema), goddessEvents),
+    ...parse('events/earth.json', z.array(GameEventSchema), earthEvents),
+    ...parse('events/secrets.json', z.array(GameEventSchema), secretEvents),
   ]
   const events = parsedEvents.map((event) => ({
     ...event,
@@ -86,10 +123,21 @@ export function loadContent(): Content {
     dungeons: parse('dungeons.json', z.array(DungeonSchema), dungeons),
     quests: parse('quests.json', z.array(QuestTemplateSchema), quests),
     duelists: parse('duelists.json', z.array(DuelistSchema), duelists),
-    items: parse('items.json', z.array(ItemSchema), items),
+    items: parse('items.json', z.array(ItemSchema), items).concat(parse('arsenal.ts', z.array(ItemSchema), arsenal)),
     bosses: parse('bosses.json', z.array(BossSchema), bosses),
     racePaths: parse('racePaths.json', z.array(RacePathSchema), racePaths),
     evolutions: parse('evolutions.json', z.array(EvolutionSchema), evolutions),
     paths: parse('paths.json', z.array(PathSchema), paths),
+    kingdoms: parse('kingdoms.json', z.array(KingdomSchema), kingdoms),
+    properties: parse('properties.json', z.array(PropertySchema), properties),
+    businesses: parse('businesses.json', z.array(BusinessSchema), businesses),
+    arcs: parse('arcs.json', z.array(ArcSchema), arcs),
+    worldEvents: parse('worldEvents.json', z.array(WorldEventSchema), worldHistory),
+    earthIdeas: parse('earthIdeas.json', z.array(EarthIdeaSchema), earthIdeas),
+    secrets: parse('secrets.json', z.array(SecretSchema), secrets),
+    ambitions: parse('ambitions.json', AmbitionsSchema, ambitions),
+    epitaphs: parse('epitaphs.json', EpitaphTemplatesSchema, epitaphs),
+    seasons: parse('seasons.json', SeasonsSchema, seasons),
   }
 }
+

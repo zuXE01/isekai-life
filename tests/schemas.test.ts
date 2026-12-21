@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema, ItemSchema, BossSchema, PathSchema } from '../src/schemas/content'
+import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema, ItemSchema, BossSchema, PathSchema, KingdomSchema, PropertySchema, BusinessSchema, RequiresSchema, ArcSchema } from '../src/schemas/content'
 import { makeContent, makeLife, makePerson, makeState } from './helpers/fixtures'
 import { GameStateSchema } from '../src/schemas/state'
 import type { GameState, GameEvent } from '../src/engine/types'
@@ -24,7 +24,7 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 7,
+  version: 9,
   seed: 42,
   rngState: 123456,
   life: {
@@ -33,7 +33,8 @@ const state: GameState = {
     sex: 'm',
     raceId: 'human',
     class: 'noble',
-    standing: 40,
+    standing: { verdane: 40 },
+    kingdom: 'verdane',
     magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 2 },
     evolution: { stage: 0, form: null, guise: false },
     raceLevels: 1,
@@ -62,15 +63,40 @@ const state: GameState = {
     inventory: [],
     equipped: {},
     nextItemUid: 1,
+    properties: [],
+    businesses: [],
+    nextHoldingUid: 1,
     people: [],
+    memories: [],
+    arcs: [],
+    goddess: { favour: 0, boonUsed: false },
+    earth: { strength: 1, introduced: [] },
   },
   bloodline: { name: 'Vale', generation: 1, inheritedBonus: {}, ancestors: [] },
   meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
   pending: [],
   chains: [],
+  seeds: [],
+  world: { year: 0, events: [], deeds: [], flags: {}, festivalsSeen: {} },
+  news: [],
 }
 
 describe('schemas', () => {
+  it('bounds kingdom prices, standing modifiers, holdings and kingdom requirements', () => {
+    const kingdom = makeContent().kingdoms[0]
+    expect(KingdomSchema.safeParse(kingdom).success).toBe(true)
+    expect(KingdomSchema.safeParse({ ...kingdom, priceMod: 1.31 }).success).toBe(false)
+    expect(KingdomSchema.safeParse({ ...kingdom, standing: { ...kingdom.standing, kin: 3 } }).success).toBe(false)
+    expect(PropertySchema.safeParse({
+      id: 'room', name: 'Room', kingdom: 'verdane', price: 0, upkeep: 1, happiness: 1,
+      rent: 1, upgrades: ['A', 'B', 'C'], text: '.',
+    }).success).toBe(false)
+    expect(BusinessSchema.safeParse({
+      id: 'shop', name: 'Shop', job: 'merchant', startCost: 0, baseIncome: 1, text: '.',
+    }).success).toBe(false)
+    expect(RequiresSchema.safeParse({ inKingdom: ['verdane'], standingAtMost: -2, ownsProperty: true, minBusinessLevel: 3 }).success).toBe(true)
+    expect(RequiresSchema.safeParse({ standingAtMost: -3 }).success).toBe(false)
+  })
   it('parses a valid event', () => {
     expect(GameEventSchema.parse(event)).toEqual(event)
   })
@@ -149,19 +175,54 @@ describe('schemas', () => {
       expect(bad((l) => (l.health = 101))).toBe(false)
       expect(bad((l) => (l.gold = -1))).toBe(false)
       expect(bad((l) => (l.jobs = [{ jobId: 'j', level: 16 }]))).toBe(false)
-      expect(bad((l) => (l.standing = 101))).toBe(false)
+      expect(bad((l) => (l.standing.verdane = 101))).toBe(false)
       expect(bad((l) => (l.evolution.stage = 4))).toBe(false)
       expect(bad((l) => (l.sanity = 101))).toBe(false)
+    })
+    it('validates story content and story state bounds', () => {
+      expect(ArcSchema.safeParse({
+        id: 'thread', title: 'The Thread', kind: 'shared',
+        trigger: { requires: {}, chance: 0.2 },
+        beats: [{ event: 'thread_1', gap: [1, 3] }],
+      }).success).toBe(true)
+      expect(ArcSchema.safeParse({
+        id: 'thread', title: 'The Thread', kind: 'shared',
+        trigger: { requires: {}, chance: 0.2 }, beats: [],
+      }).success).toBe(false)
+      const base = makeState()
+      expect(GameStateSchema.safeParse({
+        ...base,
+        life: {
+          ...base.life,
+          goddess: { favour: 51, boonUsed: false },
+        },
+      }).success).toBe(false)
+      expect(GameStateSchema.safeParse({
+        ...base,
+        life: {
+          ...base.life,
+          memories: [{ id: 'm', age: 0, text: 'A memory.', tags: [], weight: 1 }],
+          earth: { strength: 0.25, introduced: [] },
+          goddess: { favour: -50, boonUsed: false },
+        },
+      }).success).toBe(true)
+      expect(GameStateSchema.safeParse({
+        ...base,
+        life: {
+          ...base.life,
+          people: [{ ...makePerson(), debt: 0, regard: 101, traits: [], ambition: null, remembers: [] }],
+        },
+      }).success).toBe(false)
     })
     it('requires class for humanoids and forbids it for monsters', () => {
       expect(GameStateSchema.safeParse({ ...state, life: { ...state.life, class: undefined } }).success).toBe(false)
       expect(GameStateSchema.safeParse({
         ...state,
-        life: { ...state.life, raceId: 'slime', class: 'commoner', standing: -60, tribeRank: undefined },
+        life: { ...state.life, raceId: 'slime', class: 'commoner', standing: { verdane: -60 }, tribeRank: undefined },
       }).success).toBe(false)
       expect(GameStateSchema.safeParse({
         ...state,
-        life: { ...state.life, raceId: 'goblin', class: undefined, standing: -60, tribeRank: 1 },
+        life: { ...state.life, raceId: 'goblin', class: undefined, standing: { verdane: -60 }, tribeRank: 1 },
       }).success).toBe(true)
     })
     it('rejects a level budget over 100', () => {
@@ -181,7 +242,7 @@ describe('schemas', () => {
 
   describe('v2 life fields', () => {
     const withLife = (patch: Partial<GameState['life']>) => ({ ...state, life: { ...state.life, ...patch } })
-    it('parses a version 7 state', () => {
+    it('parses a version 9 state', () => {
       expect(GameStateSchema.safeParse(state).success).toBe(true)
     })
     it('rejects mana above manaMax', () => {

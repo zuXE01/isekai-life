@@ -1,0 +1,48 @@
+import { newGame } from './life'
+import { rngFromState } from './rng'
+import type { Content, GameState, Meta } from './types'
+
+export interface Origin {
+  game: GameState
+  offers: string[]
+  rerolls: number
+  rngState: number
+}
+
+function draw(origin: Origin, content: Content, reroll: boolean): Origin {
+  const rng = rngFromState(origin.rngState)
+  const offers = reroll ? [] : [origin.game.life.cheatSkill]
+  const weights = { common: 50, rare: 30, epic: 15, legendary: 5 }
+  while (offers.length < 3) {
+    const pool = content.skills.filter(s => s.cheat && !offers.includes(s.id))
+    const fresh = pool.filter(s => !origin.offers.includes(s.id))
+    const id = rng.pickWeighted((fresh.length ? fresh : pool).map(s => ({
+      item: s.id, weight: weights[s.rarity ?? 'common'],
+    })))
+    if (!id) throw new Error('Three distinct gifts required')
+    offers.push(id)
+  }
+  return { ...origin, offers, rngState: rng.state(), rerolls: Number(reroll) }
+}
+
+export function rollOrigin(seed: number, content: Content, meta?: Meta, previous?: GameState): Origin {
+  const game = newGame(seed, content, meta)
+  if (previous) {
+    game.world = previous.world
+    game.bloodline.mystery = previous.bloodline.mystery
+    game.seeds = previous.seeds.filter(s => s.carry === 'bloodline')
+  }
+  return draw({ game, offers: [], rerolls: 0, rngState: game.rngState }, content, false)
+}
+
+export function rerollOffers(origin: Origin, content: Content) {
+  if (origin.rerolls) throw new Error('No rerolls left')
+  return draw(origin, content, true)
+}
+
+export function beginLife(origin: Origin, id: string, content: Content, meta = origin.game.meta): GameState {
+  const skill = content.skills.find(s => s.id === id && s.cheat)
+  if (!origin.offers.includes(id) || !skill) throw new Error('Gift not offered')
+  const { game } = origin
+  return { ...game, meta, life: { ...game.life, cheatSkill: id, skills: [{ skillId: id, tier: skill.tier }] } }
+}

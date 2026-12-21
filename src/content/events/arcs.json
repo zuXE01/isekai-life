@@ -1,0 +1,4317 @@
+[
+  {
+    "id": "arc_the_rival_beat_1",
+    "title": "The Finish Line",
+    "text": "Someone has scratched a line across the trail. A stranger waits beside it, bouncing on their heels. “Last one to the spring carries the water.”",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Walk the course together",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "race",
+                "value": "careful",
+                "advance": "the_rival"
+              }
+            },
+            "log": "We counted every bend. We still disagree about the last one."
+          }
+        ]
+      },
+      {
+        "label": "Give them a head start",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "race",
+                "value": "bold",
+                "advance": "the_rival"
+              }
+            },
+            "log": "I gave my rival a head start. They gave me both buckets."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_rival_beat_2",
+    "title": "The Shortcut",
+    "text": "Your rival beats you to the spring without a drop of mud on their boots. Behind the reeds, a narrow plank crosses the marsh.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Ask them to show you the way",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "shortcut",
+                "value": "careful",
+                "advance": "the_rival"
+              }
+            },
+            "log": "My rival showed me the hidden crossing."
+          }
+        ]
+      },
+      {
+        "label": "Try the plank at a run",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "shortcut",
+                "value": "bold",
+                "advance": "the_rival"
+              }
+            },
+            "log": "I made it across with one wet foot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_rival_beat_3",
+    "title": "A Sharp Crack",
+    "text": "Halfway across the marsh, the plank snaps. Your rival claws at the bank. The water buckets are floating away.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Pull them up and let the buckets go",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "rescue",
+                "value": "careful",
+                "advance": "the_rival"
+              }
+            },
+            "log": "We watched the buckets bob away together."
+          }
+        ]
+      },
+      {
+        "label": "Throw them the rope tied to your bucket",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "rescue",
+                "value": "bold",
+                "advance": "the_rival"
+              }
+            },
+            "log": "The rope held. So did my rival."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_rival_beat_4",
+    "title": "Two Names",
+    "text": "Your rival has built a bridge over the marsh. They hand you a knife. There’s room on the rail for two names.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Carve both names",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "legacy",
+                "value": "careful",
+                "end": "the_rival",
+                "outcome": "careful"
+              },
+              "deed": {
+                "id": "remembered_deed",
+                "text": "Signed the marsh bridge with a former rival.",
+                "flags": [
+                  "remembered_deed"
+                ]
+              },
+              "seed": {
+                "id": "bridge_names",
+                "event": "seed_bridge_names",
+                "inYears": [
+                  2,
+                  5
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "We signed the bridge together."
+          }
+        ]
+      },
+      {
+        "label": "Carve a new starting line",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_rival",
+                "key": "legacy",
+                "value": "bold",
+                "end": "the_rival",
+                "outcome": "bold"
+              },
+              "deed": {
+                "id": "remembered_deed",
+                "text": "Founded the annual marsh race.",
+                "flags": [
+                  "remembered_deed"
+                ]
+              },
+              "seed": {
+                "id": "bridge_race",
+                "event": "seed_bridge_race",
+                "inYears": [
+                  2,
+                  5
+                ],
+                "carry": "life"
+              }
+            },
+            "log": "We raced all the way home."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_rival_fade",
+    "title": "A Rival's Shadow: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "the_rival_fade",
+                "text": "The unfinished story of A Rival's Shadow.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_cursed_heirloom_beat_1",
+    "title": "The Borrowed Bell: A Small Sign",
+    "text": "An old bell rings only when someone is about to make a poor decision. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_cursed_heirloom"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_cursed_heirloom"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_cursed_heirloom"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_cursed_heirloom_beat_2",
+    "title": "The Borrowed Bell: The Other Account",
+    "text": "An old bell rings only when someone is about to make a poor decision. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_cursed_heirloom"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_cursed_heirloom"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_cursed_heirloom"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_cursed_heirloom_beat_3",
+    "title": "The Borrowed Bell: A Door Opens",
+    "text": "An old bell rings only when someone is about to make a poor decision. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_cursed_heirloom"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_cursed_heirloom"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_cursed_heirloom"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_cursed_heirloom_beat_4",
+    "title": "The Borrowed Bell: What Remains",
+    "text": "An old bell rings only when someone is about to make a poor decision. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_cursed_heirloom"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "careful",
+                "end": "the_cursed_heirloom",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_cursed_heirloom",
+                "key": "choice",
+                "value": "bold",
+                "end": "the_cursed_heirloom",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_cursed_heirloom_fade",
+    "title": "The Borrowed Bell: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "the_cursed_heirloom_fade",
+                "text": "The unfinished story of The Borrowed Bell.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_missing_sibling_beat_1",
+    "title": "The Missing Sibling: A Small Sign",
+    "text": "A family name disappears from a letter, then from a map. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_missing_sibling"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_missing_sibling"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_missing_sibling"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_missing_sibling_beat_2",
+    "title": "The Missing Sibling: The Other Account",
+    "text": "A family name disappears from a letter, then from a map. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_missing_sibling"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_missing_sibling"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_missing_sibling"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_missing_sibling_beat_3",
+    "title": "The Missing Sibling: A Door Opens",
+    "text": "A family name disappears from a letter, then from a map. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_missing_sibling"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_missing_sibling"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_missing_sibling"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_missing_sibling_beat_4",
+    "title": "The Missing Sibling: What Remains",
+    "text": "A family name disappears from a letter, then from a map. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_missing_sibling"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "careful",
+                "end": "the_missing_sibling",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_missing_sibling",
+                "key": "choice",
+                "value": "bold",
+                "end": "the_missing_sibling",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_missing_sibling_fade",
+    "title": "The Missing Sibling: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "the_missing_sibling_fade",
+                "text": "The unfinished story of The Missing Sibling.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_gifted_cult_beat_1",
+    "title": "A Cup for the Gifted: A Small Sign",
+    "text": "A polite society has unsettlingly specific questions about your magic. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_gifted_cult"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_gifted_cult"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_gifted_cult"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_gifted_cult_beat_2",
+    "title": "A Cup for the Gifted: The Other Account",
+    "text": "A polite society has unsettlingly specific questions about your magic. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_gifted_cult"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_gifted_cult"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_gifted_cult"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_gifted_cult_beat_3",
+    "title": "A Cup for the Gifted: A Door Opens",
+    "text": "A polite society has unsettlingly specific questions about your magic. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_gifted_cult"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_gifted_cult"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_gifted_cult"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_gifted_cult_beat_4",
+    "title": "A Cup for the Gifted: What Remains",
+    "text": "A polite society has unsettlingly specific questions about your magic. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_gifted_cult"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "careful",
+                "end": "the_gifted_cult",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_gifted_cult",
+                "key": "choice",
+                "value": "bold",
+                "end": "the_gifted_cult",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_gifted_cult_fade",
+    "title": "A Cup for the Gifted: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "the_gifted_cult_fade",
+                "text": "The unfinished story of A Cup for the Gifted.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_growing_debt_beat_1",
+    "title": "Debt in the Margins: A Small Sign",
+    "text": "A small loan grows legs, learns arithmetic and follows you. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_growing_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_growing_debt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_growing_debt"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_growing_debt_beat_2",
+    "title": "Debt in the Margins: The Other Account",
+    "text": "A small loan grows legs, learns arithmetic and follows you. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_growing_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_growing_debt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_growing_debt"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_growing_debt_beat_3",
+    "title": "Debt in the Margins: A Door Opens",
+    "text": "A small loan grows legs, learns arithmetic and follows you. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_growing_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_growing_debt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_growing_debt"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_growing_debt_beat_4",
+    "title": "Debt in the Margins: What Remains",
+    "text": "A small loan grows legs, learns arithmetic and follows you. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_growing_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "careful",
+                "end": "the_growing_debt",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_growing_debt",
+                "key": "choice",
+                "value": "bold",
+                "end": "the_growing_debt",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_growing_debt_fade",
+    "title": "Debt in the Margins: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "the_growing_debt_fade",
+                "text": "The unfinished story of Debt in the Margins.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_restless_parent_beat_1",
+    "title": "A Parent's Unquiet Letter: A Small Sign",
+    "text": "A message from the family refuses to stay in the past. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_restless_parent"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_restless_parent_beat_2",
+    "title": "A Parent's Unquiet Letter: The Other Account",
+    "text": "A message from the family refuses to stay in the past. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_restless_parent"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_restless_parent_beat_3",
+    "title": "A Parent's Unquiet Letter: A Door Opens",
+    "text": "A message from the family refuses to stay in the past. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_restless_parent"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "careful",
+                "advance": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "bold",
+                "advance": "the_restless_parent"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_the_restless_parent_beat_4",
+    "title": "A Parent's Unquiet Letter: What Remains",
+    "text": "A message from the family refuses to stay in the past. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "the_restless_parent"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "careful",
+                "end": "the_restless_parent",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "the_restless_parent",
+                "key": "choice",
+                "value": "bold",
+                "end": "the_restless_parent",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "the_restless_parent_fade",
+    "title": "A Parent's Unquiet Letter: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "the_restless_parent_fade",
+                "text": "The unfinished story of A Parent's Unquiet Letter.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_human_beat_1",
+    "title": "The Unfinished Map: A Small Sign",
+    "text": "A custom from human childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_human"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_human",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_human"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_human",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_human"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_human_beat_2",
+    "title": "The Unfinished Map: The Other Account",
+    "text": "A custom from human childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_human"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_human",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_human"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_human",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_human"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_human_beat_3",
+    "title": "The Unfinished Map: A Door Opens",
+    "text": "A custom from human childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_human"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_human",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_human",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_human",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_human",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_human_fade",
+    "title": "The Unfinished Map: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_human_fade",
+                "text": "The unfinished story of The Unfinished Map.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_elf_beat_1",
+    "title": "The Long Orchard: A Small Sign",
+    "text": "A custom from elf childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_elf"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_elf",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_elf"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_elf",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_elf"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_elf_beat_2",
+    "title": "The Long Orchard: The Other Account",
+    "text": "A custom from elf childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_elf"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_elf",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_elf"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_elf",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_elf"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_elf_beat_3",
+    "title": "The Long Orchard: A Door Opens",
+    "text": "A custom from elf childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_elf"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_elf",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_elf",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_elf",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_elf",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_elf_fade",
+    "title": "The Long Orchard: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_elf_fade",
+                "text": "The unfinished story of The Long Orchard.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_dwarf_beat_1",
+    "title": "The Quiet Forge: A Small Sign",
+    "text": "A custom from dwarf childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_dwarf"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_dwarf",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_dwarf"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_dwarf",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_dwarf"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_dwarf_beat_2",
+    "title": "The Quiet Forge: The Other Account",
+    "text": "A custom from dwarf childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_dwarf"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_dwarf",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_dwarf"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_dwarf",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_dwarf"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_dwarf_beat_3",
+    "title": "The Quiet Forge: A Door Opens",
+    "text": "A custom from dwarf childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_dwarf"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_dwarf",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_dwarf",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_dwarf",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_dwarf",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_dwarf_fade",
+    "title": "The Quiet Forge: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_dwarf_fade",
+                "text": "The unfinished story of The Quiet Forge.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_wolfkin_beat_1",
+    "title": "The Moonlit Trail: A Small Sign",
+    "text": "A custom from wolfkin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_wolfkin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_wolfkin",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_wolfkin"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_wolfkin",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_wolfkin"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_wolfkin_beat_2",
+    "title": "The Moonlit Trail: The Other Account",
+    "text": "A custom from wolfkin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_wolfkin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_wolfkin",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_wolfkin"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_wolfkin",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_wolfkin"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_wolfkin_beat_3",
+    "title": "The Moonlit Trail: A Door Opens",
+    "text": "A custom from wolfkin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_wolfkin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_wolfkin",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_wolfkin",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_wolfkin",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_wolfkin",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_wolfkin_fade",
+    "title": "The Moonlit Trail: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_wolfkin_fade",
+                "text": "The unfinished story of The Moonlit Trail.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_catkin_beat_1",
+    "title": "The Stolen Ribbon: A Small Sign",
+    "text": "A custom from catkin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_catkin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_catkin",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_catkin"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_catkin",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_catkin"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_catkin_beat_2",
+    "title": "The Stolen Ribbon: The Other Account",
+    "text": "A custom from catkin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_catkin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_catkin",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_catkin"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_catkin",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_catkin"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_catkin_beat_3",
+    "title": "The Stolen Ribbon: A Door Opens",
+    "text": "A custom from catkin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_catkin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_catkin",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_catkin",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_catkin",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_catkin",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_catkin_fade",
+    "title": "The Stolen Ribbon: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_catkin_fade",
+                "text": "The unfinished story of The Stolen Ribbon.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_slime_beat_1",
+    "title": "The Second Ripple: A Small Sign",
+    "text": "A custom from slime childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_slime"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_slime",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_slime"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_slime",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_slime"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_slime_beat_2",
+    "title": "The Second Ripple: The Other Account",
+    "text": "A custom from slime childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_slime"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_slime",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_slime"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_slime",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_slime"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_slime_beat_3",
+    "title": "The Second Ripple: A Door Opens",
+    "text": "A custom from slime childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_slime"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_slime",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_slime",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_slime",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_slime",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_slime_fade",
+    "title": "The Second Ripple: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_slime_fade",
+                "text": "The unfinished story of The Second Ripple.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_goblin_beat_1",
+    "title": "The Empty Drum: A Small Sign",
+    "text": "A custom from goblin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_goblin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_goblin",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_goblin"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_goblin",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_goblin"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_goblin_beat_2",
+    "title": "The Empty Drum: The Other Account",
+    "text": "A custom from goblin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_goblin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_goblin",
+                "key": "choice",
+                "value": "careful",
+                "advance": "race_goblin"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_goblin",
+                "key": "choice",
+                "value": "bold",
+                "advance": "race_goblin"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_race_goblin_beat_3",
+    "title": "The Empty Drum: A Door Opens",
+    "text": "A custom from goblin childhood returns with a new meaning. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "race_goblin"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_goblin",
+                "key": "choice",
+                "value": "careful",
+                "end": "race_goblin",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "race_goblin",
+                "key": "choice",
+                "value": "bold",
+                "end": "race_goblin",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "race_goblin_fade",
+    "title": "The Empty Drum: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "race_goblin_fade",
+                "text": "The unfinished story of The Empty Drum.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_mystery_chapter_1_beat_1",
+    "title": "The Lantern Under the Hill: A Small Sign",
+    "text": "A lantern burns beneath a hill that has no caves. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "mystery_chapter_1"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_1",
+                "key": "choice",
+                "value": "careful",
+                "advance": "mystery_chapter_1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_1",
+                "key": "choice",
+                "value": "bold",
+                "advance": "mystery_chapter_1"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_mystery_chapter_1_beat_2",
+    "title": "The Lantern Under the Hill: The Other Account",
+    "text": "A lantern burns beneath a hill that has no caves. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "mystery_chapter_1"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_1",
+                "key": "choice",
+                "value": "careful",
+                "advance": "mystery_chapter_1"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_1",
+                "key": "choice",
+                "value": "bold",
+                "advance": "mystery_chapter_1"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_mystery_chapter_1_beat_3",
+    "title": "The Lantern Under the Hill: A Door Opens",
+    "text": "A lantern burns beneath a hill that has no caves. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "mystery_chapter_1"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_1",
+                "key": "choice",
+                "value": "careful",
+                "end": "mystery_chapter_1",
+                "outcome": "careful"
+              },
+              "deed": {
+                "id": "mystery_clue",
+                "text": "Found a clue beneath the lantern hill.",
+                "flags": [
+                  "mystery_clue"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_1",
+                "key": "choice",
+                "value": "bold",
+                "end": "mystery_chapter_1",
+                "outcome": "bold"
+              },
+              "deed": {
+                "id": "mystery_clue",
+                "text": "Found a clue beneath the lantern hill.",
+                "flags": [
+                  "mystery_clue"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mystery_chapter_1_fade",
+    "title": "The Lantern Under the Hill: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "mystery_chapter_1_fade",
+                "text": "The unfinished story of The Lantern Under the Hill.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_mystery_chapter_2_beat_1",
+    "title": "The Name Behind the Lantern: A Small Sign",
+    "text": "The second clue points toward a name the world refuses to say. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "mystery_chapter_2"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "careful",
+                "advance": "mystery_chapter_2"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "bold",
+                "advance": "mystery_chapter_2"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_mystery_chapter_2_beat_2",
+    "title": "The Name Behind the Lantern: The Other Account",
+    "text": "The second clue points toward a name the world refuses to say. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "mystery_chapter_2"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "careful",
+                "advance": "mystery_chapter_2"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "bold",
+                "advance": "mystery_chapter_2"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_mystery_chapter_2_beat_3",
+    "title": "The Name Behind the Lantern: A Door Opens",
+    "text": "The second clue points toward a name the world refuses to say. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "mystery_chapter_2"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "careful",
+                "end": "mystery_chapter_2",
+                "outcome": "careful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Trust the goddess",
+        "requires": {
+          "minFavour": 20
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "faithful",
+                "end": "mystery_chapter_2",
+                "outcome": "faithful"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Defy the goddess",
+        "requires": {
+          "maxFavour": -20
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "defiant",
+                "end": "mystery_chapter_2",
+                "outcome": "defiant"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "mystery_chapter_2",
+                "key": "choice",
+                "value": "bold",
+                "end": "mystery_chapter_2",
+                "outcome": "bold"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mystery_chapter_2_fade",
+    "title": "The Name Behind the Lantern: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "mystery_chapter_2_fade",
+                "text": "The unfinished story of The Name Behind the Lantern.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_royal_blood_beat_1",
+    "title": "A Crown in the Cradle: A Small Sign",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_royal_blood",
+      "secret": "royal_blood"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_royal_blood",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_royal_blood"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_royal_blood",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_royal_blood"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_royal_blood_beat_2",
+    "title": "A Crown in the Cradle: The Other Account",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_royal_blood",
+      "secret": "royal_blood"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_royal_blood",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_royal_blood"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_royal_blood",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_royal_blood"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_royal_blood_beat_3",
+    "title": "A Crown in the Cradle: A Door Opens",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_royal_blood",
+      "secret": "royal_blood"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_royal_blood",
+                "key": "choice",
+                "value": "careful",
+                "end": "secret_royal_blood",
+                "outcome": "careful"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_royal_blood",
+                "key": "choice",
+                "value": "bold",
+                "end": "secret_royal_blood",
+                "outcome": "bold"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "secret_royal_blood_fade",
+    "title": "A Crown in the Cradle: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "secret_royal_blood_fade",
+                "text": "The unfinished story of A Crown in the Cradle.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_borrowed_name_beat_1",
+    "title": "The Borrowed Name: A Small Sign",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_borrowed_name",
+      "secret": "borrowed_name"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_borrowed_name",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_borrowed_name"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_borrowed_name",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_borrowed_name"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_borrowed_name_beat_2",
+    "title": "The Borrowed Name: The Other Account",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_borrowed_name",
+      "secret": "borrowed_name"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_borrowed_name",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_borrowed_name"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_borrowed_name",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_borrowed_name"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_borrowed_name_beat_3",
+    "title": "The Borrowed Name: A Door Opens",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_borrowed_name",
+      "secret": "borrowed_name"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_borrowed_name",
+                "key": "choice",
+                "value": "careful",
+                "end": "secret_borrowed_name",
+                "outcome": "careful"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_borrowed_name",
+                "key": "choice",
+                "value": "bold",
+                "end": "secret_borrowed_name",
+                "outcome": "bold"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "secret_borrowed_name_fade",
+    "title": "The Borrowed Name: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "secret_borrowed_name_fade",
+                "text": "The unfinished story of The Borrowed Name.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_quiet_heir_beat_1",
+    "title": "The Quiet Heir: A Small Sign",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_quiet_heir",
+      "secret": "quiet_heir"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_quiet_heir",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_quiet_heir"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_quiet_heir",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_quiet_heir"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_quiet_heir_beat_2",
+    "title": "The Quiet Heir: The Other Account",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_quiet_heir",
+      "secret": "quiet_heir"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_quiet_heir",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_quiet_heir"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_quiet_heir",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_quiet_heir"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_quiet_heir_beat_3",
+    "title": "The Quiet Heir: A Door Opens",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_quiet_heir",
+      "secret": "quiet_heir"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_quiet_heir",
+                "key": "choice",
+                "value": "careful",
+                "end": "secret_quiet_heir",
+                "outcome": "careful"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_quiet_heir",
+                "key": "choice",
+                "value": "bold",
+                "end": "secret_quiet_heir",
+                "outcome": "bold"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "secret_quiet_heir_fade",
+    "title": "The Quiet Heir: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "secret_quiet_heir_fade",
+                "text": "The unfinished story of The Quiet Heir.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_sealed_gift_beat_1",
+    "title": "The Sealed Gift: A Small Sign",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_sealed_gift",
+      "secret": "sealed_gift"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_sealed_gift",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_sealed_gift"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_sealed_gift",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_sealed_gift"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_sealed_gift_beat_2",
+    "title": "The Sealed Gift: The Other Account",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_sealed_gift",
+      "secret": "sealed_gift"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_sealed_gift",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_sealed_gift"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_sealed_gift",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_sealed_gift"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_sealed_gift_beat_3",
+    "title": "The Sealed Gift: A Door Opens",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_sealed_gift",
+      "secret": "sealed_gift"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_sealed_gift",
+                "key": "choice",
+                "value": "careful",
+                "end": "secret_sealed_gift",
+                "outcome": "careful"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_sealed_gift",
+                "key": "choice",
+                "value": "bold",
+                "end": "secret_sealed_gift",
+                "outcome": "bold"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "secret_sealed_gift_fade",
+    "title": "The Sealed Gift: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "secret_sealed_gift_fade",
+                "text": "The unfinished story of The Sealed Gift.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_old_debt_beat_1",
+    "title": "The Old Debt: A Small Sign",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_old_debt",
+      "secret": "old_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_old_debt",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_old_debt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_old_debt",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_old_debt"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_old_debt_beat_2",
+    "title": "The Old Debt: The Other Account",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_old_debt",
+      "secret": "old_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_old_debt",
+                "key": "choice",
+                "value": "careful",
+                "advance": "secret_old_debt"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_old_debt",
+                "key": "choice",
+                "value": "bold",
+                "advance": "secret_old_debt"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arc_secret_old_debt_beat_3",
+    "title": "The Old Debt: A Door Opens",
+    "text": "A stranger recognizes the mark you were told not to ask about. This time, the detail you missed is impossible to ignore.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "secret_old_debt",
+      "secret": "old_debt"
+    },
+    "choices": [
+      {
+        "label": "Follow the careful answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_old_debt",
+                "key": "choice",
+                "value": "careful",
+                "end": "secret_old_debt",
+                "outcome": "careful"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the riskier answer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "arc": {
+                "branch": "secret_old_debt",
+                "key": "choice",
+                "value": "bold",
+                "end": "secret_old_debt",
+                "outcome": "bold"
+              },
+              "revealSecret": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "secret_old_debt_fade",
+    "title": "The Old Debt: A Thread Goes Quiet",
+    "text": "The years pulled the loose end out of reach. You never learned the whole story.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "diary",
+    "tags": [
+      "arc",
+      "diary"
+    ],
+    "choices": [
+      {
+        "label": "Keep the fragment",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "secret_old_debt_fade",
+                "text": "The unfinished story of The Old Debt.",
+                "tags": [
+                  "arc",
+                  "unfinished"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seed_bridge_names",
+    "title": "A Third Name",
+    "text": "A tiny third name has appeared beside yours. Below it someone has carved, “I fixed the loose board.”",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Leave a thank-you on the rail",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4
+            },
+            "log": "By winter the bridge was covered in thank-yous."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seed_bridge_race",
+    "title": "The First Entrant",
+    "text": "A youngster waits beside the line you carved. “If I win, do I get to make the rules next year?”",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Give them a head start",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4
+            },
+            "log": "The new champion banned water buckets."
+          }
+        ]
+      }
+    ]
+  }
+]

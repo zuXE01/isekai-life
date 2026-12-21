@@ -1,0 +1,14 @@
+import type { GameState } from './types'
+
+export function secondDawn(state: GameState): GameState {
+  const { life, bloodline } = state
+  if (life.alive || life.cheatSkill !== 'second_dawn' || bloodline.dawnUsed) return state
+  return {
+    ...state,
+    bloodline: { ...bloodline, dawnUsed: true },
+    life: {
+      ...life, alive: true, deathCause: undefined, health: 30,
+      log: [...life.log, { age: life.age, text: "The goddess's gift held one more morning." }],
+    },
+  }
+}

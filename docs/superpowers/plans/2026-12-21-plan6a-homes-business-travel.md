@@ -7,7 +7,7 @@
 **Architecture:**
 - **Engine:** a new pure `world.ts` (kingdoms, travel, standing, prices), `holdings.ts` (properties, construction, businesses) and a yearly `economy` step in `advanceYear`.
 - **Content:** `kingdoms.json` replaces `names.kingdoms`; `properties.json`, `businesses.json`, `events/world.json`.
-- **Saves:** go to version 7. The UI gains a World sheet (Travel, Home, Property, Business). Plain styling; the look is Plan 7.
+- **Saves:** go to version 8. The UI gains a World sheet (Travel, Home, Property, Business). Plain styling; the look is Plan 7.
 
 **Tech Stack:** unchanged.
 
@@ -87,7 +87,7 @@ Build order is now 5A → 9A → 5B → 6A → 9B → 6B → 7 → 8 (`docs/spec
     - Income is `floor(baseIncome × level × (1 + jobLevel / 30) × rng.int(70, 130) / 100)` for each year of the step.
     - With chance `min(0.5, 0.03 × step)` the chain-only event `business_trouble` is queued (once per tap).
 - **Economy log:** one line per tap when anything moved: `"Your holdings earned <a> gold and cost <b>."`.
-- **Versions:** `GameState.version` becomes `7`. `migrateV6`:
+- **Versions:** `GameState.version` becomes `8`. `migrateV7` (after the 9A and 5B migrations):
   - sets `kingdom` from the stored name (matched by name, else `verdane`)
   - rewrites `origin.kingdom` to the id
   - adds `properties: []`, `businesses: []`, `nextHoldingUid: 1`
@@ -102,12 +102,12 @@ Build order is now 5A → 9A → 5B → 6A → 9B → 6B → 7 → 8 (`docs/spec
 
 ---
 
-### Task 1: Schemas, kingdoms and save version 7
+### Task 1: Schemas, kingdoms and save version 8
 
 **Files:** Modify `src/schemas/content.ts` (`KingdomSchema`, `PropertySchema`, `BusinessSchema`, `Dungeon.kingdom`, new Requires keys, remove `names.kingdoms`), `src/schemas/state.ts`, `src/platform/save.ts`, `src/engine/life.ts`, `src/engine/heir.ts`, `src/content/index.ts`, `src/content/names.json`, `src/content/dungeons.json`, `tests/helpers/fixtures.ts`; Create `src/content/kingdoms.json`, `properties.json` (`[]`), `businesses.json` (`[]`); Test `tests/schemas.test.ts`, `tests/platform/save.test.ts`, `tests/engine/life.test.ts`
 
-- [ ] **Step 1: Tests:** schema bounds (priceMod, standing); a v6 save migrates (Review Focus 1); `newGame` sets `kingdom` to an id and the birth log still reads `"in <Name>."`; the heir keeps the parent's kingdom.
-- [ ] **Step 2:** FAIL. **Step 3:** Implement. **Step 4:** PASS. **Step 5: Commit** `feat(schemas): kingdoms, holdings and save version 7`.
+- [ ] **Step 1: Tests:** schema bounds (priceMod, standing); a v7 save migrates (Review Focus 1); `newGame` sets `kingdom` to an id and the birth log still reads `"in <Name>."`; the heir keeps the parent's kingdom.
+- [ ] **Step 2:** FAIL. **Step 3:** Implement. **Step 4:** PASS. **Step 5: Commit** `feat(schemas): kingdoms, holdings and save version 8`.
 
 ### Task 2: Travel, standing and prices
 

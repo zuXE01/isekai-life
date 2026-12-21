@@ -1,0 +1,1593 @@
+[
+  {
+    "id": "earth_idea_soap_1",
+    "title": "A Thought from Earth: Soap",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "notFlag": [
+        "introduced_soap"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_soap_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_soap_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_soap_2",
+    "title": "A Thought from Earth: Soap",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_soap_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_soap_step_2": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_soap_step_2": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_soap_3",
+    "title": "A Thought from Earth: Soap",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_soap_step_2"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "soap",
+              "remember": {
+                "id": "idea_soap",
+                "text": "You introduced soap to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_soap",
+                "text": "Introduced soap to the people of {kingdom}.",
+                "flags": [
+                  "introduced_soap"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "soap",
+              "remember": {
+                "id": "idea_soap",
+                "text": "You introduced soap to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_soap",
+                "text": "Introduced soap to the people of {kingdom}.",
+                "flags": [
+                  "introduced_soap"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_paper_1",
+    "title": "A Thought from Earth: Paper",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "notFlag": [
+        "introduced_paper"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_paper_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_paper_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_paper_2",
+    "title": "A Thought from Earth: Paper",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_paper_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_paper_step_2": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_paper_step_2": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_paper_3",
+    "title": "A Thought from Earth: Paper",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_paper_step_2"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "paper",
+              "remember": {
+                "id": "idea_paper",
+                "text": "You introduced paper to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_paper",
+                "text": "Introduced paper to the people of {kingdom}.",
+                "flags": [
+                  "introduced_paper"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "paper",
+              "remember": {
+                "id": "idea_paper",
+                "text": "You introduced paper to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_paper",
+                "text": "Introduced paper to the people of {kingdom}.",
+                "flags": [
+                  "introduced_paper"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_printing_1",
+    "title": "A Thought from Earth: The Printing Press",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "notFlag": [
+        "introduced_printing"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_printing_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_printing_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_printing_2",
+    "title": "A Thought from Earth: The Printing Press",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_printing_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_printing_step_2": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_printing_step_2": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_printing_3",
+    "title": "A Thought from Earth: The Printing Press",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_printing_step_2"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "printing",
+              "remember": {
+                "id": "idea_printing",
+                "text": "You introduced the printing press to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_printing",
+                "text": "Introduced the printing press to the people of {kingdom}.",
+                "flags": [
+                  "introduced_printing"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "printing",
+              "remember": {
+                "id": "idea_printing",
+                "text": "You introduced the printing press to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_printing",
+                "text": "Introduced the printing press to the people of {kingdom}.",
+                "flags": [
+                  "introduced_printing"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_compass_1",
+    "title": "A Thought from Earth: A Reliable Compass",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "notFlag": [
+        "introduced_compass"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_compass_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_compass_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_compass_2",
+    "title": "A Thought from Earth: A Reliable Compass",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_compass_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_compass_step_2": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_compass_step_2": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_compass_3",
+    "title": "A Thought from Earth: A Reliable Compass",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 1,
+      "flag": [
+        "idea_compass_step_2"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "compass",
+              "remember": {
+                "id": "idea_compass",
+                "text": "You introduced a reliable compass to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_compass",
+                "text": "Introduced a reliable compass to the people of {kingdom}.",
+                "flags": [
+                  "introduced_compass"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "compass",
+              "remember": {
+                "id": "idea_compass",
+                "text": "You introduced a reliable compass to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_compass",
+                "text": "Introduced a reliable compass to the people of {kingdom}.",
+                "flags": [
+                  "introduced_compass"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_crop_rotation_1",
+    "title": "A Thought from Earth: Crop Rotation",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "notFlag": [
+        "introduced_crop_rotation"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_crop_rotation_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_crop_rotation_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_crop_rotation_2",
+    "title": "A Thought from Earth: Crop Rotation",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "flag": [
+        "idea_crop_rotation_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "crop_rotation",
+              "remember": {
+                "id": "idea_crop_rotation",
+                "text": "You introduced crop rotation to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_crop_rotation",
+                "text": "Introduced crop rotation to the people of {kingdom}.",
+                "flags": [
+                  "introduced_crop_rotation"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "crop_rotation",
+              "remember": {
+                "id": "idea_crop_rotation",
+                "text": "You introduced crop rotation to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_crop_rotation",
+                "text": "Introduced crop rotation to the people of {kingdom}.",
+                "flags": [
+                  "introduced_crop_rotation"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_semaphore_1",
+    "title": "A Thought from Earth: Semaphore",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "notFlag": [
+        "introduced_semaphore"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_semaphore_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_semaphore_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_semaphore_2",
+    "title": "A Thought from Earth: Semaphore",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "flag": [
+        "idea_semaphore_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "semaphore",
+              "remember": {
+                "id": "idea_semaphore",
+                "text": "You introduced semaphore to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_semaphore",
+                "text": "Introduced semaphore to the people of {kingdom}.",
+                "flags": [
+                  "introduced_semaphore"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "semaphore",
+              "remember": {
+                "id": "idea_semaphore",
+                "text": "You introduced semaphore to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_semaphore",
+                "text": "Introduced semaphore to the people of {kingdom}.",
+                "flags": [
+                  "introduced_semaphore"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_preservation_1",
+    "title": "A Thought from Earth: Food Preservation",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "notFlag": [
+        "introduced_preservation"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_preservation_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_preservation_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_preservation_2",
+    "title": "A Thought from Earth: Food Preservation",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "flag": [
+        "idea_preservation_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "preservation",
+              "remember": {
+                "id": "idea_preservation",
+                "text": "You introduced food preservation to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_preservation",
+                "text": "Introduced food preservation to the people of {kingdom}.",
+                "flags": [
+                  "introduced_preservation"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "preservation",
+              "remember": {
+                "id": "idea_preservation",
+                "text": "You introduced food preservation to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_preservation",
+                "text": "Introduced food preservation to the people of {kingdom}.",
+                "flags": [
+                  "introduced_preservation"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_irrigation_1",
+    "title": "A Thought from Earth: Irrigation",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "notFlag": [
+        "introduced_irrigation"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_irrigation_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_irrigation_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_irrigation_2",
+    "title": "A Thought from Earth: Irrigation",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "flag": [
+        "idea_irrigation_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "irrigation",
+              "remember": {
+                "id": "idea_irrigation",
+                "text": "You introduced irrigation to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_irrigation",
+                "text": "Introduced irrigation to the people of {kingdom}.",
+                "flags": [
+                  "introduced_irrigation"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "irrigation",
+              "remember": {
+                "id": "idea_irrigation",
+                "text": "You introduced irrigation to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_irrigation",
+                "text": "Introduced irrigation to the people of {kingdom}.",
+                "flags": [
+                  "introduced_irrigation"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_lens_1",
+    "title": "A Thought from Earth: A Reading Lens",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "notFlag": [
+        "introduced_lens"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_lens_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_lens_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_lens_2",
+    "title": "A Thought from Earth: A Reading Lens",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "flag": [
+        "idea_lens_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "lens",
+              "remember": {
+                "id": "idea_lens",
+                "text": "You introduced a reading lens to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_lens",
+                "text": "Introduced a reading lens to the people of {kingdom}.",
+                "flags": [
+                  "introduced_lens"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "lens",
+              "remember": {
+                "id": "idea_lens",
+                "text": "You introduced a reading lens to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_lens",
+                "text": "Introduced a reading lens to the people of {kingdom}.",
+                "flags": [
+                  "introduced_lens"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_windmill_1",
+    "title": "A Thought from Earth: The Windmill",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "notFlag": [
+        "introduced_windmill"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_windmill_step_1": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "idea_windmill_step_1": true
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_idea_windmill_2",
+    "title": "A Thought from Earth: The Windmill",
+    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "ageRange": [
+      8,
+      1000
+    ],
+    "weight": 0.45,
+    "requires": {
+      "earthStrength": 0.5,
+      "flag": [
+        "idea_windmill_step_1"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Explain it patiently",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "windmill",
+              "remember": {
+                "id": "idea_windmill",
+                "text": "You introduced the windmill to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_windmill",
+                "text": "Introduced the windmill to the people of {kingdom}.",
+                "flags": [
+                  "introduced_windmill"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Try the first version yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "introduceIdea": "windmill",
+              "remember": {
+                "id": "idea_windmill",
+                "text": "You introduced the windmill to this world.",
+                "tags": [
+                  "earth",
+                  "invention"
+                ],
+                "weight": 2
+              },
+              "deed": {
+                "id": "introduced_windmill",
+                "text": "Introduced the windmill to the people of {kingdom}.",
+                "flags": [
+                  "introduced_windmill"
+                ]
+              },
+              "health": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_myth_1",
+    "title": "Grandmother’s Story from Another World",
+    "text": "A grandmother tells a story about a thing that cleans without sand. Nobody knows why it matters.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.35,
+    "requires": {
+      "earthStrengthMax": 0
+    },
+    "choices": [
+      {
+        "label": "Remember the whole tale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "earth_myth_1",
+                "text": "A grandmother’s half-remembered Earth story.",
+                "tags": [
+                  "earth",
+                  "myth"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_myth_2",
+    "title": "Grandmother’s Story from Another World",
+    "text": "A tale describes pages made so quickly that a village can share one thought.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.35,
+    "requires": {
+      "earthStrengthMax": 0
+    },
+    "choices": [
+      {
+        "label": "Remember the whole tale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "earth_myth_2",
+                "text": "A grandmother’s half-remembered Earth story.",
+                "tags": [
+                  "earth",
+                  "myth"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_myth_3",
+    "title": "Grandmother’s Story from Another World",
+    "text": "A child remembers a compass that never asks where north is from.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.35,
+    "requires": {
+      "earthStrengthMax": 0
+    },
+    "choices": [
+      {
+        "label": "Remember the whole tale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "earth_myth_3",
+                "text": "A grandmother’s half-remembered Earth story.",
+                "tags": [
+                  "earth",
+                  "myth"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "earth_myth_4",
+    "title": "Grandmother’s Story from Another World",
+    "text": "The old story ends with a windmill, a loaf of bread and an argument about flour.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.35,
+    "requires": {
+      "earthStrengthMax": 0
+    },
+    "choices": [
+      {
+        "label": "Remember the whole tale",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "earth_myth_4",
+                "text": "A grandmother’s half-remembered Earth story.",
+                "tags": [
+                  "earth",
+                  "myth"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seed_promise_return",
+    "title": "A Promise Returns",
+    "text": "A promise made years ago finds its way back to you. {ancestor} kept their part of it.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "letter",
+    "speaker": "{ancestor}",
+    "choices": [
+      {
+        "label": "Honor the promise",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "promise_kept",
+                "text": "You honored a promise planted by an ancestor.",
+                "tags": [
+                  "bloodline",
+                  "promise"
+                ],
+                "weight": 3
+              },
+              "deed": {
+                "id": "promise_kept",
+                "text": "Kept an old promise for {ancestor}.",
+                "flags": [
+                  "promise_kept"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Let the promise rest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "seed_old_debt_echo",
+    "title": "The Old Debt Knocks",
+    "text": "A collector has arrived for a debt you never made. They have very convincing handwriting.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "kind": "rumour",
+    "choices": [
+      {
+        "label": "Pay a little to be rid of it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -10
+            }
+          }
+        ]
+      },
+      {
+        "label": "Ask who signed",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "debt_echo",
+                "text": "A debt from an old rumor returned.",
+                "tags": [
+                  "debt"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

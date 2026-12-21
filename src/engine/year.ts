@@ -1,3 +1,4 @@
+import { secondDawn } from './dawn'
 import { checkDeath } from './death'
 import { meetsRequires } from './conditions'
 import { clamp } from './effects'
@@ -13,6 +14,11 @@ import { ACTION_POINTS_PER_YEAR } from './training'
 import { adjustHealthLoss, hasSkill, tryEvolve } from './skills'
 import { tickPath } from './paths'
 import { ascensionOfferEvents, eligibleAscensionEvents } from './ascension'
+import { runEconomy } from './holdings'
+import { standingTierValue } from './society'
+import { peopleStep } from './lives'
+import { advanceWorld } from './world'
+import { storyStep } from './story'
 import type { Content, GameState, Life } from './types'
 
 /** Years one tap advances for a race of this lifespan at this age (lifespan 0 = ageless). */
@@ -43,7 +49,11 @@ export function runMilestones(
 
 function agingLoss(life: Life, lifespan: number): number {
   // Ageless: 5 per tap from 200, +5 more each century, so Rest cannot outpace it forever.
-  if (lifespan === 0 || life.flags.demon_sovereign) return life.age >= 200 ? 5 * (1 + Math.floor((life.age - 200) / 100)) : 0
+  if (lifespan === 0 || life.flags.demon_sovereign) {
+    // Beyond a millennium, even Iron Body and three rests must fall behind.
+    const centuries = Math.max(0, Math.floor(life.age / 100) - 1)
+    return 5 * centuries + Math.max(0, life.age - 1000) * 3
+  }
   const base = Math.max(0, life.age - 50) / 10
   return Math.round(lifespan <= 150 ? base : (base * 75) / lifespan)
 }
@@ -90,24 +100,42 @@ export function advanceYear(state: GameState, content: Content): GameState {
   life = aged.life
   const gear = ageGear(life, content, step, rng)
   life = gear.life
+  const economy = runEconomy(life, content, rng, step)
+  life = economy.life
+  life.happiness = clamp(life.happiness + standingTierValue(life) * step, 0, 100)
+  if (hasSkill(life, 'infinite_pantry') && life.properties.some((property) => property.unpaid > 0)) {
+    life.happiness = Math.max(20, life.happiness)
+  }
 
   const ms = runMilestones(life, content, rng)
   life = ms.life
   const evolvedSkill = tryEvolve(life, content, rng)
   life = evolvedSkill.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...aged.logs, ...gear.logs, ...ms.logs, ...evolvedSkill.logs]
+  const logs = [...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs]
+
+  let storyState: GameState = { ...state, life }
+  storyState = peopleStep(storyState, content, rng, step)
+  life = storyState.life
+  const peopleNews = storyState.news.filter((entry) => entry.year > state.world.year && entry.year <= state.world.year + step).length
+  storyState = advanceWorld(storyState, content, rng, step, Math.max(0, 2 - peopleNews))
+  life = storyState.life
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.
   const chained: string[] = []
   const remaining: GameState['chains'] = []
-  for (const c of state.chains) {
+  for (const c of storyState.chains) {
+    if (c.id.startsWith('epilogue_')) {
+      // Only storyStep can spend the single epilogue slot.
+      if (life.age <= c.atAge + 10) remaining.push(c)
+      continue
+    }
     if (c.atAge > life.age) {
       remaining.push(c)
       continue
     }
     const ev = content.eventsById.get(c.id)
-    if (ev && meetsRequires(life, ev.requires, content) && !chained.includes(c.id)) {
+    if (ev && meetsRequires(life, ev.requires, content, storyState) && !chained.includes(c.id)) {
       chained.push(c.id)
     }
   }
@@ -121,7 +149,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
   if (monstrous && !life.flags.monster_calling) newPathEvents.push(`${life.raceId}_instinct`)
   const forms = monstrous ? nextForms(life, content) : []
   if (forms.some(({ form }) => characterLevel(life) >= form.minLevel)) newPathEvents.push(`evolve_${life.raceId}`)
-  if (!life.magic.awakened && life.age >= 16 && !life.flags.magic_goddess_queued && rng.chance(0.001)) {
+  if (!life.magic.awakened && life.age >= 16 && !life.flags.magic_goddess_queued && rng.chance(0.008)) {
     newPathEvents.push('magic_goddess_whisper')
     life.flags = { ...life.flags, magic_goddess_queued: true }
   }
@@ -130,6 +158,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
     : undefined
   if (controlEvent) life.flags = { ...life.flags, path_losing_control_queued: true }
   const priorityEvents = [
+    ...(economy.trouble ? ['business_trouble'] : []),
     ...(controlEvent ? [controlEvent] : []),
     ...awakeningEvents,
     ...newPathEvents,
@@ -138,27 +167,31 @@ export function advanceYear(state: GameState, content: Content): GameState {
   ].filter((id, i, all) =>
     all.indexOf(id) === i && !state.pending.includes(id),
   )
-  const draft: GameState = { ...state, life, chains: remaining, pending: [...priorityEvents, ...chained] }
-  const extra = Math.max(0, rng.int(1, 3) - chained.length - priorityEvents.length)
-  const picked = pickEvents(draft, content, rng, extra).filter((id) => !chained.includes(id) && !priorityEvents.includes(id))
-  let pending = [...priorityEvents, ...chained, ...picked]
+  const basePending = [...priorityEvents, ...chained]
+  const draft: GameState = { ...storyState, life, chains: remaining, pending: basePending }
+  const story = storyStep(draft, content, rng, Math.max(0, 4 - basePending.length))
+  life = story.state.life
+  const extra = Math.min(rng.int(1, 3), Math.max(0, 4 - basePending.length - story.cards.length))
+  const picked = pickEvents(story.state, content, rng, extra)
+    .filter((id) => !chained.includes(id) && !priorityEvents.includes(id) && !story.cards.includes(id))
+  let pending = [...basePending, ...story.cards, ...picked]
 
-  const cause = checkDeath(life, content, rng)
+  const cause = checkDeath(life, content, rng, step)
   if (cause) {
     life = { ...life, alive: false, deathCause: cause }
     pending = []
     logs.push(`You died (${cause.replace('_', ' ')}).`)
-    return {
-      ...state,
+    return secondDawn({
+      ...story.state,
       life: { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] },
-      chains: remaining,
+      chains: story.state.chains,
       pending,
       rngState: rng.state(),
-    }
+    })
   }
 
   if (pending.length === 0) logs.push('A quiet year passes.')
   life = { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] }
 
-  return { ...state, life, chains: remaining, pending, rngState: rng.state() }
+  return { ...story.state, life, chains: story.state.chains, pending, rngState: rng.state() }
 }

@@ -48,11 +48,11 @@ describe('quests', () => {
     const s = at({ guild: member(), questBoard: board, stats: { str: 100 }, jobs: [{ jobId: 'swordsman', level: 1 }], focusJob: 'swordsman' },
       { rngState: stateWhere((n) => n > 5) })
     const r = performAction(s, content, { type: 'quest', slot: 0 })
-    expect(r.state.life.gold).toBe(20)
+    expect(r.state.life.gold).toBe(22)
     expect(r.state.life.guild!.reputation).toBe(10)
     expect(r.state.life.xp).toBe(20)
     expect(r.state.life.questBoard.map((q) => q.templateId)).toEqual(['escort', 'herbs'])
-    expect(r.logs[0]).toBe('Quest done: Rats in the Granary (+20 gold, +10 rep).')
+    expect(r.logs[0]).toBe('Quest done: Rats in the Granary (+22 gold, +10 rep).')
   })
   it('costs health on failure', () => {
     const s = at({ guild: member(), questBoard: board, stats: { str: 0, luk: 0 }, health: 80 }, { rngState: stateWhere((n) => n > 5 && n < 60) })

@@ -7,14 +7,43 @@ describe('starter content', () => {
     const c = loadContent()
     expect(c.races).toHaveLength(7)
     expect(c.jobs.filter((j) => j.tier === 'base' && j.awakenable)).toHaveLength(12)
-    expect(c.skills.filter((s) => s.cheat)).toHaveLength(8)
-    expect(c.events.length).toBeGreaterThanOrEqual(30)
-    expect(c.endings.length).toBeGreaterThanOrEqual(10)
+    expect(c.skills.filter((s) => s.cheat)).toHaveLength(12)
+    expect(c.events.length).toBeGreaterThanOrEqual(155)
+    expect(c.endings.length).toBeGreaterThanOrEqual(40)
     expect(c.eventsById.size).toBe(c.events.length)
   })
 
   it('passes the content checker', () => {
     expect(checkContent(loadContent())).toEqual([])
+  })
+  it('ships the complete Phase 9B story content set', () => {
+    const c = loadContent()
+    expect(c.arcs.filter((arc) => arc.kind === 'shared')).toHaveLength(11)
+    expect(c.arcs.filter((arc) => arc.kind === 'race')).toHaveLength(7)
+    expect(c.arcs.filter((arc) => arc.kind === 'mystery')).toHaveLength(2)
+    expect(c.worldEvents.length).toBeGreaterThanOrEqual(8)
+    expect(c.earthIdeas).toHaveLength(10)
+    expect(c.secrets).toHaveLength(5)
+    expect(c.ambitions).toHaveLength(8)
+    expect(c.events.filter((event) => event.tags?.includes('dilemma')).length).toBeGreaterThanOrEqual(25)
+    for (const [kind, count] of [['letter', 15], ['rumour', 15], ['diary', 10], ['dream', 12]] as const) {
+      expect(c.events.filter((event) => event.kind === kind).length).toBeGreaterThanOrEqual(count)
+    }
+    expect(c.events.filter((event) => event.id.startsWith('epilogue_'))).toHaveLength(8)
+    expect(c.events.filter((event) => event.id.startsWith('goddess_'))).toHaveLength(10)
+    expect(c.events.filter((event) => event.id.startsWith('earth_myth_'))).toHaveLength(4)
+    expect(c.kingdoms.every((kingdom) => kingdom.festivals?.length === 2)).toBe(true)
+    expect(c.endings.filter((ending) => ending.id.startsWith('the_one_who_was_remembered') ||
+      ending.id.startsWith('the_goddess_s_chosen') || ending.id.startsWith('the_heretic_who_was_right') ||
+      ending.id.startsWith('the_inventor_from_elsewhere') || ending.id.startsWith('crowned_by_a_secret'))).toHaveLength(5)
+  })
+  it('ships the six kingdoms, twelve properties, eight businesses and sixteen world events', () => {
+    const c = loadContent()
+    expect(c.kingdoms).toHaveLength(6)
+    expect(c.properties).toHaveLength(12)
+    expect(c.businesses).toHaveLength(8)
+    expect(c.events.filter((event) => /^(world_|home_|business_)/.test(event.id))).toHaveLength(16)
+    expect(c.dungeons.map((dungeon) => dungeon.kingdom)).toEqual(['verdane', 'mistral_coast', 'ashmoor'])
   })
 
   it('reports a dangling chainEvent by event id', () => {
@@ -23,6 +52,53 @@ describe('starter content', () => {
     const bad = { ...c, events: [...c.events, ev] }
     const problems = checkContent(bad)
     expect(problems.some((p) => p.includes('broken_event') && p.includes('ghost'))).toBe(true)
+  })
+  it('checks property kingdom and business job references', () => {
+    const c = loadContent()
+    const problems = checkContent({
+      ...c,
+      properties: [{ ...c.properties[0], kingdom: 'missing_kingdom' }, ...c.properties.slice(1)],
+      businesses: [{ ...c.businesses[0], job: 'missing_job' }, ...c.businesses.slice(1)],
+    })
+    expect(problems.some((problem) => problem.includes('missing_kingdom'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('missing_job'))).toBe(true)
+  })
+
+  it('checks arc beats, dilemma costs, festival gates and deed-backed world flags', () => {
+    const c = loadContent()
+    const badDilemma = {
+      ...c.events.find((event) => event.tags?.includes('dilemma'))!,
+      choices: [
+        { label: 'No cost', outcomes: [{ chance: 1, effects: {} }] },
+        { label: 'Also no cost', outcomes: [{ chance: 1, effects: {} }] },
+      ],
+    }
+    const events = c.events.map((event) => event.id === badDilemma.id ? badDilemma : event)
+      .filter((event) => event.id !== c.arcs[0]!.beats[0]!.event)
+    const kingdoms = c.kingdoms.map((kingdom, index) => index ? kingdom : ({
+      ...kingdom,
+      festivals: kingdom.festivals?.map((festival) => ({
+        ...festival, cards: ['missing_festival_card'],
+      })),
+    }))
+    const orphanFlagEvent = {
+      ...c.events[0]!,
+      id: 'orphan_world_flag',
+      requires: { worldFlag: ['never_deeded'] },
+    }
+    const problems = checkContent({
+      ...c,
+      events: [...events, orphanFlagEvent],
+      kingdoms,
+      arcs: [{
+        ...c.arcs[0]!,
+        beats: [{ event: 'missing_arc_beat', gap: [0, 1] }],
+      }, ...c.arcs.slice(1)],
+    })
+    expect(problems.some((problem) => problem.includes('missing_arc_beat'))).toBe(true)
+    expect(problems.some((problem) => problem.includes(badDilemma.id) && problem.includes('negative effect'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('missing_festival_card'))).toBe(true)
+    expect(problems.some((problem) => problem.includes('never_deeded'))).toBe(true)
   })
 
   it('checks Path ingredients, recipe flags and role-tag coverage', () => {
@@ -161,7 +237,10 @@ describe('training content', () => {
     expect(c.events.filter((e) => e.id.startsWith('guild_')).length).toBeGreaterThanOrEqual(10)
     expect(c.endings.length).toBeGreaterThanOrEqual(15)
     expect(c.endings.find((e) => e.id === 'claimed_by_the_dungeon')!.requires!.deathCause).toEqual(
-      expect.arrayContaining(['dungeon_trap', 'dungeon', 'quest']),
+      expect.arrayContaining(['dungeon_trap', 'dungeon']),
+    )
+    expect(c.endings.find(e => e.id === 'last_contract')?.requires?.deathCause).toEqual(
+      ['quest'],
     )
   })
   it('makes the martial schools a matchup circle', () => {
@@ -222,3 +301,4 @@ describe('training content', () => {
     expect(p.some((x) => x.includes('loose_end') && x.includes('child'))).toBe(true)
   })
 })
+

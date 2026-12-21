@@ -1,0 +1,372 @@
+[
+  {
+    "id": "diary_01",
+    "title": "From a Traveling Cook’s Diary",
+    "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_1",
+                "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_02",
+    "title": "A Guard’s Private Page",
+    "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_2",
+                "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_03",
+    "title": "A Healer’s Margin",
+    "text": "Patient recovered. Patient’s boots did not. This is not a medical note.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_3",
+                "text": "Patient recovered. Patient’s boots did not. This is not a medical note.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_04",
+    "title": "A Child’s Drawing",
+    "text": "Today I drew a dragon. It has six legs because the page was already crowded.",
+    "speaker": "{child}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "child"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_4",
+                "text": "Today I drew a dragon. It has six legs because the page was already crowded.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_05",
+    "title": "From a Traveling Cook’s Diary",
+    "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_5",
+                "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_06",
+    "title": "A Guard’s Private Page",
+    "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_6",
+                "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_07",
+    "title": "A Healer’s Margin",
+    "text": "Patient recovered. Patient’s boots did not. This is not a medical note.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_7",
+                "text": "Patient recovered. Patient’s boots did not. This is not a medical note.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_08",
+    "title": "A Child’s Drawing",
+    "text": "Today I drew a dragon. It has six legs because the page was already crowded.",
+    "speaker": "{child}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "child"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_8",
+                "text": "Today I drew a dragon. It has six legs because the page was already crowded.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_09",
+    "title": "From a Traveling Cook’s Diary",
+    "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_9",
+                "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diary_10",
+    "title": "A Guard’s Private Page",
+    "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "diary",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "diary_10",
+                "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+                "tags": [
+                  "diary"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

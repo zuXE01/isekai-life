@@ -76,7 +76,10 @@
       "people"
     ],
     "requires": {
-      "raceFamily": ["kin", "beastblood"],
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
       "hasRole": [
         "parent"
       ]
@@ -178,7 +181,12 @@
       8,
       16
     ],
-    "requires": { "raceFamily": ["kin", "beastblood"] },
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "weight": 6,
     "once": true,
     "tags": [
@@ -371,7 +379,10 @@
             },
             "log": "The bakery smells like cinnamon and {spouse} is up before dawn, happy."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 100
+        }
       },
       {
         "label": "Laugh it off",
@@ -571,7 +582,10 @@
       "people"
     ],
     "requires": {
-      "raceFamily": ["kin", "beastblood"],
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
       "hasRole": [
         "parent"
       ]
@@ -727,6 +741,310 @@
               "happiness": 3
             },
             "log": "It sits on the shelf, still warm somehow."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_parting",
+    "title": "Two Keys",
+    "text": "{spouse} left a key on the table. “I can stay if we both want to try.”",
+    "ageRange": [
+      19,
+      1000
+    ],
+    "tags": [
+      "people"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "hasRole": [
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Ask them to stay",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You made breakfast together in the morning.",
+            "effects": {
+              "affinity": {
+                "role": "spouse",
+                "delta": 10
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "End the marriage",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You split the dishes and kept a chipped cup.",
+            "effects": {
+              "divorce": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_affair",
+    "title": "The Second Letter",
+    "text": "An old flame asks for one more evening. Your spouse, {spouse}, knows that handwriting.",
+    "ageRange": [
+      20,
+      1000
+    ],
+    "tags": [
+      "people"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "hasRole": [
+        "spouse"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Show the letter",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You told the whole story over tea.",
+            "effects": {
+              "affinity": {
+                "role": "spouse",
+                "delta": 5
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Meet in secret",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You came home with two lies and a borrowed coat.",
+            "effects": {
+              "kar": -5,
+              "flag": {
+                "affair": true
+              },
+              "affinity": {
+                "role": "spouse",
+                "delta": -15
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_adoption",
+    "title": "Room for One",
+    "text": "A three-year-old at the shelter has decided your sleeve is the safest place in town.",
+    "ageRange": [
+      20,
+      1000
+    ],
+    "tags": [
+      "people"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Apply to adopt",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You filled out the papers in crayon.",
+            "effects": {
+              "adopt": true
+            }
+          }
+        ]
+      },
+      {
+        "label": "Help at the shelter",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You repaired the toy cupboard.",
+            "effects": {
+              "kar": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_wedding",
+    "title": "A Crooked Hem",
+    "text": "{sibling} needs someone to fix a wedding outfit. The ceremony starts in ten minutes.",
+    "ageRange": [
+      19,
+      1000
+    ],
+    "tags": [
+      "people"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Find a needle",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You stitched your sleeve to the hem.",
+            "effects": {
+              "affinity": {
+                "role": "sibling",
+                "delta": 8
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Start a new fashion",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "Everyone rolled up one trouser leg.",
+            "effects": {
+              "happiness": 4
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_last_words",
+    "title": "One More Thing",
+    "text": "{parent} hands you a sealed envelope. “My last words. You can read them now if you like.”",
+    "ageRange": [
+      24,
+      1000
+    ],
+    "tags": [
+      "people"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "hasRole": [
+        "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Read it together",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The first page was a recipe. The second explained why.",
+            "effects": {
+              "affinity": {
+                "role": "parent",
+                "delta": 12
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Keep it safe",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You tucked the envelope into your coat.",
+            "effects": {
+              "flag": {
+                "sealed_letter": true
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "people_grandchild",
+    "title": "Another Pair of Socks",
+    "text": "Your first grandchild arrives during a thunderstorm. Nobody hears the thunder.",
+    "ageRange": [
+      36,
+      1000
+    ],
+    "tags": [
+      "people"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "adultChild": true,
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take the first watch",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You remembered every lullaby except the endings.",
+            "effects": {
+              "happiness": 8,
+              "flag": {
+                "grandparent": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Cook for the parents",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "There was soup for a week.",
+            "effects": {
+              "kar": 3,
+              "flag": {
+                "grandparent": true
+              }
+            }
           }
         ]
       }

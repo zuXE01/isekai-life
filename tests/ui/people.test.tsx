@@ -22,7 +22,7 @@ async function start(patch: Partial<Life> = {}, extra: Partial<GameState> = {}) 
   return { store, game }
 }
 const pal = (over: Partial<Person> = {}): Person => ({
-  id: 'p90', name: 'Merrit', sex: 'f', raceId: 'human', role: 'friend', bornAt: 0, affinity: 45, alive: true, power: 40, inParty: false, ...over,
+  id: 'p90', name: 'Merrit', sex: 'f', raceId: 'human', role: 'friend', bornAt: 0, affinity: 45, alive: true, power: 40, health: 100, inParty: false, traits: [], ambition: null, remembers: [], debt: 0, regard: 45, ...over,
 })
 const adult = { age: 20, health: 100, stats: { str: 100, mag: 0, cha: 10, luk: 10, kar: 0 } }
 

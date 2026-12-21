@@ -14,8 +14,12 @@ import StatBars from '../components/StatBars'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 import GearSheet from '../components/GearSheet'
+import WorldSheet from '../components/WorldSheet'
+import Threads from '../components/Threads'
+import NewsStrip from '../components/NewsStrip'
 import { raceName } from '../../engine/evolution'
 import { standingTier } from '../../engine/society'
+import { kingdomOf, standingOf } from '../../engine/world'
 
 interface Props {
   game: GameState
@@ -32,6 +36,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
   const [adventuring, setAdventuring] = useState(false)
   const [socialising, setSocialising] = useState(false)
   const [gearing, setGearing] = useState(false)
+  const [worlding, setWorlding] = useState(false)
   // Log length when the player last acted from a sheet or the dive panel; the lines after it are "what just happened".
   const [mark, setMark] = useState<number | null>(null)
   const results = mark === null ? [] : life.log.slice(mark).map((l) => l.text)
@@ -51,6 +56,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
   const pathLabel = life.class ? life.class[0].toUpperCase() + life.class.slice(1) : undefined
   const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
   const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : undefined
+  const kingdom = kingdomOf(life, content)
   const activePath = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
   const activeStep = activePath?.steps.find((step) => step.step === life.path?.step)
   const event = game.pending.length > 0 ? content.eventsById.get(game.pending[0]) : undefined
@@ -68,9 +74,11 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
         <h1>{game.bloodline.name ? `${life.name} ${game.bloodline.name}` : life.name}</h1>
         <p>
           <span data-testid="age">Age {life.age}</span> · {pathLabel ? `${pathLabel} · ` : ''}{race} · {jobName ? `${jobName} Lv ${focus.level}` : 'No job yet'}
-          {content.races.find((entry) => entry.id === life.raceId)?.family === 'monstrous' && (
-            <> · <span className="standing">{standingTier(life.standing)}</span></>
-          )}
+          <> · <span data-testid="kingdom">{kingdom?.name ?? life.kingdom}</span> · standing {standingOf(life)}
+            {content.races.find((entry) => entry.id === life.raceId)?.family === 'monstrous' && (
+              <> (<span className="standing">{standingTier(standingOf(life))}</span>)</>
+            )}
+          </>
         </p>
         {activePath && activeStep && (
           <p data-testid="path-state">
@@ -88,13 +96,19 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
             {l.text}
           </li>
         ))}
+        {(life.arcs.some((arc) => !arc.ended) || game.news.length > 0) && (
+          <li className="story-feed">
+            <Threads life={life} content={content} />
+            <NewsStrip news={game.news} />
+          </li>
+        )}
         <li ref={logEnd} aria-hidden="true" style={{ padding: 0 }} />
       </ul>
       <div className="footer">
         <div className="ap" aria-label={`Action points: ${life.actionPoints} of ${ACTION_POINTS_PER_YEAR}`}>
           {Array.from({ length: ACTION_POINTS_PER_YEAR }, (_, i) => (i < life.actionPoints ? '●' : '○')).join('')}
         </div>
-        <div className="footer-buttons">
+        <div className={`footer-buttons${!diving ? ' footer-row-5' : ''}`}>
           <button className="big-button secondary" onClick={() => setTraining(true)} disabled={busy || occupied}>
             <ActivityIcon name="train" size={32} />
             Train
@@ -115,6 +129,11 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
           <button className="big-button secondary" onClick={() => setGearing(true)} disabled={busy || occupied}>
             Gear
           </button>
+          {!diving && (
+            <button className="big-button secondary" onClick={() => setWorlding(true)} disabled={busy || occupied}>
+              World
+            </button>
+          )}
         </div>
         <button className="big-button age-plate" onClick={onAgeUp} disabled={busy || occupied}>
           Age +1
@@ -146,6 +165,17 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
       {gearing && !event && !diving && (
         <GearSheet life={life} content={content} options={availableActions(game, content)} results={results} onAct={actHere} onClose={() => setGearing(false)} busy={busy} />
       )}
+      {worlding && !event && !diving && (
+        <WorldSheet
+          life={life}
+          content={content}
+          options={availableActions(game, content)}
+          results={results}
+          onAct={actHere}
+          onClose={() => setWorlding(false)}
+          busy={busy}
+        />
+      )}
       {diving && (
         <DivePanel
           life={life}
@@ -159,7 +189,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
           busy={busy}
         />
       )}
-      {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} busy={busy} />}
+      {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} busy={busy} worldYear={game.world.year} />}
     </div>
   )
 }

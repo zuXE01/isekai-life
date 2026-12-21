@@ -76,7 +76,7 @@ describe('saves', () => {
     const v1 = { ...oldState, version: 1, life: v1life }
     const re = deserialize(JSON.stringify(v1))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(7)
+    expect(re.version).toBe(9)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.actionPoints).toBe(3)
     expect(re.life.mastery).toEqual({})
@@ -100,7 +100,7 @@ describe('saves', () => {
     const v2 = { ...oldState, version: 2, life: v2life }
     const re = deserialize(JSON.stringify(v2))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(7)
+    expect(re.version).toBe(9)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.questBoard).toEqual([])
     expect(re.life.deepestFloor).toEqual({})
@@ -120,10 +120,10 @@ describe('saves', () => {
     const v3 = { ...rest, version: 3, life: v3life }
     const re = deserialize(JSON.stringify(v3))!
     expect(re).not.toBeNull()
-    expect(re.version).toBe(7)
+    expect(re.version).toBe(9)
     expect(re.pending[0]).toBe(s.pending[0])
     expect(re.life.people).toEqual([])
-    expect(re.bloodline).toEqual({ name: '', generation: 1, inheritedBonus: {}, ancestors: [] })
+    expect(re.bloodline).toEqual({ name: '', generation: 1, inheritedBonus: {}, ancestors: [], mystery: { chapter: 0 } })
   })
 
   it('reads the version of a raw save', () => {
@@ -149,7 +149,7 @@ describe('saves', () => {
       toV4({ ...current.life, dive: { dungeonId: 'old_ruins', floor: 4, loot: 20, xp: 60, items: [] } }),
     ]) {
       const result = deserialize(JSON.stringify(old))
-      expect(result?.version).toBe(7)
+      expect(result?.version).toBe(9)
       expect(result?.life.inventory).toEqual([])
       expect(result?.life.equipped).toEqual({})
       expect(result?.life.nextItemUid).toBe(1)
@@ -178,9 +178,9 @@ describe('saves', () => {
     const migrated = deserialize(JSON.stringify({
       ...current, version: 5, life: { ...v5Life, class: undefined, standing: undefined, magic: undefined, evolution: undefined, tribeRank: undefined },
     }))!
-    expect(migrated.version).toBe(7)
+    expect(migrated.version).toBe(9)
     expect(migrated.life.class).toBeUndefined()
-    expect(migrated.life.standing).toBe(-60)
+    expect(migrated.life.standing[migrated.life.kingdom]).toBe(-60)
     expect(migrated.life.magic).toEqual({ awakened: true, knownSchools: ['flame'], awakenRolls: 0 })
     expect(migrated.life.people[0].name).toBe('Old Parent')
   })
@@ -204,7 +204,7 @@ describe('saves', () => {
     expect(migrated.life.origin).not.toHaveProperty('familyTier')
   })
 
-  it('migrates a v6 save into version 7 without losing gear or pending events', () => {
+  it('migrates a v6 save into version 9 without losing gear or pending events', () => {
     const current = newGame(83, loadContent())
     const v6 = {
       ...current,
@@ -217,9 +217,32 @@ describe('saves', () => {
       },
     }
     const migrated = deserialize(JSON.stringify(v6))
-    expect(migrated?.version).toBe(7)
+    expect(migrated?.version).toBe(9)
     expect(migrated?.pending).toEqual(['adult_guild_quest'])
     expect(migrated?.life.inventory[0]).toEqual(v6.life.inventory[0])
     expect(migrated?.life.equipped.weapon).toBe('i1')
+  })
+
+  it('migrates a generation-three version-8 save with bounded Earth memory and seeded people', () => {
+    const current = newGame(720, loadContent())
+    const source = {
+      ...current,
+      version: 8,
+      bloodline: { ...current.bloodline, generation: 3 },
+      life: {
+        ...current.life,
+        earth: undefined,
+        people: [{
+          id: 'p-old', name: 'Old Friend', sex: 'f', raceId: 'human', role: 'friend',
+          bornAt: 0, affinity: 37, alive: true, power: 20, inParty: false,
+        }],
+      },
+    }
+    const migrated = deserialize(JSON.stringify(source))
+    expect(migrated?.version).toBe(9)
+    expect(migrated?.life.earth).toEqual({ strength: 0.25, introduced: [] })
+    expect(migrated?.life.people[0]).toMatchObject({
+      traits: expect.any(Array), ambition: null, remembers: [], debt: 0, regard: 37,
+    })
   })
 })

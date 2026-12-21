@@ -12,7 +12,13 @@ export function standingTier(standing: number): 'feared' | 'tolerated' | 'accept
 }
 
 export function effectiveStanding(life: Life): number {
-  return life.evolution.guise ? Math.max(life.standing, 40) : life.standing
+  const standing = life.standing[life.kingdom] ?? 0
+  return life.evolution.guise ? Math.max(standing, 40) : standing
+}
+
+export function standingTierValue(life: Life): -2 | 0 | 1 {
+  const tier = standingTier(effectiveStanding(life))
+  return tier === 'feared' ? -2 : tier === 'accepted' ? 1 : 0
 }
 
 export function shiftClass(life: Life, delta: 1 | -1): { life: Life; logs: string[] } {

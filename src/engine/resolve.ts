@@ -1,3 +1,4 @@
+import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
@@ -5,6 +6,7 @@ import { fillNames } from './people'
 import { rngFromState } from './rng'
 import { adjustManaCost } from './skills'
 import { digestEvent, queueLosingControl } from './paths'
+import { updateArc } from './arcs'
 import type { Content, Effects, GameState } from './types'
 
 /** Resolve state.pending[0] with the given choice. Pure: returns a new state. */
@@ -41,7 +43,7 @@ export function resolveChoice(
 
   const logs: string[] = []
   // Names in the choice's own log refer to the people as they were before its effects (a won-over rival is still named).
-  if (branchLog) logs.push(fillNames(branchLog, state.life))
+  if (branchLog) logs.push(fillNames(branchLog, state.life, content, state.world.year))
 
   let life = {
     ...state.life,
@@ -49,6 +51,7 @@ export function resolveChoice(
     ...(fateUsed ? { flags: { ...state.life.flags, fates_favor_used: true } } : {}),
   }
   const chains = [...state.chains]
+  let nextState: GameState = { ...state, chains }
   if (effects) {
     const r = applyEffects(life, effects, content, rng)
     life = r.life
@@ -60,6 +63,36 @@ export function resolveChoice(
     }
     life = digestEvent(life, event.tags, content)
     if (r.unlockEnding) life.flags = { ...life.flags, [`ending_${r.unlockEnding}`]: true }
+    nextState = { ...nextState, life }
+    if (r.story?.arc) {
+      nextState = updateArc(nextState, r.story.arc, content, rng)
+      life = nextState.life
+    }
+    if (r.story?.seed && !nextState.seeds.some((seed) => seed.id === r.story!.seed!.id)) {
+      const { id, event: seedEvent, inYears, carry } = r.story.seed
+      const now = carry === 'bloodline' ? nextState.world.year : life.age
+      const from = now + rng.int(inYears[0], inYears[1])
+      nextState.seeds = [...nextState.seeds, {
+        id, event: seedEvent, from, to: now + inYears[1], carry, plantedBy: life.name,
+      }]
+    }
+    const deed = r.story?.deed ?? (r.story?.introduceIdea
+      ? {
+          id: `introduced_${r.story.introduceIdea}`,
+          text: `Introduced ${content.earthIdeas.find((idea) => idea.id === r.story!.introduceIdea)?.name ?? r.story.introduceIdea}.`,
+          flags: [`introduced_${r.story.introduceIdea}`],
+        }
+      : undefined)
+    if (deed) {
+      nextState.world = {
+        ...nextState.world,
+        deeds: [...nextState.world.deeds, {
+          id: deed.id, text: fillNames(deed.text, life, content, nextState.world.year), by: life.name,
+          generation: nextState.bloodline.generation, year: nextState.world.year,
+        }].slice(-50),
+        flags: { ...nextState.world.flags, ...Object.fromEntries(deed.flags.map((flag) => [flag, true])) },
+      }
+    }
   }
 
   if (life.alive && life.health <= 0) {
@@ -74,10 +107,10 @@ export function resolveChoice(
     life.flags = { ...life.flags, magic_near_death_queued: true }
     pending = ['magic_near_death', ...pending.filter((id) => id !== 'magic_near_death')]
   }
-  life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text: fillNames(text, life) }))]
+  life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text: fillNames(text, life, content, nextState.world.year) }))]
 
   return {
-    state: queueLosingControl({ ...state, life, chains, pending, rngState: rng.state() }),
+    state: secondDawn(queueLosingControl({ ...nextState, life, chains, pending, rngState: rng.state() })),
     logs,
   }
 }

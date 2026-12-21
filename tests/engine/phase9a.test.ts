@@ -196,7 +196,7 @@ describe('Phase 9A evolution', () => {
     expect(transformed.evolution.guise).toBe(true)
     const unmasked = applyEffects(transformed, { unmask: true }, content).life
     expect(unmasked.evolution.guise).toBe(false)
-    expect(unmasked.standing).toBe(-90)
+    expect(unmasked.standing[unmasked.kingdom]).toBe(-90)
 
     const bondedForm = content.evolutions.find((item) => item.requiresFlags?.includes('soul_bonded'))!
     const monster = makeLife({

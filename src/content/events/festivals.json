@@ -1,0 +1,1178 @@
+[
+  {
+    "id": "festival_verdane_1_1",
+    "title": "Verdane Lanternwake: The First Light",
+    "text": "Verdane Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "verdane"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_verdane_1_2",
+    "title": "Verdane Lanternwake: A Friendly Contest",
+    "text": "Verdane Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "verdane"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "verdane_festival_1_contest",
+                "text": "You joined Verdane Lanternwake.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_verdane_1_3",
+    "title": "Verdane Lanternwake: The Last Plate",
+    "text": "Verdane Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "verdane"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_verdane_2_1",
+    "title": "Verdane Harvest Bell: The First Light",
+    "text": "Verdane Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "verdane"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_verdane_2_2",
+    "title": "Verdane Harvest Bell: A Friendly Contest",
+    "text": "Verdane Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "verdane"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "verdane_festival_2_contest",
+                "text": "You joined Verdane Harvest Bell.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_verdane_2_3",
+    "title": "Verdane Harvest Bell: The Last Plate",
+    "text": "Verdane Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "verdane"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_ashmoor_1_1",
+    "title": "Ashmoor Lanternwake: The First Light",
+    "text": "Ashmoor Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "ashmoor"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_ashmoor_1_2",
+    "title": "Ashmoor Lanternwake: A Friendly Contest",
+    "text": "Ashmoor Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "ashmoor"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "ashmoor_festival_1_contest",
+                "text": "You joined Ashmoor Lanternwake.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_ashmoor_1_3",
+    "title": "Ashmoor Lanternwake: The Last Plate",
+    "text": "Ashmoor Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "ashmoor"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_ashmoor_2_1",
+    "title": "Ashmoor Harvest Bell: The First Light",
+    "text": "Ashmoor Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "ashmoor"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_ashmoor_2_2",
+    "title": "Ashmoor Harvest Bell: A Friendly Contest",
+    "text": "Ashmoor Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "ashmoor"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "ashmoor_festival_2_contest",
+                "text": "You joined Ashmoor Harvest Bell.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_ashmoor_2_3",
+    "title": "Ashmoor Harvest Bell: The Last Plate",
+    "text": "Ashmoor Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "ashmoor"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_highvale_1_1",
+    "title": "Highvale Lanternwake: The First Light",
+    "text": "Highvale Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "highvale"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_highvale_1_2",
+    "title": "Highvale Lanternwake: A Friendly Contest",
+    "text": "Highvale Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "highvale"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "highvale_festival_1_contest",
+                "text": "You joined Highvale Lanternwake.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_highvale_1_3",
+    "title": "Highvale Lanternwake: The Last Plate",
+    "text": "Highvale Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "highvale"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_highvale_2_1",
+    "title": "Highvale Harvest Bell: The First Light",
+    "text": "Highvale Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "highvale"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_highvale_2_2",
+    "title": "Highvale Harvest Bell: A Friendly Contest",
+    "text": "Highvale Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "highvale"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "highvale_festival_2_contest",
+                "text": "You joined Highvale Harvest Bell.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_highvale_2_3",
+    "title": "Highvale Harvest Bell: The Last Plate",
+    "text": "Highvale Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "highvale"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_sunreach_1_1",
+    "title": "Sunreach Lanternwake: The First Light",
+    "text": "Sunreach Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "sunreach"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_sunreach_1_2",
+    "title": "Sunreach Lanternwake: A Friendly Contest",
+    "text": "Sunreach Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "sunreach"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "sunreach_festival_1_contest",
+                "text": "You joined Sunreach Lanternwake.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_sunreach_1_3",
+    "title": "Sunreach Lanternwake: The Last Plate",
+    "text": "Sunreach Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "sunreach"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_sunreach_2_1",
+    "title": "Sunreach Harvest Bell: The First Light",
+    "text": "Sunreach Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "sunreach"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_sunreach_2_2",
+    "title": "Sunreach Harvest Bell: A Friendly Contest",
+    "text": "Sunreach Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "sunreach"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "sunreach_festival_2_contest",
+                "text": "You joined Sunreach Harvest Bell.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_sunreach_2_3",
+    "title": "Sunreach Harvest Bell: The Last Plate",
+    "text": "Sunreach Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "sunreach"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_thornwick_1_1",
+    "title": "Thornwick Lanternwake: The First Light",
+    "text": "Thornwick Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "thornwick"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_thornwick_1_2",
+    "title": "Thornwick Lanternwake: A Friendly Contest",
+    "text": "Thornwick Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "thornwick"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "thornwick_festival_1_contest",
+                "text": "You joined Thornwick Lanternwake.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_thornwick_1_3",
+    "title": "Thornwick Lanternwake: The Last Plate",
+    "text": "Thornwick Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "spring",
+      "inKingdom": [
+        "thornwick"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_thornwick_2_1",
+    "title": "Thornwick Harvest Bell: The First Light",
+    "text": "Thornwick Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "thornwick"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_thornwick_2_2",
+    "title": "Thornwick Harvest Bell: A Friendly Contest",
+    "text": "Thornwick Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "thornwick"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "thornwick_festival_2_contest",
+                "text": "You joined Thornwick Harvest Bell.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_thornwick_2_3",
+    "title": "Thornwick Harvest Bell: The Last Plate",
+    "text": "Thornwick Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "autumn",
+      "inKingdom": [
+        "thornwick"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_mistral_coast_1_1",
+    "title": "the Mistral Coast Lanternwake: The First Light",
+    "text": "the Mistral Coast Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "mistral_coast"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_mistral_coast_1_2",
+    "title": "the Mistral Coast Lanternwake: A Friendly Contest",
+    "text": "the Mistral Coast Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "mistral_coast"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "mistral_coast_festival_1_contest",
+                "text": "You joined the Mistral Coast Lanternwake.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_mistral_coast_1_3",
+    "title": "the Mistral Coast Lanternwake: The Last Plate",
+    "text": "the Mistral Coast Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "summer",
+      "inKingdom": [
+        "mistral_coast"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_mistral_coast_2_1",
+    "title": "the Mistral Coast Harvest Bell: The First Light",
+    "text": "the Mistral Coast Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "mistral_coast"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Join the procession",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_mistral_coast_2_2",
+    "title": "the Mistral Coast Harvest Bell: A Friendly Contest",
+    "text": "the Mistral Coast Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "mistral_coast"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Enter the contest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5,
+              "remember": {
+                "id": "mistral_coast_festival_2_contest",
+                "text": "You joined the Mistral Coast Harvest Bell.",
+                "tags": [
+                  "festival"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "festival_mistral_coast_2_3",
+    "title": "the Mistral Coast Harvest Bell: The Last Plate",
+    "text": "the Mistral Coast Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "kind": "card",
+    "requires": {
+      "season": "winter",
+      "inKingdom": [
+        "mistral_coast"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share the last plate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -17,11 +17,12 @@ interface Props {
   onAct: (action: Action) => void
   onClose: () => void
   header?: ReactNode
+  renderLabel?: (option: ActionOption) => ReactNode
   busy?: boolean
 }
 
 /** A bottom sheet of grouped actions; disabled options show their reason. */
-export default function ActionSheet({ id, title, icon, groups, options, onAct, onClose, header, busy = false }: Props) {
+export default function ActionSheet({ id, title, icon, groups, options, onAct, onClose, header, renderLabel, busy = false }: Props) {
   return (
     <div className="overlay sheet-overlay" onClick={onClose}>
       <div className="sheet" role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
@@ -49,7 +50,7 @@ export default function ActionSheet({ id, title, icon, groups, options, onAct, o
                   disabled={busy || !o.enabled}
                   onClick={() => onAct(o.action)}
                 >
-                  {o.label}
+                  {renderLabel ? renderLabel(o) : o.label}
                   {o.reason && <span className="reason"> — {o.reason}</span>}
                 </button>
               ))}

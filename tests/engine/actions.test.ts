@@ -39,7 +39,9 @@ describe('availableActions', () => {
     expect(availableActions(s, content).map((o) => o.action.type)).toEqual([
       'train_mana', 'train_stat', 'train_stat', 'train_stat', 'train_stat', 'study', 'study', 'trial', 'level_job',
       'learn_job', 'learn_job', 'focus_job', 'rest',
+      'pray', 'defy', 'bargain',
       'join_guild', 'join_guild', 'duel', 'dive', 'dive', 'meet',
+      'travel', 'travel', 'travel', 'travel', 'travel',
     ])
   })
   it('only offers a trial at progress 100', () => {

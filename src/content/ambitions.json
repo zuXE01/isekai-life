@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "earn a guild pin",
+    "success": [
+      "{person} finally earned a guild pin. It came with paperwork."
+    ],
+    "failure": [
+      "{person} gave up on the guild pin and kept the paperwork."
+    ]
+  },
+  {
+    "kind": "open a shop",
+    "success": [
+      "{person} opened a shop with a door that works."
+    ],
+    "failure": [
+      "{person} abandoned the shop plan; the door was still difficult."
+    ]
+  },
+  {
+    "kind": "become a local hero",
+    "success": [
+      "{person} became a local hero. The local geese remain unconvinced."
+    ],
+    "failure": [
+      "{person} stopped chasing heroics and took a sensible nap."
+    ]
+  },
+  {
+    "kind": "master a craft",
+    "success": [
+      "{person} mastered a craft and made it look easy. It was not."
+    ],
+    "failure": [
+      "{person} set the tools down and kept their fingers."
+    ]
+  },
+  {
+    "kind": "write a book",
+    "success": [
+      "{person} finished a book. It has a specific chapter about soup."
+    ],
+    "failure": [
+      "{person} left the book unfinished, but the soup chapter survives."
+    ]
+  },
+  {
+    "kind": "win a title",
+    "success": [
+      "{person} won a title and immediately misplaced the sash."
+    ],
+    "failure": [
+      "{person} declined the title chase. The sash is relieved."
+    ]
+  },
+  {
+    "kind": "find a family",
+    "success": [
+      "{person} found a place among people who save them a seat."
+    ],
+    "failure": [
+      "{person} chose a quieter road and made peace with it."
+    ]
+  },
+  {
+    "kind": "settle an old score",
+    "success": [
+      "{person} settled an old score without starting a new one."
+    ],
+    "failure": [
+      "{person} stopped keeping score. The ledger was getting heavy."
+    ]
+  }
+]

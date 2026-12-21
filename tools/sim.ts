@@ -9,12 +9,14 @@ import { advanceYear } from '../src/engine/year'
 import { continueAsHeir, heirCandidates } from '../src/engine/heir'
 import type { Content, GameState, Life, Meta, Rank } from '../src/engine/types'
 import { choiceBlockReason } from '../src/engine/conditions'
-import { availableActions, performAction, type ActionOption } from '../src/engine/actions'
+import { availableActions, performAction, type Action, type ActionOption } from '../src/engine/actions'
 import { bossAhead } from '../src/engine/boss'
 import { combatPower } from '../src/engine/combat'
 import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
 import { characterLevel } from '../src/engine/effects'
 import { partyBonus } from '../src/engine/people'
+import { rankIndex } from '../src/engine/guild'
+import { price } from '../src/engine/world'
 
 export interface SimReport {
   lives: {
@@ -47,11 +49,25 @@ export interface SimReport {
     lostControlPct: number
     ascensionEndingsPct: number
   }
+  economy: { homeOwnerPct: number; businessPct: number; travelledPct: number; repossessedPct: number; medianPeakGold: number }
+  story: {
+    arcFinishedPct: number
+    twoArcsPct: number
+    seedsFiredPerLife: number
+    ambitionsResolvedPerLife: number
+    worldEventsPerCentury: number
+    deedsPerBloodline: number
+    favourMedian: number
+    ideasIntroducedPct: number
+    secretRevealedPct: number
+    epitaphUniquePct: number
+  }
 }
 
-const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'trial', 'level_job', 'learn_job', 'focus_job', 'brew', 'embody', 'rest'])
+const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'trial', 'level_job', 'learn_job', 'brew', 'embody', 'rest'])
 const PEOPLE = new Set(['meet', 'talk', 'gift', 'confess', 'marry', 'family', 'invite', 'dismiss', 'bud', 'soul_bond'])
 const ROMANCE = new Set(['confess', 'marry', 'family'])
+const HOLDINGS = new Set(['travel', 'buy_property', 'upgrade', 'move_in', 'sell_property', 'start_business', 'manage', 'sell_business'])
 const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
 
 /**
@@ -63,15 +79,101 @@ const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
  */
 function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof createRng>, content: Content): ActionOption | undefined {
   const { health, age } = life
+  const promotion = enabled.find(o => o.action.type === 'rank_trial')
+  if (promotion && health >= 50) return promotion
+  // Use the first action of some years for family goals before career training.
+  if (age >= 16 && health >= 50 && life.actionPoints === 3 && rng.chance(0.5)) {
+    const milestone = enabled.find(o => ROMANCE.has(o.action.type))
+    if (milestone && !life.people.some(p => p.alive && p.role === 'child')) return milestone
+    if (!life.people.some(p => p.alive && p.role === 'spouse')) {
+      const partner = life.people.filter(p => p.alive && (p.role === 'lover' || p.role === 'friend'))
+        .sort((a, b) => Number(b.role === 'lover') - Number(a.role === 'lover') || b.affinity - a.affinity)[0]
+      const visit = partner
+        ? enabled.find(o => o.action.type === 'talk' && o.action.person === partner.id)
+        : enabled.find(o => o.action.type === 'meet')
+      if (visit) return visit
+    }
+  }
+  if (life.businesses.length < 3 && life.age >= 16) {
+    // A prospective owner can learn a trade before starting a business.
+    if (!life.businesses.length && !content.businesses.some(b => life.jobs.some(j => j.jobId === b.job))) {
+      const trade = content.businesses.filter(b => life.gold >= b.startCost * 2)
+        .sort((a, b) => a.startCost - b.startCost)
+        .find(b => enabled.some(o => o.action.type === 'learn_job' && o.action.job === b.job))
+      if (trade) return enabled.find(o => o.action.type === 'learn_job' && o.action.job === trade.job)
+    }
+    const business = content.businesses
+      .filter((entry) => !life.businesses.some((owned) => owned.businessId === entry.id))
+      .sort((a, b) => a.startCost - b.startCost)
+      .find((entry) =>
+        life.jobs.some((job) => job.jobId === entry.job) &&
+        life.gold >= 2 * entry.startCost &&
+        enabled.some((option) => option.action.type === 'start_business' && option.action.business === entry.id),
+      )
+    if (business && life.focusJob !== business.job && life.actionPoints > 0) {
+      const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === business.job)
+      if (focus) return focus
+    }
+    if (business && life.focusJob === business.job) {
+      const start = enabled.find((option) => option.action.type === 'start_business' && option.action.business === business.id)
+      if (start) return start
+    }
+  }
+  if (!life.home && life.age >= 18) {
+    const home = content.properties
+      .filter((property) => property.kingdom === life.kingdom)
+      .sort((a, b) => price(life, a, content) - price(life, b, content))
+      .find((property) => life.gold >= 3 * price(life, property, content))
+    const buyHome = home && enabled.find((option) => option.action.type === 'buy_property' && option.action.property === home.id)
+    if (buyHome) return buyHome
+  }
   const advanced = life.jobs.find((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')
-  if (advanced && life.focusJob !== advanced.jobId) {
+  if (life.businesses.length === 0 && life.actionPoints > 0 && advanced && life.focusJob !== advanced.jobId) {
     const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === advanced.jobId)
     if (focus) return focus
   }
-  const learnAdvanced = enabled.find((option) =>
-    option.action.type === 'learn_job' && content.jobs.find((job) => job.id === option.action.job)?.tier === 'advanced',
-  )
+  const learnAdvanced = enabled
+    .filter((option): option is ActionOption & { action: Extract<Action, { type: 'learn_job' }> } => option.action.type === 'learn_job')
+    .find((option) => content.jobs.find((job) => job.id === option.action.job)?.tier === 'advanced')
   if (!advanced && learnAdvanced) return learnAdvanced
+  const knownJobs = new Map(life.jobs.map((entry) => [entry.jobId, entry.level]))
+  const advancedGoal = content.jobs
+    .filter((job) => job.tier === 'advanced' && job.requires?.minJobLevel && !job.requires.minClass)
+    .map((job) => {
+      const requirements = Object.entries(job.requires!.minJobLevel!)
+      const known = requirements.filter(([id]) => knownJobs.has(id))
+      const missing = requirements.length - known.length
+      return { job, requirements, known, missing }
+    })
+    .filter((goal) => goal.known.length > 0)
+    .sort((a, b) => a.missing - b.missing || a.requirements.length - b.requirements.length)[0]
+  if (!advanced && advancedGoal && life.actionPoints > 0) {
+    const missingJob = advancedGoal.requirements.find(([id]) => !knownJobs.has(id))?.[0]
+    if (missingJob) {
+      const learn = enabled.find((option) => option.action.type === 'learn_job' && option.action.job === missingJob)
+      if (learn) return learn
+      const base = content.jobs.find((job) => job.id === missingJob)
+      const statToTrain = Object.entries(base?.minStats ?? {}).find(([stat, value]) => life.stats[stat as keyof Life['stats']] < value)?.[0]
+      const trainStat = enabled.find((option) => option.action.type === 'train_stat' && option.action.stat === statToTrain)
+      if (trainStat) return trainStat
+    }
+    const priority = [...advancedGoal.requirements].sort((a, b) => b[1] - a[1])
+    for (const [jobId, level] of priority) {
+      const current = knownJobs.get(jobId)
+      if (current === undefined || current >= level) continue
+      if (life.focusJob !== jobId) {
+        const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === jobId)
+        if (focus) return focus
+      }
+      const work = enabled.find((option) => option.action.type === 'level_job')
+      if (work) return work
+    }
+    for (const [stat, value] of Object.entries(advancedGoal.job.minStats)) {
+      if (life.stats[stat as keyof Life['stats']] >= value) continue
+      const trainStat = enabled.find((option) => option.action.type === 'train_stat' && option.action.stat === stat)
+      if (trainStat) return trainStat
+    }
+  }
   const elixir = life.inventory.find((item) => item.itemId === 'elixir')
   if (elixir) {
     const drink = enabled.find((option) => option.action.type === 'drink' && option.action.uid === elixir.uid)
@@ -84,6 +186,14 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   const brew = enabled.find((option) => option.action.type === 'brew')
   if (brew) return brew
   const race = content.races.find((entry) => entry.id === life.raceId)
+  if (life.businesses.some((business) => business.level < 5) && life.actionPoints >= 2 && rng.chance(0.35)) {
+    const manage = enabled.find((option) => {
+      const action = option.action
+      return action.type === 'manage' &&
+        life.businesses.some((business) => business.uid === action.uid && business.level < 5)
+    })
+    if (manage) return manage
+  }
   if (race?.family === 'monstrous' && life.jobs.length > 0) {
     const levelThreshold = content.evolutions
       .filter((form) => form.raceId === life.raceId && form.stage === life.evolution.stage + 1)
@@ -95,7 +205,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   }
   const preferredSchoolAction = enabled.find((option) => option.action.type === 'trial') ??
     enabled.find((option) => option.action.type === 'study')
-  if (life.magic.awakened && preferredSchoolAction) return preferredSchoolAction
+  if (life.magic.awakened && preferredSchoolAction && life.actionPoints === 1) return preferredSchoolAction
   if (life.evolution.stage >= 1 && !life.people.some((person) => person.bud)) {
     const bud = enabled.find((option) => option.action.type === 'bud')
     if (bud) return bud
@@ -161,16 +271,31 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   if (rest && health < 50) return rest
   const train = enabled.filter((o) => TRAINING.has(o.action.type))
   const people = enabled.filter((o) => PEOPLE.has(o.action.type))
-  const adventure = health >= 70 ? enabled.filter((o) => !TRAINING.has(o.action.type) && !PEOPLE.has(o.action.type) && !SHOP_ACTIONS.has(o.action.type)) : []
+  const adventure = health >= 70 ? enabled.filter((o) =>
+    !TRAINING.has(o.action.type) && !PEOPLE.has(o.action.type) && !SHOP_ACTIONS.has(o.action.type) &&
+    !HOLDINGS.has(o.action.type) && o.action.type !== 'focus_job',
+  ) : []
   const pools = [
-    { item: train, weight: 50 },
-    { item: adventure, weight: 30 },
-    { item: people, weight: age < 16 ? 0 : 15 },
+    { item: train, weight: 40 },
+    { item: adventure, weight: 25 },
+    { item: people, weight: age < 16 ? 0 : 35 },
   ].filter((p) => p.item.length > 0)
   const pool = rng.pickWeighted(pools)
   if (!pool) {
-    const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type))
+    const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type) && option.action.type !== 'focus_job')
     return useful.length > 0 ? useful[rng.int(0, useful.length - 1)] : undefined
+  }
+  if (pool === adventure && life.age >= 15 && life.guild) {
+    const rank = rankIndex(life.guild.rank)
+    const dungeon = content.dungeons
+      .filter((entry) => rankIndex(entry.minRank) <= rank && (life.deepestFloor[entry.id] ?? 0) < entry.floors)
+      .sort((a, b) => rankIndex(b.minRank) - rankIndex(a.minRank))[0]
+    if (dungeon && dungeon.kingdom !== life.kingdom) {
+      const travel = enabled.find((option) => option.action.type === 'travel' && option.action.kingdom === dungeon.kingdom)
+      if (travel) return travel
+    }
+    const dive = enabled.find(o => o.action.type === 'dive' && o.action.dungeon === dungeon?.id)
+    if (dive && rng.chance(0.5)) return dive
   }
   if (pool !== people) return pool[rng.int(0, pool.length - 1)]
   // People actions: pick the kind first, so romance and family are not drowned out by one Talk per person.
@@ -188,7 +313,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   return ofType[rng.int(0, ofType.length - 1)]
 }
 
-const MAX_TAPS = 2000
+const MAX_TAPS = 120
 
 const bump = (m: Record<string, number>, k: string) => {
   m[k] = (m[k] ?? 0) + 1
@@ -248,20 +373,53 @@ export function simulateLives(
   let pathLives = 0
   let lostControl = 0
   let ascensionEndings = 0
+  let homeOwners = 0
+  let businessOwners = 0
+  let travellers = 0
+  let repossessed = 0
+  const peakGolds: number[] = []
   const first15Shares: Record<string, { specific: number; total: number }> = {}
+  const seedEvents = new Set(content.events.flatMap((event) =>
+    event.choices.flatMap((choice) => (choice.outcomes ?? []).flatMap((outcome) =>
+      outcome.effects.seed ? [outcome.effects.seed.event] : [],
+    )),
+  ))
+  let finishedArcs = 0
+  let twoArcs = 0
+  let firedSeeds = 0
+  let resolvedAmbitions = 0
+  let worldEventStarts = 0
+  let worldYears = 0
+  let deedCount = 0
+  let introducedIdeas = 0
+  let secretsWithReveal = 0
+  let secretsAssigned = 0
+  const favours: number[] = []
+  const epitaphs = new Set<string>()
 
   for (let i = 0; i < n; i++) {
     let state = carry ?? newGame(rng.int(0, 0x7fffffff), content, meta)
     carry = undefined
     let taps = 0
     let steps = 0
+    let peakGold = state.life.gold
+    let ownedHome = false
+    let ownedBusiness = false
+    let everMarried = false
+    let travelled = false
+    let lifeSeedsFired = 0
     const first15Events: string[] = []
     while (state.life.alive && taps < maxTaps && steps < maxSteps) {
       steps++
+      ownedHome ||= Boolean(state.life.home && state.life.properties.some((property) => property.uid === state.life.home))
+      ownedBusiness ||= state.life.businesses.length > 0
+      everMarried ||= !!state.life.flags.married
+      travelled ||= state.life.kingdom !== state.life.origin.kingdom
       if (state.pending.length > 0) {
         const ev = content.eventsById.get(state.pending[0])
         const life = state.life
-        if (ev && life.age <= 15) first15Events.push(ev.id)
+        if (ev && life.age <= 15 && !ev.chainOnly && (ev.kind === undefined || ev.kind === 'card')) first15Events.push(ev.id)
+        if (ev && seedEvents.has(ev.id)) lifeSeedsFired++
         const open = (ev?.choices ?? []).map((c, i) => (choiceBlockReason(life, c, content) === null ? i : -1)).filter((i) => i >= 0)
         const findEffect = (choiceIndex: number, kind: 'learnSchool' | 'evolve') => {
           const choice = ev?.choices[choiceIndex]
@@ -288,13 +446,35 @@ export function simulateLives(
         if (selected) {
           state = performAction(state, content, selected.action).state
         } else {
+          const beforeYear = state.world.year
+          const beforeEvents = new Set(state.world.events.map((event) => `${event.id}:${event.start}`))
           state = advanceYear(state, content)
+          worldYears += state.world.year - beforeYear
+          worldEventStarts += state.world.events.filter((event) => !beforeEvents.has(`${event.id}:${event.start}`)).length
           taps++
         }
       }
+      peakGold = Math.max(peakGold, state.life.gold)
     }
+    if (ownedHome) homeOwners++
+    if (ownedBusiness) businessOwners++
+    if (travelled) travellers++
+    if (state.life.log.some((entry) => entry.text.includes('was taken for unpaid upkeep'))) repossessed++
+    peakGolds.push(peakGold)
     const stuck = state.life.alive
     const finished = finishLife(state, content)
+    if (finished.life.arcs.some((arc) => arc.ended && arc.branch.outcome !== 'faded')) finishedArcs++
+    if (finished.life.arcs.length >= 2) twoArcs++
+    firedSeeds += lifeSeedsFired
+    resolvedAmbitions += finished.life.people.filter((person) => person.ambition?.outcome !== undefined).length
+    deedCount += finished.world.deeds.length
+    if (finished.life.earth.introduced.length > 0) introducedIdeas++
+    if (finished.life.secret) {
+      secretsAssigned++
+      if (finished.life.secret.revealed) secretsWithReveal++
+    }
+    favours.push(finished.life.goddess.favour)
+    if (finished.life.epitaph) epitaphs.add(finished.life.epitaph)
     meta = finished.meta
     if (finished.life.jobs.some((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')) advancedJobs++
     if (finished.life.jobs.some((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'apex')) apexJobs++
@@ -339,7 +519,7 @@ export function simulateLives(
     }
     deepest.push(Object.values(finished.life.deepestFloor).reduce((m, x) => Math.max(m, x), 0))
     if (finished.life.flags.conquered_any) conquered++
-    if (finished.life.flags.married) married++
+    if (everMarried || finished.life.flags.married) married++
     if (finished.life.flags.heir) heirs++
     childCounts.push(finished.life.people.filter((p) => p.role === 'child').length)
     companionDeaths += finished.life.log.filter((l) => l.text.includes('fell holding the line')).length
@@ -399,6 +579,25 @@ export function simulateLives(
       lostControlPct: n > 0 ? (lostControl / n) * 100 : 0,
       ascensionEndingsPct: n > 0 ? (ascensionEndings / n) * 100 : 0,
     },
+    economy: {
+      homeOwnerPct: n > 0 ? (homeOwners / n) * 100 : 0,
+      businessPct: n > 0 ? (businessOwners / n) * 100 : 0,
+      travelledPct: n > 0 ? (travellers / n) * 100 : 0,
+      repossessedPct: n > 0 ? (repossessed / n) * 100 : 0,
+      medianPeakGold: median(peakGolds),
+    },
+    story: {
+      arcFinishedPct: n > 0 ? (finishedArcs / n) * 100 : 0,
+      twoArcsPct: n > 0 ? (twoArcs / n) * 100 : 0,
+      seedsFiredPerLife: n > 0 ? firedSeeds / n : 0,
+      ambitionsResolvedPerLife: n > 0 ? resolvedAmbitions / n : 0,
+      worldEventsPerCentury: worldYears > 0 ? (worldEventStarts / worldYears) * 100 : 0,
+      deedsPerBloodline: n > 0 ? deedCount / n : 0,
+      favourMedian: median(favours),
+      ideasIntroducedPct: n > 0 ? (introducedIdeas / n) * 100 : 0,
+      secretRevealedPct: secretsAssigned > 0 ? (secretsWithReveal / secretsAssigned) * 100 : 0,
+      epitaphUniquePct: n > 0 ? (epitaphs.size / n) * 100 : 0,
+    },
   }
 }
 
@@ -436,5 +635,7 @@ if (isEntry) {
   console.log(`gear: equipped ${r.gear.equippedPct.toFixed(1)}%, median weapon power ${r.gear.medianWeaponPower}, soul-forged ${r.gear.soulForgedPct.toFixed(1)}%, bosses beaten ${r.gear.bossesBeaten}`)
   console.log(`deep: ${JSON.stringify(r.deep)}`)
   console.log(`dungeons: median deepest floor ${r.dungeons.medianDeepest}, conquered ${r.dungeons.conqueredPct.toFixed(1)}%`)
+  console.log(`economy: ${JSON.stringify(r.economy)}`)
+  console.log(`story: ${JSON.stringify(r.story)}`)
   console.log(`\nneverSeen (${r.neverSeen.length}): ${r.neverSeen.join(', ') || '-'}`)
 }

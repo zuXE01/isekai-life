@@ -1,0 +1,106 @@
+[
+  {
+    "id": "soap",
+    "name": "Soap",
+    "steps": [
+      "earth_idea_soap_1",
+      "earth_idea_soap_2",
+      "earth_idea_soap_3"
+    ],
+    "reward": "People can use soap to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "paper",
+    "name": "Paper",
+    "steps": [
+      "earth_idea_paper_1",
+      "earth_idea_paper_2",
+      "earth_idea_paper_3"
+    ],
+    "reward": "People can use paper to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "printing",
+    "name": "The Printing Press",
+    "steps": [
+      "earth_idea_printing_1",
+      "earth_idea_printing_2",
+      "earth_idea_printing_3"
+    ],
+    "reward": "People can use the printing press to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "compass",
+    "name": "A Reliable Compass",
+    "steps": [
+      "earth_idea_compass_1",
+      "earth_idea_compass_2",
+      "earth_idea_compass_3"
+    ],
+    "reward": "People can use a reliable compass to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "crop_rotation",
+    "name": "Crop Rotation",
+    "steps": [
+      "earth_idea_crop_rotation_1",
+      "earth_idea_crop_rotation_2"
+    ],
+    "reward": "People can use crop rotation to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "semaphore",
+    "name": "Semaphore",
+    "steps": [
+      "earth_idea_semaphore_1",
+      "earth_idea_semaphore_2"
+    ],
+    "reward": "People can use semaphore to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "preservation",
+    "name": "Food Preservation",
+    "steps": [
+      "earth_idea_preservation_1",
+      "earth_idea_preservation_2"
+    ],
+    "reward": "People can use food preservation to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "irrigation",
+    "name": "Irrigation",
+    "steps": [
+      "earth_idea_irrigation_1",
+      "earth_idea_irrigation_2"
+    ],
+    "reward": "People can use irrigation to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "lens",
+    "name": "A Reading Lens",
+    "steps": [
+      "earth_idea_lens_1",
+      "earth_idea_lens_2"
+    ],
+    "reward": "People can use a reading lens to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  },
+  {
+    "id": "windmill",
+    "name": "The Windmill",
+    "steps": [
+      "earth_idea_windmill_1",
+      "earth_idea_windmill_2"
+    ],
+    "reward": "People can use the windmill to solve a problem.",
+    "risk": "The first attempt attracts curious neighbors and one very confident goat."
+  }
+]

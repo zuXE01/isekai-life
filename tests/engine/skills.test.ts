@@ -46,16 +46,16 @@ describe('cheat skills', () => {
     expect(xp.xp).toBe(50)
   })
 
-  it('keeps Infinite Pantry happiness at 20 and makes gifts free', () => {
+  it('keeps Infinite Pantry happiness above its floor and makes gifts free', () => {
     const life = makeLife({
       age: 100,
       happiness: 10,
       cheatSkill: 'infinite_pantry',
       skills: [{ skillId: 'infinite_pantry', tier: 'unique' }],
-      people: [{ id: 'p1', name: 'Old Parent', sex: 'f', raceId: 'human', role: 'parent', bornAt: -50, affinity: 10, alive: true, power: 0, inParty: false }],
+      people: [{ id: 'p1', name: 'Old Parent', sex: 'f', raceId: 'human', role: 'parent', bornAt: -50, affinity: 10, alive: true, power: 0, health: 100, inParty: false, traits: [], ambition: null, remembers: [], debt: 0, regard: 10 }],
     })
     const oldAgeContent = { ...content, races: content.races.map((race) => race.id === 'human' ? { ...race, lifespan: 1 } : race) }
-    expect(advanceYear(makeState({ life }), oldAgeContent).life.happiness).toBe(20)
+    expect(advanceYear(makeState({ life }), oldAgeContent).life.happiness).toBe(21)
     const gift = performAction(makeState({ life: { ...life, age: 20 } }), content, { type: 'gift', person: 'p1' })
     expect(gift.state.life.gold).toBe(0)
     expect(gift.state.life.actionPoints).toBe(2)

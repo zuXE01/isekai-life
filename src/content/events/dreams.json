@@ -1,0 +1,410 @@
+[
+  {
+    "id": "dream_01",
+    "title": "A Door in the Dark",
+    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_1",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_02",
+    "title": "The Familiar Lantern",
+    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "promise_return"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_2",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_03",
+    "title": "A Voice in the Rain",
+    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_3",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_04",
+    "title": "A Door in the Dark",
+    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "promise_return"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_4",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_05",
+    "title": "The Familiar Lantern",
+    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_5",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_06",
+    "title": "A Voice in the Rain",
+    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "promise_return"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_6",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_07",
+    "title": "A Door in the Dark",
+    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_7",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_08",
+    "title": "The Familiar Lantern",
+    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "promise_return"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_8",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_09",
+    "title": "A Voice in the Rain",
+    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_9",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_10",
+    "title": "A Door in the Dark",
+    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "promise_return"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_10",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_11",
+    "title": "The Familiar Lantern",
+    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "the_rival"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_11",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dream_12",
+    "title": "A Voice in the Rain",
+    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.03,
+    "kind": "dream",
+    "requires": {
+      "dreamOf": "promise_return"
+    },
+    "choices": [
+      {
+        "label": "Remember the dream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "remember": {
+                "id": "dream_12",
+                "text": "A dream that seemed to know the future.",
+                "tags": [
+                  "dream"
+                ],
+                "weight": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

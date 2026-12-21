@@ -10,7 +10,7 @@ export function eligibleEvents(state: GameState, content: Content): GameEvent[] 
     if (e.once && life.seenEvents.includes(e.id)) return false
     const cd = life.cooldowns[e.id]
     if (cd !== undefined && cd > life.age) return false
-    return meetsRequires(life, e.requires, content)
+    return meetsRequires(life, e.requires, content, state)
   })
 }
 

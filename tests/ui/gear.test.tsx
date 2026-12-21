@@ -19,6 +19,7 @@ async function start(patch: Partial<GameState['life']> = {}) {
     pending: [],
     life: {
       ...game.life,
+      kingdom: 'verdane',
       age: 20,
       gold: 200,
       guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 },

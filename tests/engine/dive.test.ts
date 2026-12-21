@@ -91,6 +91,11 @@ describe('during a dive', () => {
 describe('deadly floors', () => {
   const deep = { dungeonId: 'test_cave', floor: 5, loot: 10, xp: 0, items: [] }
   const deadly = stateWhere((n) => n < 70)
+  it('Quiet Step turns a deadly result into a banked retreat', () => {
+    const s = at({ ...weak, cheatSkill: 'quiet_step', dive: deep }, { rngState: deadly })
+    const r = act(s, { type: 'dive_deeper' })
+    expect(r.state.life).toMatchObject({ alive: true, dive: undefined, gold: s.life.gold + 10 })
+  })
   it('Second Wind saves one death per life', () => {
     const s = at({ ...weak, skills: [{ skillId: 'second_wind', tier: 'unique' }], dive: deep }, { rngState: deadly })
     const r = act(s, { type: 'dive_deeper' })
@@ -115,3 +120,4 @@ it('is deterministic', () => {
   }
   expect(run()).toEqual(run())
 })
+

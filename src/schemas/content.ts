@@ -28,6 +28,10 @@ const StatNumbers = z.partialRecord(StatKeySchema, z.number())
 
 export const RoleSchema = z.enum(['parent', 'sibling', 'friend', 'rival', 'lover', 'spouse', 'child'])
 export type Role = z.infer<typeof RoleSchema>
+export const SeasonSchema = z.enum(['spring', 'summer', 'autumn', 'winter'])
+export const CardKindSchema = z.enum(['card', 'letter', 'rumour', 'diary', 'dream'])
+
+const BranchValueSchema = z.union([z.string(), z.number(), z.boolean()])
 
 export const CheckSchema = z.object({
   stat: StatKeySchema,
@@ -53,6 +57,8 @@ export const RequiresSchema = z.object({
   minJobLevel: z.record(z.string(), z.number().int().min(0)).optional(),
   minMana: z.number().finite().min(0).optional(),
   inGuild: z.array(z.string()).optional(),
+  minBossKills: z.number().int().positive().optional(),
+  adultChild: z.boolean().optional(),
   minGuildRank: RankSchema.optional(),
   /** Dungeon id → minimum deepest floor cleared. */
   minFloor: z.record(z.string(), z.number().int().min(0)).optional(),
@@ -77,6 +83,31 @@ export const RequiresSchema = z.object({
   maxStep: z.number().int().min(5).max(9).optional(),
   minSanity: z.number().finite().min(0).max(100).optional(),
   maxSanity: z.number().finite().min(0).max(100).optional(),
+  inKingdom: z.array(z.string()).optional(),
+  standingAtMost: z.number().int().min(-2).max(2).optional(),
+  standingAtLeast: z.number().int().min(-2).max(2).optional(),
+  ownsProperty: z.boolean().optional(),
+  minBusinessLevel: z.number().int().min(1).max(5).optional(),
+  memory: z.array(z.string()).optional(),
+  arcBranch: z.object({ id: z.string(), key: z.string(), value: BranchValueSchema }).optional(),
+  arcActive: z.string().optional(),
+  personTrait: z.object({ role: RoleSchema.optional(), trait: z.string() }).optional(),
+  personRemembers: z.string().optional(),
+  secretEnemy: z.boolean().optional(),
+  worldEvent: z.string().optional(),
+  worldFlag: z.array(z.string()).optional(),
+  notWorldFlag: z.array(z.string()).optional(),
+  season: SeasonSchema.optional(),
+  minFavour: z.number().int().min(-50).max(50).optional(),
+  maxFavour: z.number().int().min(-50).max(50).optional(),
+  earthStrength: z.number().finite().min(0).max(1).optional(),
+  earthStrengthMax: z.number().finite().min(0).max(1).optional(),
+  secret: z.string().optional(),
+  dreamOf: z.string().optional(),
+  minMemoryCount: z.number().int().min(0).optional(),
+  hasLivingPerson: z.boolean().optional(),
+  mysteryChapter: z.number().int().min(0).optional(),
+  minIdeas: z.number().int().min(0).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 
@@ -99,8 +130,11 @@ export const EffectsSchema = z.object({
   death: z.object({ cause: z.string() }).optional(),
   unlockEnding: z.string().optional(),
   addPerson: z.object({ role: z.enum(['friend', 'rival', 'lover']) }).optional(),
-  /** Added to the affinity of every living person of this role. */
-  affinity: z.object({ role: RoleSchema, delta: z.number().finite() }).optional(),
+  divorce: z.boolean().optional(),
+  adopt: z.boolean().optional(),
+  expel: z.boolean().optional(),
+  /** Default to the person named on the card. */
+  affinity: z.object({ role: RoleSchema, who: z.enum(['top', 'all']).optional(), delta: z.number().finite() }).optional(),
   classShift: z.union([z.literal(1), z.literal(-1)]).optional(),
   standing: z.number().int().optional(),
   awaken: z.boolean().optional(),
@@ -112,6 +146,35 @@ export const EffectsSchema = z.object({
   assignCalling: z.boolean().optional(),
   sanity: z.number().finite().optional(),
   digestion: z.number().finite().optional(),
+  remember: z.object({
+    id: z.string().min(1), text: z.string(), tags: z.array(z.string()), weight: z.number().int().min(1).max(3),
+  }).optional(),
+  arc: z.object({
+    start: z.string().optional(),
+    advance: z.string().optional(),
+    branch: z.string().optional(),
+    key: z.string().optional(),
+    value: BranchValueSchema.optional(),
+    end: z.string().optional(),
+    outcome: z.string().optional(),
+  }).refine((arc) => [arc.start, arc.advance, arc.branch, arc.end].filter((value) => value !== undefined).length >= 1, {
+    message: 'arc effect needs a start, advance, branch, or end operation',
+  }).optional(),
+  seed: z.object({
+    id: z.string().min(1), event: z.string().min(1), inYears: z.tuple([z.number().int().min(0), z.number().int().min(0)]),
+    carry: z.enum(['life', 'bloodline']),
+  }).refine((seed) => seed.inYears[0] <= seed.inYears[1], { message: 'seed window minimum must be <= maximum' }).optional(),
+  deed: z.object({ id: z.string().min(1), text: z.string(), flags: z.array(z.string()).default([]) }).optional(),
+  harm: z.object({
+    who: z.union([RoleSchema, z.literal('top'), z.string()]),
+    affinity: z.number().optional(), regard: z.number().optional(), health: z.number().optional(),
+    death: z.boolean().optional(), text: z.string(),
+  }).optional(),
+  revealSecret: z.boolean().optional(),
+  favour: z.number().int().min(-50).max(50).optional(),
+  introduceIdea: z.string().optional(),
+  forget: z.string().optional(),
+  classSet: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
 })
 export type Effects = z.infer<typeof EffectsSchema>
 
@@ -154,6 +217,8 @@ export const GameEventSchema = z.object({
   cooldown: z.number().optional(),
   chainOnly: z.boolean().optional(),
   tags: z.array(z.string()).optional(),
+  kind: CardKindSchema.optional(),
+  speaker: z.string().optional(),
   requires: RequiresSchema.optional(),
   choices: z.array(ChoiceSchema).min(1),
 })
@@ -234,6 +299,106 @@ export const RacePathSchema = z.object({
 })
 export type RacePath = z.infer<typeof RacePathSchema>
 
+export const KingdomSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  text: z.string(),
+  travelCost: z.number().int().min(0),
+  priceMod: z.number().finite().min(0.8).max(1.3),
+  standing: z.object({
+    kin: z.number().int().min(-2).max(2),
+    beastblood: z.number().int().min(-2).max(2),
+    monstrous: z.number().int().min(-2).max(2),
+  }),
+  festivals: z.array(z.object({
+    id: z.string().min(1), name: z.string().min(1), season: SeasonSchema, cards: z.array(z.string().min(1)).min(1),
+  })).max(2).optional(),
+})
+export type Kingdom = z.infer<typeof KingdomSchema>
+
+export const PropertySchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  kingdom: z.string().min(1),
+  price: z.number().int().positive(),
+  upkeep: z.number().int().min(0),
+  happiness: z.number().int(),
+  rent: z.number().int().min(0),
+  upgrades: z.array(z.string().min(1)).length(3),
+  text: z.string(),
+  minClass: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
+})
+export type Property = z.infer<typeof PropertySchema>
+
+export const BusinessSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  job: z.string().min(1),
+  startCost: z.number().int().positive(),
+  baseIncome: z.number().int().min(0),
+  text: z.string(),
+})
+export type Business = z.infer<typeof BusinessSchema>
+
+export const ArcSchema = z.object({
+  id: z.string().min(1),
+  title: z.string().min(1),
+  kind: z.enum(['shared', 'race', 'mystery']),
+  raceId: z.string().optional(),
+  trigger: z.object({ requires: RequiresSchema, chance: nonNegative.max(1) }),
+  beats: z.array(z.object({ event: z.string().min(1), gap: z.tuple([z.number().int().min(0), z.number().int().min(0)]) }))
+    .min(1).superRefine((beats, ctx) => {
+      beats.forEach((beat, index) => {
+        if (beat.gap[0] > beat.gap[1]) ctx.addIssue({ code: 'custom', path: [index, 'gap'], message: 'gap minimum must be <= maximum' })
+      })
+    }),
+  maxActive: z.number().int().positive().optional(),
+})
+export type ArcDefinition = z.infer<typeof ArcSchema>
+
+export const WorldEventSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  kingdoms: z.enum(['one', 'two', 'all']),
+  chance: nonNegative.max(1),
+  duration: z.tuple([z.number().int().positive(), z.number().int().positive()]),
+  priceMod: z.number().finite().positive().optional(),
+  dangerMod: z.number().finite().positive().optional(),
+  startNews: z.string(),
+  endNews: z.string(),
+})
+export type WorldEventDefinition = z.infer<typeof WorldEventSchema>
+
+export const EarthIdeaSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  steps: z.array(z.string().min(1)).min(2).max(3),
+  reward: z.string(),
+  risk: z.string(),
+})
+export type EarthIdea = z.infer<typeof EarthIdeaSchema>
+export const SecretSchema = z.object({
+  id: z.string().min(1), name: z.string().min(1), revealArc: z.string().min(1),
+  revealText: z.string(), effects: EffectsSchema.optional(),
+})
+export type SecretDefinition = z.infer<typeof SecretSchema>
+export const AmbitionsSchema = z.array(z.object({
+  kind: z.string().min(1), success: z.array(z.string()).min(1), failure: z.array(z.string()).min(1),
+}))
+export const EpitaphTemplatesSchema = z.object({
+  openers: z.record(z.string(), z.array(z.string()).min(1)),
+  memory: z.array(z.string()).min(1),
+  arc: z.array(z.string()).min(1),
+  closers: z.record(z.string(), z.array(z.string()).min(1)),
+  fallback: z.array(z.string()).min(1),
+})
+export const SeasonsSchema = z.object({
+  spring: z.array(z.string()).min(1),
+  summer: z.array(z.string()).min(1),
+  autumn: z.array(z.string()).min(1),
+  winter: z.array(z.string()).min(1),
+})
+
 export const EvolutionSchema = z.object({
   id: z.string(),
   raceId: z.string(),
@@ -266,7 +431,6 @@ export type Ending = z.infer<typeof EndingSchema>
 
 export const NameListsSchema = z.object({
   given: z.object({ m: z.array(z.string()), f: z.array(z.string()) }),
-  kingdoms: z.array(z.string()),
   earthDeaths: z.array(z.object({ id: z.string(), text: z.string(), flag: z.string() })),
   surnames: z.array(z.string()),
   soulNames: z.array(z.string()),
@@ -321,6 +485,7 @@ export const DungeonSchema = z
     /** Floor number (as a string key) → boss name. */
     bosses: z.record(z.string(), z.string()),
     loot: z.array(z.string()),
+    kingdom: z.string().min(1),
   })
   .refine(
     (d) => Object.keys(d.bosses).every((k) => /^\d+$/.test(k) && Number(k) >= 1 && Number(k) <= d.floors),
@@ -328,7 +493,20 @@ export const DungeonSchema = z
   )
 export type Dungeon = z.infer<typeof DungeonSchema>
 
+export const WeaponRankSchema = z.enum(['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS', 'SSS+', 'World'])
+export function rankPower(rank?: z.infer<typeof WeaponRankSchema>) {
+  switch (rank) {
+    case 'SS': return 7
+    case 'SSS': return 14
+    case 'SSS+': return 21
+    case 'World': return 30
+    default: return 0
+  }
+}
+
 const ItemBaseSchema = z.object({
+  weaponRank: WeaponRankSchema.optional(),
+  scaling: z.number().int().min(1).max(100).optional(),
   id: z.string().min(1),
   name: z.string().min(1),
   slot: SlotSchema,
@@ -363,7 +541,7 @@ export const ItemSchema = ItemBaseSchema.superRefine((item, ctx) => {
     if (item[field] === undefined) ctx.addIssue({ code: 'custom', path: [field], message: `${item.slot} requires ${field}` })
   }
   const allowed: Record<Slot, (keyof typeof item)[]> = {
-    weapon: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'weaponType', 'material', 'grade', 'stat', 'power'],
+    weapon: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'weaponType', 'material', 'grade', 'stat', 'power', 'weaponRank', 'scaling'],
     armor: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'guard'],
     accessory: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'bonus'],
     consumable: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'use'],
@@ -376,7 +554,7 @@ export const ItemSchema = ItemBaseSchema.superRefine((item, ctx) => {
   if (item.slot === 'weapon' && item.material && item.grade && item.power !== undefined) {
     const materialPower = [4, 8, 12, 18, 26, 36][MaterialSchema.options.indexOf(item.material)]
     const gradeBonus = [0, 3, 7, 12][GradeSchema.options.indexOf(item.grade)]
-    if (item.power !== materialPower + gradeBonus) ctx.addIssue({ code: 'custom', path: ['power'], message: 'weapon power must match material and grade' })
+    if (item.power !== materialPower + gradeBonus + rankPower(item.weaponRank)) ctx.addIssue({ code: 'custom', path: ['power'], message: 'weapon power must match material, grade and rank' })
   }
 })
 export type Item = z.infer<typeof ItemSchema>
@@ -436,4 +614,14 @@ export type Content = {
   racePaths: RacePath[]
   evolutions: Evolution[]
   paths: Path[]
+  kingdoms: Kingdom[]
+  properties: Property[]
+  businesses: Business[]
+  arcs: ArcDefinition[]
+  worldEvents: WorldEventDefinition[]
+  earthIdeas: EarthIdea[]
+  secrets: SecretDefinition[]
+  ambitions: z.infer<typeof AmbitionsSchema>
+  epitaphs: z.infer<typeof EpitaphTemplatesSchema>
+  seasons: z.infer<typeof SeasonsSchema>
 }

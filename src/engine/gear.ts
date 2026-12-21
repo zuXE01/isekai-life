@@ -31,7 +31,7 @@ export function weaponPower(life: Life, content: Content): number {
   const item = equippedItem(life, 'weapon', content)
   if (!item || item.power === undefined || item.stat === undefined) return 0
   const owned = life.inventory.find((x) => x.uid === life.equipped.weapon)!
-  return item.power + Math.floor(effectiveStat(life, item.stat, content) / 10) + soulGrowth(owned)
+  return item.power + Math.floor(effectiveStat(life, item.stat, content) * (item.scaling ?? 10) / 100) + soulGrowth(owned)
 }
 
 export function effectiveStat(life: Life, stat: StatKey, content: Content): number {

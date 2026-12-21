@@ -53,7 +53,7 @@ describe('race-path UI', () => {
   })
 
   it('shows class for a human and form name for an evolved slime', async () => {
-    await start({ raceId: 'human', class: 'noble', standing: 40 })
+    await start({ raceId: 'human', class: 'noble', standing: { verdane: 40 } })
     expect(screen.getByRole('heading', { level: 1 }).parentElement?.textContent).toContain('Noble ·')
     cleanup()
     const form = content.evolutions.find((entry) => entry.raceId === 'slime')!

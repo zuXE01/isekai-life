@@ -1,8 +1,10 @@
 import { oldAgeChance } from './death'
+import { memoryText } from './memory'
 import type { Rng } from './rng'
 import type { Content, Life, Person, Role } from './types'
 
 export const ROLES: readonly Role[] = ['parent', 'sibling', 'friend', 'rival', 'lover', 'spouse', 'child']
+export const TRAITS = ['proud', 'greedy', 'loyal', 'reckless', 'kind', 'jealous', 'ambitious', 'timid', 'pious', 'cunning', 'honest', 'restless'] as const
 
 const DEFAULT_AFFINITY: Partial<Record<Role, number>> = { friend: 30, rival: -30, lover: 50 }
 
@@ -43,6 +45,14 @@ export function makePerson(
   const lifespan = content.races.find((r) => r.id === raceId)?.lifespan ?? 0
   const near = Math.max(0, life.age + rng.int(-3, 3))
   const age = opts.age ?? (lifespan > 0 ? Math.min(near, Math.floor(0.7 * lifespan)) : near)
+  const affinity = opts.affinity ?? ((DEFAULT_AFFINITY[role] ?? 0) +
+    (life.cheatSkill === 'kindred_heart' && role in DEFAULT_AFFINITY ? 20 : 0))
+  const traits = [TRAITS[rng.int(0, TRAITS.length - 1)]!]
+  if (rng.chance(0.35)) {
+    const second = TRAITS[rng.int(0, TRAITS.length - 1)]!
+    if (!traits.includes(second)) traits.push(second)
+  }
+  const ambitionKind = rng.pickWeighted(content.ambitions.map((ambition) => ({ item: ambition.kind, weight: 1 })))
   return {
     id: `p${life.people.length + 1}`,
     name: pickName(life, content, rng, sex),
@@ -50,12 +60,18 @@ export function makePerson(
     raceId,
     role,
     bornAt: life.age - age,
-    affinity: opts.affinity ?? DEFAULT_AFFINITY[role] ?? 0,
+    affinity,
     alive: true,
     power: rng.int(10, 50),
+    health: 100,
     inParty: false,
     tribeMember: opts.tribeMember,
     bud: opts.bud,
+    traits,
+    ambition: rng.chance(0.35) && ambitionKind ? { kind: ambitionKind, progress: 0 } : null,
+    remembers: [],
+    debt: 0,
+    regard: affinity,
   }
 }
 
@@ -101,23 +117,44 @@ export function partyBonus(life: Life): number {
 }
 
 /** Replace {role} placeholders with the name of the closest living person of that role, or "someone". */
-export function fillNames(text: string, life: Life): string {
-  return text.replace(/\{(\w+)\}/g, (whole, role: string) => {
-    if (!(ROLES as readonly string[]).includes(role)) return whole
-    return livingWithRole(life, role as Role)[0]?.name ?? 'someone'
+export function fillNames(text: string, life: Life, content?: Content, worldYear = 0): string {
+  const season = ['spring', 'summer', 'autumn', 'winter'][((worldYear % 4) + 4) % 4] as 'spring' | 'summer' | 'autumn' | 'winter'
+  return text.replace(/\{(\w+)(?::([^}]+))?\}/g, (whole, token: string, id?: string) => {
+    if (token === 'name') return life.name
+    if (token === 'kingdom') return content?.kingdoms.find((entry) => entry.id === life.kingdom)?.name ?? life.kingdom
+    if (token === 'class') return life.class ?? 'commoner'
+    if (token === 'raceStir') return content?.racePaths.find((entry) => entry.raceId === life.raceId)?.stirText ?? 'Something stirs within you.'
+    if (token === 'memory') return memoryText(life, id ?? '') || 'an old memory'
+    if (token === 'traitPerson') return life.people.find((person) => person.alive && person.traits.length > 0)?.name ?? 'someone'
+    if (token === 'debtor') return life.people.find((person) => person.alive && person.debt !== 0)?.name ?? 'someone'
+    if (token === 'ancestor' || token === 'parent') return typeof life.flags.ancestor_name === 'string' ? life.flags.ancestor_name : 'your ancestor'
+    if (token === 'parentMemory') return life.memories.find((memory) => memory.inherited)?.text ?? 'a story from long ago'
+    if (token === 'parentArc') return typeof life.flags.parent_arc === 'string' ? life.flags.parent_arc : 'an unfinished thread'
+    if (token === 'season') {
+      const options = content?.seasons[season] ?? []
+      return options.length > 0 ? options[life.age % options.length]! : season
+    }
+    if (!(ROLES as readonly string[]).includes(token)) return whole
+    return livingWithRole(life, token as Role)[0]?.name ?? 'someone'
   })
 }
 
 const clampAffinity = (n: number) => Math.max(-100, Math.min(100, Math.round(n)))
 
 /** Change one person's affinity; a rival who reaches 20 becomes a friend. */
-export function withAffinity(p: Person, delta: number): { person: Person; logs: string[] } {
-  const affinity = clampAffinity(p.affinity + delta)
+export function withAffinity(p: Person, delta: number, cause: 'normal' | 'gift' | 'insult' = 'normal'): { person: Person; logs: string[] } {
+  let adjusted = delta
+  if (adjusted < 0 && p.traits.includes('loyal')) adjusted = Math.ceil(adjusted / 2)
+  if (cause === 'gift' && adjusted > 0 && p.traits.includes('kind')) adjusted *= 2
+  if (cause === 'insult' && adjusted < 0 && p.traits.includes('proud')) adjusted *= 2
+  const affinity = clampAffinity(p.affinity + adjusted)
+  const regard = clampAffinity(p.regard + adjusted)
   if (p.role === 'rival' && affinity >= 20) {
-    return { person: { ...p, affinity, role: 'friend' }, logs: [`${p.name} is no longer your rival.`] }
+    return { person: { ...p, affinity, regard, role: 'friend' }, logs: [`${p.name} is no longer your rival.`] }
   }
-  return { person: { ...p, affinity }, logs: [] }
+  return { person: { ...p, affinity, regard }, logs: [] }
 }
+
 
 /** Every living person's affinity moves toward 0 by `years`, never past it. */
 export function driftAffinity(people: Person[], years: number): Person[] {
@@ -151,7 +188,10 @@ export function agePeople(life: Life, content: Content, rng: Rng): { life: Life;
       ...life,
       people,
       happiness: Math.max(pantry ? 20 : 0, Math.min(100, happiness)),
-      ...(soulShaken ? { flags: { ...life.flags, soul_shaken: true } } : {}),
+      ...(soulShaken ? { flags: { ...life.flags, soul_shaken: true,
+        ...(life.people.some((p,i) => p.alive && p.role === 'spouse' && !people[i].alive)
+          ? { married: false, widowed: true } : {}),
+      } } : {}),
     },
     logs,
   }

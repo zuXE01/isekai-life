@@ -18,7 +18,8 @@ export function statTrainGain(value: number): number {
 }
 
 export function studyGain(life: Life, school: School): number {
-  return 10 + Math.floor(life.stats[school.stat] / 5)
+  const gain = 10 + Math.floor(life.stats[school.stat] / 5)
+  return life.cheatSkill === 'ledger_mind' ? Math.floor(gain * 1.5) : gain
 }
 
 export function trialDc(rank: number): number {

@@ -1,0 +1,1017 @@
+[
+  {
+    "id": "dilemma_01",
+    "title": "The Cost of a Choice",
+    "text": "A bridge toll keeper has lost the ledger and found your name in the mud.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3,
+              "standing": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_02",
+    "title": "A Poorly Timed Question",
+    "text": "Two families ask you to choose which roof gets the last timber.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_03",
+    "title": "Two Needs, One Answer",
+    "text": "A caravan can be saved, but someone must stay with the stubborn mule.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_04",
+    "title": "The Cost of a Choice",
+    "text": "A healer offers one dose for two patients and refuses to choose.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_05",
+    "title": "A Poorly Timed Question",
+    "text": "Your friend’s mistake is about to become a public announcement.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_06",
+    "title": "Two Needs, One Answer",
+    "text": "A guild clerk asks you to sign a form that is definitely not a confession.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3,
+              "standing": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_07",
+    "title": "The Cost of a Choice",
+    "text": "A stranger offers a shortcut through a field full of warning bells.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_08",
+    "title": "A Poorly Timed Question",
+    "text": "A flood divides the road and the village argues over the only boat.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_09",
+    "title": "Two Needs, One Answer",
+    "text": "A rival needs help, but insists on calling it a tactical alliance.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_10",
+    "title": "The Cost of a Choice",
+    "text": "A merchant’s scales are wrong by exactly the amount you owe.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_11",
+    "title": "A Poorly Timed Question",
+    "text": "A child has taken a dragon-shaped pastry from a very small dragon.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3,
+              "standing": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_12",
+    "title": "Two Needs, One Answer",
+    "text": "A guard asks you to keep a secret that belongs to someone else.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_13",
+    "title": "The Cost of a Choice",
+    "text": "A storm is coming and the inn has one dry bed left.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_14",
+    "title": "A Poorly Timed Question",
+    "text": "A debt collector has mistaken your name for your neighbor’s name.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_15",
+    "title": "Two Needs, One Answer",
+    "text": "A local spirit wants an apology from the person who broke its fence.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_16",
+    "title": "The Cost of a Choice",
+    "text": "A festival committee asks who should lose the final lantern.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3,
+              "standing": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_17",
+    "title": "A Poorly Timed Question",
+    "text": "A job offer pays well and requires you to stop asking questions.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_18",
+    "title": "Two Needs, One Answer",
+    "text": "A friend asks for the truth, but the truth has poor timing.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_19",
+    "title": "The Cost of a Choice",
+    "text": "A lost heirloom appears in your bag, still warm from being stolen.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_20",
+    "title": "A Poorly Timed Question",
+    "text": "A shopkeeper has one loaf, two customers and a persuasive cat.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_21",
+    "title": "Two Needs, One Answer",
+    "text": "The guild wants a culprit before the rain washes away the tracks.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3,
+              "standing": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_22",
+    "title": "The Cost of a Choice",
+    "text": "A neighbor’s boat is tied to a post you need for your own crossing.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_23",
+    "title": "A Poorly Timed Question",
+    "text": "A healer asks you to carry medicine through a guarded pass.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_24",
+    "title": "Two Needs, One Answer",
+    "text": "Your ally wants a promise you cannot safely keep.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dilemma_25",
+    "title": "The Cost of a Choice",
+    "text": "A town can be warned tonight, or its stores can be saved tonight.",
+    "ageRange": [
+      12,
+      1000
+    ],
+    "weight": 0.28,
+    "tags": [
+      "dilemma"
+    ],
+    "choices": [
+      {
+        "label": "Take the burden yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5,
+              "health": -2,
+              "harm": {
+                "who": "top",
+                "affinity": -8,
+                "text": "{name} will remember this."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Refuse, and accept the fallout",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -5,
+              "health": -3
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

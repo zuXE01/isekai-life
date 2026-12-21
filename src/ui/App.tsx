@@ -5,7 +5,7 @@ import './base.css'
 import DeathScreen from './screens/DeathScreen'
 import LifeScreen from './screens/LifeScreen'
 
-export default function App({ store, content }: { store: GameStore; content: Content }) {
+export default function App({ store, content, restart }: { restart?: () => void; store: GameStore; content: Content }) {
   const status = useStore(store, (s) => s.status)
   const game = useStore(store, (s) => s.game)
   const ageUp = useStore(store, (s) => s.ageUp)
@@ -27,8 +27,9 @@ export default function App({ store, content }: { store: GameStore; content: Con
         </div>
       )}
       {status === 'dead'
-        ? <DeathScreen game={game} content={content} onNewLife={() => void newLife()} onContinueAs={(id) => void continueAs(id)} />
+        ? <DeathScreen game={game} content={content} onNewLife={restart ?? (() => void newLife())} onContinueAs={(id) => void continueAs(id)} />
         : <LifeScreen game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(eventId, choiceId) => void choose(eventId, choiceId)} onAct={(a) => void act(a)} busy={actionInProgress} />}
     </>
   )
 }
+

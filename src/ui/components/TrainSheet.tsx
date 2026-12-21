@@ -9,6 +9,7 @@ const GROUPS: ActionGroup[] = [
   { title: 'Jobs', types: ['learn_job', 'focus_job', 'level_job'] },
   { title: 'Path', types: ['brew', 'embody'] },
   { title: 'Rest', types: ['rest'] },
+  { title: 'Faith', types: ['pray', 'defy', 'bargain'] },
 ]
 
 interface Props {

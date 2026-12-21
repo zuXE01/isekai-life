@@ -49,9 +49,9 @@ export function isBossFloor(dungeon: Dungeon, floor: number): boolean {
   return dungeon.bosses[String(floor)] !== undefined
 }
 
-export function floorDanger(dungeon: Dungeon, floor: number): number {
+export function floorDanger(dungeon: Dungeon, floor: number, dangerMod = 1): number {
   const base = floor * dungeon.dangerPerFloor
-  return isBossFloor(dungeon, floor) ? Math.round(base * 1.5) : base
+  return Math.round((isBossFloor(dungeon, floor) ? base * 1.5 : base) * dangerMod)
 }
 
 /** +10 if my school beats theirs, −10 if theirs beats mine, else 0. */
@@ -69,8 +69,8 @@ export type FloorResult =
   | { kind: 'retreat'; healthLoss: number }
   | { kind: 'deadly' }
 
-export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng): FloorResult {
-  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - floorDanger(dungeon, floor)
+export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng, dangerMod = 1): FloorResult {
+  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - floorDanger(dungeon, floor, dangerMod)
   const gold = dungeon.goldPerFloor * floor
   if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }
   if (score >= 40) return { kind: 'clear', gold, xp: 0, healthLoss: rng.int(5, 15) }

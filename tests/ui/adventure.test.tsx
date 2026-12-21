@@ -13,7 +13,7 @@ const content = loadContent()
 
 async function start(patch: Partial<Life> = {}, save: SaveStore = memorySaveStore()) {
   const g = newGame(42, content)
-  const game: GameState = { ...g, pending: [], life: { ...g.life, ...patch } }
+  const game: GameState = { ...g, pending: [], life: { ...g.life, kingdom: 'verdane', ...patch } }
   await save.save(serialize(game))
   const store = createGameStore(save, content, { seedSource: () => 42 })
   await store.getState().init()

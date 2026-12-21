@@ -1,0 +1,452 @@
+[
+  {
+    "id": "goddess_story_1",
+    "title": "The Candle That Stayed Lit",
+    "text": "A candle burns without a wick. The goddess calls it a small administrative miracle.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_2",
+    "title": "The Quiet Answer",
+    "text": "A prayer returns as the sound of rain on a roof that does not leak.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_3",
+    "title": "The Goddess at the Gate",
+    "text": "A traveler asks whether you met a woman with very patient eyes.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_4",
+    "title": "A Favor Returned",
+    "text": "A stranger leaves a coin at the shrine and says it was already yours.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_5",
+    "title": "The Unusual Offering",
+    "text": "Someone has left the goddess a pie. The shrine smells like cinnamon and prophecy.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_6",
+    "title": "The Honest Prayer",
+    "text": "The goddess listens while you explain that you are not sure what you believe.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_7",
+    "title": "A Divine Footnote",
+    "text": "A note appears under the candle: “Please stop asking if I control the weather.”",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {
+      "maxFavour": -10
+    },
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_story_8",
+    "title": "The Small Miracle",
+    "text": "A broken cup mends itself. It still holds exactly one sip.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.08,
+    "requires": {},
+    "choices": [
+      {
+        "label": "Leave an offering",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "favour": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Go on with your day",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_bargain",
+    "title": "A Bargain with the Goddess",
+    "text": "“I can change one thing,” she says. “The cost is yours to choose. Do read the small print.”",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Awaken your magic; lose ten years",
+        "requires": {
+          "minFavour": 20,
+          "awakened": false
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true,
+              "flag": {
+                "shortened": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Awaken your magic; surrender a memory",
+        "requires": {
+          "minFavour": 20,
+          "awakened": false,
+          "minMemoryCount": 1
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true,
+              "forget": "oldest"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Awaken your magic; hurt someone close",
+        "requires": {
+          "minFavour": 20,
+          "awakened": false,
+          "hasLivingPerson": true
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "awaken": true,
+              "harm": {
+                "who": "top",
+                "affinity": -40,
+                "text": "{name} paid for a miracle they never asked for."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Be cured; lose ten years",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 100,
+              "flag": {
+                "shortened": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Be cured; surrender a memory",
+        "requires": {
+          "minMemoryCount": 1
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 100,
+              "forget": "oldest"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Win your next deadly fight; lose ten years",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "goddess_fight": true,
+                "shortened": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Win your next deadly fight; surrender a memory",
+        "requires": {
+          "minMemoryCount": 1
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "goddess_fight": true
+              },
+              "forget": "oldest"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Win your next deadly fight; hurt someone close",
+        "requires": {
+          "hasLivingPerson": true
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "goddess_fight": true
+              },
+              "harm": {
+                "who": "top",
+                "affinity": -40,
+                "text": "{name} paid for a miracle they never asked for."
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "goddess_defied",
+    "title": "The Shrine Goes Quiet",
+    "text": "The shrine offers no answer. Somewhere, a divine clerk makes a note.",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.04,
+    "requires": {
+      "maxFavour": -10
+    },
+    "choices": [
+      {
+        "label": "Leave the shrine",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

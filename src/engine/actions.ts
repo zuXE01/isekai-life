@@ -1,3 +1,4 @@
+import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
 import { meetsRequires } from './conditions'
@@ -9,10 +10,17 @@ import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
-import { effectiveStanding } from './society'
+import { CLASS_RANK, effectiveStanding, standingTierValue } from './society'
 import { jobBlockReason, jobCost } from './jobs'
 import { brewPath, brewReason, drinkReason, drinkVial, embody, queueLosingControl } from './paths'
 import { adjustGold, hasSkill, shake } from './skills'
+import { price, worldDangerMod } from './world'
+import { bargainPriceOptions, canBargain, changeFavour } from './goddess'
+import { reactToRise } from './lives'
+import {
+  businessOf, businessSaleValue, propertyBuyPrice, propertyOf, propertySaleValue,
+  propertyUpgradeCost, runManage, updateHoldingFlags,
+} from './holdings'
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
@@ -56,6 +64,17 @@ export type Action =
   | { type: 'use_item'; uid: string }
   | { type: 'boss_fight' }
   | { type: 'boss_trick' }
+  | { type: 'travel'; kingdom: string }
+  | { type: 'buy_property'; property: string }
+  | { type: 'upgrade'; uid: string }
+  | { type: 'move_in'; uid: string }
+  | { type: 'sell_property'; uid: string }
+  | { type: 'start_business'; business: string }
+  | { type: 'manage'; uid: string }
+  | { type: 'sell_business'; uid: string }
+  | { type: 'pray' }
+  | { type: 'defy' }
+  | { type: 'bargain' }
 
 export interface ActionOption {
   action: Action
@@ -66,6 +85,7 @@ export interface ActionOption {
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
   dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0,
+  move_in: 0, sell_property: 0, sell_business: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
 }
 
@@ -82,11 +102,11 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   if (life.alive && life.dive) {
     const d = content.dungeons.find((x) => x.id === life.dive!.dungeonId)
     const next = life.dive.floor + 1
-    const threat = d ? threatRank(floorDanger(d, next)) : '?'
+    const threat = d ? threatRank(floorDanger(d, next, worldDangerMod(life, state.world, content, d.kingdom))) : '?'
     const boss = bossAhead(life, content)
     const actions: ActionOption[] = boss
       ? [
-          { action: { type: 'boss_fight' }, label: `Fight ${boss.name} (threat ${threatRank(floorDanger(d!, boss.floor))})`, enabled: true },
+          { action: { type: 'boss_fight' }, label: `Fight ${boss.name} (threat ${threatRank(floorDanger(d!, boss.floor, worldDangerMod(life, state.world, content, d!.kingdom)))})`, enabled: true },
           { action: { type: 'boss_trick' }, label: boss.trick.label, enabled: true },
           { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
         ]
@@ -170,6 +190,14 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   out.push(opt({ type: 'rest' }, 'Rest'))
 
+  const faithUsed = life.flags.faith_year === state.world.year
+  const faithReason = faithUsed ? 'Once per year' : undefined
+  out.push(opt({ type: 'pray' }, `Pray (+${life.flags.pious ? 5 : 3} favour)`, faithReason))
+  out.push(opt({ type: 'defy' }, 'Defy the goddess (−5 favour)', faithReason))
+  const bargainReason = life.goddess.boonUsed ? 'Already bargained in this life'
+    : Math.abs(life.goddess.favour) < 10 ? 'Needs favour of 10 or −10' : undefined
+  out.push(opt({ type: 'bargain' }, 'Bargain with the goddess', bargainReason))
+
   const young = tooYoung(MIN_AGE.adventure)
   if (!life.guild) {
     for (const g of content.guilds) {
@@ -183,7 +211,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}`, young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined)))
   })
   if (life.guild && canRequestPromotion(life.guild)) {
-    out.push(opt({ type: 'rank_trial' }, `Promotion trial: rank ${nextRank(life.guild.rank)}`, young))
+    out.push(opt({ type: 'rank_trial' }, `Promotion trial: rank ${nextRank(life.guild.rank)}`, young ??
+      (life.guild.rank === 'S' && !life.flags.legend_named ? 'Earn a legend name after two boss victories' : undefined)))
   }
   const myRank = life.guild ? rankIndex(life.guild.rank) : 0
   for (const d of content.duelists) {
@@ -199,15 +228,18 @@ export function availableActions(state: GameState, content: Content): ActionOpti
           ? `Needs rank ${d.minRank}`
           : deepest >= d.floors
             ? 'Already conquered'
-            : undefined)
+            : life.kingdom !== d.kingdom
+              ? `In ${content.kingdoms.find((kingdom) => kingdom.id === d.kingdom)?.name ?? d.kingdom}: travel there first`
+              : undefined)
     out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1}${deepest > 0 ? ` · best ${deepest}` : ''})`, reason))
   }
   out.push(...peopleOptions(life, content, opt, blocked))
   const tooYoungForShop = tooYoung(6)
   for (const item of shopStock(life, content)) {
-    out.push(opt({ type: 'buy', item: item.id }, `Buy ${item.name} (${item.price} gold)`,
+    const cost = price(life, item, content, state.world)
+    out.push(opt({ type: 'buy', item: item.id }, `Buy ${item.name} (${cost} gold)`,
       tooYoungForShop ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
-        (life.gold < item.price ? 'Not enough gold' : life.inventory.length >= INVENTORY_MAX ? 'Your bags are full' : undefined), true))
+        (life.gold < cost ? 'Not enough gold' : life.inventory.length >= INVENTORY_MAX ? 'Your bags are full' : undefined), true))
   }
   for (const owned of life.inventory) {
     const item = itemOf(owned, content)
@@ -226,6 +258,59 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (life.equipped[slot]) out.push(opt({ type: 'unequip', slot }, `Put away ${slot === 'armor' ? 'armour' : slot}`, tooYoungForShop, true))
   }
   out.push(...useItemOptions(life, content, opt, tooYoungForShop))
+  for (const kingdom of content.kingdoms) {
+    if (kingdom.id === life.kingdom) continue
+    out.push(opt(
+      { type: 'travel', kingdom: kingdom.id },
+      `Travel to ${kingdom.name} (${kingdom.travelCost} gold)`,
+      tooYoung(12) ?? (life.gold < kingdom.travelCost ? 'Not enough gold' : undefined),
+    ))
+  }
+  for (const property of content.properties) {
+    const cost = propertyBuyPrice(life, property, content, state.world)
+    const realm = content.kingdoms.find((entry) => entry.id === property.kingdom)
+    const reason = tooYoung(18) ??
+      (life.kingdom !== property.kingdom ? `In ${realm?.name ?? property.kingdom}: travel there first` : undefined) ??
+      (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
+      (property.minClass && (!life.class || CLASS_RANK[life.class] < CLASS_RANK[property.minClass])
+        ? `Needs ${property.minClass} class` : undefined) ??
+      (life.properties.length >= 5 ? 'You already own five properties' : undefined) ??
+      (life.gold < cost ? 'Not enough gold' : undefined)
+    out.push(opt({ type: 'buy_property', property: property.id }, `Buy ${property.name} (${cost} gold)`, reason))
+  }
+  for (const owned of life.properties) {
+    const property = propertyOf(owned, content)
+    if (!property) continue
+    if (owned.level < 3) {
+      const cost = propertyUpgradeCost(property, owned.level)
+      const realm = content.kingdoms.find((entry) => entry.id === property.kingdom)
+      out.push(opt(
+        { type: 'upgrade', uid: owned.uid },
+        `${property.upgrades[owned.level]} at ${property.name} (${cost} gold)`,
+        (life.kingdom !== property.kingdom ? `In ${realm?.name ?? property.kingdom}: travel there first` : undefined) ??
+          (life.gold < cost ? 'Not enough gold' : undefined),
+      ))
+    }
+    if (life.home !== owned.uid) out.push(opt({ type: 'move_in', uid: owned.uid }, `Move into ${property.name}`, undefined, true))
+    out.push(opt({ type: 'sell_property', uid: owned.uid }, `Sell ${property.name} (${propertySaleValue(owned, content)} gold)`, undefined, true))
+  }
+  for (const business of content.businesses) {
+    const reason = tooYoung(16) ??
+      (effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
+      (life.businesses.length >= 3 ? 'You already own three businesses' : undefined) ??
+      (life.gold < business.startCost ? 'Not enough gold' : undefined)
+    out.push(opt({ type: 'start_business', business: business.id }, `Open ${business.name} (${business.startCost} gold)`, reason))
+  }
+  for (const owned of life.businesses) {
+    const business = businessOf(owned, content)
+    if (!business) continue
+    out.push(opt(
+      { type: 'manage', uid: owned.uid },
+      `Manage ${business.name} (level ${owned.level})`,
+      owned.level >= 5 ? 'Already at level 5' : undefined,
+    ))
+    out.push(opt({ type: 'sell_business', uid: owned.uid }, `Sell ${business.name} (${businessSaleValue(owned, content)} gold)`, undefined, true))
+  }
   if (life.raceId === 'slime') {
     const budCount = life.people.filter((person) => person.alive && person.bud).length
     const reason = life.evolution.stage < 1 ? 'Needs evolution stage 1' :
@@ -370,6 +455,14 @@ function bankDive(life: Life, content: Content, logs: string[]): Life {
 }
 
 function deadlyDive(life: Life, content: Content, logs: string[]): Life {
+  if (hasSkill(life, 'quiet_step')) {
+    logs.push('Driven back, you escaped by a quiet side passage.')
+    return bankDive(life, content, logs)
+  }
+  if (life.flags.goddess_fight) {
+    logs.push('The goddess turned the deadly blow aside.')
+    return bankDive({ ...life, health: Math.max(1, life.health), flags: { ...life.flags, goddess_fight: false } }, content, logs)
+  }
   const saved = hasSkill(life, 'second_wind') && !life.flags.second_wind_used
   if (saved) {
     logs.push('Second Wind pulled you back from death.')
@@ -381,6 +474,7 @@ function deadlyDive(life: Life, content: Content, logs: string[]): Life {
   logs.push(`${fallen.name} fell holding the line so you could escape.`)
   const spared: Life = {
     ...updatePerson(life, fallen.id, (p) => ({ ...p, alive: false, inParty: false, diedAt: life.age })),
+    ...(fallen.role === 'spouse' ? { flags: { ...life.flags, married: false, widowed: true } } : {}),
     health: 10,
     happiness: clamp(life.happiness - 20, 0, 100),
   }
@@ -399,11 +493,11 @@ function rollLoot(life: Life, content: Content, rng: Rng, floor: number, logs: s
 }
 
 /** Resolve the next floor of the current dive. */
-function diveFloor(life: Life, content: Content, rng: Rng, logs: string[]): Life {
+function diveFloor(life: Life, content: Content, rng: Rng, logs: string[], world: GameState['world']): Life {
   const dive = life.dive!
   const d = content.dungeons.find((x) => x.id === dive.dungeonId)!
   const floor = dive.floor + 1
-  const r = resolveFloor(life, content, d, floor, rng)
+  const r = resolveFloor(life, content, d, floor, rng, worldDangerMod(life, world, content, d.kingdom))
   if (r.kind === 'deadly') return deadlyDive(life, content, logs)
   if (r.kind === 'retreat') {
     logs.push(`Floor ${floor}: you were driven back.`)
@@ -510,6 +604,7 @@ export function performAction(
   let life: Life = { ...state.life, stats: { ...state.life.stats }, mastery: { ...state.life.mastery } }
   let rngState = state.rngState
   const logs: string[] = []
+  let pending = state.pending
   const school = 'school' in action ? content.schools.find((s) => s.id === action.school)! : undefined
 
   switch (action.type) {
@@ -572,7 +667,7 @@ export function performAction(
         life.mastery[school!.id] = { rank: m.rank + 1, progress: 0 }
         logs.push(`You passed the trial: ${school!.name} ${title}!`)
       } else {
-        life.mastery[school!.id] = { rank: m.rank, progress: 50 }
+        life.mastery[school!.id] = { rank: m.rank, progress: hasSkill(life, 'ledger_mind') ? 75 : 50 }
         logs.push(`You failed the ${title} trial. Not this time.`)
       }
       rngState = rng.state()
@@ -592,6 +687,25 @@ export function performAction(
       life.happiness = clamp(life.happiness + 5, 0, 100)
       logs.push('You rested.')
       break
+    case 'pray': {
+      life = changeFavour(life, life.flags.pious ? 5 : 3)
+      life.flags = { ...life.flags, faith_year: state.world.year }
+      logs.push(`You prayed. The goddess's favour is ${life.goddess.favour}.`)
+      break
+    }
+    case 'defy': {
+      life = changeFavour(life, -5)
+      life.flags = { ...life.flags, faith_year: state.world.year }
+      logs.push(`You defied the goddess. Her favour is ${life.goddess.favour}.`)
+      break
+    }
+    case 'bargain': {
+      if (!canBargain(life) || bargainPriceOptions(life).every((price) => !price.enabled)) throw new Error('No price can be paid')
+      life = { ...life, goddess: { ...life.goddess, boonUsed: true } }
+      pending = ['goddess_bargain', ...pending]
+      logs.push('The goddess appeared, wearing a familiar face.')
+      break
+    }
     case 'join_guild': {
       const g = content.guilds.find((x) => x.id === action.guild)!
       life.guild = { guildId: g.id, rank: 'F', reputation: 0 }
@@ -610,9 +724,10 @@ export function performAction(
       const check = rollCheck(life, { stat: t.stat, dc: n.dc }, rng, content)
       if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       if (check.success) {
-        life.gold += adjustGold(life, n.gold)
+        const reward = Math.round(n.gold * (1 + 0.1 * standingTierValue(life)))
+        life.gold += adjustGold(life, reward)
         life.guild = { ...life.guild!, reputation: life.guild!.reputation + n.rep }
-        logs.push(`Quest done: ${t.title} (+${n.gold} gold, +${n.rep} rep).`)
+        logs.push(`Quest done: ${t.title} (+${reward} gold, +${n.rep} rep).`)
         const r = gainXp(life, n.xp, content)
         life = r.life
         logs.push(...r.logs)
@@ -631,7 +746,8 @@ export function performAction(
       if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       if (check.success) {
         life.guild = { ...guild, rank: nextRank(guild.rank) }
-        logs.push(`Promoted to rank ${life.guild.rank}!`)
+        life = reactToRise(life)
+        logs.push(`Promoted to rank ${nextRank(guild.rank)}!`)
       } else {
         life.guild = { ...guild, reputation: Math.floor(guild.reputation * 0.9) }
         logs.push('The examiners were not convinced.')
@@ -662,13 +778,13 @@ export function performAction(
       const d = content.dungeons.find((x) => x.id === action.dungeon)!
       life.dive = { dungeonId: d.id, floor: checkpoint(life.deepestFloor[d.id] ?? 0), loot: 0, xp: 0, items: [] }
       const rng = rngFromState(rngState)
-      life = diveFloor(life, content, rng, logs)
+      life = diveFloor(life, content, rng, logs, state.world)
       rngState = rng.state()
       break
     }
     case 'dive_deeper': {
       const rng = rngFromState(rngState)
-      life = diveFloor(life, content, rng, logs)
+      life = diveFloor(life, content, rng, logs, state.world)
       rngState = rng.state()
       break
     }
@@ -686,10 +802,10 @@ export function performAction(
     case 'talk':
     case 'gift': {
       const rng = rngFromState(rngState)
-      const gain = action.type === 'talk' ? rng.int(3, 8) : rng.int(8, 15)
+      const gain = (action.type === 'talk' ? rng.int(3, 8) : rng.int(8, 15)) * (hasSkill(life, 'kindred_heart') ? 2 : 1)
       if (action.type === 'gift') life.gold -= (hasSkill(life, 'infinite_pantry') ? 0 : GIFT_COST)
       life = updatePerson(life, action.person, (p) => {
-        const r = withAffinity(p, gain)
+        const r = withAffinity(p, gain, action.type === 'gift' ? 'gift' : 'normal')
         logs.push(action.type === 'talk' ? `You spent time with ${p.name}.` : `You gave ${p.name} a gift.`, ...r.logs)
         return r.person
       })
@@ -766,7 +882,8 @@ export function performAction(
     }
     case 'buy': {
       const item = content.items.find((candidate) => candidate.id === action.item)!
-      const added = addItem({ ...life, gold: life.gold - item.price }, item.id, content)
+      const cost = price(life, item, content, state.world)
+      const added = addItem({ ...life, gold: life.gold - cost }, item.id, content)
       life = added.life
       logs.push(`You bought ${item.name}.`)
       break
@@ -818,6 +935,94 @@ export function performAction(
       rngState = rng.state()
       break
     }
+    case 'travel': {
+      const kingdom = content.kingdoms.find((entry) => entry.id === action.kingdom)!
+      life = { ...life, kingdom: kingdom.id, gold: life.gold - kingdom.travelCost }
+      logs.push(`You travelled to ${kingdom.name}.`)
+      const arrival = content.eventsById.get(`world_arrive_${kingdom.id}`)
+      if (arrival && !life.seenEvents.includes(arrival.id) && meetsRequires(life, arrival.requires, content)) {
+        state = { ...state, pending: [arrival.id] }
+      }
+      break
+    }
+    case 'buy_property': {
+      const property = content.properties.find((entry) => entry.id === action.property)!
+      const cost = propertyBuyPrice(life, property, content, state.world)
+      const owned = { uid: `h${life.nextHoldingUid}`, propertyId: property.id, level: 0, unpaid: 0 }
+      life = {
+        ...life,
+        gold: life.gold - cost,
+        properties: [...life.properties, owned],
+        home: life.properties.length === 0 ? owned.uid : life.home,
+        nextHoldingUid: life.nextHoldingUid + 1,
+      }
+      life = updateHoldingFlags(life)
+      logs.push(`You bought ${property.name}.`)
+      break
+    }
+    case 'upgrade': {
+      const owned = life.properties.find((entry) => entry.uid === action.uid)!
+      const property = propertyOf(owned, content)!
+      const cost = propertyUpgradeCost(property, owned.level)
+      life = {
+        ...life,
+        gold: life.gold - cost,
+        properties: life.properties.map((entry) => entry.uid === action.uid ? { ...entry, level: entry.level + 1 } : entry),
+      }
+      logs.push(`${property.upgrades[owned.level]} at ${property.name} is finished.`)
+      break
+    }
+    case 'move_in': {
+      const owned = life.properties.find((entry) => entry.uid === action.uid)!
+      const property = propertyOf(owned, content)!
+      life.home = owned.uid
+      logs.push(`You moved into ${property.name}.`)
+      break
+    }
+    case 'sell_property': {
+      const owned = life.properties.find((entry) => entry.uid === action.uid)!
+      const property = propertyOf(owned, content)!
+      const gold = propertySaleValue(owned, content)
+      life = {
+        ...life,
+        gold: life.gold + adjustGold(life, gold),
+        properties: life.properties.filter((entry) => entry.uid !== owned.uid),
+        home: life.home === owned.uid ? undefined : life.home,
+      }
+      logs.push(`You sold ${property.name} for ${gold} gold.`)
+      break
+    }
+    case 'start_business': {
+      const business = content.businesses.find((entry) => entry.id === action.business)!
+      life = {
+        ...life,
+        gold: life.gold - business.startCost,
+        businesses: [...life.businesses, { uid: `b${life.nextHoldingUid}`, businessId: business.id, level: 1, years: 0 }],
+        nextHoldingUid: life.nextHoldingUid + 1,
+      }
+      logs.push(`You opened ${business.name}.`)
+      break
+    }
+    case 'manage': {
+      const rng = rngFromState(rngState)
+      const result = runManage(life, action.uid, content, rng)
+      life = result.life
+      logs.push(...result.logs)
+      rngState = rng.state()
+      break
+    }
+    case 'sell_business': {
+      const owned = life.businesses.find((entry) => entry.uid === action.uid)!
+      const business = businessOf(owned, content)!
+      const gold = businessSaleValue(owned, content)
+      life = {
+        ...life,
+        gold: life.gold + adjustGold(life, gold),
+        businesses: life.businesses.filter((entry) => entry.uid !== owned.uid),
+      }
+      logs.push(`You sold ${business.name} for ${gold} gold.`)
+      break
+    }
   }
 
   if (action.type === 'study' || action.type === 'trial' || action.type === 'level_job') {
@@ -827,8 +1032,12 @@ export function performAction(
   }
   life.mana = clamp(life.mana, 0, life.manaMax)
   life.actionPoints = clamp(life.actionPoints - (AP_COST[action.type] ?? 1), 0, ACTION_POINTS_PER_YEAR)
-  let pending = state.pending
   const cause = DEATH_CAUSE[action.type]
+  if ((cause === 'quest' || cause === 'duel') && life.health <= 0 &&
+    hasSkill(life, 'second_wind') && !life.flags.second_wind_used) {
+    life = shake({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } })
+    logs.push('Second Wind pulled you back from death.')
+  }
   if (cause && life.health <= 0) {
     life.alive = false
     life.deathCause = cause
@@ -845,5 +1054,5 @@ export function performAction(
     pending = ['magic_spring', ...pending.filter((id) => id !== 'magic_spring')]
   }
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
-  return { state: queueLosingControl({ ...state, life, rngState, pending }), logs }
+  return { state: secondDawn(queueLosingControl({ ...state, life, rngState, pending })), logs }
 }
