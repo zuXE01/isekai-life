@@ -1,5 +1,6 @@
 import type { Action, ActionOption } from '../../engine/actions'
 import { bossAhead } from '../../engine/boss'
+import { SupplyLabel } from './ItemIcon'
 import type { Content, Dungeon, Life } from '../../engine/types'
 
 interface Props {
@@ -33,11 +34,12 @@ export default function DivePanel({ life, dungeon, options, power, party, result
           {results.join(' ')}
         </p>
         {dive.items.length > 0 && <p>Found: {dive.items.map((id) => content.items.find((item) => item.id === id)?.name ?? id).join(', ')}</p>}
-        {options.map((o) => (
-          <button key={JSON.stringify(o.action)} className="choice" disabled={busy || !o.enabled} onClick={() => onAct(o.action)}>
-            {o.label}
+        {options.map(({action, enabled, label}) => {
+          const owned = action.type === 'use_item' ? life.inventory.find(i => i.uid === action.uid) : undefined
+          return <button key={JSON.stringify(action)} className="choice" disabled={busy || !enabled} onClick={() => onAct(action)}>
+            {owned ? <SupplyLabel item={content.items.find(i => i.id === owned.itemId)} label={label}/> : label}
           </button>
-        ))}
+        })}
       </div>
     </div>
   )

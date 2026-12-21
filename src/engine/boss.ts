@@ -18,7 +18,7 @@ export function bossAhead(life: Life, content: Content): Boss | undefined {
 }
 
 export function resolveBossFight(life: Life, content: Content, boss: Boss, rng: Rng): BossResult {
-  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - boss.power
+  const score = rng.d100() + combatPower(life, content, 'expedition') + partyBonus(life) - boss.power
   if (score >= 50) return { kind: 'win' }
   if (score >= 20) return { kind: 'driven', healthLoss: rng.int(20, 40) }
   return { kind: 'deadly' }

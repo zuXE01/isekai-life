@@ -252,6 +252,30 @@
     "power": 39
   },
   {
+    "id": "harbor_vest", "name": "Harbor Vest", "slot": "armor",
+    "text": "Oiled sailcloth over a padded lining.", "price": 18, "shop": true, "minRank": "F", "guard": 1
+  },
+  {
+    "id": "dusk_mantle", "name": "Dusk Mantle", "slot": "armor",
+    "text": "Iron scales sewn into dark violet wool.", "price": 65, "shop": true, "minRank": "F", "guard": 3
+  },
+  {
+    "id": "quilted_jack", "name": "Quilted Jack", "slot": "armor",
+    "text": "Layers of linen soften the first blow.", "price": 18, "shop": true, "minRank": "F", "guard": 1
+  },
+  {
+    "id": "reed_cuirass", "name": "Reed Cuirass", "slot": "armor",
+    "text": "River reeds bound with waxed cord.", "price": 18, "shop": true, "minRank": "F", "guard": 1
+  },
+  {
+    "id": "ranger_coat", "name": "Ranger Coat", "slot": "armor",
+    "text": "A green coat reinforced with hide at the shoulders.", "price": 35, "shop": true, "minRank": "F", "guard": 2
+  },
+  {
+    "id": "bronze_brigandine", "name": "Bronze Brigandine", "slot": "armor",
+    "text": "Small bronze plates riveted under a red tunic.", "price": 65, "shop": true, "minRank": "F", "guard": 3
+  },
+  {
     "id": "travelers_leather",
     "name": "Wayfarer Leather",
     "slot": "armor",
@@ -292,8 +316,36 @@
     "guard": 9
   },
   {
+    "id": "violet_pendant", "name": "Violet Pendant", "slot": "accessory",
+    "text": "A crystal cut from the old academy mines.", "price": 48, "shop": true, "minRank": "F", "bonus": { "stat": "mag", "amount": 4 }
+  },
+  {
+    "id": "amber_pin", "name": "Amber Pin", "slot": "accessory",
+    "text": "A tiny golden beetle set in amber.", "price": 45, "shop": true, "minRank": "F", "bonus": { "stat": "luk", "amount": 4 }
+  },
+  {
+    "id": "copper_band", "name": "Copper Band", "slot": "accessory",
+    "text": "A plain ring worn by smiths.", "price": 22, "shop": true, "minRank": "F", "bonus": { "stat": "str", "amount": 2 }
+  },
+  {
+    "id": "dew_pendant", "name": "Dew Pendant", "slot": "accessory",
+    "text": "A drop of morning dew sealed in blue glass.", "price": 25, "shop": true, "minRank": "F", "bonus": { "stat": "mag", "amount": 2 }
+  },
+  {
+    "id": "clover_pin", "name": "Clover Pin", "slot": "accessory",
+    "text": "A four-leaf clover in green enamel.", "price": 25, "shop": true, "minRank": "F", "bonus": { "stat": "luk", "amount": 2 }
+  },
+  {
+    "id": "rose_brooch", "name": "Rose Brooch", "slot": "accessory",
+    "text": "A festival rose set in brass.", "price": 30, "shop": true, "minRank": "F", "bonus": { "stat": "cha", "amount": 3 }
+  },
+  {
+    "id": "garnet_ring", "name": "Garnet Ring", "slot": "accessory",
+    "text": "A heavy ring prized by duelists.", "price": 48, "shop": true, "minRank": "F", "bonus": { "stat": "str", "amount": 4 }
+  },
+  {
     "id": "captains_pin",
-    "name": "Captain?s Pin",
+    "name": "Captain’s Pin",
     "slot": "accessory",
     "text": "A small token with a steady magical presence.",
     "price": 60,

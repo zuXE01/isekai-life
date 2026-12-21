@@ -1,3 +1,4 @@
+import { advanceGrowth } from './adaptation'
 import { secondDawn } from './dawn'
 import { checkDeath } from './death'
 import { meetsRequires } from './conditions'
@@ -70,6 +71,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
   let life: Life = {
     ...state.life,
     age: state.life.age + step,
+    shopRank: undefined,
     actionPoints: ACTION_POINTS_PER_YEAR,
     mana: state.life.manaMax,
     flags: { ...state.life.flags, fates_favor_used: false },
@@ -110,9 +112,10 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const ms = runMilestones(life, content, rng)
   life = ms.life
   const evolvedSkill = tryEvolve(life, content, rng)
-  life = evolvedSkill.life
+  const breakthrough = advanceGrowth(evolvedSkill.life, content)
+  life = breakthrough.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs]
+  const logs = [...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs, ...breakthrough.logs]
 
   let storyState: GameState = { ...state, life }
   storyState = peopleStep(storyState, content, rng, step)

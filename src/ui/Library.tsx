@@ -173,7 +173,7 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
     if (step === 'goddess') return <><h1>The goddess offers a gift</h1><p>Favour · 0</p>
       {origin.offers.map(id => {
         const skill = content.skills.find(s => s.id === id)
-        return skill && <section key={id}><h2>{skill.name} · Tier {tierLabel(skill.tier)}</h2><p>{skill.text}</p>
+        return skill && <section key={id} data-ability-tier={skill.tier}><h2>{skill.name} · Tier {tierLabel(skill.tier)}</h2><p>{skill.text}</p>
           <button disabled={waiting} onClick={() => change({step:'rebirth', chosen:id})}>Choose {skill.name}</button></section>
       })}
       {!origin.rerolls && <button onClick={() => change({origin:rerollOffers(origin,content)})}>Ask for other gifts (1 left)</button>}

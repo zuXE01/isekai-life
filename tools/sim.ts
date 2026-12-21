@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { loadContent } from '../src/content/index'
 import { finishLife } from '../src/engine/death'
 import { newGame } from '../src/engine/life'
+import { rollOrigin } from '../src/engine/origin'
 import { resolveChoice } from '../src/engine/resolve'
 import { createRng } from '../src/engine/rng'
 import { advanceYear } from '../src/engine/year'
@@ -65,7 +66,7 @@ export interface SimReport {
   }
 }
 
-const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'trial', 'level_job', 'learn_job', 'brew', 'embody', 'rest'])
+const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'drill', 'trial', 'level_job', 'learn_job', 'brew', 'embody', 'rest'])
 const PEOPLE = new Set(['meet', 'talk', 'gift', 'confess', 'marry', 'family', 'invite', 'dismiss', 'bud', 'soul_bond'])
 const ROMANCE = new Set(['confess', 'marry', 'family'])
 const HOLDINGS = new Set(['travel', 'buy_property', 'upgrade', 'move_in', 'sell_property', 'start_business', 'manage', 'sell_business'])
@@ -88,6 +89,49 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   }
   const apex=enabled.find(o=>o.action.type==='learn_job' && ['hero','sage'].includes(o.action.job))
   if(apex) return apex
+  // A small group of specialists plans from childhood for the full XP budget.
+  // Use only enabled actions. Lack of funds or an awakening delays the career.
+  const track=Number(life.id.split('-')[1])%24
+  if((track===1 || track===2 || track===3) && life.actionPoints>0 && !life.dive){
+    const spellblade=track===1
+    const scholar=track===2
+    const train=(stat:string)=>enabled.find(o=>o.action.type==='train_stat' && o.action.stat===stat)
+    const work=enabled.find(o=>o.action.type==='level_job')
+    if(health<38){
+      const rest=enabled.find(o=>o.action.type==='rest')
+      if(rest)return rest
+    }
+    if(age<12){
+      const stat=scholar?'mag':life.stats.mag<25?'mag':!spellblade && life.stats.cha<45?'cha':'str'
+      const lesson=train(stat)
+      if(lesson)return lesson
+    }
+    if(life.jobs.length && life.magic.awakened){
+      const career:[string,number][]=scholar ? [['mage',15]]
+        : spellblade ? [['swordsman',10],['mage',5],['spellblade',10]]
+        : [['swordsman',10],['cleric',5],['paladin',10]]
+      const next=career.find(([id,target])=>(life.jobs.find(j=>j.jobId===id)?.level??-1)<target)
+      if(scholar && life.stats.mag<83 && train('mag'))return train('mag')
+      if(scholar && (!next || life.actionPoints===1 && age<32)){
+        const subject=life.magic.knownSchools.find(id=>content.schools.some(s=>s.id===id && s.kind==='magic'))
+        if(subject && (life.mastery[subject]?.rank??0)<5){
+          const lesson=enabled.find(o=>(o.action.type==='study'||o.action.type==='trial') && o.action.school===subject)
+          if(lesson)return lesson
+        }
+      }
+      if(next){
+        const [id]=next
+        const learn=enabled.find(o=>o.action.type==='learn_job' && o.action.job===id)
+        if(learn)return learn
+        const focus=enabled.find(o=>o.action.type==='focus_job' && o.action.job===id)
+        if(focus)return focus
+        const job=content.jobs.find(j=>j.id===id)
+        const stat=Object.entries(job?.minStats??{}).find(([key,min])=>life.stats[key as keyof Life['stats']]<min)?.[0]
+        if(stat && train(stat))return train(stat)
+        if(work && (life.focusJob===id || life.gold<(id==='paladin'?200:50)))return work
+      }
+    }
+  }
   // Make time for exploration before work and study consume all three actions.
   if (!life.guild && age >= 15 && health >= 70 && life.actionPoints === 3 && rng.chance(0.045)) {
     const join = guildChoice(enabled)
@@ -613,6 +657,10 @@ export function simulateLives(
     bossesBeaten += Object.keys(finished.life.flags).filter((key) => key.startsWith('boss_') && finished.life.flags[key] === true).length
     const kids = heirCandidates(finished)
     if (!stuck && kids.length > 0 && rng.chance(finished.bloodline.generation > 1 ? 0.55 : 0.15)) carry = continueAsHeir(finished, kids[0].id, content)
+    // Most players keep exploring the same world until its mystery is resolved.
+    else if (!stuck && (finished.bloodline.mystery?.chapter ?? 0) < 5 && rng.chance(0.9)) {
+      carry = rollOrigin(rng.int(0, 0x7fffffff), content, meta, finished).game
+    }
   }
 
   return {

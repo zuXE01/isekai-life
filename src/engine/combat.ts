@@ -1,3 +1,4 @@
+import { growthBonus } from './adaptation'
 import { encounter } from '../content/bestiary'
 import { partyBonus } from './people'
 import { characterLevel } from './effects'
@@ -22,8 +23,8 @@ export function bestMartialSchool(life: Life, content: Content): string | undefi
   return best
 }
 
-/** power = characterLevel + primaryStat + mastery + equipped weapon power. */
-export function combatPower(life: Life, content: Content): number {
+/** Situational sword bonuses share the same four-point budget as school bonuses. */
+export function combatPower(life: Life, content: Content, context?: 'duel' | 'expedition'): number {
   const job = content.jobs.find((j) => j.id === life.focusJob)
   const primary = job ? effectiveStat(life, job.primary, content) : Math.max(effectiveStat(life, 'str', content), effectiveStat(life, 'mag', content))
   let martial = 0
@@ -32,7 +33,8 @@ export function combatPower(life: Life, content: Content): number {
     if (s.kind === 'martial') martial = Math.max(martial, rankIn(life, s.id))
     else circle = Math.max(circle, maxCircle(life, s, content))
   }
-  return characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life)
+  const growth = growthBonus(life, content, 'battle') + (context ? growthBonus(life, content, context) : 0)
+  return characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
 }
 
 export type Threat = Rank | 'Calamity' | 'Cataclysm'
@@ -72,7 +74,7 @@ export type FloorResult =
 
 export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng, dangerMod = 1): FloorResult {
   const enemy = encounter(content.regions, dungeon, floor, life.age)
-  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - floorDanger(dungeon, floor, dangerMod) - (enemy?.danger ?? 0)
+  const score = rng.d100() + combatPower(life, content, 'expedition') + partyBonus(life) - floorDanger(dungeon, floor, dangerMod) - (enemy?.danger ?? 0)
   const gold = dungeon.goldPerFloor * floor + (enemy?.bounty ?? 0)
   if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }
   if (score >= 40) return { kind: 'clear', gold, xp: 0, healthLoss: rng.int(5, 15) }
@@ -81,7 +83,7 @@ export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, flo
 }
 
 export function resolveDuel(life: Life, content: Content, duelist: Duelist, rng: Rng): { won: boolean; healthLoss: number } {
-  const mine = rng.d100() + combatPower(life, content) + styleEdge(bestMartialSchool(life, content), duelist.school, content)
+  const mine = rng.d100() + combatPower(life, content, 'duel') + styleEdge(bestMartialSchool(life, content), duelist.school, content)
   const theirs = rng.d100() + duelist.power
   return mine > theirs ? { won: true, healthLoss: 0 } : { won: false, healthLoss: rng.int(10, 25) }
 }

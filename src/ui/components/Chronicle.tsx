@@ -9,7 +9,7 @@ export default function Chronicle({game,content}:{game:GameState,content:Content
     <div className="log" tabIndex={0} key={life.age}>
       <Threads life={life} content={content}/>
       <NewsStrip news={game.news}/>
-      <ol>{life.log.slice().reverse().map((entry,index)=>
+      <ol>{life.log.slice().sort((a,b)=>b.age-a.age).map((entry,index)=>
         <li key={index}><span className="log-age">{entry.age}</span>{entry.text}</li>
       )}</ol>
     </div>

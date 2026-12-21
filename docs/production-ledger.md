@@ -62,3 +62,28 @@ Both reports used seed 1 and 10,000 simulated lives. [Baseline](balance-baseline
 Reduced overlapping shared story starts and society weights, limited academy offers by age and lowered the generic remembrance ending priority to let specific endings surface. Added job pay, adjusted promotion difficulty and reputation, scaled illness risk by lifespan and applied late health loss to ageless lives beyond 1,000. The bot now budgets for courtship, training, trade and promotion and continues fewer lines as heirs.
 
 Four checks remain red. A rank is below 1%, nine cards appear in over 60% of lives, and all 40 unseen cards lack exceptions. These include fallback endings for interrupted threads, Earth myths and high-level offers. Verify trigger paths individually before allowing exceptions. Keep the balance command failing until the targets are met.
+
+## Follow-up balance and narrative work
+
+The earlier four failures describe the first retest. Each subsequent report uses 10,000 simulated lives with seed 1. Bot strategies changed alongside game tuning, so these figures measure coverage and cannot predict player behavior.
+
+| Report | Stuck | Endings | Rank A | Most frequent event | Unseen |
+|---|---:|---:|---:|---:|---:|
+| [Exploration](balance-latest.md) | 0 | 27 | 1.82% | 61.76% | 35 |
+| [Story](balance-story.md) | 0 | 29 | 1.47% | 61.00% | 5 |
+
+Added an explicit exit for 29 threads and a distinct memory a decade later. Rewrote 15 scenes across five secrets. Preserved personal names at handoff and stopped abandoned mysteries from advancing. Reduced repeated adoption and rival offers. The final simulation includes aspiring sages and paladins. The three rare triggers are covered in tests/engine/paths.test.ts and tests/engine/ascensions.test.ts. They still count toward the unseen limit.
+
+## Presentation and mobile
+
+Approved Cinzel, the smaller dashboard shield, 14 portraits, six-kingdom map with castle controls and the sword launcher and splash. Codixel exports were sized directly for native resources. A browser playtest covered two phone layouts, choices, travel, death and rebirth. Long-lived adults now see the actual decade step. The chronicle shows newer years first and preserves the order of events within a year.
+
+Content validation, production build and Capacitor sync passed. Vite flagged the 901 KB minified main chunk. Check performance on hardware. Android debug assembly stopped because Java was unavailable. No Android SDK or adb was found. No device, signed release or iOS build was verified. Live ad and purchase services remain disconnected pending publisher configuration, consent review, product IDs, pricing and a hosted policy. See [phone checks](phone-checklist.md) and [listing draft](store-listing.md).
+
+[Career retest](balance-final.md) reached both advanced offers and 28 endings with no stuck lives. Seven events went unseen, including all four chapter-five outcomes. One Last Adventure reached 60.09%. Reduced its weight from 9 to 4. The next run uses the existing origin flow for 90% of non-heir transitions with an unfinished mystery, retaining the world, bloodline seeds and chapter. This is a coverage scenario, not observed player behavior.
+
+## Final verification
+
+The [rebirth run](balance-rebirth.md) reached chapter five but missed the guild hearing. Reduced elder wound and apprentice weights from 12 and 10 to 5 and 6. The hearing now requires karma at or below −35 instead of −50 and has weight 12 instead of 4. The [next run](balance-release.md) passed the frequency ceiling but missed the spellblade invitation.
+
+The [latest run](balance-careers.md) adds a spellblade strategy alongside sage and paladin in the simulator. All 23 targets passed on seed 1 over 10,000 lives. Zero stuck, 60 median taps, 30 endings, 59.10% maximum non-milestone exposure. Only the three documented rare events went unseen. All 510 tests passed across 72 files. Content validation, build and native sync passed. Physical device and publisher checks above remain open.

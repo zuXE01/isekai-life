@@ -89,7 +89,7 @@
       60,
       999
     ],
-    "weight": 12,
+    "weight": 5,
     "cooldown": 5,
     "choices": [
       {
@@ -136,7 +136,7 @@
       60,
       999
     ],
-    "weight": 10,
+    "weight": 6,
     "once": true,
     "requires": {
       "noJob": false
@@ -215,7 +215,7 @@
       60,
       999
     ],
-    "weight": 9,
+    "weight": 4,
     "once": true,
     "requires": {
       "noJob": false

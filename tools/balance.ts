@@ -10,7 +10,13 @@ export function checkTargets(targets: Targets) {
     return !Number.isFinite(value) || value < min || value > max
   })
 }
-const RARE_BY_DESIGN = new Set<string>()
+// Trigger paths verified separately in paths.test.ts and ascensions.test.ts.
+// Every miss still counts against the three-event ceiling.
+export const RARE_BY_DESIGN = new Set([
+  'path_losing_control', // Repeated early doses until sanity hits zero.
+  'ascend_heros_calling', // Hero plus Calamity kill and 70 karma.
+  'ascend_crowning', // All three dungeon cores and -70 karma.
+])
 const milestones = new Set(['magic_mana_stirs','goblin_instinct','slime_instinct','evolve_slime','evolve_goblin'])
 export function targets(r: SimReport): Targets {
   const pct = (n: number) => 100*n/r.lives.count

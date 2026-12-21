@@ -29,6 +29,16 @@ const passSeed = () => {
 }
 
 describe('Train sheet', () => {
+  it('pairs each study button with its school building', async () => {
+    const knownSchools = content.schools.map(s => s.id)
+    await start({ age: 20, magic: { awakened: true, knownSchools, awakenRolls: 0 } }, { pending: [] })
+    fireEvent.click(screen.getByRole('button', { name: 'Train' }))
+    const sheet = screen.getByRole('dialog', { name: 'Train' })
+    const scenes = [...sheet.querySelectorAll<HTMLImageElement>('img.school-landscape')]
+    expect(scenes.map(scene => scene.getAttribute('src'))).toEqual(
+      knownSchools.map(id => `${import.meta.env.BASE_URL}art/schools/${id}.png`))
+    expect(scenes.every(scene => scene.alt === '' && scene.closest('button'))).toBe(true)
+  })
   it('opens from the Train button and spends points', async () => {
     await start({ age: 20 })
     expect(screen.getByLabelText('Action points: 3 of 3')).toBeTruthy()
@@ -61,6 +71,7 @@ describe('Train sheet', () => {
     await store.getState().act({ type: 'trial', school: 'flame' })
     await waitFor(() => expect(screen.getByText('Flame — Apprentice (0/100)')).toBeTruthy())
     expect(screen.getByText(/Techniques known: 1/)).toBeTruthy()
+    expect(screen.getByText(/Flame — Apprentice/).querySelector('img.school-landscape')).toBeTruthy()
   })
 })
 

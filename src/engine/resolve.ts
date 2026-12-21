@@ -1,3 +1,4 @@
+import { observeTechnique } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { choiceBlockReason } from './conditions'
@@ -100,6 +101,7 @@ export function resolveChoice(
     life.deathCause = 'health'
   }
 
+  if (choice.requires?.knowsTechnique) life = observeTechnique(life, content, choice.requires.knowsTechnique)
   life.seenEvents = life.seenEvents.includes(event.id) ? life.seenEvents : [...life.seenEvents, event.id]
   if (event.cooldown) life.cooldowns = { ...life.cooldowns, [event.id]: life.age + event.cooldown }
   let pending = state.pending.slice(1)

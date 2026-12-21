@@ -3,7 +3,7 @@ import { expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { arsenal } from '../../src/content/arsenal'
 import { WeaponRankSchema } from '../../src/schemas/content'
-import { shopStock } from '../../src/engine/actions'
+import { eligibleStock } from '../../src/engine/shop'
 import { weaponPower } from '../../src/engine/gear'
 import { makeLife } from '../helpers/fixtures'
 
@@ -28,8 +28,8 @@ it('supplies a distinct 16px icon for every weapon including legacy gear', () =>
 
 it('unlocks all weapons at S+ and applies each scaling percentage in combat', () => {
   const guild = { guildId: 'adventurers', rank: 'S+' as const, reputation: 100 }
-  const stock = shopStock(makeLife({ guild }), content)
-  expect(shopStock(makeLife({ guild: { ...guild, rank: 'S' } }), content).some(i => i.weaponRank === 'World')).toBe(false)
+  const stock = eligibleStock(makeLife({ guild }), content)
+  expect(eligibleStock(makeLife({ guild: { ...guild, rank: 'S' } }), content).some(i => i.weaponRank === 'World')).toBe(false)
   for (const item of arsenal) {
     expect(stock.some(i => i.id === item.id)).toBe(true)
     const life = makeLife({

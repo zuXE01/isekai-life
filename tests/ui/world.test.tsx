@@ -47,10 +47,16 @@ describe('World sheet', () => {
     await startLife()
     fireEvent.click(screen.getByRole('button', { name: 'World' }))
     const sheet = screen.getByRole('dialog', { name: 'World' })
+    const scenes = [...sheet.querySelectorAll<HTMLImageElement>('button > img.travel-landscape')]
+    expect(scenes.map(scene => scene.getAttribute('src'))).toEqual(
+      content.kingdoms.filter(k => k.id !== 'verdane').map(k => `${import.meta.env.BASE_URL}art/world/travel/${k.id}.png`))
+    expect(scenes.every(scene => scene.alt === '')).toBe(true)
     fireEvent.click(within(sheet).getByRole('button', { name: /Travel to Ashmoor/ }))
     await waitFor(() => expect(screen.getByTestId('world-location').textContent).toContain('Ashmoor'))
 
-    fireEvent.click(within(sheet).getByRole('button', { name: /Travel to Verdane/ }))
+    const returnTrip = within(sheet).getByRole('button', { name: /Travel to Verdane/ })
+    expect(returnTrip.querySelector('img')?.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}art/world/travel/verdane.png`)
+    fireEvent.click(returnTrip)
     await waitFor(() => expect(screen.getByTestId('world-location').textContent).toContain('Verdane'))
     fireEvent.click(within(sheet).getByRole('button', { name: /Buy Room above a Bakery/ }))
     await waitFor(() => expect(within(sheet).getByRole('list', { name: 'Holdings' }).textContent).toContain('Room above a Bakery (home, level 0)'))

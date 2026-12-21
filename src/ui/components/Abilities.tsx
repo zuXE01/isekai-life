@@ -1,3 +1,4 @@
+import { cooldown, describeGrowth, disciplines, guidance } from '../../engine/adaptation'
 import { ABILITY_TIERS } from '../../schemas/content'
 import { tierLabel } from '../../engine/tiers'
 import type { Content, Life } from '../../engine/types'
@@ -15,10 +16,27 @@ export default function Abilities({ life, content }: { life: Life; content: Cont
   return <details className="abilities">
     <summary>Abilities · {known.length} known</summary>
     <div className="ability-list">
+      <details>
+        <summary>Automatic evolution</summary>
+        <p>Breakthroughs happen when you age up, at 4 and 10 practices. Your most frequent activity determines the effect. The second stage replaces the first.</p>
+        <p>After rank 1, the first school you study or practice becomes your specialty for life in each discipline. Using a technique in a story also counts as field practice.</p>
+        <p>One breakthrough every {cooldown} years. Bonuses stop at +4 per fight and +2 per stat check.</p>
+        {life.growth?.lastAge !== undefined && life.age < life.growth.lastAge + cooldown &&
+          <p>Next breakthrough possible at age {life.growth.lastAge + cooldown}.</p>}
+        {disciplines.map(kind => {
+          const info = describeGrowth(life, content, kind)
+          return <div key={kind}>
+            <h3>{{ skill: 'Signature skill', magic: 'Magic', martial: 'Martial arts', sword: 'Sword style' }[kind]}
+              <span>{info?.progress ?? '0/4'}</span></h3>
+            {info && <><p>{info.title} · {info.effect}</p><p>{info.evidence}</p></>}
+            <p>{guidance[kind]}</p>
+          </div>
+        })}
+      </details>
       <p>Rarity runs from Common to Transcendent. Training raises mastery separately.</p>
       {ABILITY_TIERS.map(tier => {
         const entries = known.filter(a => a.tier === tier)
-        return <section key={tier}>
+        return <section key={tier} data-ability-tier={tier}>
           <h3>{tierLabel(tier)} <span>{entries.length || '—'}</span></h3>
           {entries.map(a => <details key={a.id}>
             <summary>{a.name} <span>{a.kind}</span></summary>

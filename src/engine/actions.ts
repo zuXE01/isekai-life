@@ -1,5 +1,8 @@
+import { shopStock } from './shop'
+export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
 import { partyBonus } from './people'
+import { observeAction } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { combatPower, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
@@ -15,7 +18,7 @@ import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
 import { CLASS_RANK, effectiveStanding, standingTierValue } from './society'
 import { jobBlockReason, jobCost } from './jobs'
 import { brewPath, brewReason, drinkReason, drinkVial, embody, queueLosingControl } from './paths'
-import { adjustGold, hasSkill, shake } from './skills'
+import { adjustGold, adjustManaCost, hasSkill, shake } from './skills'
 import { price, worldDangerMod } from './world'
 import { bargainPriceOptions, canBargain, changeFavour } from './goddess'
 import { reactToRise } from './lives'
@@ -26,7 +29,7 @@ import {
 import {
   ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
-import type { Boss, Content, GameState, Item, Life, Person, Role, School } from './types'
+import type { Boss, Content, GameState, Life, Person, Role, School } from './types'
 
 export type TrainStat = 'str' | 'mag' | 'cha' | 'luk'
 
@@ -34,6 +37,7 @@ export type Action =
   | { type: 'train_mana' }
   | { type: 'train_stat'; stat: TrainStat }
   | { type: 'study'; school: string }
+  | { type: 'drill'; school: string }
   | { type: 'trial'; school: string }
   | { type: 'level_job' }
   | { type: 'learn_job'; job: string }
@@ -152,6 +156,16 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (m.progress < 100 || m.rank >= school.maxRank) continue
     out.push(opt({ type: 'trial', school: school.id }, `${school.name} trial: ${masteryTitle(school, m.rank + 1)}`))
   }
+  for (const school of content.schools) {
+    if (!life.magic.awakened || !life.magic.knownSchools.includes(school.id) || !life.mastery[school.id]?.rank) continue
+    const track = life.growth?.[school.kind]
+    if (track && (track.source !== school.id || track.study + track.field >= 10)) continue
+    const move = content.techniques.find(t => t.school === school.id && life.techniques.includes(t.id))
+    if (!move) continue
+    const cost = adjustManaCost(life, move.manaCost)
+    out.push(opt({ type: 'drill', school: school.id }, `Practice ${move.name} · 1 AP${cost ? ' · ' + cost + ' mana' : ''}`,
+      tooYoung(MIN_AGE[school.kind]) ?? (cost > life.mana ? 'Not enough mana' : undefined)))
+  }
   const focus = life.jobs.find((j) => j.jobId === life.focusJob)
   const job = content.jobs.find((j) => j.id === life.focusJob)
   const jobReason = !focus || !job
@@ -224,7 +238,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (rankIndex(d.rank) > myRank + 1) continue
     out.push(opt({ type: 'duel', duelist: d.id }, `Duel ${d.name}, ${d.title}`, young))
   }
-  const huntingPower = combatPower(life, content) + partyBonus(life)
+  const huntingPower = combatPower(life, content, 'expedition') + partyBonus(life)
   for (const boss of content.regions.find(r => r.kingdom === life.kingdom)?.giants ?? []) {
     out.push(opt({ type: 'hunt', target: boss.id }, `Hunt ${boss.name} · Power ${boss.power} · ${boss.power * 3} gold`,
       young ?? (life.flags['slain_' + boss.id] ? 'Already slain'
@@ -338,10 +352,6 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   return out
 }
 
-export function shopStock(life: Life, content: Content): Item[] {
-  const rank = life.guild ? rankIndex(life.guild.rank) : -1
-  return content.items.filter((item) => item.shop && (item.minRank === undefined || rank >= rankIndex(item.minRank)))
-}
 
 function useItemOptions(
   life: Life,
@@ -664,6 +674,12 @@ export function performAction(
       logs.push(`You trained ${STAT_NAMES[action.stat]} (+${gain}).`)
       break
     }
+    case 'drill': {
+      const move = content.techniques.find(t => t.school === action.school && life.techniques.includes(t.id))!
+      life.mana -= adjustManaCost(life, move.manaCost)
+      logs.push(`You practiced ${move.name} under field conditions.`)
+      break
+    }
     case 'study': {
       const m = progressOf(life, school!)
       const progress = Math.min(100, m.progress + studyGain(life, school!))
@@ -762,6 +778,7 @@ export function performAction(
       const check = rollCheck(life, { stat: g.stat, dc: promotionDc(guild.rank) }, rng, content)
       if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       if (check.success) {
+        life.shopRank ??= guild.rank
         life.guild = { ...guild, rank: nextRank(guild.rank) }
         life = reactToRise(life)
         logs.push(`Promoted to rank ${nextRank(guild.rank)}!`)
@@ -775,7 +792,7 @@ export function performAction(
     case 'hunt': {
       const boss = content.regions.flatMap(r => r.giants).find(b => b.id === action.target)!
       const rng = rngFromState(rngState)
-      const score = rng.d100() + combatPower(life, content) + partyBonus(life) - boss.power
+      const score = rng.d100() + combatPower(life, content, 'expedition') + partyBonus(life) - boss.power
       if (score >= 50) {
         const gold = adjustGold(life, boss.power * 3)
         life.gold += gold
@@ -1087,6 +1104,7 @@ export function performAction(
     life.flags = { ...life.flags, magic_spring_ready: false, magic_spring_queued: true }
     pending = ['magic_spring', ...pending.filter((id) => id !== 'magic_spring')]
   }
+  life = observeAction(life, content, action)
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
   return { state: secondDawn(queueLosingControl({ ...state, life, rngState, pending })), logs }
 }

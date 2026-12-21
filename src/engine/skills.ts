@@ -1,3 +1,4 @@
+import { growthBonus } from './adaptation'
 import { rollCheck } from './checks'
 import { sovereignOrHigher } from './tiers'
 import type { Check, Content, Life } from './types'
@@ -32,7 +33,7 @@ export function checkBonus(life: Life, stat: Check['stat'], content: Content): n
   const path = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
   const pathBonus = path?.stat === stat ? (10 - life.path!.step) * 4 : 0
   const sovereignBonus = hasSkill(life, 'eye_of_verdicts') ? 5 : 0
-  return pathBonus + sovereignBonus
+  return pathBonus + sovereignBonus + growthBonus(life, content, stat)
 }
 
 export function checkOdds(life: Life, check: Check, content: Content): number {

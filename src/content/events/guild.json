@@ -673,12 +673,12 @@
     "tags": [
       "guild"
     ],
-    "weight": 4,
+    "weight": 12,
     "once": true,
     "requires": {
       "minGuildRank": "F",
       "maxStat": {
-        "kar": -50
+        "kar": -35
       }
     },
     "choices": [

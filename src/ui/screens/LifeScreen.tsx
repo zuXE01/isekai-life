@@ -1,4 +1,5 @@
 import ProfileScreen from './ProfileScreen'
+import { yearsPerTap } from '../../engine/year'
 import { useState } from 'react'
 import { availableActions, type Action } from '../../engine/actions'
 import { combatPower } from '../../engine/combat'
@@ -124,7 +125,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
           )}
         </div>
         <div className="advance"><button className="big-button age-plate" onClick={onAgeUp} disabled={busy || occupied}>
-          Age +1
+          Age +{yearsPerTap(life, content)}
         </button><Pips value={life.actionPoints} max={ACTION_POINTS_PER_YEAR}/></div>
       </div>
       {training && !event && !diving && (
@@ -153,7 +154,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
         />
       )}
       {gearing && !event && !diving && (
-        <GearSheet life={life} content={content} options={availableActions(game, content)} results={results} onAct={actHere} onClose={() => setGearing(false)} busy={busy} />
+        <GearSheet life={life} world={game.world} content={content} options={availableActions(game, content)} results={results} onAct={actHere} onClose={() => setGearing(false)} busy={busy} />
       )}
       {worlding && !event && !diving && (
         <WorldSheet
@@ -171,7 +172,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
           life={life}
           dungeon={content.dungeons.find((d) => d.id === life.dive!.dungeonId)}
           options={availableActions(game, content)}
-          power={combatPower(life, content)}
+          power={combatPower(life, content, 'expedition')}
           party={partyBonus(life)}
           results={results}
           onAct={actHere}

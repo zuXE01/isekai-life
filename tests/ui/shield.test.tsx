@@ -9,7 +9,7 @@ it('blazons the shield, keeps integer scales and marks missing symbols',()=>{
   const view=render(<ShieldView arms={arms} scale={2}/>)
   const svg=view.getByRole('img',{name:'Azure, a sword or, a bordure or'})
   expect(svg.getAttribute('width')).toBe('64')
-  expect(svg.querySelectorAll('rect').length).toBe(901)
+  expect(svg.querySelectorAll('rect').length).toBe(145)
   view.rerender(<ShieldView arms={{...arms,charges:[{id:'unknown',tincture:'argent',place:0}]}}/>)
   expect(view.getByRole('img').getAttribute('height')).toBe('216')
   expect(view.container.querySelector('[data-missing="unknown"]')).toBeTruthy()

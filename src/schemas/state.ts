@@ -42,7 +42,25 @@ export const BloodlineSchema = z.object({
 })
 export type Bloodline = z.infer<typeof BloodlineSchema>
 
+const PracticeSchema = z.object({
+  source: z.string().min(1),
+  study: z.number().int().min(0).max(10),
+  field: z.number().int().min(0).max(10),
+  stage: z.union([z.literal(0), z.literal(1), z.literal(2)]),
+  branch: z.enum(['study', 'field']),
+}).strict().refine(p => p.study + p.field <= 10 && p.study + p.field >= [0, 4, 10][p.stage])
+
+const GrowthSchema = z.object({
+  lastAge: z.number().int().nonnegative().optional(),
+  skill: PracticeSchema.optional(),
+  magic: PracticeSchema.optional(),
+  martial: PracticeSchema.optional(),
+  sword: PracticeSchema.optional(),
+}).strict()
+
 export const LifeSchema = z.object({
+  growth: GrowthSchema.optional(),
+  shopRank: RankSchema.optional(),
   id: z.string(),
   name: z.string(),
   sex: z.enum(['m', 'f']),

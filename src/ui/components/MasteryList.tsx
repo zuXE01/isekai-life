@@ -1,4 +1,5 @@
 import { masteryTitle } from '../../engine/training'
+import SchoolLandscape from './SchoolLandscape'
 import type { Content, Life } from '../../engine/types'
 
 export default function MasteryList({ life, content }: { life: Life; content: Content }) {
@@ -10,7 +11,7 @@ export default function MasteryList({ life, content }: { life: Life; content: Co
   return (
     <ul className="mastery">
       {rows.map(({ s, m }) => (
-        <li key={s.id}>{`${s.name} — ${masteryTitle(s, m!.rank)} (${m!.progress}/100)`}</li>
+        <li key={s.id}><SchoolLandscape school={s.id} />{`${s.name} — ${masteryTitle(s, m!.rank)} (${m!.progress}/100)`}</li>
       ))}
       {life.techniques.length > 0 && <li className="mastery-techniques">Techniques known: {life.techniques.length}</li>}
     </ul>

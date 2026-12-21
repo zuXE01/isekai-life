@@ -25,6 +25,7 @@ it('groups every ability by tier and shows all ten ranks in order', () => {
   const rows = [...container.querySelectorAll('section')]
   expect(rows).toHaveLength(10)
   rows.forEach((row, i) => {
+    expect(row.dataset.abilityTier).toBe(ABILITY_TIERS[i])
     expect(row.querySelector('h3')?.textContent?.toLowerCase()).toContain(`${i+1} · ${ABILITY_TIERS[i]}`)
     expect(row.querySelectorAll('details').length).toBeGreaterThan(0)
   })

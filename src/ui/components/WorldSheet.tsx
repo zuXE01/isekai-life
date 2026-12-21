@@ -44,6 +44,14 @@ export default function WorldSheet({ life, content, options, results, onAct, onC
       onAct={onAct}
       onClose={onClose}
       busy={busy}
+      renderLabel={({ action, label }) => action.type === 'travel' ? (
+        <>
+          <img className="card-landscape travel-landscape"
+            src={`${import.meta.env.BASE_URL}art/world/travel/${action.kingdom}.png`}
+            width={240} height={80} alt="" />
+          {label}
+        </>
+      ) : label}
       header={
         <>
           <p className="sheet-note" data-testid="world-location">
