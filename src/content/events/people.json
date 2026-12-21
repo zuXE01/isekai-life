@@ -233,7 +233,7 @@
       10,
       80
     ],
-    "weight": 5,
+    "weight": 1.2,
     "once": true,
     "tags": [
       "people"
@@ -274,7 +274,7 @@
       16,
       80
     ],
-    "weight": 6,
+    "weight": 1.2,
     "once": true,
     "tags": [
       "people"

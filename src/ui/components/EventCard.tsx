@@ -1,4 +1,4 @@
-import { choiceBlockReason } from '../../engine/conditions'
+import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fillNames } from '../../engine/people'
 import { checkOdds, hasSkill } from '../../engine/skills'
 import type { Content, GameEvent, Life } from '../../engine/types'
@@ -17,8 +17,9 @@ export default function EventCard({ event, life, content, onChoose, busy = false
   const text = fillNames(event.text, life, content, worldYear).replace(/\{raceStir\}/g, path?.stirText ?? 'Something stirs within you.')
   const kind = event.kind ?? 'card'
   const speaker = event.speaker ? fillNames(event.speaker, life, content, worldYear) : undefined
-  const choices = event.choices.filter((choice) =>
-    life.magic.awakened || (!choice.manaCost && !choice.requires?.knowsTechnique),
+  const choices = event.choices.map((choice, index) => ({ choice, index })).filter(({ choice }) =>
+    (life.magic.awakened || (!choice.manaCost && !choice.requires?.knowsTechnique)) &&
+    (!choice.requires?.arcBranch || meetsRequires(life, { arcBranch: choice.requires.arcBranch }, content)),
   )
   return (
     <div className="overlay">
@@ -30,7 +31,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
         {kind === 'dream' && <p className="card-voice" aria-label="A dream">A dream</p>}
         <p className={kind === 'diary' ? 'card-prose card-prose--diary' : 'card-prose'}>{text}</p>
         {kind === 'letter' && speaker && <p className="card-signoff">— {speaker}</p>}
-        {choices.map((c, i) => {
+        {choices.map(({ choice: c, index: i }) => {
           const reason = choiceBlockReason(life, c, content)
           return (
             <button key={c.id ?? i} className="choice" disabled={busy || reason !== null} onClick={() => onChoose(event.id, c.id ?? String(i))}>

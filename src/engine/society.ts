@@ -22,7 +22,7 @@ export function standingTierValue(life: Life): -2 | 0 | 1 {
 }
 
 export function shiftClass(life: Life, delta: 1 | -1): { life: Life; logs: string[] } {
-  if (!life.class) return { life, logs: [] }
+  if (!life.class || (life.class === 'royal' && delta > 0)) return { life, logs: [] }
   const rank = Math.max(0, Math.min(2, CLASS_RANK[life.class] + delta))
   const nextClass = (Object.keys(CLASS_RANK) as LifeClass[]).find((key) => CLASS_RANK[key] === rank)!
   if (nextClass === life.class) return { life, logs: [] }

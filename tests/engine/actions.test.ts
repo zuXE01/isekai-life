@@ -136,6 +136,7 @@ describe('performAction', () => {
     const out = performAction(s, content, { type: 'level_job' }).state.life
     expect(out.jobs[0].level).toBe(2)
     expect(out.xp).toBe(10)
+    expect(out.gold - s.life.gold).toBe(8)
   })
   it('rest heals', () => {
     const out = performAction(at({ age: 20, health: 50, happiness: 50 }), content, { type: 'rest' }).state.life

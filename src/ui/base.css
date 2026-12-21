@@ -1,3 +1,4 @@
+@import './tokens.css';
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
 body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
@@ -88,3 +89,25 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .session .life { height: calc(100dvh - 48px); }
 .return-title { display: block; margin: auto; width: min(100%,480px); }
 .still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+
+body { background:var(--sable); color:var(--argent); font:1.0625rem/1.4 var(--body); }
+h1,h2,h3,.library h2,.plate,.age-plate,.library section button:first-child,.death .big-button { font-family:var(--display); font-weight:700; overflow-wrap:anywhere; }
+h1,.library h1 { color:var(--or); }
+button { min-height:var(--target); font:inherit; cursor:pointer; }
+button:disabled { cursor:default; }
+.sheet,.card,.story-card,.library section { border:var(--rule); border-radius:0; background:var(--sable); color:var(--argent); }
+.sheet-head { padding-bottom:12px; border-bottom:var(--rule); }
+.sheet-close,.sheet .choice,.card .choice,.library button,.big-button.secondary,.return-title { min-height:var(--target); border:2px solid var(--argent); border-radius:0; background:var(--sable); color:var(--argent); }
+.sheet-group h3,.log .log-age,.choice .reason { color:var(--or); }
+.age-plate,.library section button:first-child,.library section h2 + p + button,.death .big-button { background:var(--or); color:var(--sable); border:0; border-radius:0; }
+.library button:hover:not(:disabled),.choice:hover:not(:disabled),.big-button:hover:not(:disabled) { color:var(--argent); background:var(--azure); }
+.library { padding-top:max(28px,env(safe-area-inset-top)); }
+.library section { margin:12px 0; }
+.library h1 { font-size:clamp(1.65rem,8vw,2.15rem); line-height:1.15; }
+.library h2 { color:var(--argent); font-size:1.05rem; }
+.library section button:first-child { min-height:58px; text-align:left; }
+.library section button:last-child:not(:first-child) { border-color:var(--gules); }
+.library section button:first-child:hover { background:var(--azure); }
+.library button,.library summary { overflow-wrap:anywhere; }
+.sheet .choice:disabled,.card .choice:disabled,.big-button:disabled { opacity:1; border-style:dashed; color:#c8c4d3; background:var(--sable); }
+.footer-buttons.footer-row-5 .big-button { white-space:normal; overflow-wrap:anywhere; }

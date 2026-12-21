@@ -1,4 +1,4 @@
-import { livingWithRole, makePerson, withAffinity } from './people'
+import { fillNames, livingWithRole, makePerson, withAffinity } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
 import { chooseMonsterCalling } from './callings'
@@ -198,7 +198,7 @@ export function applyEffects(
     logs.push(...r.logs)
   }
   if (effects.remember) {
-    next = addMemory(next, effects.remember)
+    next = addMemory(next, { ...effects.remember, text: fillNames(effects.remember.text, next, content) })
     logs.push(`You will remember ${effects.remember.text}.`)
   }
   if (effects.forget && next.memories.length > 0) {
@@ -245,6 +245,10 @@ export function applyEffects(
           ? { alive: false, inParty: false, diedAt: next.age } : {}),
       }
       next.people = next.people.map((person) => person.id === target.id ? hurt : person)
+      if (target.role === 'spouse' && !hurt.alive) {
+        next.flags.married = false
+        next.flags.widowed = true
+      }
       logs.push(effects.harm.text.replace(/\{name\}/g, target.name))
     } else {
       logs.push(effects.harm.text.replace(/\{name\}/g, 'someone'))

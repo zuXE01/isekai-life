@@ -12,6 +12,7 @@ import names from './names.json'
 import schools from './schools.json'
 import techniques from './techniques.json'
 import guilds from './guilds.json'
+import { regions } from './bestiary'
 import dungeons from './dungeons.json'
 import quests from './quests.json'
 import duelists from './duelists.json'
@@ -110,6 +111,7 @@ export function loadContent(): Content {
     choices: event.choices.map((choice, index) => ({ ...choice, id: choice.id ?? `${event.id}_${index + 1}` })),
   }))
   return {
+    regions,
     events,
     eventsById: new Map(events.map((e) => [e.id, e])),
     races: parse('races.json', z.array(RaceSchema), races),

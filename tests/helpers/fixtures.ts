@@ -95,6 +95,7 @@ export function makeContent(parts: Partial<Omit<Content, 'eventsById'>> = {}): C
       { id: 'adventurers', name: 'Test Guild', stat: 'str', text: 'Adventurers.' },
       { id: 'tower', name: 'Test Tower', stat: 'mag', text: 'Mages.', requires: { minStat: { mag: 30 } } },
     ],
+    regions: parts.regions ?? [],
     dungeons: parts.dungeons ?? [
       { id: 'test_cave', name: 'Test Cave', text: 'Damp.', minRank: 'F', floors: 10, dangerPerFloor: 10, goldPerFloor: 5, bosses: { '5': 'Cave Warden', '10': 'Old Root' }, loot: [], kingdom: 'verdane' },
       { id: 'deep_vault', name: 'Deep Vault', text: 'Deep.', minRank: 'B', floors: 20, dangerPerFloor: 12, goldPerFloor: 20, bosses: {}, loot: [], kingdom: 'ashmoor' },

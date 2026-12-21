@@ -113,10 +113,11 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     goddess: { favour: Math.trunc(parent.goddess.favour / 2), boonUsed: false },
     earth: { strength: inheritedEarthStrength(state.bloodline.generation + 1), introduced: parent.earth.introduced },
   }
-  life.flags = { ...life.flags, ancestor_name: parent.name }
+  life.flags = { ...life.flags, ancestor_name: parent.name, parent_name: parent.name }
   const activeParentArc = parent.arcs.find((arc) => !arc.ended)
   if (activeParentArc) {
-    life.flags.parent_arc = content.arcs.find((arc) => arc.id === activeParentArc.id)?.title ?? activeParentArc.id
+    const definition = content.arcs.find(arc => arc.id === activeParentArc.id)
+    if (definition && (!definition.trigger.requires.secret || parent.secret?.revealed)) life.flags.parent_arc = definition.title
   }
   if (life.earth.strength === 0) life.flags.earth_myth = true
   const inheritedMemory = life.memories[0]
@@ -143,7 +144,9 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     content.eventsById.get('epilogue_ghost')?.chainOnly
   const epilogueKinds = hasGhostThread ? ['will', 'grave', 'ghost'] : ['will', 'grave', 'letter']
   const chains = epilogueKinds.flatMap((kind, index) => {
-    const event = content.eventsById.get(`epilogue_${kind}`)
+    const base = 'epilogue_' + kind
+    const alternate = content.eventsById.get(base + '_2')
+    const event = alternate?.chainOnly && state.bloodline.generation % 2 === 0 ? alternate : content.eventsById.get(base)
     return event?.chainOnly ? [{ id: event.id, atAge: age + [1, 3, 5][index]! }] : []
   })
 

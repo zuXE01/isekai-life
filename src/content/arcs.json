@@ -1,11 +1,53 @@
 [
   {
+    "id": "the_night_wash",
+    "title": "The Night Wash",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "minMemoryCount": 1
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_the_night_wash_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_the_night_wash_beat_2",
+        "gap": [
+          1,
+          2
+        ]
+      },
+      {
+        "event": "arc_the_night_wash_beat_3",
+        "gap": [
+          1,
+          2
+        ]
+      },
+      {
+        "event": "arc_the_night_wash_beat_4",
+        "gap": [
+          1,
+          2
+        ]
+      }
+    ],
+    "maxActive": 2
+  },
+  {
     "id": "the_rival",
     "title": "A Rival's Shadow",
     "kind": "shared",
     "trigger": {
       "requires": {},
-      "chance": 0.11
+      "chance": 0.012
     },
     "beats": [
       {
@@ -45,7 +87,7 @@
     "kind": "shared",
     "trigger": {
       "requires": {},
-      "chance": 0.11
+      "chance": 0.012
     },
     "beats": [
       {
@@ -84,8 +126,12 @@
     "title": "The Missing Sibling",
     "kind": "shared",
     "trigger": {
-      "requires": {},
-      "chance": 0.11
+      "requires": {
+        "hasRole": [
+          "sibling"
+        ]
+      },
+      "chance": 0.012
     },
     "beats": [
       {
@@ -125,7 +171,7 @@
     "kind": "shared",
     "trigger": {
       "requires": {},
-      "chance": 0.11
+      "chance": 0.012
     },
     "beats": [
       {
@@ -165,7 +211,7 @@
     "kind": "shared",
     "trigger": {
       "requires": {},
-      "chance": 0.11
+      "chance": 0.012
     },
     "beats": [
       {
@@ -205,7 +251,7 @@
     "kind": "shared",
     "trigger": {
       "requires": {},
-      "chance": 0.11
+      "chance": 0.012
     },
     "beats": [
       {
@@ -513,7 +559,7 @@
       "requires": {
         "mysteryChapter": 0
       },
-      "chance": 0.14
+      "chance": 0.014
     },
     "beats": [
       {
@@ -551,7 +597,7 @@
           "mystery_clue"
         ]
       },
-      "chance": 0.2
+      "chance": 0.014
     },
     "beats": [
       {
@@ -752,5 +798,357 @@
       }
     ],
     "maxActive": 2
+  },
+  {
+    "id": "bell_ferry",
+    "title": "The Bell Ferry",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "minGold": 20
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_bell_ferry_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_bell_ferry_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_bell_ferry_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_bell_ferry_beat_4",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "salt_orchard",
+    "title": "The Salt Orchard",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "ownsProperty": true
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_salt_orchard_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_salt_orchard_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_salt_orchard_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_salt_orchard_beat_4",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blue_apron",
+    "title": "The Blue Apron",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "minBusinessLevel": 1
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_blue_apron_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_blue_apron_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_blue_apron_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_blue_apron_beat_4",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "second_map",
+    "title": "The Second Map",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "minGuildRank": "F"
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_second_map_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_second_map_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_second_map_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_second_map_beat_4",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "empty_chair",
+    "title": "The Empty Chair",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "hasRole": [
+          "friend"
+        ]
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_empty_chair_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_empty_chair_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_empty_chair_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_empty_chair_beat_4",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "glass_rain",
+    "title": "Glass Rain",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "minStat": {
+          "mag": 20
+        }
+      },
+      "chance": 0.012
+    },
+    "beats": [
+      {
+        "event": "arc_glass_rain_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_glass_rain_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_glass_rain_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_glass_rain_beat_4",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mystery_chapter_3",
+    "title": "The Missing Signature",
+    "kind": "mystery",
+    "trigger": {
+      "requires": {
+        "mysteryChapter": 2
+      },
+      "chance": 0.014
+    },
+    "beats": [
+      {
+        "event": "arc_mystery_chapter_3_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_mystery_chapter_3_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_mystery_chapter_3_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mystery_chapter_4",
+    "title": "The Day That Would Not End",
+    "kind": "mystery",
+    "trigger": {
+      "requires": {
+        "mysteryChapter": 3
+      },
+      "chance": 0.014
+    },
+    "beats": [
+      {
+        "event": "arc_mystery_chapter_4_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_mystery_chapter_4_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_mystery_chapter_4_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mystery_chapter_5",
+    "title": "Tomorrow, at Last",
+    "kind": "mystery",
+    "trigger": {
+      "requires": {
+        "mysteryChapter": 4
+      },
+      "chance": 0.014
+    },
+    "beats": [
+      {
+        "event": "arc_mystery_chapter_5_beat_1",
+        "gap": [
+          0,
+          1
+        ]
+      },
+      {
+        "event": "arc_mystery_chapter_5_beat_2",
+        "gap": [
+          1,
+          3
+        ]
+      },
+      {
+        "event": "arc_mystery_chapter_5_beat_3",
+        "gap": [
+          1,
+          3
+        ]
+      }
+    ]
   }
 ]

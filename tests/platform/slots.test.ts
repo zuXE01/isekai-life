@@ -31,3 +31,11 @@ it('imports once, preserves the original and shares endings across deletion and 
   expect(again.meta().endingsUnlocked).toContain('legacy')
   expect(map.get('isekai-life/save')).toBe(raw)
 })
+
+it('keeps an unreadable legacy save in backup without blocking other slots', () => {
+  const map = new Map([['isekai-life/save','{"version":500}']])
+  const slots = createSlots({ getItem: k=>map.get(k)??null, setItem: (k,v)=>{map.set(k,v)}, removeItem:k=>{map.delete(k)} })
+  expect(slots.read(1)).toBeNull()
+  expect(map.get('isekai-life/slot/1/backup')).toBe('{"version":500}')
+  expect(map.get('isekai-life/save')).toBe('{"version":500}')
+})

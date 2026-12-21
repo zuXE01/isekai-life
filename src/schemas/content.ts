@@ -606,6 +606,7 @@ export type Content = {
   schools: School[]
   techniques: Technique[]
   guilds: Guild[]
+  regions: typeof import('../content/bestiary').regions
   dungeons: Dungeon[]
   quests: QuestTemplate[]
   duelists: Duelist[]

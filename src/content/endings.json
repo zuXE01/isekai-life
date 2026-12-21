@@ -383,7 +383,7 @@
     "id": "the_one_who_was_remembered",
     "title": "The One Who Was Remembered",
     "text": "Your deeds kept your name alive in the world’s telling.",
-    "priority": 80,
+    "priority": 18,
     "requires": {
       "worldFlag": [
         "remembered_deed"
@@ -467,4 +467,3 @@
     }
   }
 ]
-

@@ -149,9 +149,14 @@ export function advanceYear(state: GameState, content: Content): GameState {
   if (monstrous && !life.flags.monster_calling) newPathEvents.push(`${life.raceId}_instinct`)
   const forms = monstrous ? nextForms(life, content) : []
   if (forms.some(({ form }) => characterLevel(life) >= form.minLevel)) newPathEvents.push(`evolve_${life.raceId}`)
-  if (!life.magic.awakened && life.age >= 16 && !life.flags.magic_goddess_queued && rng.chance(0.008)) {
+  if (!life.magic.awakened && life.age >= 16 && life.goddess.favour >= 20 && !life.flags.magic_goddess_queued && rng.chance(0.02)) {
     newPathEvents.push('magic_goddess_whisper')
     life.flags = { ...life.flags, magic_goddess_queued: true }
+  }
+  if (!life.magic.awakened && life.age >= 16 && !life.flags.magic_flare_queued &&
+    !newPathEvents.includes('magic_goddess_whisper') && content.eventsById.has('magic_cheat_flare') && rng.chance(0.005)) {
+    newPathEvents.push('magic_cheat_flare')
+    life.flags = { ...life.flags, magic_flare_queued: true }
   }
   const controlEvent = life.path && (life.sanity ?? 100) <= 0 && !life.flags.path_losing_control_queued
     ? 'path_losing_control'

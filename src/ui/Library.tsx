@@ -27,8 +27,10 @@ export default function Library({ content, slots }: { content: Content, slots: S
   const [page, setPage] = useState<Page>(() => {
     const n = numbers.find(n => String(n) === localStorage.getItem(resume))
     if (n) {
-      const value = slots.read(n)
-      if (value && 'kind' in value) return { n, opening: value }
+      try {
+        const value = slots.read(n)
+        if (value && 'kind' in value) return { n, opening: value }
+      } catch { /* The title identifies the unreadable slot and leaves it intact. */ }
     }
     return 'title'
   })

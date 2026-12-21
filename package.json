@@ -9,6 +9,7 @@
     "test": "vitest run",
     "content:check": "tsx tools/content-check.ts",
     "sim": "tsx tools/sim.ts",
+    "balance": "tsx tools/balance.ts",
     "preview": "vite preview"
   },
   "dependencies": {

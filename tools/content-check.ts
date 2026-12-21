@@ -108,11 +108,11 @@ export function checkContent(content: Content): string[] {
       problems.push(`secret "${secret.id}": reveal arc "${secret.revealArc}" must require this secret`)
     }
   }
-  if (content.arcs.filter((arc) => arc.kind === 'shared').length !== 11) {
-    problems.push(`arcs: needs 11 shared arcs (6 story and 5 secrets), has ${content.arcs.filter((arc) => arc.kind === 'shared').length}`)
+  if (content.arcs.filter((arc) => arc.kind === 'shared').length < 17) {
+    problems.push(`arcs: needs 17 shared arcs (12 story and 5 secrets), has ${content.arcs.filter((arc) => arc.kind === 'shared').length}`)
   }
   if (content.arcs.filter((arc) => arc.kind === 'race').length !== 7) problems.push('arcs: needs one race arc per race')
-  if (content.arcs.filter((arc) => arc.kind === 'mystery').length !== 2) problems.push('arcs: needs mystery chapters 1 and 2')
+  if (content.arcs.filter((arc) => arc.kind === 'mystery').length !== 5) problems.push('arcs: needs mystery chapters 1 through 5')
   if (content.worldEvents.length < 8) problems.push(`world events: needs at least 8, has ${content.worldEvents.length}`)
   if (content.earthIdeas.length !== 10) problems.push(`Earth ideas: needs 10, has ${content.earthIdeas.length}`)
   if (content.secrets.length !== 5) problems.push(`secrets: needs 5, has ${content.secrets.length}`)

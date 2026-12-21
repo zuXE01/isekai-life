@@ -414,7 +414,7 @@
       6,
       70
     ],
-    "weight": 8,
+    "weight": 1.2,
     "cooldown": 8,
     "tags": [
       "training"
@@ -473,7 +473,7 @@
       14,
       70
     ],
-    "weight": 6,
+    "weight": 1.2,
     "cooldown": 15,
     "tags": [
       "training"
@@ -702,7 +702,7 @@
       15,
       60
     ],
-    "weight": 6,
+    "weight": 1.2,
     "cooldown": 10,
     "tags": [
       "training"
@@ -766,7 +766,7 @@
       8,
       120
     ],
-    "weight": 6,
+    "weight": 1.2,
     "cooldown": 6,
     "tags": [
       "training"

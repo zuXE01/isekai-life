@@ -4,6 +4,7 @@ import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { mkdirSync, readFileSync } from 'node:fs'
 import { arsenal } from '../src/content/arsenal.ts'
+import { worldIcon } from './world-icons.mjs'
 
 const P = createRequire(import.meta.url)(join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'skills/codixel/core/pixel.js'))
 const ref = P.load('public/art/icons/stats/strength.png')
@@ -17,13 +18,12 @@ const colors = {
 const rgb = hex => hex.match(/../g).map(x => parseInt(x,16))
 const ink = rgb('20182d'), white = rgb('fffef0'), gold = rgb('f6b945')
 const hashes = new Set()
-function draw(item, index) {
+function standardIcon(item, index) {
   const rank = item.weaponRank ?? item.minRank
   const level = Object.keys(colors).indexOf(rank)
-  const relic = rank === 'World'
   const hue = rgb(colors[rank])
   const gem = rgb(['ef535e','31e4ff','9cf458','ee75ff','ff9040','6d7aff','24ffb8'][index%7])
-  const mid = P.mix(hue,gem,relic ? .52 : item.weaponRank ? .14 : .33)
+  const mid = P.mix(hue,gem,item.weaponRank ? .14 : .33)
   const hi = P.mix(mid,white,.65), dark = P.mix(mid,ink,.56)
   const trim = level >= 5 ? gold : rgb('ca8840')
   const b = new P.Buf(14,14)
@@ -119,7 +119,10 @@ function draw(item, index) {
   }
   if(level>=6) {dot(3,1,hi);dot(2,2,mid)}
   if(level>=8) {dot(11,11,white);dot(10,12,mid);dot(12,10,mid)}
-  if(relic) {l(0,2,4,2,gold);l(2,0,2,4,gold);dot(2,2,white)}
+  return b
+}
+function draw(item, index) {
+  const b = item.weaponRank === 'World' ? worldIcon(P,item.weaponType) : standardIcon(item,index)
   const out=P.outline(b,ink,{corners:false})
   const key=Buffer.from(P.png(out)).toString('base64')
   if(hashes.has(key)) throw Error(item.id)
@@ -128,6 +131,8 @@ function draw(item, index) {
   return out
 }
 const icons = [...arsenal,...legacy].map(draw)
+const world = icons.filter((_,i) => arsenal[i]?.weaponRank === 'World')
+P.save(P.sheet(world,{cols:5,scale:9,gap:12}),'art/previews/world-weapons.png')
 P.save(P.sheet(icons,{cols:20,scale:3,gap:6,bg:[31,34,48]}),'art/previews/weapons.png')
 console.log(hashes.size,'distinct icons')
 

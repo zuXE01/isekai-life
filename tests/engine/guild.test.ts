@@ -19,7 +19,8 @@ describe('guild ranks', () => {
     expect(rankLabel('C')).toBe('C')
   })
   it('scales the promotion dc with rank', () => {
-    expect(promotionDc('C')).toBe(45)
+    expect(promotionDc('C')).toBe(36)
+    expect(promotionDc('S')).toBe(57)
     expect(promotionDc('F')).toBe(15)
   })
   it('allows a promotion request at the reputation threshold, never at S+', () => {

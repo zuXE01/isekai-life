@@ -22,15 +22,18 @@ export function storyStep(state: GameState, content: Content, rng: Rng, limit = 
   let next = startArcs(state, content, rng)
   const cards: string[] = []
 
-  const arc = activeArcs(next).find((entry) => entry.nextAt <= next.life.age)
-  if (arc) {
+  const due = activeArcs(next).filter(entry => entry.nextAt <= next.life.age)
+    .sort((a, b) => a.nextAt - b.nextAt)
+  for (const arc of due) {
+    if (cards.length >= limit) break
     const definition = content.arcs.find((entry) => entry.id === arc.id)
     const beat = definition?.beats[arc.beat]
-    if (beat && eventEligible(beat.event, next, content)) addPending(cards, beat.event, next, limit)
-    else if (next.life.age >= arc.nextAt + 10) {
+    if (beat && eventEligible(beat.event, next, content)) {
+      if (addPending(cards, beat.event, next, limit)) break
+    } else if (next.life.age >= arc.nextAt + 10) {
       next = fadeArc(next, arc.id)
       const fadeId = `${arc.id}_fade`
-      if (eventEligible(fadeId, next, content)) addPending(cards, fadeId, next, limit)
+      if (eventEligible(fadeId, next, content) && addPending(cards, fadeId, next, limit)) break
     }
   }
 
@@ -63,7 +66,7 @@ export function storyStep(state: GameState, content: Content, rng: Rng, limit = 
     }
   }
 
-  const dream = content.events.find((event) => event.kind === 'dream' &&
+  const dream = content.events.find((event) => event.kind === 'dream' && !next.life.seenEvents.includes(event.id) &&
     eventEligible(event.id, next, content) &&
     (event.requires?.dreamOf === undefined || activeArcs(next).some((entry) => entry.id === event.requires!.dreamOf) ||
       next.seeds.some((entry) => entry.id === event.requires!.dreamOf &&

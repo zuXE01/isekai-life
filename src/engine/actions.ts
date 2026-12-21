@@ -1,3 +1,5 @@
+import { encounter } from '../content/bestiary'
+import { partyBonus } from './people'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
@@ -43,6 +45,7 @@ export type Action =
   | { type: 'join_guild'; guild: string }
   | { type: 'quest'; slot: 0 | 1 | 2 }
   | { type: 'rank_trial' }
+  | { type: 'hunt'; target: string }
   | { type: 'duel'; duelist: string }
   | { type: 'dive'; dungeon: string }
   | { type: 'dive_deeper' }
@@ -102,7 +105,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   if (life.alive && life.dive) {
     const d = content.dungeons.find((x) => x.id === life.dive!.dungeonId)
     const next = life.dive.floor + 1
-    const threat = d ? threatRank(floorDanger(d, next, worldDangerMod(life, state.world, content, d.kingdom))) : '?'
+    const foe = d && encounter(content.regions, d, next, life.age)
+    const threat = d ? threatRank(floorDanger(d, next, worldDangerMod(life, state.world, content, d.kingdom)) + (foe?.danger ?? 0)) : '?'
     const boss = bossAhead(life, content)
     const actions: ActionOption[] = boss
       ? [
@@ -111,7 +115,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
           { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
         ]
       : [
-          { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})`, enabled: true },
+          { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})` +
+            (foe ? ` · ${foe.mythical ? 'Mythical ' : ''}${foe.name}` : ''), enabled: true },
           { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
         ]
     actions.push(...useItemOptions(life, content))
@@ -218,6 +223,10 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   for (const d of content.duelists) {
     if (rankIndex(d.rank) > myRank + 1) continue
     out.push(opt({ type: 'duel', duelist: d.id }, `Duel ${d.name}, ${d.title}`, young))
+  }
+  for (const boss of content.regions.find(r => r.kingdom === life.kingdom)?.giants ?? []) {
+    out.push(opt({ type: 'hunt', target: boss.id }, `Hunt ${boss.name} · Power ${boss.power} · ${boss.power * 3} gold`,
+      young ?? (life.flags['slain_' + boss.id] ? 'Already slain' : undefined)))
   }
   for (const d of content.dungeons) {
     const deepest = life.deepestFloor[d.id] ?? 0
@@ -497,6 +506,8 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[], world
   const dive = life.dive!
   const d = content.dungeons.find((x) => x.id === dive.dungeonId)!
   const floor = dive.floor + 1
+  const foe = encounter(content.regions, d, floor, life.age)
+  if (foe) logs.push(`${foe.mythical ? 'Mythical encounter' : 'Encounter'}: ${foe.name}.`)
   const r = resolveFloor(life, content, d, floor, rng, worldDangerMod(life, world, content, d.kingdom))
   if (r.kind === 'deadly') return deadlyDive(life, content, logs)
   if (r.kind === 'retreat') {
@@ -586,6 +597,7 @@ function bossAction(life: Life, content: Content, boss: Boss, type: 'fight' | 't
 
 /** Health 0 after an action ends the life with this cause. */
 const DEATH_CAUSE: Partial<Record<Action['type'], string>> = {
+  hunt: 'quest',
   quest: 'quest', duel: 'duel', dive: 'dungeon', dive_deeper: 'dungeon', boss_fight: 'dungeon', boss_trick: 'dungeon',
 }
 
@@ -676,7 +688,10 @@ export function performAction(
     case 'level_job': {
       const job = content.jobs.find((j) => j.id === life.focusJob)!
       const gain = 40 + Math.floor(effectiveStat(life, job.primary, content) / 2)
-      logs.push(`You worked as a ${job.name} (+${gain} xp).`)
+      const level = life.jobs.find(entry => entry.jobId === job.id)!.level
+      const wages = adjustGold(life, 6 + 2 * level)
+      life.gold += wages
+      logs.push(`You worked as a ${job.name} (+${gain} xp, +${wages} gold).`)
       const r = gainXp(life, gain, content)
       life = r.life
       logs.push(...r.logs)
@@ -751,6 +766,23 @@ export function performAction(
       } else {
         life.guild = { ...guild, reputation: Math.floor(guild.reputation * 0.9) }
         logs.push('The examiners were not convinced.')
+      }
+      rngState = rng.state()
+      break
+    }
+    case 'hunt': {
+      const boss = content.regions.flatMap(r => r.giants).find(b => b.id === action.target)!
+      const rng = rngFromState(rngState)
+      const score = rng.d100() + combatPower(life, content) + partyBonus(life) - boss.power
+      if (score >= 50) {
+        const gold = adjustGold(life, boss.power * 3)
+        life.gold += gold
+        life.flags = { ...life.flags, ['slain_' + boss.id]: true }
+        logs.push(`You slew ${boss.name} (+${gold} gold).`)
+      } else {
+        const loss = reduceLoss(rng.int(25, 50), life, content)
+        life.health = clamp(life.health - loss, 0, 100)
+        logs.push(`${boss.name} drove you back (−${loss} health).`)
       }
       rngState = rng.state()
       break

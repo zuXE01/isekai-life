@@ -2,7 +2,7 @@
   {
     "id": "epilogue_will",
     "title": "A Note for the Heir",
-    "text": "{parent} left a small parcel with your name on it. Inside is a memory, folded carefully.",
+    "text": "{lateParent} left a small parcel with your name on it. Inside is a memory, folded carefully.",
     "ageRange": [
       0,
       1000
@@ -10,7 +10,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -23,7 +23,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_will_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -39,7 +39,7 @@
   {
     "id": "epilogue_will_2",
     "title": "A Note for the Heir",
-    "text": "{parent} left a small parcel with your name on it. Inside is a memory, folded carefully.",
+    "text": "The will leaves you a box of buttons. A note from {lateParent} explains which coat each came from.",
     "ageRange": [
       0,
       1000
@@ -47,7 +47,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -60,7 +60,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_will_2_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -84,7 +84,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -97,7 +97,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_grave_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -113,7 +113,7 @@
   {
     "id": "epilogue_grave_2",
     "title": "The Family Keepsake",
-    "text": "At the family grave, you find a note: “{parentMemory}”",
+    "text": "Someone has left fresh flowers and a scrap of paper at the grave. It reads “{parentMemory}”.",
     "ageRange": [
       0,
       1000
@@ -121,7 +121,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -134,7 +134,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_grave_2_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -150,7 +150,7 @@
   {
     "id": "epilogue_letter",
     "title": "A Letter from Before",
-    "text": "A letter signed by {parent} arrives. It says the unfinished thread was called {parentArc}.",
+    "text": "A letter signed by {lateParent} arrives. It says the unfinished thread was called {parentArc}.",
     "ageRange": [
       0,
       1000
@@ -158,7 +158,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -171,7 +171,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_letter_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -187,7 +187,7 @@
   {
     "id": "epilogue_letter_2",
     "title": "A Letter from Before",
-    "text": "A letter signed by {parent} arrives. It says the unfinished thread was called {parentArc}.",
+    "text": "A letter from {lateParent} turns up in an old winter coat. The ink has run, except for your name.",
     "ageRange": [
       0,
       1000
@@ -195,7 +195,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -208,7 +208,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_letter_2_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -232,7 +232,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -245,7 +245,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_ghost_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"
@@ -264,7 +264,7 @@
   {
     "id": "epilogue_ghost_2",
     "title": "The Unquiet Thread",
-    "text": "Something knocks from the other side of a family story. The unfinished thread was {parentArc}.",
+    "text": "The lamp flickers. In the window, {lateParent} traces the words “{parentArc}”.",
     "ageRange": [
       0,
       1000
@@ -272,7 +272,7 @@
     "weight": 0,
     "chainOnly": true,
     "kind": "letter",
-    "speaker": "{parent}",
+    "speaker": "{lateParent}",
     "tags": [
       "epilogue"
     ],
@@ -285,7 +285,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_ghost_2_memory",
-                "text": "A message from {parent}.",
+                "text": "A message from {lateParent}.",
                 "tags": [
                   "inheritance",
                   "family"

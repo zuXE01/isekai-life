@@ -6,7 +6,7 @@ export function eligibleEvents(state: GameState, content: Content): GameEvent[] 
   const { life } = state
   return content.events.filter((e) => {
     if (life.age < e.ageRange[0] || life.age > e.ageRange[1]) return false
-    if (e.chainOnly) return false
+    if (e.chainOnly || e.kind === 'dream') return false
     if (e.once && life.seenEvents.includes(e.id)) return false
     const cd = life.cooldowns[e.id]
     if (cd !== undefined && cd > life.age) return false

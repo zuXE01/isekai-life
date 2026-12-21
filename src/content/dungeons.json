@@ -81,5 +81,161 @@
       "aetherite_crystal",
       "heroic_starmetal_sword"
     ]
+  },
+  {
+    "id": "the_hanging_orchard",
+    "name": "The Hanging Orchard",
+    "kingdom": "verdane",
+    "text": "Fruit ripens here on the memories of lost children.",
+    "minRank": "F",
+    "floors": 35,
+    "dangerPerFloor": 4,
+    "goldPerFloor": 6,
+    "bosses": {
+      "5": "Queen Waxwing",
+      "10": "The Pruning Man",
+      "15": "Thirteen Crows",
+      "20": "Grandfather Pear",
+      "25": "Honeyed Horror",
+      "30": "The Root Bride",
+      "35": "The Last Gardener"
+    },
+    "loot": [
+      "ringmail_vest",
+      "mana_tonic",
+      "healing_draught",
+      "silversteel_shard",
+      "iron_short_sword"
+    ]
+  },
+  {
+    "id": "foundry_of_masks",
+    "name": "Foundry of Masks",
+    "kingdom": "ashmoor",
+    "text": "A line of iron faces turns to watch you pass.",
+    "minRank": "B",
+    "floors": 35,
+    "dangerPerFloor": 6,
+    "goldPerFloor": 8,
+    "bosses": {
+      "5": "Copper Grin",
+      "10": "The Pourer",
+      "15": "Blind Riveter",
+      "20": "Iron Widow",
+      "25": "Red Foreman",
+      "30": "The Skin of Steel",
+      "35": "Faceless Emperor"
+    },
+    "loot": [
+      "ringmail_vest",
+      "mana_tonic",
+      "healing_draught",
+      "silversteel_shard",
+      "steel_dagger"
+    ]
+  },
+  {
+    "id": "cloudstep_abbey",
+    "name": "Cloudstep Abbey",
+    "kingdom": "highvale",
+    "text": "The bells ring only when a pilgrim falls.",
+    "minRank": "D",
+    "floors": 35,
+    "dangerPerFloor": 5,
+    "goldPerFloor": 7,
+    "bosses": {
+      "5": "Rope Dancer",
+      "10": "Ice Abbot",
+      "15": "Blue Talon",
+      "20": "The Silent Brother",
+      "25": "Mist Shepherd",
+      "30": "Bell Ringer Noll",
+      "35": "Saint of Falling Stars"
+    },
+    "loot": [
+      "ringmail_vest",
+      "mana_tonic",
+      "healing_draught",
+      "silversteel_shard",
+      "silversteel_spear"
+    ]
+  },
+  {
+    "id": "vault_of_sundials",
+    "name": "Vault of Sundials",
+    "kingdom": "sunreach",
+    "text": "Each shadow points toward a different buried king.",
+    "minRank": "D",
+    "floors": 35,
+    "dangerPerFloor": 5,
+    "goldPerFloor": 7,
+    "bosses": {
+      "5": "Dust Collector",
+      "10": "The Gilt Jackal",
+      "15": "Saffron Seer",
+      "20": "Sandglass Knight",
+      "25": "The Thirteenth Hour",
+      "30": "Vizier of Salt",
+      "35": "Queen Meridian"
+    },
+    "loot": [
+      "ringmail_vest",
+      "mana_tonic",
+      "healing_draught",
+      "silversteel_shard",
+      "deepwell_orb"
+    ]
+  },
+  {
+    "id": "the_sinking_court",
+    "name": "The Sinking Court",
+    "kingdom": "thornwick",
+    "text": "A drowned jury still hears cases beneath the reeds.",
+    "minRank": "E",
+    "floors": 35,
+    "dangerPerFloor": 4,
+    "goldPerFloor": 6,
+    "bosses": {
+      "5": "Mud Bailiff",
+      "10": "The Leech Clerk",
+      "15": "Widow Nettles",
+      "20": "Marsh Advocate",
+      "25": "Juror Nine",
+      "30": "The Reed Judge",
+      "35": "The Unburied Verdict"
+    },
+    "loot": [
+      "ringmail_vest",
+      "mana_tonic",
+      "healing_draught",
+      "silversteel_shard",
+      "captains_pin"
+    ]
+  },
+  {
+    "id": "whalebone_harbor",
+    "name": "Whalebone Harbor",
+    "kingdom": "mistral_coast",
+    "text": "The dry docks fill with seawater at the sound of a human voice.",
+    "minRank": "C",
+    "floors": 35,
+    "dangerPerFloor": 6,
+    "goldPerFloor": 8,
+    "bosses": {
+      "5": "Hookhand Nell",
+      "10": "The Barnacle Choir",
+      "15": "Old Keel",
+      "20": "The Pearl Diver",
+      "25": "Captain Brine",
+      "30": "Six Black Sails",
+      "35": "The Harbor Maw"
+    },
+    "loot": [
+      "ringmail_vest",
+      "mana_tonic",
+      "healing_draught",
+      "silversteel_shard",
+      "starmetal_fragment"
+    ]
   }
 ]

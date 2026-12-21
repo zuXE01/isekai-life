@@ -80,3 +80,31 @@ describe('Phase 9B story systems', () => {
     expect(next.chains.map(c => c.id)).toContain(ids[1])
   })
 })
+
+it('supports twelve public threads and five consecutive mystery chapters', async () => {
+  const { loadContent } = await import('../../src/content')
+  const content = loadContent()
+  expect(content.arcs.filter(a => a.kind === 'shared' && !a.trigger.requires.secret).length).toBeGreaterThanOrEqual(12)
+  let state = makeState({ life: makeLife({ age: 30 }) })
+  for (let i = 1; i <= 5; i++) {
+    const id = 'mystery_chapter_' + i
+    const arc = content.arcs.find(a => a.id === id)!
+    expect(arc.trigger.requires.mysteryChapter).toBe(i-1)
+    state.life.arcs.push({ id, beat: 0, nextAt: 0, branch: {} })
+    for (const beat of arc.beats) {
+      state = resolveChoice({ ...state, pending: [beat.event] }, content, 0).state
+    }
+    expect(state.bloodline.mystery?.chapter).toBe(i)
+  }
+})
+
+it('lets an eligible thread run while another waits for its missing person', () => {
+  const content = makeContent({
+    events: [makeEvent({id:'blocked',requires:{hasRole:['sibling']}}),makeEvent({id:'ready'})],
+    arcs: ['blocked','ready'].map(id=>({id,title:id,kind:'shared' as const,trigger:{requires:{},chance:0},beats:[{event:id,gap:[1,2] as [number,number]}]})),
+  })
+  const state=makeState({life:makeLife({age:12,people:[],arcs:['blocked','ready'].map(id=>({id,beat:0,nextAt:10,branch:{}}))})})
+  const step=storyStep(state,content,createRng(1))
+  expect(step.cards).toEqual(['ready'])
+  expect(step.state.life.arcs[0].ended).toBeFalsy()
+})

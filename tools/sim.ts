@@ -33,6 +33,7 @@ export interface SimReport {
   byJob: Record<string, number>
   endings: Record<string, number>
   deathCauses: Record<string, number>
+  eventLives: Record<string, number>
   neverSeen: string[]
   mastery: { medianTopRank: number; reachedRank3Pct: number }
   medianManaMax: number
@@ -72,17 +73,30 @@ const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
 
 /**
  * The bot plays like a cautious player: in a dive it pushes on above 50 health; when hurt (below 50) it rests;
- * it only adventures at 70+ health; otherwise weights training 50, adventure 30, people 15 (none before 16;
+ * it only adventures at 70+ health; otherwise weights training 40, adventure 25, people 35 (none before 16;
  * an empty pool drops out),
  * and people actions are picked by kind first, romance and family 3× as often as the rest;
  * talk and gifts mostly go to the closest friend or lover.
  */
 function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof createRng>, content: Content): ActionOption | undefined {
   const { health, age } = life
+  // Prefer reliable contracts when building reputation. Reserve time for other pursuits.
+  if (life.guild && health >= 70 && life.actionPoints === 2 && rng.chance(rankIndex(life.guild.rank) >= 2 ? 0.9 : 0.65)) {
+    const contract = enabled.filter(o => o.action.type === 'quest').sort((a, b) => {
+      const score = (o: ActionOption) => {
+        if (o.action.type !== 'quest') return 0
+        const q = life.questBoard[o.action.slot]
+        const template = content.quests.find(t => t.id === q.templateId)
+        return template ? effectiveStat(life,template.stat,content) - 10 * rankIndex(q.rank) : 0
+      }
+      return score(b) - score(a)
+    })[0]
+    if (contract) return contract
+  }
   const promotion = enabled.find(o => o.action.type === 'rank_trial')
   if (promotion && health >= 50) return promotion
   // Use the first action of some years for family goals before career training.
-  if (age >= 16 && health >= 50 && life.actionPoints === 3 && rng.chance(0.5)) {
+  if (age >= 16 && health >= 50 && life.actionPoints === 3 && rng.chance(0.35)) {
     const milestone = enabled.find(o => ROMANCE.has(o.action.type))
     if (milestone && !life.people.some(p => p.alive && p.role === 'child')) return milestone
     if (!life.people.some(p => p.alive && p.role === 'spouse')) {
@@ -126,6 +140,10 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
       .find((property) => life.gold >= 3 * price(life, property, content))
     const buyHome = home && enabled.find((option) => option.action.type === 'buy_property' && option.action.property === home.id)
     if (buyHome) return buyHome
+  }
+  if (age >= 12 && life.actionPoints === 2 && life.magic.awakened && rng.chance(0.35)) {
+    const study = enabled.find(o => o.action.type === 'trial') ?? enabled.find(o => o.action.type === 'study')
+    if (study) return study
   }
   const advanced = life.jobs.find((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')
   if (life.businesses.length === 0 && life.actionPoints > 0 && advanced && life.focusJob !== advanced.jobId) {
@@ -271,7 +289,9 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   if (rest && health < 50) return rest
   const train = enabled.filter((o) => TRAINING.has(o.action.type))
   const people = enabled.filter((o) => PEOPLE.has(o.action.type))
+  const considerBargain = life.goddess.favour >= 20 || life.goddess.favour <= -20
   const adventure = health >= 70 ? enabled.filter((o) =>
+    (o.action.type !== 'bargain' || considerBargain) &&
     !TRAINING.has(o.action.type) && !PEOPLE.has(o.action.type) && !SHOP_ACTIONS.has(o.action.type) &&
     !HOLDINGS.has(o.action.type) && o.action.type !== 'focus_job',
   ) : []
@@ -282,7 +302,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   ].filter((p) => p.item.length > 0)
   const pool = rng.pickWeighted(pools)
   if (!pool) {
-    const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type) && option.action.type !== 'focus_job')
+    const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type) && !HOLDINGS.has(option.action.type) && option.action.type !== 'focus_job')
     return useful.length > 0 ? useful[rng.int(0, useful.length - 1)] : undefined
   }
   if (pool === adventure && life.age >= 15 && life.guild) {
@@ -342,6 +362,7 @@ export function simulateLives(
   const byJob: Record<string, number> = {}
   const endings: Record<string, number> = {}
   const deathCauses: Record<string, number> = {}
+  const eventLives: Record<string, number> = {}
   const seen = new Set<string>()
   const topRanks: number[] = []
   const manaMaxes: number[] = []
@@ -510,7 +531,10 @@ export function simulateLives(
     bump(byJob, finished.life.jobs[0]?.jobId ?? 'none')
     bump(endings, finished.endingId ?? 'none')
     bump(deathCauses, stuck ? 'stuck' : (finished.life.deathCause ?? 'unknown'))
-    for (const id of finished.life.seenEvents) seen.add(id)
+    for (const id of new Set(finished.life.seenEvents)) {
+      seen.add(id)
+      bump(eventLives, id)
+    }
     topRanks.push(Object.values(finished.life.mastery).reduce((m, x) => Math.max(m, x.rank), 0))
     manaMaxes.push(finished.life.manaMax)
     if (finished.life.guild) {
@@ -529,7 +553,7 @@ export function simulateLives(
     soulForged.push(finished.life.inventory.some((item) => !!item.soulName) ? 1 : 0)
     bossesBeaten += Object.keys(finished.life.flags).filter((key) => key.startsWith('boss_') && finished.life.flags[key] === true).length
     const kids = heirCandidates(finished)
-    if (!stuck && kids.length > 0 && rng.chance(0.5)) carry = continueAsHeir(finished, kids[0].id, content)
+    if (!stuck && kids.length > 0 && rng.chance(0.15)) carry = continueAsHeir(finished, kids[0].id, content)
   }
 
   return {
@@ -549,6 +573,7 @@ export function simulateLives(
     byJob,
     endings,
     deathCauses,
+    eventLives,
     neverSeen: content.events.map((e) => e.id).filter((id) => !seen.has(id)),
     mastery: {
       medianTopRank: median(topRanks),

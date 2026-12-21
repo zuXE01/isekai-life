@@ -6,7 +6,8 @@ interface Props {
 }
 
 export default function Threads({ life, content }: Props) {
-  const active = life.arcs.filter((arc) => !arc.ended)
+  const active = life.arcs.filter(arc => !arc.ended &&
+    (life.secret?.revealed || !content.arcs.find(a => a.id === arc.id)?.trigger.requires.secret))
   if (active.length === 0) return null
   return (
     <section className="story-threads" aria-label="Active story threads">

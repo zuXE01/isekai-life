@@ -127,7 +127,9 @@ export function fillNames(text: string, life: Life, content?: Content, worldYear
     if (token === 'memory') return memoryText(life, id ?? '') || 'an old memory'
     if (token === 'traitPerson') return life.people.find((person) => person.alive && person.traits.length > 0)?.name ?? 'someone'
     if (token === 'debtor') return life.people.find((person) => person.alive && person.debt !== 0)?.name ?? 'someone'
-    if (token === 'ancestor' || token === 'parent') return typeof life.flags.ancestor_name === 'string' ? life.flags.ancestor_name : 'your ancestor'
+    if (token === 'parent' && typeof life.flags.parent_name === 'string' && !livingWithRole(life, 'parent').length) return life.flags.parent_name
+    if (token === 'lateParent') return String(life.flags.parent_name ?? life.flags.ancestor_name ?? 'your parent')
+    if (token === 'ancestor') return typeof life.flags.ancestor_name === 'string' ? life.flags.ancestor_name : 'your ancestor'
     if (token === 'parentMemory') return life.memories.find((memory) => memory.inherited)?.text ?? 'a story from long ago'
     if (token === 'parentArc') return typeof life.flags.parent_arc === 'string' ? life.flags.parent_arc : 'an unfinished thread'
     if (token === 'season') {

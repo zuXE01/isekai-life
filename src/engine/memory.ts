@@ -57,7 +57,8 @@ export function epitaph(life: Life, content: Content): string {
     if (!memoryTemplate) break
     middle.push(fill(memoryTemplate, life, { memory: memory.text, name: life.name }))
   }
-  const completed = life.arcs.find((arc) => arc.ended && typeof arc.branch.outcome === 'string')
+  const completed = life.arcs.find((arc) => arc.ended && arc.branch.outcome !== 'faded' && typeof arc.branch.outcome === 'string' &&
+    (life.secret?.revealed || !content.arcs.find(a => a.id === arc.id)?.trigger.requires.secret))
   if (completed) {
     const arc = content.arcs.find((item) => item.id === completed.id)
     const arcTemplate = choose(content.epitaphs.arc, `${life.id}:${completed.id}`)

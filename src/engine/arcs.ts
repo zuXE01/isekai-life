@@ -7,7 +7,7 @@ export function activeArcs(state: GameState) {
 }
 
 export function startArcs(state: GameState, content: Content, rng: Rng): GameState {
-  const limit = state.chains.some(chain => chain.id === 'epilogue_ghost') ? 1 : 2
+  const limit = state.chains.some(chain => chain.id.startsWith('epilogue_ghost')) ? 1 : 2
   if (activeArcs(state).length >= limit) return state
   const race = content.arcs.filter((arc) => arc.kind === 'race' && arc.raceId === state.life.raceId)
   const remaining = content.arcs.filter((arc) => !race.includes(arc))
@@ -77,7 +77,7 @@ export function updateArc(
     ...(completedMystery ? {
       bloodline: {
         ...state.bloodline,
-        mystery: { chapter: Math.min(2, (state.bloodline.mystery?.chapter ?? 0) + 1) },
+        mystery: { chapter: Math.min(5, (state.bloodline.mystery?.chapter ?? 0) + 1) },
       },
     } : {}),
   }

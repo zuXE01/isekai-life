@@ -27,9 +27,12 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'>) 
     const raw = db.getItem('isekai-life/save')
     if (raw && db.getItem(key(1)) === null) {
       const game = deserialize(raw)
-      if (!game) throw new Error('Cannot import legacy save. Original preserved.')
-      setMeta({ ...meta(), ...game.meta })
-      db.setItem(key(1), JSON.stringify(game))
+      if (game) {
+        setMeta({ ...meta(), ...game.meta })
+        db.setItem(key(1), JSON.stringify(game))
+      } else if (db.getItem(key(1) + '/backup') === null) {
+        db.setItem(key(1) + '/backup', raw)
+      }
     }
     db.setItem(marker,'1')
   }
@@ -45,7 +48,13 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'>) 
   }
   function write(n: Slot, value: GameState | Opening) {
     const valid = 'kind' in value ? opening.parse(value) : GameStateSchema.parse(value)
-    if (!('kind' in valid)) setMeta({ ...meta(), ...valid.meta })
+    if (!('kind' in valid)) {
+      const current = meta()
+      setMeta({ ...current, ...valid.meta,
+        totalLives: Math.max(current.totalLives, valid.meta.totalLives),
+        endingsUnlocked: [...new Set([...current.endingsUnlocked, ...valid.meta.endingsUnlocked])],
+      })
+    }
     db.setItem(key(n), JSON.stringify(valid))
   }
   function remove(n: Slot) {

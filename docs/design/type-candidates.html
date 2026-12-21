@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isekai Life · Choose a display face</title>
+<style>
+@font-face{font-family:Alegreya;src:url(fonts/alegreya/files/alegreya-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel/files/cinzel-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Pixelify;src:url(fonts/pixelify-sans/files/pixelify-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Source;src:url(fonts/source-sans-3/files/source-sans-3-latin-400-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;color:#e9eef2;background:#15121c;font:18px/1.45 Source,sans-serif}
+main{max-width:1200px;margin:auto;padding:clamp(18px,4vw,60px)}
+h1{font:normal 34px Source;margin:10px 0}header p{margin:0 0 28px;color:#c7c5cd}
+small,span{color:#e8b532}small{font-size:15px;letter-spacing:2px}
+#row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+article{border:2px solid #635c70;padding:20px;display:flex;flex-direction:column}
+h2{font:normal 21px Source;margin:0 0 28px;border-bottom:2px solid #635c70;padding-bottom:14px}
+h3,h4,b,footer{font-family:var(--face);font-weight:700}
+h3{font-size:20px;margin:0;color:#e8b532}h4{font-size:18px;margin:28px 0 0}
+article p{margin:4px 0 22px;font-size:17px}b{font-size:14px}footer{margin-top:auto;text-align:center;background:#e8b532;color:#15121c;padding:12px;font-size:18px}
+aside{font-size:16px;margin-top:22px;color:#c7c5cd}
+@media(max-width:850px){#row{grid-template-columns:1fr}main{max-width:470px}}
+</style>
+<main><header><small>ISEKAI LIFE</small><h1>Choose the lettering for your chronicle</h1>
+<p>Compare the name, rank, event heading and Age button. The story uses Source Sans 3 in all three samples.</p></header>
+<div id="row"></div>
+<aside>Display sizes range from 14 to 20 px. All four fonts are stored locally under the SIL Open Font License.</aside></main>
+<script>
+for (const [letter,name,family] of [['A','Alegreya','Alegreya'],['B','Cinzel','Cinzel'],['C','Pixelify Sans','Pixelify']]) {
+ const sample=document.createElement('article')
+ sample.style.setProperty('--face',family)
+ sample.innerHTML='<h2><span>'+letter+'</span>　'+name+'</h2><h3>Elara Thornwick</h3><b>Wolfkin · Ranger · Rank B</b><h4>The Last Crossing</h4><p>The ferryman wants to retire. His ledger still holds a hundred prepaid fares.</p><p><span>Age 32</span>　You spent a summer finding every passenger.</p><footer>Age +1</footer>'
+ document.getElementById('row').append(sample)
+}
+</script></html>

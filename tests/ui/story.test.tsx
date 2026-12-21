@@ -77,3 +77,21 @@ describe('Phase 9B story UI', () => {
     expect(screen.getByLabelText('Epitaph').textContent).toBe(game.life.epitaph)
   })
 })
+
+it('keeps the original choice index when a magic option is hidden', () => {
+  const event = makeEvent({choices:[{label:'Spell',manaCost:1},{label:'Walk'}]})
+  let result = ''
+  const life = makeLife()
+  life.magic.awakened = false
+  render(<EventCard content={makeContent()} life={life} event={event} onChoose={(_,id)=>{result=id}}/>)
+  screen.getByText('Walk').click()
+  expect(result).toBe('1')
+})
+
+it('conceals the title and next beat of a secret until its reveal', () => {
+  const content = loadContent()
+  const arc = content.arcs.find(a=>a.trigger.requires.secret)!
+  const life = makeLife({secret:{id:arc.trigger.requires.secret!,revealed:false},arcs:[{id:arc.id,beat:0,nextAt:5,branch:{}}]})
+  const {container}=render(<Threads life={life} content={content}/>)
+  expect(container.textContent).not.toContain(arc.title)
+})

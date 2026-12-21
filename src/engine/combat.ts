@@ -1,3 +1,4 @@
+import { encounter } from '../content/bestiary'
 import { partyBonus } from './people'
 import { characterLevel } from './effects'
 import type { Rng } from './rng'
@@ -70,8 +71,9 @@ export type FloorResult =
   | { kind: 'deadly' }
 
 export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng, dangerMod = 1): FloorResult {
-  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - floorDanger(dungeon, floor, dangerMod)
-  const gold = dungeon.goldPerFloor * floor
+  const enemy = encounter(content.regions, dungeon, floor, life.age)
+  const score = rng.d100() + combatPower(life, content) + partyBonus(life) - floorDanger(dungeon, floor, dangerMod) - (enemy?.danger ?? 0)
+  const gold = dungeon.goldPerFloor * floor + (enemy?.bounty ?? 0)
   if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }
   if (score >= 40) return { kind: 'clear', gold, xp: 0, healthLoss: rng.int(5, 15) }
   if (score >= 10) return { kind: 'retreat', healthLoss: rng.int(20, 40) }
