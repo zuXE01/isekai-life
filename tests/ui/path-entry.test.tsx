@@ -26,7 +26,7 @@ describe('Path and Ascension entry points', () => {
   const click = (name: string | RegExp) => fireEvent.click(screen.getByRole('button', {name}))
   it('brews and drinks a first elixir through Train and Gear', async () => {
     const store = await start({
-      age: 20, actionPoints: 3, flags: {path_known_chronicler:true, recipe_chronicler_9:true},
+      age: 20, actionPoints: 10, flags: {path_known_chronicler:true, recipe_chronicler_9:true},
       inventory: [{uid:'i1', itemId:'iron_ore', years:0}], nextItemUid:2,
     }, {pending:[]})
     click('Train')

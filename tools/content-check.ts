@@ -167,7 +167,7 @@ export function checkContent(content: Content): string[] {
       }
     }
   }
-  if (content.paths.length !== 4) problems.push(`paths: needs 4 Arcane Paths, has ${content.paths.length}`)
+  if (content.paths.length !== 16) problems.push(`paths: needs 16 Arcane Paths, has ${content.paths.length}`)
   for (const path of content.racePaths) {
     if (pathIds.has(path.raceId)) problems.push(`duplicate race path "${path.raceId}"`)
     pathIds.add(path.raceId)
@@ -404,7 +404,7 @@ export function checkContent(content: Content): string[] {
   }
 
   for (const e of content.events) {
-    const engineQueued = /^(magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|business_trouble|evolve_(slime|goblin)|(slime|goblin)_instinct|goddess_bargain|epilogue_.*)$/.test(e.id)
+    const engineQueued = content.skills.some(s=>s.id.startsWith("lesson_") && e.id==="visit_"+s.id) || /^(magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|business_trouble|evolve_(slime|goblin)|(slime|goblin)_instinct|goddess_bargain|epilogue_.*)$/.test(e.id)
     if (e.chainOnly && !chained.has(e.id) && !engineQueued) problems.push(`event "${e.id}" is chainOnly but no chainEvent references it`)
     if (!e.chainOnly) {
       const candidates = content.races.filter(

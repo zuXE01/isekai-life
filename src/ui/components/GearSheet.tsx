@@ -1,3 +1,4 @@
+import {rich} from './Rich'
 import ItemIcon, { SupplyLabel } from './ItemIcon'
 import { Ledger, TabRow } from '../kit'
 import { price } from '../../engine/world'
@@ -13,7 +14,7 @@ import ActionSheet, { type ActionGroup } from './ActionSheet'
 const GROUPS: ActionGroup[] = [
   { title: 'Supplies', types: ['buy'] },
 
-  { title: 'Potions', types: ['use_item'] },
+
   { title: 'Vials', types: ['drink'] },
 
 ]
@@ -36,7 +37,7 @@ function gearRank(item?: Item) {
 function weaponLabel(item: Item, label: string) {
   return <span className="weapon-label" data-weapon-rank={gearRank(item)}>
     <ItemIcon id={item.id} slot={item.slot}/>
-    <span>{label}<small><b className="rank-chip">{gearRank(item)}</b> · {item.weaponType} · {item.power} power + {item.scaling ?? 10}% {item.stat?.toUpperCase()}</small></span>
+    <span>{rich(label)}<small><b className="rank-chip">{gearRank(item)}</b> · {item.weaponType} · {item.power} power + {item.scaling ?? 10}% {item.stat?.toUpperCase()}</small></span>
   </span>
 }
 
@@ -51,7 +52,7 @@ function gearLabel(item: Item, label: string) {
   if (item.slot !== 'armor' && item.slot !== 'accessory') return label
   return <span className="weapon-label" data-weapon-rank={gearRank(item)}>
     <ItemIcon id={item.id} slot={item.slot}/>
-    <span>{label}<small>
+    <span>{rich(label)}<small>
       <b className="rank-chip">{gearRank(item)}</b>
       {item.guard && ' · ' + item.guard + ' guard'}
       {[item.bonus, item.secondary].map(b => b && ' · +' + b.amount + ' ' + b.stat.toUpperCase())}
@@ -84,10 +85,13 @@ export default function GearSheet({ life, world, content, options, results, onAc
     const change = options.find(({action}) => equipped
       ? action.type === 'unequip' && action.slot === item.slot
       : action.type === 'equip' && action.uid === owned.uid)
+    const use=options.find(({action})=>action.type==='use_item'&&action.uid===owned.uid)
     const sale = options.find(({action}) => action.type === 'sell' && action.uid === owned.uid)
     const gold = adjustGold(life, Math.floor(item.price / 2))
     return [<li key={owned.uid}>
-      {change ? <button type="button" className="inventory-item" disabled={busy || !change.enabled}
+      {use ? <button className="inventory-item" disabled={busy||!use.enabled} onClick={()=>onAct(use.action)}>
+        <SupplyLabel item={item} label={use.label}/>{use.reason}
+      </button> : change ? <button type="button" className="inventory-item" disabled={busy || !change.enabled}
         aria-label={equipped ? `Put away ${name}` : `Equip ${name}`}
         onClick={() => { onAct(change.action); setSlot(null) }}>
         {gearLabel(item, name)}
@@ -96,7 +100,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
       </button> : <span><SupplyLabel item={item} label={name}/></span>}
       {sale && <button type="button" className="inventory-sell" disabled={busy || !sale.enabled}
         aria-label={`Sell ${name} (${gold} gold)`} onClick={() => onAct(sale.action)}>
-        Sell<small>{gold} gold</small>
+        Sell<small>{rich(gold+' gold')}</small>
       </button>}
       {sale?.reason && <small className="sell-reason">{sale.reason}</small>}
     </li>]
@@ -119,7 +123,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
       busy={busy}
       header={
         <>
-          <p className="sheet-note">{life.gold} gold · Power {weaponPower(life, content)}</p>
+          <p className="sheet-note">{rich(life.gold+' gold')} · Power {weaponPower(life, content)}</p>
           <div className="equipment" aria-label="Equipped items" role="group">
             {shops.map(({slot: key}) => {
               const item = equippedItem(life, key, content)
@@ -142,7 +146,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
           </section>}
           <TabRow labels={shops.map(s => s.label)} active={tab}
             pick={i => { setTab(i); setFilter('') }} />
-          {results.length > 0 && <p className="result" role="status" aria-live="polite">{results.join(' ')}</p>}
+          {results.length > 0 && <p className="result" role="status" aria-live="polite">{rich(results.join(' '))}</p>}
           <section className="sheet-group gear-shop" aria-label={shop.title}>
             <h3>{shop.title} · {stock.length} items</h3>
             <p className="sheet-note">Stock changes each year.</p>
@@ -168,7 +172,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
               </button>
             })}
             <details><summary>Prices</summary><Ledger caption="Shop prices" rows={stock.map(item =>
-              [item.name, <span data-weapon-rank={gearRank(item)}>{price(life,item,content,world)} gold</span>])}/></details>
+              [item.name, <span data-weapon-rank={gearRank(item)}>{rich(price(life,item,content,world)+' gold')}</span>])}/></details>
           </section>
           {!slot && inventory.length > 0 && <><h3>Inventory</h3>{rows}</>}
 

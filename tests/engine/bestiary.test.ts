@@ -31,7 +31,7 @@ it('restricts hunts by kingdom and rewards each world boss once', () => {
   for (const b of bosses) {
     const game = newGame(42, content)
     game.pending = []
-    Object.assign(game.life, { age: 30, raceLevels: 300, kingdom: b.kingdom })
+    Object.assign(game.life, { age: 30, actionPoints:10, raceLevels: 300, kingdom: b.kingdom })
     const hunt = { type: 'hunt', target: b.id } as const
     const { state } = performAction(game, content, hunt)
     expect(state.life.gold).toBeGreaterThan(game.life.gold)

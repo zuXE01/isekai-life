@@ -157,7 +157,7 @@ describe('year refresh', () => {
     const s = at({ raceId: 'elf', age: 20, actionPoints: 0, mana: 1, manaMax: 30 })
     const out = advanceYear(s, content)
     expect(out.life.age).toBe(30)
-    expect(out.life.actionPoints).toBe(3)
+    expect(out.life.actionPoints).toBe(13)
     expect(out.life.mana).toBe(30)
   })
   it('newGame starts with full points and hidden, unawakened mana', () => {

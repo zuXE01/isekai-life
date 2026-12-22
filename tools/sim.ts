@@ -12,7 +12,7 @@ import { advanceYear } from '../src/engine/year'
 import { continueAsHeir, heirCandidates } from '../src/engine/heir'
 import type { Content, GameState, Life, Meta, Rank } from '../src/engine/types'
 import { choiceBlockReason } from '../src/engine/conditions'
-import { availableActions, performAction, type Action, type ActionOption } from '../src/engine/actions'
+import { chooseAvailable, type Action, type ActionOption } from '../src/engine/actions'
 import { bossAhead } from '../src/engine/boss'
 import { combatPower } from '../src/engine/combat'
 import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
@@ -597,6 +597,8 @@ export function simulateLives(
     let peakGold = state.life.gold
     let ownedHome = false
     let ownedBusiness = false
+    // Model three deliberate activities per tap. Free management and dive turns don't count.
+    let activities=0
     let everMarried = false
     let travelled = false
     let lifeSeedsFired = 0
@@ -656,15 +658,21 @@ export function simulateLives(
         const pick = losingControl >= 0 ? losingControl : schoolChoice ?? bestEvolution ?? moral ?? (open.length > 0 ? open[rng.int(0, open.length - 1)] : 0)
         state = resolveChoice(state, content, pick).state
       } else {
-        const enabled = availableActions(state, content).filter((o) => o.enabled)
-        const selected = enabled.length > 0 ? botPick(enabled, state.life, rng, content) : undefined
-        if (selected) {
+        const remaining=Math.min(3-activities,state.life.actionPoints)
+        const result=remaining<=0&&!state.life.dive?undefined:chooseAvailable(state,content,enabled=>{
+          const selected=enabled.length?botPick(enabled,{...state.life,actionPoints:remaining},rng,content):undefined
+          if(!selected)return
           // A dual-role specialist trains the selected combat class separately from paid work.
           const focusedClass = state.life.career?.combat === state.life.focusJob && state.life.career?.profession
           const lesson = focusedClass && selected.action.type === 'level_job' && state.life.gold >= 50
             ? enabled.find(o=>o.action.type==='train_class') : undefined
-          state = performAction(state, content, lesson?.action ?? selected.action).state
+          return lesson??selected
+        })
+        if(result){
+          state=result.state
+          if(state.life.actionPoints<prior.actionPoints)activities++
         } else {
+          activities=0
           const beforeYear = state.world.year
           const beforeEvents = new Set(state.world.events.map((event) => `${event.id}:${event.start}`))
           state = advanceYear(state, content)

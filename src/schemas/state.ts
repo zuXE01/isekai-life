@@ -126,7 +126,9 @@ export const LifeSchema = z.object({
   seenEvents: z.array(z.string()),
   log: z.array(z.object({ age: z.number(), text: z.string() })),
   deathCause: z.string().optional(),
-  actionPoints: z.number().int().min(0).max(3),
+  actionPoints: z.number().int().min(0).max(15),
+  annualAP: z.number().int().min(3).max(15).optional(),
+  routine: z.array(z.enum(['str','mag','cha','luk','train_mana','theory','study','weapon_drill','train_class','talk','rest'])).max(15).optional(),
   mana: z.number().finite().min(0),
   manaMax: z.number().int().min(0).max(999),
   mastery: z.record(
@@ -237,6 +239,7 @@ export const GameStateSchema = z.object({
       id: z.string(), kingdom: z.string().optional(), kingdoms: z.array(z.string()).optional(),
       start: z.number().int(), end: z.number().int(),
     })).max(2),
+    history:z.array(z.object({year:z.number().int(),title:z.string(),text:z.string(),icon:z.string()})).max(100).optional(),
     deeds: z.array(z.object({ id: z.string(), text: z.string(), by: z.string(), generation: z.number().int().min(1), year: z.number().int() })).max(50),
     flags: z.record(z.string(), z.boolean()),
     festivalsSeen: z.record(z.string(), z.number().int().min(0)),

@@ -37,7 +37,7 @@ describe('Adventure sheet', () => {
     const board = within(screen.getByRole('dialog', { name: 'Adventure' })).getAllByRole('button', { name: /^Quest \(/ })
     expect(board).toHaveLength(3)
     fireEvent.click(board[0])
-    await waitFor(() => expect(screen.getByLabelText('Action points: 1 of 3')).toBeTruthy())
+    await waitFor(() => expect(screen.getByLabelText('Action points: 0 of 10')).toBeTruthy())
   })
   it('opens the dive panel, blocks Age +1 and closes on retreat', async () => {
     await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 } })

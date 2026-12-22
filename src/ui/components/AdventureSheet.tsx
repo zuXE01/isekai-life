@@ -1,3 +1,9 @@
+import {checkpoint} from '../../engine/actions'
+import {floorDanger,threatRank} from '../../engine/combat'
+import {worldDangerMod} from '../../engine/world'
+import type {GameState} from '../../engine/types'
+import {rich,Monster} from './Rich'
+import {encounter} from '../../content/bestiary'
 import type { Content, Life } from '../../engine/types'
 import type { Action, ActionOption } from '../../engine/actions'
 import ActionSheet, { type ActionGroup } from './ActionSheet'
@@ -12,6 +18,7 @@ const GROUPS: ActionGroup[] = [
 
 interface Props {
   content: Content
+  world?:GameState['world']
   life: Life
   options: ActionOption[]
   power: number
@@ -21,7 +28,7 @@ interface Props {
   busy?: boolean
 }
 
-export default function AdventureSheet({ content, life, options, power, results, onAct, onClose, busy }: Props) {
+export default function AdventureSheet({ content, world, life, options, power, results, onAct, onClose, busy }: Props) {
   return (
     <ActionSheet
       id="adventure-title"
@@ -32,6 +39,14 @@ export default function AdventureSheet({ content, life, options, power, results,
       onAct={onAct}
       onClose={onClose}
       busy={busy}
+      renderLabel={({action,label})=>{
+        const dungeon=action.type==='dive'?content.dungeons.find(d=>d.id===action.dungeon):undefined
+        const floor=dungeon?checkpoint(life.deepestFloor[dungeon.id]??0)+1:1
+        const foe=dungeon?encounter(content.regions,dungeon,floor,life.age,life):undefined
+        const danger=dungeon?floorDanger(dungeon,floor,world?worldDangerMod(life,world,content,dungeon.kingdom):1)+(foe?.danger??0):0
+        const name=action.type==='hunt'?label.split(' · ')[0]:foe?.name
+        return <>{name&&<Monster name={name} kingdom={foe?.kingdom??dungeon?.kingdom??life.kingdom}/>}{rich(label)}{dungeon && floor<=dungeon.floors && <small> · {rich('Threat '+threatRank(danger))}</small>}{foe&&<small> · {foe.name}</small>}</>
+      }}
       header={
         <>
           <p className="sheet-note">Power {power}</p>
@@ -60,7 +75,7 @@ export default function AdventureSheet({ content, life, options, power, results,
           </details>
           {results.length > 0 && (
             <p className="result" role="status" aria-live="polite">
-              {results.join(' ')}
+              {rich(results.join(' '))}
             </p>
           )}
         </>

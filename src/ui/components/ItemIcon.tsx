@@ -1,3 +1,4 @@
+import {rich} from './Rich'
 import { useState } from 'react'
 import type { Item } from '../../engine/types'
 
@@ -6,8 +7,8 @@ const directories: Partial<Record<Item['slot'], string>> = {
 }
 
 export function SupplyLabel({item, label}: {item?: Item, label: string}) {
-  if (item?.slot !== 'consumable' && item?.slot !== 'vial') return label
-  return <span className="supply-label"><ItemIcon id={item.id} slot={item.slot}/>{label}</span>
+  if (item?.slot !== 'consumable' && item?.slot !== 'vial') return rich(label)
+  return <span className="supply-label"><ItemIcon id={item.id} slot={item.slot}/>{rich(label)}</span>
 }
 
 export default function ItemIcon({id,slot}:{id:string,slot?:Item['slot']}) {

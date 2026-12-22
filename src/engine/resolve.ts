@@ -1,3 +1,4 @@
+import {teacherChoice} from './director'
 import { learnCombination } from './resonance'
 import { observeTechnique } from './adaptation'
 import { secondDawn } from './dawn'
@@ -102,6 +103,7 @@ export function resolveChoice(
     life.deathCause = 'health'
   }
 
+  life=teacherChoice(life,event.id)
   if ((event.id === 'bench_notes' || event.id === 'river_notes') && life.flags.bench_peer) {
     const decision = effects?.arc?.value
     const delta = decision === 'tutor' ? 8 : decision === 'share' ? 4 : decision === 'refuse' ? -2 : 0

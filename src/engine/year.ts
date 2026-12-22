@@ -1,4 +1,5 @@
-import { schoolYears } from './training'
+import {director,lessonYear} from './director'
+import {annual} from './annual'
 import { advanceGrowth } from './adaptation'
 import { secondDawn } from './dawn'
 import { checkDeath } from './death'
@@ -12,7 +13,7 @@ import { rngFromState, type Rng } from './rng'
 import { pickCalling } from './callings'
 import { rollAwakening } from './magic'
 import { characterLevel, nextForms } from './evolution'
-import { ACTION_POINTS_PER_YEAR } from './training'
+
 import { adjustHealthLoss, hasSkill, tryEvolve } from './skills'
 import { tickPath } from './paths'
 import { ascensionOfferEvents, eligibleAscensionEvents } from './ascension'
@@ -54,7 +55,7 @@ function agingLoss(life: Life, lifespan: number): number {
   if (lifespan === 0 || life.flags.demon_sovereign) {
     // Beyond a millennium, even Iron Body and three rests must fall behind.
     const centuries = Math.max(0, Math.floor(life.age / 100) - 1)
-    return 5 * centuries + Math.max(0, life.age - 1000) * 3
+    return 5 * centuries + Math.max(0, life.age - 1000) * 5
   }
   const base = Math.max(0, life.age - 50) / 10
   return Math.round(lifespan <= 150 ? base : (base * 75) / lifespan)
@@ -65,18 +66,16 @@ export function advanceYear(state: GameState, content: Content): GameState {
   if (!state.life.alive) throw new Error('advanceYear: life is over')
   if (state.life.dive) throw new Error('advanceYear: finish the dive first')
 
-  const rng = rngFromState(state.rngState)
+
   const race = content.races.find((r) => r.id === state.life.raceId)
   const step = yearsPerTap(state.life, content)
 
-  const studies = schoolYears(state.life, content, step)
+  const {current,logs:annualLogs}=annual(state,content,step)
+  const rng=rngFromState(current.rngState)
   let life: Life = {
-    ...studies.life,
-    age: state.life.age + step,
+    ...current.life,
     shopRank: undefined,
-    actionPoints: ACTION_POINTS_PER_YEAR,
-    mana: state.life.manaMax,
-    flags: { ...studies.life.flags, fates_favor_used: false },
+    flags: { ...current.life.flags, fates_favor_used: false },
   }
   if (
     hasSkill(life, 'unending_breath') &&
@@ -84,7 +83,8 @@ export function advanceYear(state: GameState, content: Content): GameState {
   ) {
     life.flags = { ...life.flags, second_wind_used: false }
   }
-  life = tickPath(life)
+  const education=lessonYear(life,content,step)
+  life = tickPath(education.life)
   const awakeningEvents: string[] = []
   for (let age = state.life.age + 1; age <= life.age && !life.magic.awakened; age++) {
     const atAge = { ...life, age }
@@ -117,7 +117,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const breakthrough = advanceGrowth(evolvedSkill.life, content)
   life = breakthrough.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...studies.logs, ...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs, ...breakthrough.logs]
+  const logs = [...annualLogs,...education.logs, ...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs, ...breakthrough.logs]
 
   let storyState: GameState = { ...state, life }
   storyState = peopleStep(storyState, content, rng, step)
@@ -167,17 +167,20 @@ export function advanceYear(state: GameState, content: Content): GameState {
     ? 'path_losing_control'
     : undefined
   if (controlEvent) life.flags = { ...life.flags, path_losing_control_queued: true }
+  const visitor=director(life,content)
   const priorityEvents = [
+
     ...(economy.trouble ? ['business_trouble'] : []),
     ...(controlEvent ? [controlEvent] : []),
     ...awakeningEvents,
     ...newPathEvents,
     ...ascensionOfferEvents(life, content),
     ...eligibleAscensionEvents(life, content),
+    ...(visitor?[visitor]:[]),
   ].filter((id, i, all) =>
     all.indexOf(id) === i && !state.pending.includes(id),
   )
-  const basePending = [...priorityEvents, ...chained]
+  const basePending = [...new Set([...current.pending, ...priorityEvents, ...chained])]
   const draft: GameState = { ...storyState, life, chains: remaining, pending: basePending }
   const story = storyStep(draft, content, rng, Math.max(0, 4 - basePending.length))
   life = story.state.life

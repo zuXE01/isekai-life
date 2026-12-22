@@ -83,11 +83,11 @@ describe('Train sheet', () => {
   })
   it('opens from the Train button and spends points', async () => {
     await start({ age: 20 })
-    expect(screen.getByLabelText('Action points: 3 of 3')).toBeTruthy()
+    expect(screen.getByLabelText('Action points: 3 of 10')).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Train' }))
     const sheet = screen.getByRole('dialog', { name: 'Train' })
     fireEvent.click(within(sheet).getByRole('button', { name: /^Rest/ }))
-    await waitFor(() => expect(screen.getByLabelText('Action points: 2 of 3')).toBeTruthy())
+    await waitFor(() => expect(screen.getByLabelText('Action points: 2 of 10')).toBeTruthy())
     expect(screen.getByRole('dialog', { name: 'Train' })).toBeTruthy()
   })
   it('shows why options are disabled at 0 points, and Age +1 refills them', async () => {
@@ -98,7 +98,7 @@ describe('Train sheet', () => {
     expect(rest.textContent).toContain('No action points left')
     fireEvent.click(screen.getByRole('button', { name: 'Close' }))
     await store.getState().ageUp()
-    await waitFor(() => expect(screen.getByLabelText('Action points: 3 of 3')).toBeTruthy())
+    await waitFor(() => expect(screen.getByLabelText('Action points: 10 of 10')).toBeTruthy())
   })
   it('shows a mana bar', async () => {
     await start({ mana: 4, manaMax: 9, magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 0 } })

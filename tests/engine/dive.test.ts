@@ -32,9 +32,9 @@ describe('entering a dungeon', () => {
   it('starts after the last checkpoint', () => {
     expect(option(at({ ...strong, deepestFloor: { test_cave: 7 } }), enterCave)?.label).toBe('Enter Test Cave (floor 6 · best 7)')
   })
-  it('spends one action point and resolves the first floor', () => {
+  it('spends three action points and resolves the first floor', () => {
     const r = act(at(strong), enterCave)
-    expect(r.state.life.actionPoints).toBe(2)
+    expect(r.state.life.actionPoints).toBe(0)
     expect(r.state.life.dive).toEqual({ dungeonId: 'test_cave', floor: 1, loot: 5, xp: 15, items: [] })
     expect(r.logs[0]).toBe('Floor 1 cleared (+5 gold).')
   })

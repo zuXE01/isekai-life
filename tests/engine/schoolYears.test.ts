@@ -38,7 +38,7 @@ it.each([['human',1],['dwarf',10]] as const)('awards elapsed years once for a %s
   expect(a.life.mastery.flame?.progress).toBe(Math.min(100,85+step*10))
   expect(g.life.mastery.tide?.progress).toBe(0)
   expect(a.life.growth?.magic).toBeUndefined()
-  expect(a.life.actionPoints).toBe(3)
+  expect(a.life.actionPoints).toBe(13)
   expect(a.life.flags.bench_school).toBe('flame')
   expect(a.life.arcs.some(arc=>arc.id==='river_lesson')).toBe(true)
   expect(a.life.flags.bench_trial).toBe(step===10 ? true : undefined)
@@ -64,6 +64,7 @@ it('keeps profession, combat focus, XP and social status independent across relo
   const g = student()
   g.life.jobs = [{jobId:'mage',level:3},{jobId:'smith',level:2}]
   g.life.focusJob='mage'
+  g.life.actionPoints=10
   g.life.xp=71
   const power = combatPower(g.life,c)
   const switched = performAction(g,c,{type:'focus_job',job:'smith'}).state

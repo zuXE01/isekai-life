@@ -95,3 +95,7 @@ The [latest run](balance-careers.md) adds a spellblade strategy alongside sage a
 ## Plans 19–34
 
 [Playing guide and QA](plans19-34-results.md) covers manual enrollment, Powers, Profile and death summaries. Approved portrait variations are enabled in Profile and People. All 572 tests passed across runs. The 10,000-life audit met 19 of 23 balance targets.
+
+## Plans 35–49
+
+[Delivery and QA](plans35-49-results.md) covers character creation, progression, teachers, Journal and world changes. All 631 tests passed across runs. The 1,500-life simulation met 21 of 23 balance targets. All 936 packaged web files were verified. Device testing remains open.

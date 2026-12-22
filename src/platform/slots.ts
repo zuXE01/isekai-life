@@ -6,7 +6,7 @@ import { deserialize } from './save'
 const shared = MetaSchema.extend({
   crests:z.record(z.string(),CrestSchema).optional(),
   lastSlot: z.union([z.literal(1),z.literal(2),z.literal(3),z.literal(4),z.literal(5),z.literal(6)]).optional(),
-  settings: z.object({ frame:z.string().optional(), largeText: z.boolean(), reducedMotion: z.boolean() })
+  settings: z.object({ freshWorld:z.boolean().optional(),frame:z.string().optional(), largeText: z.boolean(), reducedMotion: z.boolean() })
 })
 const opening = z.object({
   kind: z.literal('origin'), step: z.enum(['earth','goddess','rebirth']),

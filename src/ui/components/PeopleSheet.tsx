@@ -1,3 +1,4 @@
+import {rich} from './Rich'
 import Portrait from './Portrait'
 import FamilyTree from './FamilyTree'
 import type { Action, ActionOption } from '../../engine/actions'
@@ -54,7 +55,7 @@ export default function PeopleSheet({ life, options, results, onAct, onClose, bu
           )}
           {results.length > 0 && (
             <p className="result" role="status" aria-live="polite">
-              {results.join(' ')}
+              {rich(results.join(' '))}
             </p>
           )}
         </>

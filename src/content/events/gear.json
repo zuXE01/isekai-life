@@ -2,7 +2,7 @@
   {
     "id": "gear_blacksmith",
     "title": "A Patient Apprentice",
-    "text": "A blacksmith?s apprentice asks if you can identify a proper edge.",
+    "text": "An apprentice holds up two knives. One has a small crack. The smith wants to sell both.",
     "ageRange": [
       15,
       100
@@ -11,14 +11,30 @@
     "once": true,
     "choices": [
       {
-        "label": "Take the moment as it comes",
+        "label": "Show the apprentice the crack",
         "outcomes": [
           {
             "chance": 1,
+            "log": "You snap the blade over a stone. The apprentice saves the pieces.",
+            "effects": {
+              "str": 1,
+              "chainEvent": {
+                "id": "gear_blacksmith_return",
+                "inYears": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the inspection fee",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The smith shuts the door before the apprentice can speak.",
             "effects": {
               "gold": 5
-            },
-            "log": "You came away with a little more than you expected."
+            }
           }
         ]
       }
@@ -26,8 +42,8 @@
   },
   {
     "id": "gear_pawnbroker",
-    "title": "The Pawnbroker?s Scale",
-    "text": "A pawnbroker weighs a ring of old adventurer?s gear.",
+    "title": "The Pawnbroker’s Scale",
+    "text": "The pawnbroker puts a wedding ring on the scale. You know the name inside it.",
     "ageRange": [
       15,
       100
@@ -36,14 +52,30 @@
     "once": true,
     "choices": [
       {
-        "label": "Take the moment as it comes",
+        "label": "Find the owner",
         "outcomes": [
           {
             "chance": 1,
+            "log": "You spend an afternoon asking around the docks.",
+            "effects": {
+              "kar": 2,
+              "chainEvent": {
+                "id": "gear_pawnbroker_return",
+                "inYears": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Name a fair price",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The broker pays you for spotting the maker’s mark.",
             "effects": {
               "gold": 5
-            },
-            "log": "You came away with a little more than you expected."
+            }
           }
         ]
       }
@@ -52,7 +84,7 @@
   {
     "id": "gear_humming_blade",
     "title": "A Blade at Midnight",
-    "text": "Your weapon hums softly in the dark, as though remembering a song.",
+    "text": "Your blade hums beside your bed. Three short notes. A pause. Then three more.",
     "ageRange": [
       15,
       100
@@ -61,14 +93,30 @@
     "once": true,
     "choices": [
       {
-        "label": "Take the moment as it comes",
+        "label": "Hum the tune back",
         "outcomes": [
           {
             "chance": 1,
+            "log": "A voice answers from the empty room.",
+            "effects": {
+              "luk": 1,
+              "chainEvent": {
+                "id": "gear_humming_blade_return",
+                "inYears": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take it to the smith",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "A loose silver pin was rattling in the grip. You sell it.",
             "effects": {
               "gold": 5
-            },
-            "log": "You came away with a little more than you expected."
+            }
           }
         ]
       }
@@ -82,7 +130,7 @@
   {
     "id": "gear_inn_thief",
     "title": "A Hand in the Inn",
-    "text": "A stranger?s hand reaches toward your pack.",
+    "text": "A child slips a hand into your pack. You catch a glimpse of bread crumbs on a torn sleeve.",
     "ageRange": [
       15,
       100
@@ -91,14 +139,30 @@
     "once": true,
     "choices": [
       {
-        "label": "Take the moment as it comes",
+        "label": "Share your supper",
         "outcomes": [
           {
             "chance": 1,
+            "log": "The child leaves a paper bird beside your bowl.",
+            "effects": {
+              "kar": 2,
+              "chainEvent": {
+                "id": "gear_inn_thief_return",
+                "inYears": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Call the innkeeper",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The innkeeper catches the thief and pays you a reward.",
             "effects": {
               "gold": 5
-            },
-            "log": "You came away with a little more than you expected."
+            }
           }
         ]
       }
@@ -111,7 +175,7 @@
   {
     "id": "gear_merchant_caravan",
     "title": "A Merchant Caravan",
-    "text": "A traveling merchant lays out wares beneath a striped awning.",
+    "text": "A cart loses a wheel on the bridge. A crate of oranges rolls toward the river.",
     "ageRange": [
       15,
       100
@@ -120,14 +184,31 @@
     "once": true,
     "choices": [
       {
-        "label": "Take the moment as it comes",
+        "label": "Jump in after the crate",
         "outcomes": [
           {
             "chance": 1,
+            "log": "The water is cold. The merchant learns your name.",
+            "effects": {
+              "health": -3,
+              "cha": 1,
+              "chainEvent": {
+                "id": "gear_merchant_caravan_return",
+                "inYears": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Help fix the wheel",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The driver pays you and heads for the hills.",
             "effects": {
               "gold": 5
-            },
-            "log": "You came away with a little more than you expected."
+            }
           }
         ]
       }
@@ -136,7 +217,7 @@
   {
     "id": "gear_rusted_well",
     "title": "The Rusted Blade",
-    "text": "A rusted blade glints at the bottom of an old well.",
+    "text": "A rusted blade glints at the bottom of a dry well. A name is carved into the stone.",
     "ageRange": [
       15,
       100
@@ -145,14 +226,271 @@
     "once": true,
     "choices": [
       {
-        "label": "Take the moment as it comes",
+        "label": "Climb down",
         "outcomes": [
           {
             "chance": 1,
+            "log": "You find a brass tag tied to the hilt.",
+            "effects": {
+              "health": -2,
+              "luk": 1,
+              "chainEvent": {
+                "id": "gear_rusted_well_return",
+                "inYears": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Sell the scrap",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "A smith hauls up the blade and pays you your share.",
             "effects": {
               "gold": 5
-            },
-            "log": "You came away with a little more than you expected."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_blacksmith_return",
+    "title": "A knife in a blue cloth",
+    "text": "The apprentice has a shop now. The broken knife still hangs above the door. A new blade waits on the bench.",
+    "ageRange": [
+      15,
+      10000
+    ],
+    "chainOnly": true,
+    "once": true,
+    "weight": 1,
+    "choices": [
+      {
+        "label": "Test the new blade",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "It bends and springs back. You grin. So does the smith.",
+            "effects": {
+              "xp": 45,
+              "happiness": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "Leave it for the next apprentice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You leave with a lighter heart.",
+            "effects": {
+              "kar": 3,
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_pawnbroker_return",
+    "title": "Two cups of tea",
+    "text": "A sailor opens the door. The ring fits. He sets another cup beside yours and tells you how he lost it.",
+    "ageRange": [
+      15,
+      10000
+    ],
+    "chainOnly": true,
+    "once": true,
+    "weight": 1,
+    "choices": [
+      {
+        "label": "Listen until dawn",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The sailor draws the hidden route through the reefs on your sleeve.",
+            "effects": {
+              "xp": 45,
+              "happiness": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "Let him keep his memories",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You leave with a lighter heart.",
+            "effects": {
+              "kar": 3,
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_humming_blade_return",
+    "title": "A song in the crowd",
+    "text": "A child in the market sings the last verse of your sword’s song. She says her mother wrote it before she went to war.",
+    "ageRange": [
+      15,
+      10000
+    ],
+    "chainOnly": true,
+    "once": true,
+    "weight": 1,
+    "choices": [
+      {
+        "label": "Teach her the first verse",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "For the first time in years, the blade goes quiet.",
+            "effects": {
+              "xp": 45,
+              "happiness": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "Write the tune down for her",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You leave with a lighter heart.",
+            "effects": {
+              "kar": 3,
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_inn_thief_return",
+    "title": "A paper bird",
+    "text": "A runner knocks at your door. You know the fold of the paper bird before you see the smile.",
+    "ageRange": [
+      15,
+      10000
+    ],
+    "chainOnly": true,
+    "once": true,
+    "weight": 1,
+    "choices": [
+      {
+        "label": "Ask about the journey",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The runner teaches you how to cross the city by rooftop.",
+            "effects": {
+              "xp": 45,
+              "happiness": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "Offer supper again",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You leave with a lighter heart.",
+            "effects": {
+              "kar": 3,
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_merchant_caravan_return",
+    "title": "The first orange",
+    "text": "The merchant sends the first fruit from her own orchard. A note asks you to help pick the rest.",
+    "ageRange": [
+      15,
+      10000
+    ],
+    "chainOnly": true,
+    "once": true,
+    "weight": 1,
+    "choices": [
+      {
+        "label": "Work through harvest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "By autumn you can tell a ripe orange by touch.",
+            "effects": {
+              "xp": 45,
+              "happiness": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "Give the fruit to a neighbour",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You leave with a lighter heart.",
+            "effects": {
+              "kar": 3,
+              "happiness": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gear_rusted_well_return",
+    "title": "The name on the stone",
+    "text": "An old soldier recognizes the brass tag. He thought his brother had deserted. Now he knows where to lay flowers.",
+    "ageRange": [
+      15,
+      10000
+    ],
+    "chainOnly": true,
+    "once": true,
+    "weight": 1,
+    "choices": [
+      {
+        "label": "Take him to the well",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You stay until the last flower floats out of sight.",
+            "effects": {
+              "xp": 45,
+              "happiness": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "Let him say goodbye alone",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You leave with a lighter heart.",
+            "effects": {
+              "kar": 3,
+              "happiness": 5
+            }
           }
         ]
       }

@@ -4,11 +4,11 @@ import type { Rng } from './rng'
 export const AWAKEN_BASE: Record<string, number> = {
   human: 0.07,
   elf: 0.12,
-  dwarf: 0.05,
-  wolfkin: 0.06,
+  dwarf: 0.035,
+  wolfkin: 0.045,
   catkin: 0.07,
   slime: 0.12,
-  goblin: 0.05,
+  goblin: 0.035,
 }
 
 export function awakenChance(race: Race, mag: number): number {

@@ -5,19 +5,22 @@ import { useState } from 'react'
 import { availableActions, type Action } from '../../engine/actions'
 import { combatPower } from '../../engine/combat'
 import { partyBonus } from '../../engine/people'
-import { ACTION_POINTS_PER_YEAR } from '../../engine/training'
+import {rich} from '../components/Rich'
+import {baseAP} from '../../engine/ap'
+import RoutineSheet from '../components/RoutineSheet'
 import type { Content, GameState } from '../../engine/types'
 import LifeLine from '../components/LifeLine'
 import Chronicle from '../components/Chronicle'
 import { armsFor } from '../heraldry/arms'
 import ShieldView from '../heraldry/ShieldView'
-import { Pips } from '../kit'
+
 import AdventureSheet from '../components/AdventureSheet'
 import DivePanel from '../components/DivePanel'
 import EventCard from '../components/EventCard'
 import GuildBadge from '../components/GuildBadge'
 import MasteryList from '../components/MasteryList'
 
+import Journal from '../components/Journal'
 import Powers from '../components/Powers'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
@@ -39,6 +42,9 @@ interface Props {
 
 export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, retrySave, busy = false }: Props) {
   const { life } = game
+  const maxAP=life.annualAP??Math.max(baseAP(life.age),life.actionPoints)
+  const [routine,setRoutine]=useState(false)
+  const [journal,setJournal]=useState(false)
   const [powers,setPowers]=useState(false)
   const [profile,setProfile]=useState(false)
   const [showTrials,setShowTrials] = useState(false)
@@ -98,9 +104,11 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
       </button>
       {profile && <ProfileScreen game={game} content={content} busy={busy} saveLook={look=>onAct({type:'customize',look})} close={()=>setProfile(false)}/>}
       <LifeLine age={life.age} lifespan={lifespan}/>
-      <div className="vitals"><span>♥ {life.health}</span><span>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{life.gold} gold</span>
-        <button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button></div>
-      {powers && <Powers life={life} content={content} close={()=>setPowers(false)} train={()=>{setPowers(false);setMark(null);setTraining(true)}}/>}
+      <div className="vitals"><span><img src={import.meta.env.BASE_URL+'art/icons/stats/health.png'} alt="Health" width="18"/> {life.health}</span><span><img src={import.meta.env.BASE_URL+'art/icons/stats/mana.png'} alt="Mana" width="18"/>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{rich(life.gold+' gold')}</span>
+        <button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button><button disabled={occupied||busy} onClick={()=>setJournal(true)}>Journal</button></div>
+      {journal&&<Journal game={game} content={content} close={()=>setJournal(false)}/>}
+      {life.flags.apprentice===true&&<small>Master training · {life.flags.apprentice_years??0}/3 years</small>}
+      {powers && <Powers busy={busy} practice={availableActions(game,content).find(o=>o.action.type==='train_class')} act={()=>onAct({type:'train_class'})} life={life} content={content} close={()=>setPowers(false)} train={()=>{setPowers(false);setMark(null);setTraining(true)}}/>}
       <MasteryList life={life} content={content} onTrial={() => { setMark(null); setShowTrials(true); setTraining(true) }} />
 
 
@@ -136,13 +144,17 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
         </div>
         <div className="advance"><button className="big-button age-plate" onClick={onAgeUp} disabled={busy || occupied}>
           Age +{yearsPerTap(life, content)}
-        </button><Pips value={life.actionPoints} max={ACTION_POINTS_PER_YEAR}/></div>
+        </button><button className="big-button secondary routine-open" disabled={busy||occupied} onClick={()=>setRoutine(true)}>
+          Routine · <span aria-label={`Action points: ${life.actionPoints} of ${maxAP}`}>{life.actionPoints}/{maxAP} AP</span>
+        </button></div>
+        {routine && <RoutineSheet life={life} busy={busy} close={()=>setRoutine(false)} save={entries=>{onAct({type:'routine',entries});setRoutine(false)}}/>}
       </div>
       {training && !event && !diving && (
         <TrainSheet showTrials={showTrials} retrySave={retrySave} results={results} life={life} content={content} options={availableActions(game, content)} onAct={actHere} onClose={() => { setTraining(false); setShowTrials(false) }} busy={busy} />
       )}
       {adventuring && !event && !diving && (
         <AdventureSheet
+          world={game.world}
           content={content}
           life={life}
           options={availableActions(game, content)}

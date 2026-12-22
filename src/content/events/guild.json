@@ -353,7 +353,8 @@
       15,
       100
     ],
-    "weight": 8,
+    "weight": 5,
+    "cooldown": 5,
     "once": false,
     "tags": [
       "guild"

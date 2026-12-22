@@ -29,6 +29,13 @@ export function rollOrigin(seed: number, content: Content, meta?: Meta, previous
   const game = newGame(seed, content, meta)
   if (previous) {
     game.world = previous.world
+    if(!previous.life.alive){
+      const last=previous.life
+      const title=content.endings.find(e=>e.id===previous.endingId)?.title??last.raceId
+      game.world={...game.world,history:[...(game.world.history??[]),{
+        year:game.world.year,title:'Remembering '+last.name,text:title+' · '+last.age+' years. '+(last.finalMoment??last.log.at(-1)?.text??''),icon:'relationships'
+      }].slice(-100)}
+    }
     game.bloodline.mystery = previous.bloodline.mystery
     game.seeds = previous.seeds.filter(s => s.carry === 'bloodline')
   }

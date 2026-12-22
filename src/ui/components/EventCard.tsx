@@ -1,3 +1,4 @@
+import {rich} from './Rich'
 import Modal from './Modal'
 import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fillNames } from '../../engine/people'
@@ -34,7 +35,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
         {kind === 'rumour' && <p className="card-voice" aria-label="Rumour">They say…</p>}
         {kind === 'diary' && speaker && <p className="card-signature" aria-label={`Diary entry by ${speaker}`}>From the diary of {speaker}</p>}
         {kind === 'dream' && <p className="card-voice" aria-label="A dream">A dream</p>}
-        <p className={kind === 'diary' ? 'card-prose card-prose--diary' : 'card-prose'}>{text}</p>
+        <p className={kind === 'diary' ? 'card-prose card-prose--diary' : 'card-prose'}>{rich(text)}</p>
         {kind === 'letter' && speaker && <p className="card-signoff">— {speaker}</p>}
         {choices.map(({ choice: c, index: i }) => {
           const reason = choiceBlockReason(life, c, content)
@@ -43,7 +44,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
           const binds = school && life.mastery[school.id]?.rank && !life.growth?.[school.kind]
           return (
             <button key={c.id ?? i} className="choice" disabled={busy || reason !== null} onClick={() => onChoose(event.id, c.id ?? String(i))}>
-              {fillNames(c.label, life, content, worldYear)}
+              {rich(fillNames(c.label, life, content, worldYear))}
               {!!binds && !reason && <span className="reason"> · Binds {school?.name} for life</span>}
               {c.check && (hasSkill(life, 'appraisal_eye') || hasSkill(life, 'eye_of_verdicts')) &&
                 <span className="odds seal"> ({Math.round(checkOdds(life, c.check, content) * 100)}%)</span>}

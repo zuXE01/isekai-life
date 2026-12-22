@@ -248,8 +248,8 @@ describe('schemas', () => {
     it('rejects mana above manaMax', () => {
       expect(GameStateSchema.safeParse(withLife({ mana: 7 })).success).toBe(false)
     })
-    it('rejects 4 action points', () => {
-      expect(GameStateSchema.safeParse(withLife({ actionPoints: 4 })).success).toBe(false)
+    it('rejects 16 action points', () => {
+      expect(GameStateSchema.safeParse(withLife({ actionPoints: 16 })).success).toBe(false)
     })
     it('rejects mastery rank 8', () => {
       expect(GameStateSchema.safeParse(withLife({ mastery: { flame: { rank: 8, progress: 0 } } })).success).toBe(false)

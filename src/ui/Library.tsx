@@ -1,3 +1,6 @@
+import {AWAKEN_BASE} from '../engine/magic'
+import {newGame} from '../engine/life'
+import AppearanceEditor from './components/AppearanceEditor'
 import EndingsScreen from './screens/EndingsScreen'
 import BloodlineScreen from './screens/BloodlineScreen'
 import { useEffect } from 'react'
@@ -89,7 +92,7 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
       void ads.showInterstitial().catch(()=>{})
     }
     const seed = crypto.getRandomValues(new Uint32Array(1))[0]
-    opening(n, { kind: 'origin', step: 'earth', origin: rollOrigin(seed,content,slots.meta(),previous) })
+    opening(n, { kind: 'origin', step: 'earth', origin: rollOrigin(seed,content,slots.meta(),meta.settings.freshWorld?undefined:previous) })
   }
   function play(n: Slot, game: GameState) {
     slots.db.removeItem(resume)
@@ -152,6 +155,10 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
           const next={...meta,settings:{...meta.settings,frame:e.target.value}}
           slots.setMeta(next);setMeta(next)
         })}><option value="">None</option>{rights.frames.map(f=><option key={f}>{f}</option>)}</select></label>}
+      <label><input type="checkbox" checked={!!meta.settings.freshWorld} onChange={()=>attempt(()=>{
+        const next={...meta,settings:{...meta.settings,freshWorld:!meta.settings.freshWorld}}
+        slots.setMeta(next);setMeta(next)
+      })}/> Start a fresh world on reincarnation</label>
       {(['largeText','reducedMotion'] as const).map(k => <label key={k}>
         <input type="checkbox" checked={meta.settings[k]} onChange={() => attempt(() => {
           const next = { ...meta, settings: { ...meta.settings, [k]: !meta.settings[k] } }
@@ -183,9 +190,20 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
         else setError('Not available right now')
         setWaiting(false)
       }}>{rights.removeAds?'One extra reroll':ads.ready('reroll')?'Watch an ad to reroll':'Extra reroll · Not available right now'}</button>}</>
-    return <><h1>Reborn as {life.name}</h1><ShieldView scale={4} arms={{field:raceField(life.raceId,content),division:"plain",charges:[]}}/><p>{life.log[0]?.text}</p>
+    const customize=(patch:Partial<typeof life>)=>change({origin:{...origin,game:{...origin.game,life:{...life,...patch}}}})
+    const race=content.races.find(r=>r.id===life.raceId)!
+    return <><h1>Reborn as {life.name}</h1>
+      <details className="creator"><summary>Customize this life</summary>
+        <label>Name <input value={life.name} maxLength={24} onChange={e=>customize({name:e.target.value})}/></label>
+        <label>Race <select value={race.id} onChange={e=>{
+          const fresh=newGame(origin.game.seed,content,origin.game.meta,e.target.value)
+          change({origin:{...origin,game:{...origin.game,rngState:fresh.rngState,life:{...fresh.life,name:life.name,appearance:life.appearance}}}})
+        }}>{content.races.map(r=><option value={r.id} key={r.id}>{r.name}</option>)}</select></label>
+        <p>{Object.entries(race.statMods).map(([k,v])=>k.toUpperCase()+' '+(v>0?'+':'')+v).join(' · ')||'Balanced stats · faster class training'} · {race.lifespan?race.lifespan+' years':'Ageless'}{life.magic.awakened?' · Innate magic':' · '+(AWAKEN_BASE[race.id]*100).toFixed(1)+'% base awakening chance each year from 5 to 15'}</p>
+        <AppearanceEditor key={race.id} life={life} busy={waiting} save={appearance=>customize({appearance})}/>
+      </details><ShieldView scale={4} arms={{field:raceField(life.raceId,content),division:"plain",charges:[]}}/><p>{life.log[0]?.text}</p>
       <p>Your gift · {content.skills.find(s => s.id === value.chosen)?.name}</p>
-      <button onClick={() => attempt(() => {
+      <button disabled={!life.name.trim()} onClick={() => attempt(() => {
         const game = beginLife(origin,value.chosen!,content,slots.meta())
         slots.write(n,game); play(n,game)
       })}>Begin</button></>

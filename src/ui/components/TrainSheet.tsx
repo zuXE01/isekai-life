@@ -1,4 +1,6 @@
+import {useState} from 'react'
 import { roles } from '../../engine/career'
+import {rich} from './Rich'
 import { AP_COST } from '../../engine/actions'
 import { adjustManaCost } from '../../engine/skills'
 import { ANNUAL_MASTERY, studyGain } from '../../engine/training'
@@ -36,6 +38,8 @@ interface Props {
 }
 
 export default function TrainSheet({ content, life, options, onAct, onClose, retrySave, showTrials, results = [], busy }: Props) {
+  const [search,setSearch]=useState('')
+  const [ready,setReady]=useState(false)
   const active = roles(life,content)
   const progress = (id?:string) => {
     const role = life.jobs.find(j=>j.jobId===id)
@@ -88,23 +92,28 @@ export default function TrainSheet({ content, life, options, onAct, onClose, ret
       <p>Practice uses the first learned technique in each school's catalog. Only your specialty earns field experience.</p>
     </details>
   })
+  const query=search.trim().toLowerCase()
+  const visible=options.filter(o=>(!ready||o.enabled) && (!query || (o.label+' '+(o.reason??'')).toLowerCase().includes(query)))
   return <ActionSheet header={<div className="train-status">
-    {life.actionPoints} AP · {life.mana}/{life.manaMax} mana · {life.gold} gold
+    {life.actionPoints} AP · {life.mana}/{life.manaMax} mana · {rich(life.gold+' gold')}
+    <div className="train-filter"><input type="search" placeholder="Find a class, path or activity" aria-label="Filter training" value={search} onChange={e=>setSearch(e.target.value)}/>
+      <label><input type="checkbox" checked={ready} onChange={e=>setReady(e.target.checked)}/> Available</label></div>
+    {!visible.some(o=>groups.some(g=>g.types.includes(o.action.type)))&&<p>No matching activities. Clear the filter to see all options.</p>}
     {life.enrollment && <p>Enrolled · {content.schools.find(s=>s.id===life.enrollment)?.name} · {life.age-(life.enrolledAt??life.age)} years · {ANNUAL_MASTERY} XP/year</p>}
     {life.age>=16 && life.path && <p>Step {life.path.step} · Digestion {life.path.digestion}% · Sanity {life.sanity??100}</p>}
     {classOffer && <p>Choose a class for free under Classes, or decide later. Your paid job stays yours.</p>}
     {life.actionPoints === 0 && <p>Close Train and advance time to refill AP.</p>}
     {retrySave && <div role="alert">Progress is only in memory. <button onClick={() => void retrySave()}>Retry save</button></div>}
-    <div role="status" aria-live="polite">{results.length > 0 && <p>{results.join(' ')}</p>}</div>
-  </div>} id="train-title" title="Train" icon="train" groups={groups} options={options}
+    <div role="status" aria-live="polite">{results.length > 0 && <p>{rich(results.join(' '))}</p>}</div>
+  </div>} id="train-title" title="Train" icon="train" groups={groups} options={visible}
     onAct={onAct} onClose={onClose} busy={busy}
     renderLabel={({ action, label }) => 'school' in action
       ? <><SchoolLandscape school={action.school} />{label}{lesson(action)}</>
-      : <>{label}
+      : <>{rich(label)}
         {action.type === 'train_class' && progress(active.combat)}
         {action.type === 'level_job' && progress(active.profession ?? active.combat)}
         {'job' in action && <span className="reason"> · {content.jobs.find(j => j.id === action.job)?.kind === 'combat' ? 'Class' : 'Job'}</span>}
-        {action.type !== 'train_class' && action.type !== 'choose_class' && <small aria-hidden="true"> · {(AP_COST[action.type] ?? 1) === 0 ? 'Free' : '1 AP'}</small>}
+        {action.type !== 'train_class' && action.type !== 'choose_class' && <small aria-hidden="true"> · {(AP_COST[action.type] ?? 1) === 0 ? 'Free' : (AP_COST[action.type] ?? 1)+' AP'}</small>}
       </>}
   />
 }

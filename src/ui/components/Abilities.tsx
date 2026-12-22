@@ -1,3 +1,4 @@
+import {rich} from './Rich'
 import { cooldown, describeGrowth, disciplines, guidance } from '../../engine/adaptation'
 import { ABILITY_TIERS } from '../../schemas/content'
 import { tierLabel } from '../../engine/tiers'
@@ -42,7 +43,7 @@ export default function Abilities({ life, content, expanded=false }: { life: Lif
           <h3>{tierLabel(tier)} <span>{entries.length || '—'}</span></h3>
           {entries.map(a => <details key={a.id}>
             <summary>{a.name} <span>{a.kind}</span></summary>
-            <p>{a.text}</p>
+            <p>{rich(a.text)}</p>
             {life.acquiredAt?.[a.id]!==undefined && <p>Learned at age {life.acquiredAt[a.id]}</p>}
             {a.id===life.cheatSkill && <p>Chosen at rebirth</p>}
             {'evolvesTo' in a && a.evolvesTo && <p>Can evolve into {content.skills.find(s=>s.id===a.evolvesTo)?.name} · See Powers → Secrets</p>}

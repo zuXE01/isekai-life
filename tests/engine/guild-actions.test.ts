@@ -97,7 +97,7 @@ describe('duels', () => {
     expect(ids(at({ guild: member('E') }))).toEqual(['tempest_ace', 'still_kid'])
   })
   it('pays the purse and first-win reputation', () => {
-    const s = at({ guild: member('F'), stats: { str: 100 } }, { rngState: stateWhere((n) => n > 50) })
+    const s = at({ actionPoints:6, guild: member('F'), stats: { str: 100 } }, { rngState: stateWhere((n) => n > 50) })
     const r = performAction(s, content, { type: 'duel', duelist: 'still_kid' })
     expect(r.state.life.gold).toBe(5)
     expect(r.state.life.guild!.reputation).toBe(5)

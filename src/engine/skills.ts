@@ -28,6 +28,7 @@ export function adjustHealthLoss(life: Life, loss: number): number {
 }
 
 export function adjustManaCost(life: Life, cost: number): number {
+  if(cost>0 && hasSkill(life,'lesson_ignara'))cost=Math.max(1,cost-1)
   if(cost>0 && hasSkill(life,'iron_tide'))cost=Math.max(1,cost-1)
   if(cost>0 && hasSkill(life,'archmage'))cost=Math.max(1,cost-3)
   return cost > 0 && hasSkill(life, 'silent_casting') ? Math.ceil(cost / 2) : cost

@@ -1,4 +1,5 @@
-import { weaponBonus } from './weapons'
+import {routes,masters} from '../content/destiny'
+import { weaponBonus,weaponStyle } from './weapons'
 import { roles } from './career'
 import { growthBonus } from './adaptation'
 import { encounter } from '../content/bestiary'
@@ -43,7 +44,18 @@ export function combatPower(life: Life, content: Content, context?: 'duel' | 'ex
     life.skills.some(s=>s.skillId==='martial_emperor')?5:0
   const combo=life.skills.some(s=>s.skillId==='firestorm') && context==='expedition'?3:
     life.skills.some(s=>s.skillId==='lightning_blade') && context==='duel'?3:0
-  return combo + boon + weaponBonus(life,content,context) + characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
+  const route=routes.find(r=>r.id===life.path?.pathId)
+  const synergy=route && active===route.job ? 3 : 0
+  const gift=route&&life.skills.some(s=>s.skillId===route.skill)?route.gift:undefined
+  const apex=gift==='power'?9:gift && gift===context?14:0
+  const learned=context?life.skills.reduce((n,s)=>n+(masters.find(m=>m.id===s.skillId&&m.focus===context)?.bonus??0),0):0
+  const affinity=life.skills.some(s=>{
+    if(!s.skillId.startsWith('lesson_'))return false
+    const m=masters.find(x=>x.id===s.skillId)
+    if(!m || ['Luciel','Chrona','Nerissa','Elowen','Ignara'].includes(m.name))return false
+    return m.discipline===weaponStyle(life,content)?.type || m.discipline===life.enrollment
+  })?2:0
+  return affinity + synergy + apex + learned + combo + boon + weaponBonus(life,content,context) + characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
 }
 
 export type Threat = Rank | 'Calamity' | 'Cataclysm'
@@ -82,7 +94,7 @@ export type FloorResult =
   | { kind: 'deadly' }
 
 export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng, dangerMod = 1): FloorResult {
-  const enemy = encounter(content.regions, dungeon, floor, life.age)
+  const enemy = encounter(content.regions, dungeon, floor, life.age,life)
   const score = rng.d100() + combatPower(life, content, 'expedition') + partyBonus(life) - floorDanger(dungeon, floor, dangerMod) - (enemy?.danger ?? 0)
   const gold = dungeon.goldPerFloor * floor + (enemy?.bounty ?? 0)
   if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }

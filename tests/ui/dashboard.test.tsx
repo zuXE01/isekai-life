@@ -34,4 +34,18 @@ it('keeps the story, ledger, heraldry and actions accessible',()=>{
   fireEvent.click(view.getByLabelText('Next Eyes'))
   fireEvent.click(view.getByRole('button',{name:'Apply'}))
   expect(onAct).toHaveBeenCalledWith({type:'customize',look:expect.any(Array)})
+  view.unmount()
+})
+
+it('orders, removes and saves routine activities from the dashboard',()=>{
+  const onAct=vi.fn()
+  const view=render(<LifeScreen game={makeState()} content={loadContent()} onAct={onAct} onChoose={vi.fn()} onAgeUp={vi.fn()}/>)
+  const click=(name:RegExp)=>fireEvent.click(view.getByRole('button',{name}))
+  click(/^Routine/)
+  click(/Strength/)
+  click(/Current class/)
+  click(/Strength.*Remove/)
+  click(/Save routine/)
+  expect(onAct).toHaveBeenCalledWith({type:'routine',entries:['train_class']})
+  view.unmount()
 })

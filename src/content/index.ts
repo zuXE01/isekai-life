@@ -1,3 +1,4 @@
+import {guildFavour,visits,classes,pathways,ascensions,lessons as masterSkills,pathCards} from './destiny'
 import illness from './events/illness.json'
 import { z } from 'zod'
 import {
@@ -76,6 +77,7 @@ function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
 
 export function loadContent(): Content {
   const parsedEvents = [
+    ...parse('destiny',z.array(GameEventSchema),[...pathCards,...visits,guildFavour]),
     ...parse('events/childhood.json', z.array(GameEventSchema), childhood),
     ...parse('events/teen.json', z.array(GameEventSchema), teen),
     ...parse('events/illness.json', z.array(GameEventSchema), illness),
@@ -118,21 +120,25 @@ export function loadContent(): Content {
     events,
     eventsById: new Map(events.map((e) => [e.id, e])),
     races: parse('races.json', z.array(RaceSchema), races),
-    jobs: parse('jobs.json', z.array(JobSchema), jobs),
-    skills: parse('skills.json', z.array(SkillSchema), skills),
+    jobs: parse('jobs.json', z.array(JobSchema), [...jobs,...classes]),
+    skills: parse('skills.json', z.array(SkillSchema), [...skills,...ascensions,...masterSkills]),
     endings: parse('endings.json', z.array(EndingSchema), endings),
     names: parse('names.json', NameListsSchema, names),
     schools: parse('schools.json', z.array(SchoolSchema), schools),
     techniques: parse('techniques.json', z.array(TechniqueSchema), techniques),
     guilds: parse('guilds.json', z.array(GuildSchema), guilds),
-    dungeons: parse('dungeons.json', z.array(DungeonSchema), dungeons),
+    dungeons: parse('dungeons.json', z.array(DungeonSchema), [...dungeons,...kingdoms.map(k=>({
+      id:'rift_'+k.id,name:k.name+' · Broken Gate',kingdom:k.id,minRank:'F',floors:4,dangerPerFloor:12,goldPerFloor:14,
+      text:'A temporary passage into a ruined city. Reach the fourth floor before the gate shuts.',
+      loot:['iron_ore','steel_ingot','silversteel_shard','healing_draught'],bosses:{}
+    }))]),
     quests: parse('quests.json', z.array(QuestTemplateSchema), quests),
     duelists: parse('duelists.json', z.array(DuelistSchema), duelists),
     items: parse('items.json', z.array(ItemSchema), items).concat(parse('arsenal.ts', z.array(ItemSchema), arsenal), parse('regalia.ts', z.array(ItemSchema), regalia)),
     bosses: parse('bosses.json', z.array(BossSchema), bosses),
     racePaths: parse('racePaths.json', z.array(RacePathSchema), racePaths),
     evolutions: parse('evolutions.json', z.array(EvolutionSchema), evolutions),
-    paths: parse('paths.json', z.array(PathSchema), paths),
+    paths: parse('paths.json', z.array(PathSchema), [...paths,...pathways]),
     kingdoms: parse('kingdoms.json', z.array(KingdomSchema), kingdoms),
     properties: parse('properties.json', z.array(PropertySchema), properties),
     businesses: parse('businesses.json', z.array(BusinessSchema), businesses),

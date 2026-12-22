@@ -1,3 +1,4 @@
+import {historyStep,record} from './history'
 import { effectiveStanding, standingTier, standingTierValue } from './society'
 import type { Content, GameState, Kingdom, Life } from './types'
 import type { Rng } from './rng'
@@ -24,7 +25,8 @@ export function standingValue(life: Life): -2 | 0 | 1 {
 export function kingdomPriceMod(life: Life, content: Content, state?: GameState['world']): number {
   const base = kingdomOf(life, content)?.priceMod ?? 1
   const active = state?.events ?? []
-  return active.reduce((mod, event) => {
+  const flags=state?.flags
+  return (flags?.['city_'+life.kingdom]?0.9:1)*(flags?.['annexed_'+life.kingdom]?1.1:1)*active.reduce((mod, event) => {
     const definition = content.worldEvents.find((entry) => entry.id === event.id)
     if (!definition?.priceMod) return mod
     const affected = definition.kingdoms === 'all' || event.kingdom === life.kingdom || event.kingdoms?.includes(life.kingdom)
@@ -37,7 +39,8 @@ export function price(life: Life, item: { price: number }, content: Content, wor
 }
 
 export function worldDangerMod(life: Life, world: GameState['world'], content: Content, kingdom = life.kingdom): number {
-  return world.events.reduce((mod, event) => {
+  const f=world.flags
+  return (f['war_'+kingdom]?1.2:1)*(f['guild_'+kingdom]?0.85:1)*(f['lord_'+kingdom]?1.25:1)*world.events.reduce((mod, event) => {
     const definition = content.worldEvents.find((entry) => entry.id === event.id)
     if (!definition?.dangerMod) return mod
     const affected = definition.kingdoms === 'all' || event.kingdom === kingdom || event.kingdoms?.includes(kingdom)
@@ -65,7 +68,7 @@ export function advanceWorld(state: GameState, content: Content, rng: Rng, years
       }
       return false
     })
-    world = { ...world, year, events }
+    world = historyStep({ ...world, year, events },state,content)
     if (events.length >= 2) continue
     for (const definition of content.worldEvents) {
       if (world.events.length >= 2) break
@@ -83,11 +86,18 @@ export function advanceWorld(state: GameState, content: Content, rng: Rng, years
         ...world,
         events: [...world.events, { id: definition.id, ...(kingdom ? { kingdom } : {}), ...(kingdoms ? { kingdoms } : {}), start: year, end: year + span - 1 }],
       }
+      const names=content.kingdoms.filter(k=>kingdom===k.id||kingdoms?.includes(k.id)).map(k=>k.name).join(' and ')
+      world=record(world,definition.name,(names?names+' · ':'')+definition.startNews,'travel')
       if (emitted < maxNews) {
         news = appendNews(news, year, definition.startNews)
         emitted++
       }
     }
+  }
+  const region=content.regions.findIndex(a=>world.flags['migration_'+a.kingdom])
+  const prev=region>=0?content.regions[(region+content.regions.length-1)%content.regions.length]?.kingdom:undefined
+  if(prev || state.life.flags.migration){
+    return {...state,world,news,life:{...state.life,flags:{...state.life.flags,migration:prev??false,migration_to:content.regions[region]?.kingdom??false}}}
   }
   return { ...state, world, news }
 }

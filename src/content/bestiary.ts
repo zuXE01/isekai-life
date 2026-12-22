@@ -1,4 +1,4 @@
-import type { Dungeon } from '../engine/types'
+import type { Dungeon,Life } from '../engine/types'
 
 function region(kingdom: string, common: string, mythical: string, giants: string) {
   const species = (names: string, rare: boolean) => names.split('|').map((name, index) => ({
@@ -46,8 +46,9 @@ export const regions = [
 
 export type Region = ReturnType<typeof region>
 
-export function encounter(areas: Region[], dungeon: Dungeon, floor: number, age: number) {
-  const area = areas.find(r => r.kingdom === dungeon.kingdom)
+export function encounter(areas: Region[], dungeon: Dungeon, floor: number, age: number,life?:Life) {
+  const origin=life?.flags.migration_to===dungeon.kingdom && floor%2===1 ? life.flags.migration : dungeon.kingdom
+  const area = areas.find(r => r.kingdom === origin)
   if (!area || dungeon.bosses[floor]) return
   // Stable for previews and save reloads. Rotate the local population each year.
   const offset = Array.from(dungeon.id).reduce((n, c) => n + c.charCodeAt(0), 0)

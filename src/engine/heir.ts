@@ -1,3 +1,4 @@
+import {baseAP} from './ap'
 import { rollStats } from './life'
 import { personAge } from './people'
 import { rngFromState } from './rng'
@@ -61,6 +62,7 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     ? `You are ${child.name} ${surname}, child of ${parent.name}. The ${surname} line continues.`
     : `You are ${child.name}, child of ${parent.name}. Your family line continues.`
 
+  const innate=race.id==='elf'||race.id==='slime'
   let life: Life = {
     id: `life-${state.seed}-${state.meta.totalLives}`,
     name: child.name,
@@ -72,7 +74,7 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
       kingdom,
       race.family === 'monstrous' ? Math.trunc(value / 2) : value,
     ])),
-    magic: { awakened: false, knownSchools: [], awakenRolls: 0 },
+    magic: { awakened: innate, knownSchools: innate?[race.id==='elf'?'gale':'tide']:[], awakenRolls: 0 },
     evolution: { stage: 0, form: null, guise: false },
     ...(race.id === 'goblin' ? { tribeRank: parent.raceId === 'goblin' ? parent.tribeRank ?? 1 : 1 } : {}),
     raceLevels: race.raceLevels,
@@ -92,9 +94,9 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     cooldowns: {},
     seenEvents: [],
     log: [{ age, text: first }],
-    actionPoints: 3,
-    manaMax: 0,
-    mana: 0,
+    actionPoints: baseAP(age),
+    manaMax: innate?8:0,
+    mana: innate?8:0,
     mastery: {},
     techniques: [],
     questBoard: [],

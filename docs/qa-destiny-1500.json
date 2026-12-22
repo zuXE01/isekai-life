@@ -1,0 +1,222 @@
+{
+  "seed": 2026,
+  "lives": 1500,
+  "invalidSaves": 0,
+  "teacherVisits": 1294,
+  "graduates": 792,
+  "distinctTeachers": [
+    "Nerissa",
+    "Zephyr",
+    "Terran",
+    "Raiken",
+    "Ignara",
+    "Noctis",
+    "Sylva",
+    "Aether",
+    "Elowen",
+    "Luciel",
+    "Kael",
+    "Borin",
+    "Thorne",
+    "Darius",
+    "Mira",
+    "Aldric",
+    "Reina",
+    "Chrona",
+    "Vesper",
+    "Goran"
+  ],
+  "worldHistories": 1500,
+  "newPaths": 374,
+  "deathCauses": {
+    "old_age": 870,
+    "illness": 269,
+    "dungeon": 42,
+    "last_adventure": 174,
+    "health": 97,
+    "dungeon_trap": 48
+  },
+  "common": [
+    [
+      "school_still_water_master",
+      920
+    ],
+    [
+      "guild_rivalry",
+      903
+    ],
+    [
+      "school_serpent_master",
+      897
+    ],
+    [
+      "elder_goddess_dream",
+      891
+    ],
+    [
+      "school_tempest_master",
+      886
+    ],
+    [
+      "people_last_words",
+      886
+    ],
+    [
+      "people_parent_frail",
+      884
+    ],
+    [
+      "guild_rumor_deeper",
+      877
+    ],
+    [
+      "field_gale",
+      877
+    ],
+    [
+      "magic_mana_stirs",
+      868
+    ],
+    [
+      "guild_dues_day",
+      849
+    ],
+    [
+      "after_gale",
+      841
+    ],
+    [
+      "field_stone",
+      840
+    ],
+    [
+      "guild_league_auction",
+      839
+    ]
+  ],
+  "targets": {
+    "stuck": [
+      0,
+      0,
+      0
+    ],
+    "taps": [
+      65,
+      40,
+      90
+    ],
+    "oldAge": [
+      58,
+      35,
+      60
+    ],
+    "otherDeath": [
+      17.933333333333334,
+      0,
+      25
+    ],
+    "rankC": [
+      23.778501628664497,
+      8,
+      100
+    ],
+    "rankA": [
+      7.24755700325733,
+      1,
+      100
+    ],
+    "mastery": [
+      77,
+      5,
+      100
+    ],
+    "married": [
+      40.8,
+      25,
+      45
+    ],
+    "heirs": [
+      5.466666666666667,
+      3,
+      12
+    ],
+    "peakGold": [
+      1424.5,
+      200,
+      5000
+    ],
+    "endings": [
+      28,
+      25,
+      null
+    ],
+    "unseen": [
+      2,
+      0,
+      3
+    ],
+    "unlisted": [
+      0,
+      0,
+      0
+    ],
+    "frequent": [
+      61.333333333333336,
+      0,
+      60
+    ],
+    "advancedJob": [
+      86.13333333333333,
+      8,
+      100
+    ],
+    "homeOwner": [
+      73.93333333333332,
+      20,
+      100
+    ],
+    "noMagic": [
+      12.402551381998581,
+      15,
+      25
+    ],
+    "completed": [
+      99,
+      60,
+      100
+    ],
+    "twoArcs": [
+      99.53333333333333,
+      30,
+      100
+    ],
+    "classChanges": [
+      28.717366628830877,
+      10,
+      30
+    ],
+    "stage2": [
+      97.54901960784314,
+      30,
+      100
+    ],
+    "stage3": [
+      95.09803921568627,
+      5,
+      100
+    ],
+    "raceYouth": [
+      50.832323490018496,
+      50,
+      100
+    ]
+  },
+  "misses": [
+    "frequent",
+    "noMagic"
+  ],
+  "unseen": [
+    "path_losing_control",
+    "ascend_crowning"
+  ]
+}

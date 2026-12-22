@@ -55,14 +55,14 @@ describe('People sheet', () => {
     const roster = within(sheet).getByRole('list')
     expect(within(roster).getByText('Merrit · friend · age 20 · affinity 45 · in party')).toBeTruthy()
     fireEvent.click(within(sheet).getByRole('button', { name: /^Talk with Merrit/ }))
-    await waitFor(() => expect(screen.getByLabelText('Action points: 2 of 3')).toBeTruthy())
+    await waitFor(() => expect(screen.getByLabelText('Action points: 2 of 10')).toBeTruthy())
     expect(within(screen.getByRole('dialog', { name: 'People' })).getByRole('status').textContent).toMatch(/You spent time with Merrit\./)
   })
   it('offers only Meet someone to a life with nobody in it', async () => {
     await start({ ...adult, people: [] })
     fireEvent.click(screen.getByRole('button', { name: 'People' }))
     const sheet = screen.getByRole('dialog', { name: 'People' })
-    expect(within(sheet).getAllByRole('button').map((b) => b.textContent)).toEqual(['Close', 'Meet someone'])
+    expect(within(sheet).getAllByRole('button').map((b) => b.textContent)).toEqual(['Close', 'Meet someone · 1 AP'])
   })
   it('shows the party bonus on the dive panel', async () => {
     await start({ ...adult, people: [pal({ inParty: true, power: 40 })], guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 1, loot: 5, xp: 0, items: [] } })

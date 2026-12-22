@@ -1,3 +1,4 @@
+import {routes} from '../content/destiny'
 import { rankIn } from './training'
 import type { Content, Life } from './types'
 
@@ -13,7 +14,14 @@ export function higherCallings(l:Life,c:Content) {
     ['shadow_monarch','Shadow Monarch','Umbral 7 and karma at most −50',rank('umbral')>=7&&l.stats.kar<=-50],
     ['true_immortal','True Immortal','Step 0 and full digestion',l.path?.step===0&&l.path.digestion===100],
   ]
-  return routes.map(([id,name,requirement,ready])=>({id,name,requirement,ready}))
+  return routes.map(([id,name,requirement,ready])=>({id,name,requirement,ready})).concat(destinyCallings(l))
+}
+
+function destinyCallings(l:Life){
+  return routes.map(r=>({
+    id:r.skill,name:r.apex,requirement:r.name+' 8 · '+r.path+' Step 0 · full digestion',
+    ready:jobLevel(l,r.job)>=8 && l.path?.pathId===r.id && l.path.step===0 && l.path.digestion===100
+  }))
 }
 
 function jobLevel(life: Life, id: string): number {

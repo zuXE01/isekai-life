@@ -225,7 +225,8 @@ describe('training content', () => {
   it('has guilds, dungeons, quests, duelists, guild events and endings', () => {
     const c = loadContent()
     expect(c.guilds).toHaveLength(4)
-    expect(c.dungeons).toHaveLength(9)
+    expect(c.dungeons.filter(d=>!d.id.startsWith('rift_'))).toHaveLength(9)
+    expect(c.dungeons.filter(d=>d.id.startsWith('rift_'))).toHaveLength(6)
     expect(c.quests.length).toBeGreaterThanOrEqual(18)
     for (const g of c.guilds) expect(c.quests.filter((q) => q.guilds.includes(g.id)).length).toBeGreaterThanOrEqual(4)
     expect(c.duelists.length).toBeGreaterThanOrEqual(8)

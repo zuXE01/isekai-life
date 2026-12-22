@@ -1,3 +1,7 @@
+import type {ActionOption} from '../../engine/actions'
+import {roles} from '../../engine/career'
+import {rich} from './Rich'
+import {DestinyTree} from './Journal'
 import { combinations } from '../../engine/resonance'
 import { higherCallings } from '../../engine/ascension'
 import { useState } from 'react'
@@ -8,15 +12,17 @@ import { characterLevel } from '../../engine/effects'
 import { Sheet } from '../kit'
 import Abilities from './Abilities'
 
-export default function Powers({life:l,content:c,close,train}:{life:Life,content:Content,close:()=>void,train:()=>void}){
+export default function Powers({life:l,content:c,close,train,practice,busy,act}:{practice?:ActionOption,busy?:boolean,act?:()=>void,life:Life,content:Content,close:()=>void,train:()=>void}){
   const [tab,set]=useState('Skills')
+  const active=roles(l,c).combat
+  const current=l.jobs.find(j=>j.jobId===active)
   const equipped=weaponStyle(l,c)?.type
   const [type,choose]=useState(equipped??'sword')
   const w=weaponStyle(l,c,type)!
   const job=(id:string)=>l.jobs.find(j=>j.jobId===id)?.level??-1
   const rank=(id:string)=>l.mastery[id]?.rank??0
   const node=(title:string,detail:string,done:boolean)=> <details key={title} className={'power-node '+(done?'learned':'')}>
-    <summary>{done?'✓ ':'◇ '}{title}</summary><p>{detail}</p></details>
+    <summary>{done?'✓ ':'◇ '}{title}</summary><p>{rich(detail)}</p></details>
   const goal=(title:string,checks:[string,boolean][])=> <section className="power-goal" key={title}><h3>{title} · {checks.filter(x=>x[1]).length}/{checks.length}</h3>
     {checks.map(([k,v])=><p key={k}>{v?'✓':'○'} {k}</p>)}</section>
   return <Sheet title="Powers" close={close}>
@@ -50,17 +56,20 @@ export default function Powers({life:l,content:c,close,train}:{life:Life,content
         <div className="branches">{node(arts[type][1],'C · More drills or a tie. +1 in duels.',w.level>=3&&w.branch===1)}{node(arts[type][2],'C · More fights. +1 on expeditions.',w.level>=3&&w.branch===2)}</div>
         {node(arts[type][3],'S · +1 in both duels and expeditions.',w.level>=6)}
       </div>
-      {grades.map((g,i)=><span key={g} className="grade">{w.level>=i?'✓ ':''}{g} · {milestones[i]}</span>)}
+      {grades.map((g,i)=><span key={g} data-weapon-rank={g} className="grade">{w.level>=i?'✓ ':''}{g} · {milestones[i]}</span>)}
     </>}
     {tab==='Classes'&&<>
-      <p>Declare a combat class in Train after your Calling. Paid work uses a separate profession.</p>
+      <p>Declare a combat class in Train after your Calling. Paid work uses a separate profession. Your active class gains {l.raceId==='human'?24:20} XP per year.</p>
+      {current&&practice&&act&&<button className="choice" disabled={busy||!practice.enabled} onClick={act}>{practice.label}
+        <small> · Level {current.level} · {active===l.focusJob?l.xp:l.career?.bank[active!]??0} XP · {l.actionPoints} AP left {practice.reason}</small></button>}
+      <DestinyTree life={l} content={c}/>
       {goal('Hero',[['Paladin 10 or Spellblade 10 with 50 karma',job('paladin')>=10||job('spellblade')>=10&&l.stats.kar>=50],['Strength 70',l.stats.str>=70],['Invitation',!!l.flags.apex_hero_offered]])}
       {goal('Sage',[['Mage 15',job('mage')>=15],['Magic school rank 5',c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=5)],['Magic 70',l.stats.mag>=70],['Invitation',!!l.flags.apex_sage_offered]])}
     </>}
     {tab==='Paths'&&<>
       <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. Your first drink commits you to one Path.</p>
       <p>Embody or follow your role until digestion reaches 100% to avoid sanity loss.</p>
-      {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {l.path?.pathId===p.id?'Step '+l.path.step:l.flags['path_known_'+p.id]?'Known':'Undiscovered'}</summary><p>{p.text}</p>
+      {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {l.path?.pathId===p.id?'Step '+l.path.step:l.flags['path_known_'+p.id]?'Known':'Undiscovered'}</summary><p>{rich(p.text)}</p>
         <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,s.role+' · '+s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', ')+(s.ritual?' · Ritual':'')+(l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'),l.path?.pathId===p.id&&l.path.step<=s.step))}</div>
       </details>)}
     </>}

@@ -2,6 +2,7 @@ import { useStore } from 'zustand'
 import type { Content } from '../engine/types'
 import type { GameStore } from '../store/game'
 import './base.css'
+import './destiny.css'
 import DeathScreen from './screens/DeathScreen'
 import LifeScreen from './screens/LifeScreen'
 

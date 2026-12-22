@@ -11,7 +11,7 @@ export function oldAgeChance(age: number, lifespan: number): number {
 
 export function illnessChance(life: Life, lifespan: number, family: string, step: number): number {
   if (!lifespan || life.flags.demon_sovereign) return 0
-  const years = Math.max(0, life.age - (family === 'kin' ? 40 : lifespan / 2))
+  const years = Math.max(0, life.age - (family === 'kin' ? Math.max(40,lifespan / 2) : lifespan / 2))
   return Math.min(1, 0.0002 * years * step * Math.min(1, 100 / lifespan) * (life.flags.frail ? 2 : life.flags.hale ? 0.5 : 1))
 }
 

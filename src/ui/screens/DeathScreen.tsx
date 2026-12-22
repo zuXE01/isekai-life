@@ -1,3 +1,4 @@
+import {rich} from '../components/Rich'
 import { roleNames } from '../../engine/career'
 import { canRevive } from '../../engine/revive'
 import ShieldView from '../heraldry/ShieldView'
@@ -27,7 +28,7 @@ export default function DeathScreen({ busy,revive,game, content, onNewLife, onCo
         <p>{({old_age:'Old age',health:'Your health fell to zero',illness:'Illness',dungeon:'Fatal dungeon encounter',dungeon_trap:'A trap on the third floor',crowning:'The Crowning overwhelmed you',last_adventure:'You fell on your last adventure'} as Record<string,string>)[life.deathCause??'']??life.deathCause?.replaceAll('_',' ')??'Unrecorded'}</p>
         <p>{content.kingdoms.find(k=>k.id===life.kingdom)?.name} · Age {life.age}</p>
         {life.finalMoment && <p>{life.finalMoment}</p>}
-        <details><summary>Final memories</summary>{life.log.slice(-6).map((l,i)=><p key={i}>Age {l.age} · {l.text}</p>)}</details>
+        <details><summary>Final memories</summary>{life.log.slice(-6).map((l,i)=><p key={i}>Age {l.age} · {rich(l.text)}</p>)}</details>
       </section>
       {ending && <p>{fillNames(ending.text, life)}</p>}
       <p>

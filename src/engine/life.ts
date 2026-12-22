@@ -25,7 +25,7 @@ export function rollStats(race: Race, rng: Rng, bonus: Partial<Record<StatKey, n
   return stats
 }
 
-export function newGame(seed: number, content: Content, meta?: Meta): GameState {
+export function newGame(seed: number, content: Content, meta?: Meta, raceId?: string): GameState {
   const m: Meta = meta ?? { endingsUnlocked: [], recentEvents: [], totalLives: 0 }
   const rng = createRng(seed)
 
@@ -36,7 +36,8 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
       .map((s) => ({ item: s, weight: RARITY_WEIGHT[s.rarity ?? 'common'] })),
   )
   if (!cheat) throw new Error('newGame: content has no cheat skills')
-  const race = rng.pickWeighted(content.races.map((r) => ({ item: r, weight: r.weight })))
+  const rolledRace = rng.pickWeighted(content.races.map((r) => ({ item: r, weight: r.weight })))
+  const race=content.races.find(r=>r.id===raceId)??rolledRace
   if (!race) throw new Error('newGame: content has no selectable races')
   const sex: 'm' | 'f' = rng.chance(0.5) ? 'm' : 'f'
   const givenNames = content.names.given[sex]
@@ -56,6 +57,7 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
 
   const stats = rollStats(race, rng)
 
+  const innate=race.id==='slime'||race.id==='elf'
   let life: Life = {
     id: `life-${seed}-${m.totalLives}`,
     name,
@@ -85,9 +87,9 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
         .replace(/\{class\}/g, className),
     }],
     actionPoints: 3,
-    manaMax: 0,
-    mana: 0,
-    magic: { awakened: false, knownSchools: [], awakenRolls: 0 },
+    manaMax: innate?8:0,
+    mana: innate?8:0,
+    magic: { awakened: innate, knownSchools: innate?[race.id==='elf'?'gale':'tide']:[], awakenRolls: 0 },
     evolution: { stage: 0, form: null, guise: false },
     standing: Object.fromEntries(content.kingdoms.map((entry) => [
       entry.id,

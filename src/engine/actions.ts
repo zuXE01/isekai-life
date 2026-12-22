@@ -31,14 +31,16 @@ import {
   propertyUpgradeCost, runManage, updateHoldingFlags,
 } from './holdings'
 import {
-  ACTION_POINTS_PER_YEAR, learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
+  learnTechniques, manaTrainGain, masteryTitle, statTrainGain, studyGain, trialDc,
 } from './training'
 import type { Boss, Content, GameState, Life, Person, Role, School } from './types'
 
 export type TrainStat = 'str' | 'mag' | 'cha' | 'luk'
 
 import { counts } from './appearance'
+import {routineLabels, type Routine} from './ap'
 export type Action =
+  | { type:'routine'; entries:Routine[] }
   | { type:'customize'; look:number[] }
   | { type: 'train_mana' }
   | { type: 'enroll'; school:string }
@@ -107,6 +109,7 @@ export interface ActionOption {
 }
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
+  buy_property:0, start_business:0, routine:0, customize:0, quest:2, brew:2, train_class:2, dive:3, hunt:3, duel:3,
   dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, choose_class: 0,
   move_in: 0, sell_property: 0, sell_business: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
@@ -125,7 +128,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   if (life.alive && life.dive) {
     const d = content.dungeons.find((x) => x.id === life.dive!.dungeonId)
     const next = life.dive.floor + 1
-    const foe = d && encounter(content.regions, d, next, life.age)
+    const foe = d && encounter(content.regions, d, next, life.age,life)
     const threat = d ? threatRank(floorDanger(d, next, worldDangerMod(life, state.world, content, d.kingdom)) + (foe?.danger ?? 0)) : '?'
     const boss = bossAhead(life, content)
     const actions: ActionOption[] = boss
@@ -149,7 +152,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       : undefined
   const noPoints = life.actionPoints <= 0 ? 'No action points left' : undefined
   const opt = (action: Action, label: string, reason?: string, free = false): ActionOption => {
-    const r = blocked ?? (!free ? noPoints : undefined) ?? reason
+    const cost = AP_COST[action.type] ?? (free ? 0 : 1)
+    const r = blocked ?? (life.actionPoints < cost ? noPoints ?? 'Needs '+cost+' AP' : undefined) ?? reason
     return r === undefined ? { action, label, enabled: true } : { action, label, enabled: false, reason: r }
   }
   const tooYoung = (min: number) => (life.age < min ? 'Too young' : undefined)
@@ -169,7 +173,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   if (life.magic.awakened) out.push(opt({ type: 'train_mana' }, 'Train Mana', tooYoung(MIN_AGE.train_mana)))
   for (const stat of Object.keys(STAT_NAMES) as TrainStat[]) {
-    out.push(opt({ type: 'train_stat', stat }, `Train ${STAT_NAMES[stat]}`, tooYoung(MIN_AGE.train_stat) ?? (stat==='mag' && !life.magic.awakened?'Awaken mana first':undefined)))
+    out.push(opt({ type: 'train_stat', stat }, `Train ${STAT_NAMES[stat]}`, tooYoung(MIN_AGE.train_stat) ?? (stat==='mag' && !life.magic.awakened?'Awaken mana first':life.stats[stat]>=100?'Maximum reached · 100/100':undefined)))
   }
   for (const school of content.schools.filter((entry) => life.magic.awakened && life.magic.knownSchools.includes(entry.id))) {
     const m = progressOf(life, school)
@@ -212,7 +216,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const job = content.jobs.find(j => j.id === work)
   out.push(opt({type:'level_job'}, job ? (active.profession ? 'Work as ' : 'Guild contract · ') + job.name : 'No paid work yet', limit(work)))
   const combat = content.jobs.find(j => j.id === active.combat)
-  if (combat) out.push(opt({type:'train_class'}, 'Train as ' + combat.name + ' · 1 AP · no wages', limit(combat.id)))
+  if (combat) out.push(opt({type:'train_class'}, 'Train as ' + combat.name + ' · 2 AP · no wages', limit(combat.id)))
   if (life.jobs.length > 0) {
     // One free declaration at the Calling. Leaving it open defers the decision.
     if (life.flags.class_offer && !life.flags.class_chosen) {
@@ -284,7 +288,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   life.questBoard.forEach((q, i) => {
     const t = content.quests.find((x) => x.id === q.templateId)
-    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}`, young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined)))
+    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}${state.world.flags['war_'+life.kingdom]?' · Border contract +25% gold':''}`, young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined)))
   })
   if (life.guild && canRequestPromotion(life.guild)) {
     out.push(opt({ type: 'rank_trial' }, `Promotion trial: rank ${nextRank(life.guild.rank)}`, young ??
@@ -302,6 +306,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
         : huntingPower + 100 < boss.power + 50 ? `Needs party power ${boss.power - 50}` : undefined)))
   }
   for (const d of content.dungeons) {
+    if(d.id.startsWith('rift_')&&!state.world.flags[d.id])continue
     const deepest = life.deepestFloor[d.id] ?? 0
     const reason = young ??
       (!life.guild
@@ -508,7 +513,7 @@ const updatePerson = (life: Life, id: string, fn: (p: Person) => Person): Life =
 })
 
 /** Dives restart from the last 5th floor reached. */
-const checkpoint = (deepest: number) => 5 * Math.floor(deepest / 5)
+export const checkpoint = (deepest: number) => 5 * Math.floor(deepest / 5)
 
 /** End the dive, turning its loot and xp into gold and experience. */
 function bankDive(life: Life, content: Content, logs: string[]): Life {
@@ -575,7 +580,8 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[], world
   const dive = life.dive!
   const d = content.dungeons.find((x) => x.id === dive.dungeonId)!
   const floor = dive.floor + 1
-  const foe = encounter(content.regions, d, floor, life.age)
+  const foe = encounter(content.regions, d, floor, life.age,life)
+  if(foe) life={...life,flags:{...life.flags,['seen_'+foe.id]:true}}
   if (foe) logs.push(`${foe.mythical ? 'Mythical encounter' : 'Encounter'}: ${foe.name}.`)
   const r = resolveFloor(life, content, d, floor, rng, worldDangerMod(life, world, content, d.kingdom))
   if (r.kind === 'deadly') return deadlyDive(life, content, logs)
@@ -670,14 +676,19 @@ const DEATH_CAUSE: Partial<Record<Action['type'], string>> = {
   quest: 'quest', duel: 'duel', dive: 'dungeon', dive_deeper: 'dungeon', boss_fight: 'dungeon', boss_trick: 'dungeon',
 }
 
-const same = (a: Action, b: Action) => JSON.stringify(a) === JSON.stringify(b)
+const same = (a: Action, b: Action) => a.type===b.type && JSON.stringify(a) === JSON.stringify(b)
 
-/** Spend one action point. Throws Error(reason) for an unavailable action. Pure. */
+/** Spend the listed AP cost. Throws Error(reason) for an unavailable action. Pure. */
 export function performAction(
   state: GameState,
   content: Content,
   action: Action,
 ): { state: GameState; logs: string[] } {
+  if(action.type==='routine'){
+    if(!state.life.alive || state.pending.length || state.life.dive || action.entries.length>15 ||
+      action.entries.some(key=>!Object.hasOwn(routineLabels,key))) throw Error('Unavailable routine')
+    return {state:{...state,life:{...state.life,routine:[...action.entries]}},logs:[]}
+  }
   if(action.type==='customize'){
     if(!state.life.alive || state.pending.length || state.life.dive || action.look.length!==counts.length ||
       !counts.every((limit,i)=>Number.isInteger(action.look[i]) && action.look[i]>=0 && action.look[i]<limit))throw Error('Unavailable appearance')
@@ -685,6 +696,20 @@ export function performAction(
   }
   const option = availableActions(state, content).find((o) => same(o.action, action))
   if (!option) throw new Error('Unknown action')
+  return resolveAction(state,content,option)
+}
+
+/** Routines and simulations select from the current legal menu exactly once. */
+export function chooseAvailable(state:GameState,content:Content,pick:(enabled:ActionOption[])=>ActionOption|undefined){
+  const enabled=availableActions(state,content).filter(o=>o.enabled)
+  const option=pick(enabled)
+  if(!option)return
+  if(!enabled.includes(option))throw Error('Unknown action')
+  return resolveAction(state,content,option)
+}
+
+function resolveAction(state:GameState,content:Content,option:ActionOption){
+  const {action}=option
   if (!option.enabled) throw new Error(option.reason)
 
   let life: Life = { ...state.life, stats: { ...state.life.stats }, mastery: { ...state.life.mastery } }
@@ -841,7 +866,7 @@ export function performAction(
       break
     }
     case 'rest':
-      life.health = clamp(life.health + 10, 0, 100)
+      life.health = clamp(life.health + (hasSkill(life,'lesson_elowen')?15:10), 0, 100)
       life.happiness = clamp(life.happiness + 5, 0, 100)
       logs.push('You rested.')
       break
@@ -882,7 +907,7 @@ export function performAction(
       const check = rollCheck(life, { stat: t.stat, dc: n.dc }, rng, content)
       if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       if (check.success) {
-        const reward = Math.round(n.gold * (1 + 0.1 * standingTierValue(life)))
+        const reward = Math.round(n.gold * (1 + 0.1 * standingTierValue(life))*(state.world.flags['war_'+life.kingdom]?1.25:1))
         life.gold += adjustGold(life, reward)
         life.guild = { ...life.guild!, reputation: life.guild!.reputation + n.rep }
         logs.push(`Quest done: ${t.title} (+${reward} gold, +${n.rep} rep).`)
@@ -935,6 +960,7 @@ export function performAction(
       const d = content.duelists.find((x) => x.id === action.duelist)!
       const rng = rngFromState(rngState)
       const r = resolveDuel(life, content, d, rng)
+      life.flags={...life.flags,lost_duels:r.won?0:Number(life.flags.lost_duels??0)+1}
       rngState = rng.state()
       if (r.won) {
         life.gold += adjustGold(life, d.purse)
@@ -1207,12 +1233,16 @@ export function performAction(
     logs.push(...r.logs)
   }
   life.mana = clamp(life.mana, 0, life.manaMax)
-  life.actionPoints = clamp(life.actionPoints - (AP_COST[action.type] ?? 1), 0, ACTION_POINTS_PER_YEAR)
+  life.actionPoints = life.actionPoints - (AP_COST[action.type] ?? 1)
   const cause = DEATH_CAUSE[action.type]
   if ((cause === 'quest' || cause === 'duel') && life.health <= 0 &&
     hasSkill(life, 'second_wind') && !life.flags.second_wind_used) {
     life = shake({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } })
     logs.push('Second Wind pulled you back from death.')
+  }
+  if(cause && life.health<=0 && hasSkill(life,'lesson_luciel') && !life.flags.resurrection_spent){
+    life={...life,health:12,dive:undefined,flags:{...life.flags,resurrection_spent:true}}
+    logs.push('Sacred Resurrection brings you back. The mark on your hand fades.')
   }
   if (cause && life.health <= 0) {
     life.alive = false
