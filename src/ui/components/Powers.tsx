@@ -1,0 +1,88 @@
+import { combinations } from '../../engine/resonance'
+import { higherCallings } from '../../engine/ascension'
+import { useState } from 'react'
+import type { Content, Life } from '../../engine/types'
+import { arts, grades, milestones, weaponStyle } from '../../engine/weapons'
+import { describeGrowth, disciplines, guidance } from '../../engine/adaptation'
+import { characterLevel } from '../../engine/effects'
+import { Sheet } from '../kit'
+import Abilities from './Abilities'
+
+export default function Powers({life:l,content:c,close,train}:{life:Life,content:Content,close:()=>void,train:()=>void}){
+  const [tab,set]=useState('Skills')
+  const equipped=weaponStyle(l,c)?.type
+  const [type,choose]=useState(equipped??'sword')
+  const w=weaponStyle(l,c,type)!
+  const job=(id:string)=>l.jobs.find(j=>j.jobId===id)?.level??-1
+  const rank=(id:string)=>l.mastery[id]?.rank??0
+  const node=(title:string,detail:string,done:boolean)=> <details key={title} className={'power-node '+(done?'learned':'')}>
+    <summary>{done?'✓ ':'◇ '}{title}</summary><p>{detail}</p></details>
+  const goal=(title:string,checks:[string,boolean][])=> <section className="power-goal" key={title}><h3>{title} · {checks.filter(x=>x[1]).length}/{checks.length}</h3>
+    {checks.map(([k,v])=><p key={k}>{v?'✓':'○'} {k}</p>)}</section>
+  return <Sheet title="Powers" close={close}>
+    <nav className="power-tabs">{['Skills','Schools','Weapons','Classes','Paths','Ascension','Secrets'].map(t=><button key={t} aria-pressed={tab===t} onClick={()=>set(t)}>{t}</button>)}</nav>
+    {tab==='Skills' && <>
+      <h3>Adaptive skill tree</h3><p>Open a node for its trigger. At 4 and 10 practices, the stronger branch wins on age-up.</p>
+      {disciplines.map(d=>{
+        const g=l.growth?.[d],info=describeGrowth(l,c,d)
+        return <div className="tree" key={d}>
+          {node(d+' · '+(info?.progress??'0/4'),guidance[d],!!g)}
+          <div className="branches">{(info?.evidence??({skill:'Silver Tongue · Fortune Sense',magic:'Clear Mind · Spell Surge',martial:'Rooted Stance · Counterstep',sword:'Mirror Blade · Rending Arc'}[d])).split(' · ').map((s,i)=>node(s,guidance[d],!!g?.stage && g.branch===(i?'field':'study')))}</div>
+          {node(info?.title??'Breakthrough',info?.effect??'First award at four practices. Two years between awards.',!!g?.stage)}
+        </div>
+      })}
+      <h3>Combined techniques</h3>
+      {combinations(l).map(r=>node(c.skills.find(s=>s.id===r.id)?.name??r.id,r.hint+'. '+c.skills.find(s=>s.id===r.id)?.text,r.learned))}
+      <Abilities life={l} content={c}/>
+    </>}
+    {tab==='Schools' && <>
+      <p>Discover a school, then enroll in Train. Only your enrolled school earns annual XP. Pass the final trial before joining another.</p>
+      {c.schools.map(s=><details key={s.id}><summary>{s.name} · {rank(s.id)===s.maxRank?'Graduate':l.enrollment===s.id?'Enrolled':l.magic.knownSchools.includes(s.id)?'Discovered':'Locked'} · {rank(s.id)}/{s.maxRank}</summary>
+      <div className="tree">{c.techniques.filter(t=>t.school===s.id).sort((a,b)=>a.circle-b.circle).map(t=>node(t.name,'Rank '+t.circle+' · '+t.manaCost+' mana. '+t.text,l.techniques.includes(t.id)))}</div></details>)}
+    </>}
+    {tab==='Weapons' && <>
+      <label>Weapon discipline <select value={type} onChange={e=>choose(e.target.value)}>{Object.keys(arts).map(t=><option key={t}>{t}</option>)}</select></label>
+      <h3>{w.grade} · {w.name} {type===equipped?'· Equipped':''}</h3>
+      <p>{w.points} mastery · {w.drills} drills · {w.fights} fights</p>
+      <p>Equip this weapon and train, duel, hunt, quest or enter a dungeon. Each rank above F adds one power. The more frequent activity determines the C branch.</p>
+      <div className="tree">
+        {node(arts[type][0],'Equip a '+type+' to start.',w.points>0)}
+        <div className="branches">{node(arts[type][1],'C · More drills or a tie. +1 in duels.',w.level>=3&&w.branch===1)}{node(arts[type][2],'C · More fights. +1 on expeditions.',w.level>=3&&w.branch===2)}</div>
+        {node(arts[type][3],'S · +1 in both duels and expeditions.',w.level>=6)}
+      </div>
+      {grades.map((g,i)=><span key={g} className="grade">{w.level>=i?'✓ ':''}{g} · {milestones[i]}</span>)}
+    </>}
+    {tab==='Classes'&&<>
+      <p>Declare a combat class in Train after your Calling. Paid work uses a separate profession.</p>
+      {goal('Hero',[['Paladin 10 or Spellblade 10 with 50 karma',job('paladin')>=10||job('spellblade')>=10&&l.stats.kar>=50],['Strength 70',l.stats.str>=70],['Invitation',!!l.flags.apex_hero_offered]])}
+      {goal('Sage',[['Mage 15',job('mage')>=15],['Magic school rank 5',c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=5)],['Magic 70',l.stats.mag>=70],['Invitation',!!l.flags.apex_sage_offered]])}
+    </>}
+    {tab==='Paths'&&<>
+      <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. Your first drink commits you to one Path.</p>
+      <p>Embody or follow your role until digestion reaches 100% to avoid sanity loss.</p>
+      {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {l.path?.pathId===p.id?'Step '+l.path.step:l.flags['path_known_'+p.id]?'Known':'Undiscovered'}</summary><p>{p.text}</p>
+        <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,s.role+' · '+s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', ')+(s.ritual?' · Ritual':'')+(l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'),l.path?.pathId===p.id&&l.path.step<=s.step))}</div>
+      </details>)}
+    </>}
+    {tab==='Ascension' && <>
+      <p>Begin a qualifying trial in Train or advance time. Your karma is {l.stats.kar}.</p>
+      {goal('Hero',[['Hero class',job('hero')>=0],['Karma 70',l.stats.kar>=70],['Defeat a Calamity or Cataclysm boss',!!l.flags.slew_calamity]])}
+      {goal('Saint',[['Age 40',l.age>=40],['Karma 60',l.stats.kar>=60],['Radiance 6',rank('radiance')>=6]])}
+      {goal('Demon Sovereign',[['Karma −70 or lower',l.stats.kar<=-70],['Mossgrave Hollow',!!l.flags.conquered_mossgrave_hollow],['Drowned Archive',!!l.flags.conquered_drowned_archive],['Cinderdeep',!!l.flags.conquered_cinderdeep]])}
+      <h3>Higher calling · {String(l.flags.higher_calling??'Choose one')}</h3>
+      <p>From 16, use Train to commit to one permanent calling once you qualify.</p>
+      {higherCallings(l,c).map(r=>node(r.name,r.requirement+'. '+c.skills.find(s=>s.id===r.id)?.text,r.ready || l.flags.higher_calling===r.name))}
+      <p>The Crowning requires a Strength check of 70. Failure is fatal.</p>
+    </>}
+    {tab==='Secrets' && <>
+      <h3>Power codex</h3><p>Character level {characterLevel(l)} · Goddess favour {l.goddess.favour}</p>
+      {node('Sovereign gift','Appraisal Eye or Second Wind · Level 60 · A soul-shaking event and a Luck check.',l.skills.some(s=>s.tier==='sovereign'))}
+      {node('Soul forging','Keep a weapon equipped for ten years. A named weapon can pass to an heir.',l.inventory.some(i=>!!i.soulName))}
+      {node('Goddess bargain','Reach +10 or −10 favour. Awakening needs +20. One bargain per life.',l.goddess.boonUsed)}
+      {node('Monster evolution','Slimes and goblins can change form at levels 15, 25 and 40. Build affinity to 80 for a soul bond.',!!l.evolution.form)}
+      {node('Guild legend','Reach S and defeat two bosses to qualify for a legend name.',!!l.flags.legend_named)}
+      {node('Hidden origin',l.secret?.revealed?c.secrets.find(s=>s.id===l.secret?.id)?.revealText??'Revealed':'Some lives carry a secret. Follow the clues in your chronicle.',!!l.secret?.revealed)}
+    </>}
+    <button className="big-button" onClick={train}>Open Train</button>
+  </Sheet>
+}

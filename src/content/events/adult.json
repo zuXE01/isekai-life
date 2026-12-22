@@ -859,7 +859,8 @@
     "once": true,
     "choices": [
       {
-        "label": "Buy it",
+        "label": "Buy it (100 gold)",
+            "requires": {"minGold":100},
         "outcomes": [
           {
             "chance": 1,

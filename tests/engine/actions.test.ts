@@ -29,7 +29,7 @@ function failSeed(): number {
 }
 
 const at = (life: Parameters<typeof makeLife>[0], extra: Partial<GameState> = {}) =>
-  makeState({ life: makeLife(life), ...extra })
+  makeState({ life: makeLife({enrollment:'flame',...life}), ...extra })
 const option = (s: GameState, a: Action) =>
   availableActions(s, content).find((o) => JSON.stringify(o.action) === JSON.stringify(a))
 
@@ -37,7 +37,7 @@ describe('availableActions', () => {
   it('lists actions in menu order', () => {
     const s = at({ age: 20, jobs: [{ jobId: 'mage', level: 1 }], focusJob: 'mage', mastery: { flame: { rank: 0, progress: 100 } } })
     expect(availableActions(s, content).map((o) => o.action.type)).toEqual([
-      'train_mana', 'train_stat', 'train_stat', 'train_stat', 'train_stat', 'study', 'study', 'trial', 'level_job',
+      'train_mana', 'train_stat', 'train_stat', 'train_stat', 'train_stat', 'study', 'enroll', 'trial', 'level_job', 'train_class',
       'learn_job', 'learn_job', 'focus_job', 'rest',
       'pray', 'defy', 'bargain',
       'join_guild', 'join_guild', 'duel', 'dive', 'dive', 'meet',
@@ -50,7 +50,7 @@ describe('availableActions', () => {
   })
   it('disables everything with 0 action points', () => {
     const opts = availableActions(at({ age: 20, actionPoints: 0 }), content)
-    expect(opts.every((o) => !o.enabled && o.reason === 'No action points left')).toBe(true)
+    expect(opts.every((o) => !o.enabled && (o.action.type==='enroll'?o.reason?.includes('Graduate'):o.reason === 'No action points left'))).toBe(true)
   })
   it('disables everything while an event is pending', () => {
     const opts = availableActions(at({ age: 20 }, { pending: ['e1'] }), content)
@@ -67,7 +67,7 @@ describe('availableActions', () => {
     expect(option(at({ age: 3 }), { type: 'train_stat', stat: 'str' })?.reason).toBe('Too young')
     expect(option(at({ age: 4 }), { type: 'study', school: 'flame' })?.reason).toBe('Too young')
     expect(option(at({ age: 5 }), { type: 'study', school: 'flame' })?.enabled).toBe(true)
-    expect(option(at({ age: 5 }), { type: 'study', school: 'tempest' })?.reason).toBe('Too young')
+    expect(option(at({ age: 5, enrollment:'tempest' }), { type: 'study', school: 'tempest' })?.reason).toBe('Too young')
   })
   it('level job is disabled at the job top level or character level 100', () => {
     expect(option(at({ age: 20, jobs: [{ jobId: 'mage', level: 15 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Max level')
@@ -81,7 +81,7 @@ describe('availableActions', () => {
     expect(option(at({ age: 20, mastery: { flame: { rank: 0, progress: 100 } } }), { type: 'study', school: 'flame' })?.reason).toBe('Take the trial first')
   })
   it('martial rank 5 is the top', () => {
-    const s = at({ age: 20, mastery: { tempest: { rank: 5, progress: 100 } } })
+    const s = at({ age: 20, enrollment:'tempest', mastery: { tempest: { rank: 5, progress: 100 } } })
     expect(option(s, { type: 'trial', school: 'tempest' })).toBeUndefined()
     expect(option(s, { type: 'study', school: 'tempest' })?.reason).toBe('Already at the top rank')
   })

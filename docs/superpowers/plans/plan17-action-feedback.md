@@ -1,6 +1,6 @@
 # Plan 17 · Show results where players spend actions
 
-Draft awaiting approval · Medium · [QA Q5](../../qa-gameplay.md)
+Implemented · [Build results](../../plans10-18-results.md) · Medium · [QA Q5](../../qa-gameplay.md)
 
 1. Add a compact AP counter and relevant resources to the existing TrainSheet header. Show costs before activation. Keep the Close control reachable at large text sizes.
 2. After the store confirms a successful action, display one concise result inside the sheet. Example — “Mage +45 XP · +14 gold · 2 AP left”. Derive actual changes from the resolved state. Announce the result once through a polite live region.

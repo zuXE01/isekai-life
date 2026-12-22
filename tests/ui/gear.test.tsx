@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-li
 import { afterEach, describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { newGame } from '../../src/engine/life'
+import { shopStock } from '../../src/engine/shop'
 import type { GameState } from '../../src/engine/types'
 import { memorySaveStore, serialize } from '../../src/platform/save'
 import { createGameStore } from '../../src/store/game'
@@ -71,11 +72,15 @@ describe('Gear sheet', () => {
     const store = await start({ age: 23 })
     fireEvent.click(screen.getByRole('button', { name: 'Gear' }))
     const sheet = within(screen.getByRole('dialog', { name: 'Gear' }))
-    for (const [tab, slot, name] of [
-      ['Weapons', 'weapon', 'Ironleaf Short Sword'],
-      ['Armor', 'armor', 'Quilted Jack'],
-      ['Accessories', 'accessory', 'Dew Pendant'],
+    const stock = shopStock(store.getState().game!.life, content)
+    let gold = 200
+    for (const [tab, slot] of [
+      ['Weapons', 'weapon'],
+      ['Armor', 'armor'],
+      ['Accessories', 'accessory'],
     ] as const) {
+      const {name, price} = stock.find(item => item.slot === slot)!
+      gold -= price
       fireEvent.click(sheet.getByRole('tab', { name: tab }))
       const shop = within(sheet.getByRole('region', { name: /shop$/ }))
       expect(shop.getAllByRole('button', { name: /^Buy / })).toHaveLength(5)
@@ -83,7 +88,7 @@ describe('Gear sheet', () => {
       fireEvent.click(await sheet.findByRole('button', { name: 'Equip ' + name }))
       await waitFor(() => expect(store.getState().game!.life.equipped[slot]).toBeTruthy())
     }
-    expect(store.getState().game!.life.gold).toBe(132)
+    expect(store.getState().game!.life.gold).toBe(gold)
     expect(store.getState().game!.life.actionPoints).toBe(3)
   })
 

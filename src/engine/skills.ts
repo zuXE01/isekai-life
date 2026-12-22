@@ -1,3 +1,4 @@
+import { effectiveStat } from './gear'
 import { growthBonus } from './adaptation'
 import { rollCheck } from './checks'
 import { sovereignOrHigher } from './tiers'
@@ -6,6 +7,7 @@ import type { Rng } from './rng'
 
 export function hasSkill(life: Life, id: string): boolean {
   if (life.skills.some((skill) => skill.skillId === id)) return true
+  if (id === 'second_wind' && life.skills.some(s=>s.skillId==='unending_breath')) return true
   const evolved: Record<string, string> = {
     appraisal_eye: 'eye_of_verdicts',
     second_wind: 'unending_breath',
@@ -26,6 +28,8 @@ export function adjustHealthLoss(life: Life, loss: number): number {
 }
 
 export function adjustManaCost(life: Life, cost: number): number {
+  if(cost>0 && hasSkill(life,'iron_tide'))cost=Math.max(1,cost-1)
+  if(cost>0 && hasSkill(life,'archmage'))cost=Math.max(1,cost-3)
   return cost > 0 && hasSkill(life, 'silent_casting') ? Math.ceil(cost / 2) : cost
 }
 
@@ -37,22 +41,8 @@ export function checkBonus(life: Life, stat: Check['stat'], content: Content): n
 }
 
 export function checkOdds(life: Life, check: Check, content: Content): number {
-  const stat = check.stat === 'kar'
-    ? life.stats.kar
-    : life.stats[check.stat] + (life.equipped.accessory
-      ? (() => {
-          const owned = life.inventory.find((item) => item.uid === life.equipped.accessory)
-          const item = owned && content.items.find((entry) => entry.id === owned.itemId)
-          return item?.bonus?.stat === check.stat ? item.bonus.amount : 0
-        })()
-      : 0)
-  const luck = life.stats.luk + (life.equipped.accessory
-    ? (() => {
-        const owned = life.inventory.find((item) => item.uid === life.equipped.accessory)
-        const item = owned && content.items.find((entry) => entry.id === owned.itemId)
-        return item?.bonus?.stat === 'luk' ? item.bonus.amount : 0
-      })()
-    : 0)
+  const stat = effectiveStat(life, check.stat, content)
+  const luck = effectiveStat(life, 'luk', content)
   const dc = check.dc + 50 - stat - Math.floor(luck / 10) - (check.bonus ?? 0) - checkBonus(life, check.stat, content)
   return Math.max(0.05, Math.min(0.95, (101 - dc) / 100))
 }

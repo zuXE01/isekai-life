@@ -3,7 +3,7 @@ import { ABILITY_TIERS } from '../../schemas/content'
 import { tierLabel } from '../../engine/tiers'
 import type { Content, Life } from '../../engine/types'
 
-export default function Abilities({ life, content }: { life: Life; content: Content }) {
+export default function Abilities({ life, content, expanded=false }: { life: Life; content: Content; expanded?:boolean }) {
   const skills = life.skills.flatMap(({ skillId, tier }) => {
     const skill = content.skills.find(s => s.id === skillId)
     return skill ? [{ ...skill, tier, kind: 'Skill' }] : []
@@ -13,7 +13,7 @@ export default function Abilities({ life, content }: { life: Life; content: Cont
     return { ...t, kind: `${school?.name ?? t.school} · ${school?.kind === 'martial' ? 'Rank' : 'Circle'} ${t.circle}` }
   })
   const known = [...skills, ...techniques]
-  return <details className="abilities">
+  return <details className="abilities" open={expanded}>
     <summary>Abilities · {known.length} known</summary>
     <div className="ability-list">
       <details>
@@ -23,6 +23,7 @@ export default function Abilities({ life, content }: { life: Life; content: Cont
         <p>One breakthrough every {cooldown} years. Bonuses stop at +4 per fight and +2 per stat check.</p>
         {life.growth?.lastAge !== undefined && life.age < life.growth.lastAge + cooldown &&
           <p>Next breakthrough possible at age {life.growth.lastAge + cooldown}.</p>}
+        {life.breakthroughs?.map((entry,i) => <p key={i}>Age {entry.age} · {entry.text}</p>)}
         {disciplines.map(kind => {
           const info = describeGrowth(life, content, kind)
           return <div key={kind}>
@@ -34,13 +35,17 @@ export default function Abilities({ life, content }: { life: Life; content: Cont
         })}
       </details>
       <p>Rarity runs from Common to Transcendent. Training raises mastery separately.</p>
-      {ABILITY_TIERS.map(tier => {
+      {(expanded?[...ABILITY_TIERS].reverse():ABILITY_TIERS).map(tier => {
         const entries = known.filter(a => a.tier === tier)
+        if(expanded && !entries.length)return null
         return <section key={tier} data-ability-tier={tier}>
           <h3>{tierLabel(tier)} <span>{entries.length || '—'}</span></h3>
           {entries.map(a => <details key={a.id}>
             <summary>{a.name} <span>{a.kind}</span></summary>
             <p>{a.text}</p>
+            {life.acquiredAt?.[a.id]!==undefined && <p>Learned at age {life.acquiredAt[a.id]}</p>}
+            {a.id===life.cheatSkill && <p>Chosen at rebirth</p>}
+            {'evolvesTo' in a && a.evolvesTo && <p>Can evolve into {content.skills.find(s=>s.id===a.evolvesTo)?.name} · See Powers → Secrets</p>}
           </details>)}
         </section>
       })}

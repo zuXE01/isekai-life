@@ -1,9 +1,10 @@
+import { learnCombination } from './resonance'
 import { observeTechnique } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
-import { fillNames } from './people'
+import { fillNames, withAffinity } from './people'
 import { rngFromState } from './rng'
 import { adjustManaCost } from './skills'
 import { digestEvent, queueLosingControl } from './paths'
@@ -101,7 +102,13 @@ export function resolveChoice(
     life.deathCause = 'health'
   }
 
-  if (choice.requires?.knowsTechnique) life = observeTechnique(life, content, choice.requires.knowsTechnique)
+  if ((event.id === 'bench_notes' || event.id === 'river_notes') && life.flags.bench_peer) {
+    const decision = effects?.arc?.value
+    const delta = decision === 'tutor' ? 8 : decision === 'share' ? 4 : decision === 'refuse' ? -2 : 0
+    life = {...life, people:life.people.map(person =>
+      person.id === life.flags.bench_peer && person.alive && delta ? withAffinity(person,delta).person : person)}
+  }
+  if (choice.requires?.knowsTechnique) life = learnCombination(observeTechnique(life, content, choice.requires.knowsTechnique),content)
   life.seenEvents = life.seenEvents.includes(event.id) ? life.seenEvents : [...life.seenEvents, event.id]
   if (event.cooldown) life.cooldowns = { ...life.cooldowns, [event.id]: life.age + event.cooldown }
   let pending = state.pending.slice(1)
@@ -109,6 +116,7 @@ export function resolveChoice(
     life.flags = { ...life.flags, magic_near_death_queued: true }
     pending = ['magic_near_death', ...pending.filter((id) => id !== 'magic_near_death')]
   }
+  if(!life.alive) life.finalMoment=fillNames(event.title,life,content,nextState.world.year)+' / '+fillNames(choice.label,life,content,nextState.world.year)
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text: fillNames(text, life, content, nextState.world.year) }))]
 
   return {

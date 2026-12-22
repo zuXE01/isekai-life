@@ -1,6 +1,21 @@
 import { rankIn } from './training'
 import type { Content, Life } from './types'
 
+export function higherCallings(l:Life,c:Content) {
+  const rank=(id:string)=>rankIn(l,id)
+  const sword=l.weaponPractice?.sword
+  const routes:[string,string,string,boolean][]=[
+    ['sword_saint','Sword Saint','Sword mastery SS and Strength 70',!!sword && sword.drills+sword.fights>=50 && l.stats.str>=70],
+    ['archmage','Archmage','Magic 80 and a rank 7 magic school',l.stats.mag>=80 && c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=7)],
+    ['martial_emperor','Martial Emperor','Strength 80 and a martial graduation',l.stats.str>=80 && c.schools.some(s=>s.kind==='martial'&&rank(s.id)>=5)],
+    ['dragon_sovereign','Dragon Sovereign','Conquer Cinderdeep and hold Dragonbone',!!l.flags.conquered_cinderdeep&&l.inventory.some(i=>i.itemId==='dragonbone_piece')],
+    ['divine_merchant','Divine Merchant','Grand Merchant and 5,000 gold',jobLevel(l,'grand_merchant')>=1&&l.gold>=5000],
+    ['shadow_monarch','Shadow Monarch','Umbral 7 and karma at most −50',rank('umbral')>=7&&l.stats.kar<=-50],
+    ['true_immortal','True Immortal','Step 0 and full digestion',l.path?.step===0&&l.path.digestion===100],
+  ]
+  return routes.map(([id,name,requirement,ready])=>({id,name,requirement,ready}))
+}
+
 function jobLevel(life: Life, id: string): number {
   return life.jobs.find((job) => job.jobId === id)?.level ?? -1
 }

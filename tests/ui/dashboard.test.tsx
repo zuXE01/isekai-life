@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render } from '@testing-library/react'
+import { fireEvent,render } from '@testing-library/react'
 import { it, expect, vi } from 'vitest'
 import { makeLife, makeState } from '../helpers/fixtures'
 import { loadContent } from '../../src/content'
@@ -22,8 +22,16 @@ it('shows the decade step and keeps events within each year in story order',()=>
   view.unmount()
 })
 it('keeps the story, ledger, heraldry and actions accessible',()=>{
-  const view=render(<LifeScreen game={makeState()} content={loadContent()} onAct={vi.fn()} onChoose={vi.fn()} onAgeUp={vi.fn()}/>)
+  const onAct=vi.fn()
+  const view=render(<LifeScreen game={makeState()} content={loadContent()} onAct={onAct} onChoose={vi.fn()} onAgeUp={vi.fn()}/>)
   for(const name of ['Train','Adventure','People','Gear','World','Age +1']) expect(view.getByRole('button',{name})).toBeTruthy()
-  for(const name of ['Chronicle','Stat ledger','Life line']) expect(view.getByLabelText(name)).toBeTruthy()
+  for(const name of ['Chronicle','Life line']) expect(view.getByLabelText(name)).toBeTruthy()
   expect(view.getByRole('img',{name:/Azure/}).getAttribute('width')).toBe('128')
+  expect(view.queryByLabelText('Stat ledger')).toBeNull()
+  fireEvent.click(view.getByRole('button',{name:'Open profile'}))
+  expect(view.getByLabelText('Stat ledger')).toBeTruthy()
+  fireEvent.click(view.getByText('Customize portrait'))
+  fireEvent.click(view.getByLabelText('Next Eyes'))
+  fireEvent.click(view.getByRole('button',{name:'Apply'}))
+  expect(onAct).toHaveBeenCalledWith({type:'customize',look:expect.any(Array)})
 })

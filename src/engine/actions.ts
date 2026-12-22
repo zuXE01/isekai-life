@@ -1,3 +1,7 @@
+import { learnCombination } from './resonance'
+import { practiceWeapon, weaponStyle } from './weapons'
+import { eligibleAscensionEvents, higherCallings } from './ascension'
+import { focusRole, roles } from './career'
 import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
@@ -33,13 +37,25 @@ import type { Boss, Content, GameState, Life, Person, Role, School } from './typ
 
 export type TrainStat = 'str' | 'mag' | 'cha' | 'luk'
 
+import { counts } from './appearance'
 export type Action =
+  | { type:'customize'; look:number[] }
   | { type: 'train_mana' }
+  | { type: 'enroll'; school:string }
+  | { type: 'weapon_drill' }
+  | { type: 'theory' }
+  | { type: 'awaken' }
+  | { type: 'research'; pathId:string }
+  | { type: 'source_material'; item:string }
+  | { type: 'transcend'; id:string }
+  | { type: 'ascend'; event:string }
   | { type: 'train_stat'; stat: TrainStat }
   | { type: 'study'; school: string }
   | { type: 'drill'; school: string }
   | { type: 'trial'; school: string }
   | { type: 'level_job' }
+  | { type: 'train_class' }
+  | { type: 'choose_class'; job: string }
   | { type: 'learn_job'; job: string }
   | { type: 'focus_job'; job: string }
   | { type: 'brew'; pathId: string }
@@ -91,7 +107,7 @@ export interface ActionOption {
 }
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
-  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0,
+  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, choose_class: 0,
   move_in: 0, sell_property: 0, sell_business: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
 }
@@ -139,44 +155,73 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const tooYoung = (min: number) => (life.age < min ? 'Too young' : undefined)
 
   const out: ActionOption[] = []
+  const style=weaponStyle(life,content)
+  if(style) out.push(opt({type:'weapon_drill'},'Practice '+style.type+' · '+style.grade+' · '+style.name,tooYoung(6) ?? (style.next ? undefined : 'Mastered')))
+  if(!life.magic.awakened){
+    out.push(opt({type:'theory'},'Study magical theory · '+(life.theory??0)+'/5',tooYoung(5) ?? ((life.theory??0)>=5?'Theory complete':undefined)))
+    out.push(opt({type:'awaken'},'Attempt awakening · 20% chance',tooYoung(6) ?? ((life.theory??0)<5?'Study theory five times':life.flags.awakening_year===life.age?'Try again next year':undefined)))
+  }
+  if(!life.flags.higher_calling && life.age>=16)for(const route of higherCallings(life,content)){
+    if(route.ready)out.push(opt({type:'transcend',id:route.id},'Ascend as '+route.name+' · permanent'))
+  }
+  for(const event of eligibleAscensionEvents(life,content)){
+    out.push(opt({type:'ascend',event},'Begin '+content.eventsById.get(event)?.title,undefined,true))
+  }
   if (life.magic.awakened) out.push(opt({ type: 'train_mana' }, 'Train Mana', tooYoung(MIN_AGE.train_mana)))
   for (const stat of Object.keys(STAT_NAMES) as TrainStat[]) {
-    out.push(opt({ type: 'train_stat', stat }, `Train ${STAT_NAMES[stat]}`, tooYoung(MIN_AGE.train_stat)))
+    out.push(opt({ type: 'train_stat', stat }, `Train ${STAT_NAMES[stat]}`, tooYoung(MIN_AGE.train_stat) ?? (stat==='mag' && !life.magic.awakened?'Awaken mana first':undefined)))
   }
   for (const school of content.schools.filter((entry) => life.magic.awakened && life.magic.knownSchools.includes(entry.id))) {
     const m = progressOf(life, school)
+    if(life.enrollment!==school.id){
+      if(m.rank<school.maxRank) out.push(opt({type:'enroll',school:school.id},'Enroll in '+school.name,tooYoung(MIN_AGE[school.kind]) ?? (life.enrollment?'Graduate from '+content.schools.find(s=>s.id===life.enrollment)?.name+' first':undefined),true))
+      continue
+    }
     const reason =
       tooYoung(MIN_AGE[school.kind]) ??
-      (effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
       (m.rank >= school.maxRank ? 'Already at the top rank' : m.progress >= 100 ? 'Take the trial first' : undefined)
     out.push(opt({ type: 'study', school: school.id }, `Study ${school.name}`, reason))
   }
   for (const school of content.schools.filter((entry) => life.magic.awakened && life.magic.knownSchools.includes(entry.id))) {
     const m = progressOf(life, school)
-    if (m.progress < 100 || m.rank >= school.maxRank) continue
+    if (life.enrollment!==school.id || m.progress < 100 || m.rank >= school.maxRank) continue
     out.push(opt({ type: 'trial', school: school.id }, `${school.name} trial: ${masteryTitle(school, m.rank + 1)}`))
   }
   for (const school of content.schools) {
     if (!life.magic.awakened || !life.magic.knownSchools.includes(school.id) || !life.mastery[school.id]?.rank) continue
     const track = life.growth?.[school.kind]
-    if (track && (track.source !== school.id || track.study + track.field >= 10)) continue
+    const unavailable = track && track.source !== school.id
+      ? `Specialized in ${content.schools.find(s => s.id === track.source)?.name ?? track.source}`
+      : track && track.study + track.field >= 10 ? 'Practice complete' : undefined
     const move = content.techniques.find(t => t.school === school.id && life.techniques.includes(t.id))
     if (!move) continue
     const cost = adjustManaCost(life, move.manaCost)
     out.push(opt({ type: 'drill', school: school.id }, `Practice ${move.name} · 1 AP${cost ? ' · ' + cost + ' mana' : ''}`,
-      tooYoung(MIN_AGE[school.kind]) ?? (cost > life.mana ? 'Not enough mana' : undefined)))
+      unavailable ?? tooYoung(MIN_AGE[school.kind]) ?? (cost > life.mana ? 'Not enough mana' : undefined)))
   }
-  const focus = life.jobs.find((j) => j.jobId === life.focusJob)
-  const job = content.jobs.find((j) => j.id === life.focusJob)
-  const jobReason = !focus || !job
-    ? 'No job yet'
-    : focus.level >= job.maxLevel
-      ? 'Max level'
-      : characterLevel(life) >= 100
-        ? 'Level budget full'
-      : undefined
-  out.push(opt({ type: 'level_job' }, job ? `Work as ${job.name}` : 'Level Job', jobReason))
+  const active = roles(life, content)
+  const work = active.profession ?? active.combat
+  const limit = (id?: string) => {
+    const entry = life.jobs.find(j => j.jobId === id)
+    const job = content.jobs.find(j => j.id === id)
+    if (!entry || !job) return 'No job yet'
+    if (id===work && active.profession) return
+    if (entry.level >= job.maxLevel) return 'Max level'
+    if (characterLevel(life) >= 100) return 'Level budget full'
+  }
+  const job = content.jobs.find(j => j.id === work)
+  out.push(opt({type:'level_job'}, job ? (active.profession ? 'Work as ' : 'Guild contract · ') + job.name : 'No paid work yet', limit(work)))
+  const combat = content.jobs.find(j => j.id === active.combat)
+  if (combat) out.push(opt({type:'train_class'}, 'Train as ' + combat.name + ' · 1 AP · no wages', limit(combat.id)))
   if (life.jobs.length > 0) {
+    // One free declaration at the Calling. Leaving it open defers the decision.
+    if (life.flags.class_offer && !life.flags.class_chosen) {
+      for (const c of content.jobs.filter(j => j.kind === 'combat' && j.tier === 'base')) {
+        const known = life.jobs.some(j => j.jobId === c.id)
+        if (!known && jobBlockReason({...life,gold:Math.max(life.gold,50)}, c, content)) continue
+        out.push(opt({type:'choose_class',job:c.id}, 'Declare ' + c.name + ' · free once', undefined, true))
+      }
+    }
     for (const candidate of content.jobs) {
       if (candidate.tier === 'apex' && !life.flags[`apex_${candidate.id}_offered`]) continue
       out.push(opt(
@@ -200,7 +245,19 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     out.push(opt({ type: 'embody' }, 'Embody', life.path.digestion >= 100 ? 'Fully digested' : undefined))
   }
   for (const path of content.paths) {
-    if (!life.flags[`path_known_${path.id}`]) continue
+    if (life.path && life.path.pathId!==path.id) continue
+    const step=path.steps.find(s=>s.step===(life.path?life.path.step-1:9))
+    if(!step)continue
+    const known=life.flags['path_known_'+path.id]
+    const recipe=life.flags['recipe_'+path.id+'_'+step.step]
+    if(life.age>=16 && (!known || !recipe || (step.ritual && !life.flags['ritual_'+path.id+'_'+step.step])))
+      out.push(opt({type:'research',pathId:path.id},(known?'Research ':'Discover ')+path.name+' · Step '+step.step+' · 25 gold',life.gold<25?'Needs 25 gold':undefined))
+    if (!known) continue
+    if(recipe && life.age>=16)for(const id of step.ingredients){
+      const item=content.items.find(i=>i.id===id)!
+      if(!life.inventory.some(i=>i.itemId===id) && !out.some(o=>o.action.type==='source_material'&&o.action.item===id))
+        out.push(opt({type:'source_material',item:id},'Commission '+item.name+' · '+item.price*2+' gold',life.inventory.length>=INVENTORY_MAX?'Your bags are full':life.gold<item.price*2?'Not enough gold':undefined))
+    }
     out.push(opt({ type: 'brew', pathId: path.id }, `Brew ${path.name} elixir`, brewReason(life, path, content)))
   }
   for (const owned of life.inventory) {
@@ -621,6 +678,11 @@ export function performAction(
   content: Content,
   action: Action,
 ): { state: GameState; logs: string[] } {
+  if(action.type==='customize'){
+    if(!state.life.alive || state.pending.length || state.life.dive || action.look.length!==counts.length ||
+      !counts.every((limit,i)=>Number.isInteger(action.look[i]) && action.look[i]>=0 && action.look[i]<limit))throw Error('Unavailable appearance')
+    return {state:{...state,life:{...state.life,appearance:[...action.look]}},logs:[]}
+  }
   const option = availableActions(state, content).find((o) => same(o.action, action))
   if (!option) throw new Error('Unknown action')
   if (!option.enabled) throw new Error(option.reason)
@@ -632,6 +694,47 @@ export function performAction(
   const school = 'school' in action ? content.schools.find((s) => s.id === action.school)! : undefined
 
   switch (action.type) {
+    case 'enroll':
+      life.enrollment=action.school
+      life.enrolledAt=life.age
+      logs.push('You enrolled in '+school!.name+'. Graduation at rank '+school!.maxRank+'.')
+      break
+    case 'theory':
+      life.theory=(life.theory??0)+1
+      logs.push('Magical theory '+life.theory+'/5. Your magic is still dormant.')
+      break
+    case 'awaken': {
+      const rng=rngFromState(rngState)
+      life.flags={...life.flags,awakening_year:life.age}
+      if(rng.chance(0.2))pending=['magic_mana_stirs']
+      logs.push(pending.length?'Mana stirred within you.':'The water stayed still. Try again next year.')
+      rngState=rng.state()
+      break
+    }
+    case 'weapon_drill': break
+    case 'transcend': {
+      const skill=content.skills.find(s=>s.id===action.id)!
+      life.flags={...life.flags,higher_calling:skill.name}
+      life.skills=[...life.skills,{skillId:skill.id,tier:skill.tier}]
+      logs.push('You ascended as '+skill.name+'. '+skill.text)
+      break
+    }
+    case 'ascend': pending=[action.event]; break
+    case 'research': {
+      const n=life.path?life.path.step-1:9
+      life.gold-=25
+      life.flags={...life.flags,['path_known_'+action.pathId]:true,['recipe_'+action.pathId+'_'+n]:true}
+      if(n===5)life.flags['ritual_'+action.pathId+'_5']=true
+      logs.push('A mentor taught you the Step '+n+' formula. Find the materials or commission them here.')
+      break
+    }
+    case 'source_material': {
+      const item=content.items.find(i=>i.id===action.item)!
+      life=addItem(life,item.id,content).life
+      life.gold-=item.price*2
+      logs.push('Received '+item.name+'.')
+      break
+    }
     case 'learn_job': {
       const learned = content.jobs.find((entry) => entry.id === action.job)!
       life = {
@@ -643,7 +746,15 @@ export function performAction(
       break
     }
     case 'focus_job': {
-      life.focusJob = action.job
+      life = focusRole(life,content,action.job)
+      logs.push('Now focusing on ' + content.jobs.find(j => j.id === action.job)!.name + '.')
+      break
+    }
+    case 'choose_class': {
+      if (!life.jobs.some(j => j.jobId === action.job)) life.jobs = [...life.jobs,{jobId:action.job,level:0}]
+      life = focusRole(life,content,action.job)
+      life.flags = {...life.flags,class_chosen:true}
+      logs.push('You declared your class — ' + content.jobs.find(j => j.id === action.job)!.name + '.')
       break
     }
     case 'brew': {
@@ -684,10 +795,12 @@ export function performAction(
       const m = progressOf(life, school!)
       const progress = Math.min(100, m.progress + studyGain(life, school!))
       life.mastery[school!.id] = { rank: m.rank, progress }
+      if (progress === 100) life.flags = {...life.flags, bench_trial:true}
       logs.push(`You studied ${school!.name} (${progress}/100).`)
       break
     }
     case 'trial': {
+      life.flags = {...life.flags,bench_trial:true}
       const m = progressOf(life, school!)
       const rng = rngFromState(rngState)
       const title = masteryTitle(school!, m.rank + 1)
@@ -695,6 +808,11 @@ export function performAction(
       if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       if (check.success) {
         life.mastery[school!.id] = { rank: m.rank + 1, progress: 0 }
+        if(m.rank+1===school!.maxRank){
+          life.enrollment=undefined
+          life.enrolledAt=undefined
+          logs.push('You graduated from '+school!.name+'. You can enroll again.')
+        }
         logs.push(`You passed the trial: ${school!.name} ${title}!`)
       } else {
         life.mastery[school!.id] = { rank: m.rank, progress: hasSkill(life, 'ledger_mind') ? 75 : 50 }
@@ -703,14 +821,21 @@ export function performAction(
       rngState = rng.state()
       break
     }
+    case 'train_class':
     case 'level_job': {
-      const job = content.jobs.find((j) => j.id === life.focusJob)!
+      const active = roles(life,content)
+      const training = action.type === 'train_class'
+      const id = training ? active.combat : active.profession ?? active.combat
+      const job = content.jobs.find(j => j.id === id)!
+      life = focusRole(life,content,job.id)
       const gain = 40 + Math.floor(effectiveStat(life, job.primary, content) / 2)
       const level = life.jobs.find(entry => entry.jobId === job.id)!.level
-      const wages = adjustGold(life, 6 + 2 * level)
+      const wages = training ? 0 : adjustGold(life, 6 + 2 * level + (hasSkill(life,'divine_merchant')?25:0))
       life.gold += wages
-      logs.push(`You worked as a ${job.name} (+${gain} xp, +${wages} gold).`)
-      const r = gainXp(life, gain, content)
+      const r = level>=job.maxLevel || characterLevel(life)>=100 ? {life,logs:[],earned:0} : gainXp(life, gain, content)
+      const earned = r.earned
+      const activity = training ? 'You trained as a ' : active.profession ? 'You worked as a ' : 'You completed a contract as a '
+      logs.push(activity + job.name + ' (+' + earned + ' XP' + (training ? '' : ', +' + wages + ' gold') + ').')
       life = r.life
       logs.push(...r.logs)
       break
@@ -1076,7 +1201,7 @@ export function performAction(
     }
   }
 
-  if (action.type === 'study' || action.type === 'trial' || action.type === 'level_job') {
+  if (action.type === 'study' || action.type === 'trial' || action.type === 'level_job' || action.type === 'train_class') {
     const r = learnTechniques(life, content)
     life = r.life
     logs.push(...r.logs)
@@ -1092,6 +1217,8 @@ export function performAction(
   if (cause && life.health <= 0) {
     life.alive = false
     life.deathCause = cause
+    const dungeon=action.type==='dive'?action.dungeon:state.life.dive?.dungeonId
+    life.finalMoment=dungeon ? (content.dungeons.find(d=>d.id===dungeon)?.name??dungeon)+' · Floor '+(action.type==='dive'?checkpoint(state.life.deepestFloor[dungeon]??0)+1:(state.life.dive?.floor??0)+1) : option.label
     life.dive = undefined
     pending = []
     logs.push(`You died (${cause}).`)
@@ -1104,7 +1231,13 @@ export function performAction(
     life.flags = { ...life.flags, magic_spring_ready: false, magic_spring_queued: true }
     pending = ['magic_spring', ...pending.filter((id) => id !== 'magic_spring')]
   }
-  life = observeAction(life, content, action)
+  if(['weapon_drill','dive','duel','hunt','boss_fight','quest'].includes(action.type)){
+    const before=weaponStyle(life,content)
+    life=practiceWeapon(life,content,action.type==='weapon_drill')
+    const after=weaponStyle(life,content)
+    if(before && after && before.points!==after.points) logs.push(after.type+' · '+after.grade+' · '+after.name+' · '+after.points+' mastery')
+  }
+  life = learnCombination(observeAction(life, content, action),content)
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
   return { state: secondDawn(queueLosingControl({ ...state, life, rngState, pending })), logs }
 }

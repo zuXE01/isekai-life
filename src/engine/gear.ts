@@ -37,9 +37,13 @@ export function weaponPower(life: Life, content: Content): number {
 export function effectiveStat(life: Life, stat: StatKey, content: Content): number {
   const base = life.stats[stat]
   if (stat === 'kar') return base
-  const accessory = equippedItem(life, 'accessory', content)
-  const bonus = accessory?.bonus?.stat === stat ? accessory.bonus.amount : 0
-  return clamp(base + bonus, 0, 100)
+  let value = base
+  for (const slot of ['armor', 'accessory'] as const) {
+    const item = equippedItem(life, slot, content)
+    if (item?.bonus?.stat === stat) value += item.bonus.amount
+    if (item?.secondary?.stat === stat) value += item.secondary.amount
+  }
+  return clamp(value, 0, 100)
 }
 
 export function armorGuard(life: Life, content: Content): number {

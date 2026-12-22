@@ -1,3 +1,5 @@
+import { weaponBonus } from './weapons'
+import { roles } from './career'
 import { growthBonus } from './adaptation'
 import { encounter } from '../content/bestiary'
 import { partyBonus } from './people'
@@ -25,7 +27,8 @@ export function bestMartialSchool(life: Life, content: Content): string | undefi
 
 /** Situational sword bonuses share the same four-point budget as school bonuses. */
 export function combatPower(life: Life, content: Content, context?: 'duel' | 'expedition'): number {
-  const job = content.jobs.find((j) => j.id === life.focusJob)
+  const active = roles(life, content).combat
+  const job = content.jobs.find((j) => j.id === active)
   const primary = job ? effectiveStat(life, job.primary, content) : Math.max(effectiveStat(life, 'str', content), effectiveStat(life, 'mag', content))
   let martial = 0
   let circle = 0
@@ -34,7 +37,13 @@ export function combatPower(life: Life, content: Content, context?: 'duel' | 'ex
     else circle = Math.max(circle, maxCircle(life, s, content))
   }
   const growth = growthBonus(life, content, 'battle') + (context ? growthBonus(life, content, context) : 0)
-  return characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
+  const boon=life.skills.some(s=>s.skillId==='dragon_sovereign')?8:
+    life.skills.some(s=>s.skillId==='shadow_monarch') && context==='expedition'?10:
+    life.skills.some(s=>s.skillId==='sword_saint') && context==='duel'?10:
+    life.skills.some(s=>s.skillId==='martial_emperor')?5:0
+  const combo=life.skills.some(s=>s.skillId==='firestorm') && context==='expedition'?3:
+    life.skills.some(s=>s.skillId==='lightning_blade') && context==='duel'?3:0
+  return combo + boon + weaponBonus(life,content,context) + characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
 }
 
 export type Threat = Rank | 'Calamity' | 'Cataclysm'

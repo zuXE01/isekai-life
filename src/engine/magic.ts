@@ -17,7 +17,7 @@ export function awakenChance(race: Race, mag: number): number {
 
 export function rollAwakening(life: Life, race: Race, rng: Rng): { life: Life; awakened: boolean } {
   if (life.magic.awakened || life.age < 5 || life.age > 15) return { life, awakened: false }
-  const chance = awakenChance(race, life.stats.mag)
+  const chance = awakenChance(race, life.stats.mag) + (life.theory ?? 0) * 0.01
   const rolls = life.magic.awakenRolls + 1
   if (!rng.chance(chance)) return { life: { ...life, magic: { ...life.magic, awakenRolls: rolls } }, awakened: false }
   return { life: { ...life, magic: { ...life.magic, awakenRolls: rolls } }, awakened: true }

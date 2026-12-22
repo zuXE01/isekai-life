@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -25,6 +25,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Leave a blank page for the next pupil",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "A smaller hand draws a blue feather in the space you left."
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -32,13 +48,13 @@
   {
     "id": "elf_gale_leaves",
     "title": "Leaves in a Spiral",
-    "text": "A gust circles you without bending a single stem.",
+    "text": "{youthEcho}A gust circles you without bending a single stem.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -53,6 +69,19 @@
             "effects": {
               "luk": 2
             }
+          }
+        ]
+      },
+      {
+        "label": "Follow the feather instead of the wind",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -88,7 +117,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "elf_bowstring",
@@ -118,7 +147,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "elf_moon_pool",
@@ -148,7 +177,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "elf_bark_letters",
@@ -179,7 +208,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "elf_forest_path",
@@ -209,7 +238,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "elf_first_blossom",
@@ -240,6 +269,6 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   }
 ]

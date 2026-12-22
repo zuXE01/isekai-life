@@ -1,6 +1,6 @@
 # Plan 16 · Keep learned schools accessible
 
-Draft awaiting approval · Design decision · [QA Q3 and Q4](../../qa-gameplay.md)
+Implemented · [Build results](../../plans10-18-results.md) · Design decision · [QA Q3 and Q4](../../qa-gameplay.md)
 
 **Proposed rule.** Keep every known technique visible. Specialization determines which practice contributes to growth. Keep one bound school per discipline and the existing bonus caps.
 

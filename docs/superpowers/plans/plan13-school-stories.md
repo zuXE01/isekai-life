@@ -1,6 +1,6 @@
 # Plan 13 · The empty bench
 
-**Awaiting approval.** Pilot one recurring school story before expanding the catalog. The story should work for a player who never opens Train. It depends on Plan 10. Class and specialization callbacks are optional.
+Implemented · [Build results](../../plans10-18-results.md) Pilot one recurring school story before expanding the catalog. The story should work for a player who never opens Train. It depends on Plan 10. Class and specialization callbacks are optional.
 
 ## Three scenes
 

@@ -87,3 +87,11 @@ Content validation, production build and Capacitor sync passed. Vite flagged the
 The [rebirth run](balance-rebirth.md) reached chapter five but missed the guild hearing. Reduced elder wound and apprentice weights from 12 and 10 to 5 and 6. The hearing now requires karma at or below −35 instead of −50 and has weight 12 instead of 4. The [next run](balance-release.md) passed the frequency ceiling but missed the spellblade invitation.
 
 The [latest run](balance-careers.md) adds a spellblade strategy alongside sage and paladin in the simulator. All 23 targets passed on seed 1 over 10,000 lives. Zero stuck, 60 median taps, 30 endings, 59.10% maximum non-milestone exposure. Only the three documented rare events went unseen. All 510 tests passed across 72 files. Content validation, build and native sync passed. Physical device and publisher checks above remain open.
+
+## Plans 10–18
+
+[Implementation and QA](plans10-18-results.md) covers automatic school years, class and job separation, growth, stories and interaction fixes. All 542 tests passed. The [10,000-life run](balance-plans-final.md) passed all 23 targets. Web build and native sync passed. Physical device and publisher checks remain open.
+
+## Plans 19–34
+
+[Playing guide and QA](plans19-34-results.md) covers manual enrollment, Powers, Profile and death summaries. Approved portrait variations are enabled in Profile and People. All 572 tests passed across runs. The 10,000-life audit met 19 of 23 balance targets.

@@ -106,7 +106,7 @@ describe('schemas', () => {
       name: 'Test Path',
       stat: 'mag',
       text: 'A test.',
-      steps: [9, 8, 7, 6, 5].map((step) => ({
+      steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map((step) => ({
         step,
         title: `Step ${step}`,
         role: 'Witness',

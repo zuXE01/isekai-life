@@ -1,6 +1,6 @@
 # Plan 12 · Make evolving abilities understandable
 
-**Awaiting approval.** Extend the existing local engine described in ../../ability-evolution.md. Preserve its deterministic behavior, observation thresholds, cooldowns, combat caps and save validation. No external AI service or replacement engine.
+Implemented · [Build results](../../plans10-18-results.md) Extend the existing local engine described in ../../ability-evolution.md. Preserve its deterministic behavior, observation thresholds, cooldowns, combat caps and save validation. No external AI service or replacement engine.
 
 ## Proposed player experience
 

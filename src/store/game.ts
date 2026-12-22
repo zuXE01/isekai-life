@@ -66,6 +66,14 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
 
     // Settle a state: if the life ended, finish it now so pending/chains are cleared.
     const commit = async (next: GameState) => {
+      const previous=get().game?.life
+      if(previous?.id===next.life.id) {
+        const old=new Set([...previous.skills.map(s=>s.skillId),...previous.techniques])
+        const added=[...next.life.skills.map(s=>s.skillId),...next.life.techniques].filter(id=>!old.has(id))
+        if(added.length)next={...next,life:{...next.life,acquiredAt:{
+          ...next.life.acquiredAt,...Object.fromEntries(added.map(id=>[id,next.life.age]))
+        }}}
+      }
       const settled = !next.life.alive && next.endingId === undefined ? finishLife(next, content) : next
       set({ game: settled, status: settled.life.alive ? 'playing' : 'dead' })
       // A reward may still undo this death. Never merge an unconfirmed ending into shared progress.
@@ -148,7 +156,10 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
               ? loaded.life.path
               : undefined
             if (loaded.life.path && !path) console.warn(`Dropped unknown saved path "${loaded.life.path.pathId}".`)
-            return { ...loaded.life, inventory, equipped, path, dive: dive ? { ...dive, items: diveItems ?? [] } : undefined }
+            const enrolled=content.schools.find(s=>s.id===loaded.life.enrollment)
+            const enrollment=enrolled && loaded.life.magic.knownSchools.includes(enrolled.id) &&
+              (loaded.life.mastery[enrolled.id]?.rank??0)<enrolled.maxRank ? enrolled.id : undefined
+            return { ...loaded.life, enrollment, inventory, equipped, path, dive: dive ? { ...dive, items: diveItems ?? [] } : undefined }
           })(),
         } : null
         await commit(

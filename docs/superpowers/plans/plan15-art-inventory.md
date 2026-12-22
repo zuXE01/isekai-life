@@ -1,6 +1,6 @@
 # Plan 15 · Restore the artwork inventory
 
-Draft awaiting approval · Release check · [QA Q2](../../qa-gameplay.md)
+Implemented · [Build results](../../plans10-18-results.md) · Release check · [QA Q2](../../qa-gameplay.md)
 
 1. Reproduce with npx vitest run tests/ui/art.test.tsx. Collect every missing relative path in one comparison, normalizing Windows separators.
 2. Review tools/art/school-icons.cjs, school-landscapes.cjs and travel-landscapes.cjs against current exports and previews. Verify source, references and approval status separately. Leave unknown provenance explicitly unresolved.

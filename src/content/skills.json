@@ -209,5 +209,15 @@
     "text": "Once per bloodline, return from death with 30 health.",
     "cheat": true,
     "tier": "unique"
-  }
+  },
+  {"id":"firestorm","name":"Firestorm","tier":"mythical","cheat":false,"text":"Wind fans your embers. Gain 3 expedition power."},
+  {"id":"lightning_blade","name":"Lightning Blade","tier":"mythical","cheat":false,"text":"A charged edge adds 3 duel power."},
+  {"id":"iron_tide","name":"Iron Tide","tier":"mythical","cheat":false,"text":"Water follows the grooves in stone. Reduce paid spell costs by one, to a minimum of one."},
+  {"id":"sword_saint","name":"Sword Saint","text":"Gain 10 power in duels.","cheat":false,"tier":"divine"},
+  {"id":"archmage","name":"Archmage","text":"Reduce paid spell costs by 3 mana, to a minimum of one.","cheat":false,"tier":"divine"},
+  {"id":"martial_emperor","name":"Martial Emperor","text":"Gain 5 combat power.","cheat":false,"tier":"divine"},
+  {"id":"dragon_sovereign","name":"Dragon Sovereign","text":"Gain 8 combat power.","cheat":false,"tier":"divine"},
+  {"id":"divine_merchant","name":"Divine Merchant","text":"Earn 25 extra gold per paid shift before bonuses.","cheat":false,"tier":"divine"},
+  {"id":"shadow_monarch","name":"Shadow Monarch","text":"Gain 10 expedition power.","cheat":false,"tier":"divine"},
+  {"id":"true_immortal","name":"True Immortal","text":"Age and natural illness no longer claim you. Injuries can still kill you.","cheat":false,"tier":"transcendent"}
 ]

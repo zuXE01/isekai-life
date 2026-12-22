@@ -11,7 +11,7 @@ export function reviveLife(state:GameState):GameState {
   if(!canRevive(state) || state.endingId) throw Error('Life cannot be revived')
   const {life}=state
   return {...state,endingId:undefined,pending:[],chains:[],life:{
-    ...life,alive:true,health:30,deathCause:undefined,epitaph:undefined,dive:undefined,
+    ...life,alive:true,finalMoment:undefined,health:30,deathCause:undefined,epitaph:undefined,dive:undefined,
     flags:{...life.flags,revived:true},
     log:[...life.log,{age:life.age,text:'You woke, gasping. The goddess looked away, just this once.'}],
   }}

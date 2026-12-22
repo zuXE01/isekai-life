@@ -29,14 +29,14 @@ interface Props {
   busy?: boolean
 }
 
-function weaponRank(item?: Item) {
-  return item?.slot === 'weapon' ? item.weaponRank ?? item.minRank : undefined
+function gearRank(item?: Item) {
+  return item?.slot === 'weapon' ? item.weaponRank ?? item.minRank : item?.gearRank ?? item?.minRank
 }
 
 function weaponLabel(item: Item, label: string) {
-  return <span className="weapon-label" data-weapon-rank={weaponRank(item)}>
+  return <span className="weapon-label" data-weapon-rank={gearRank(item)}>
     <ItemIcon id={item.id} slot={item.slot}/>
-    <span>{label}<small><b className="rank-chip">{weaponRank(item)}</b> · {item.weaponType} · {item.power} power + {item.scaling ?? 10}% {item.stat?.toUpperCase()}</small></span>
+    <span>{label}<small><b className="rank-chip">{gearRank(item)}</b> · {item.weaponType} · {item.power} power + {item.scaling ?? 10}% {item.stat?.toUpperCase()}</small></span>
   </span>
 }
 
@@ -49,10 +49,14 @@ const shops = [
 function gearLabel(item: Item, label: string) {
   if (item.slot === 'weapon') return weaponLabel(item, label)
   if (item.slot !== 'armor' && item.slot !== 'accessory') return label
-  return <span className="weapon-label">
+  return <span className="weapon-label" data-weapon-rank={gearRank(item)}>
     <ItemIcon id={item.id} slot={item.slot}/>
-    <span>{label}<small>{item.bonus ? `+${item.bonus.amount} ${item.bonus.stat.toUpperCase()}` : `${item.guard} guard`}
-      {' · '}{item.text}</small></span>
+    <span>{label}<small>
+      <b className="rank-chip">{gearRank(item)}</b>
+      {item.guard && ' · ' + item.guard + ' guard'}
+      {[item.bonus, item.secondary].map(b => b && ' · +' + b.amount + ' ' + b.stat.toUpperCase())}
+      {!item.gearRank && ' · ' + item.text}
+    </small></span>
   </span>
 }
 
@@ -64,9 +68,9 @@ export default function GearSheet({ life, world, content, options, results, onAc
   const items = new Map(content.items.map(item => [item.id, item]))
   const offers = new Map(options.flatMap(o => o.action.type === 'buy' ? [[o.action.item, o] as const] : []))
   const stock = shopStock(life, content, true).filter(item => item.slot === shop.slot)
-  const availableRanks = new Set(stock.map(weaponRank))
+  const availableRanks = new Set(stock.map(gearRank))
   const ranks = WeaponRankSchema.options.filter(rank => availableRanks.has(rank))
-  const display = stock.filter(item => !filter || weaponRank(item) === filter)
+  const display = stock.filter(item => !filter || gearRank(item) === filter)
   const visible = options.filter(({action}) => {
     if (action.type !== 'buy') return true
     const item = items.get(action.item)
@@ -120,12 +124,12 @@ export default function GearSheet({ life, world, content, options, results, onAc
             {shops.map(({slot: key}) => {
               const item = equippedItem(life, key, content)
               const soul = life.inventory.find(entry => entry.uid === life.equipped[key])?.soulName
-              return <button type="button" key={key} data-weapon-rank={weaponRank(item)}
+              return <button type="button" key={key} data-weapon-rank={gearRank(item)}
                 aria-expanded={slot === key} disabled={busy}
                 onClick={() => setSlot(slot === key ? null : key)}>
                 <strong>{{weapon:'Weapon', armor:'Armor', accessory:'Accessory'}[key]}</strong>
                 {item ? <ItemIcon id={item.id} slot={item.slot}/> : <span className="slot-plus" aria-hidden="true">+</span>}
-                {weaponRank(item) && <b className="rank-chip">{weaponRank(item)}</b>}
+                {gearRank(item) && <b className="rank-chip">{gearRank(item)}</b>}
                 <span>{soul ?? item?.name ?? 'Empty'}</span>
               </button>
             })}
@@ -142,8 +146,8 @@ export default function GearSheet({ life, world, content, options, results, onAc
           <section className="sheet-group gear-shop" aria-label={shop.title}>
             <h3>{shop.title} · {stock.length} items</h3>
             <p className="sheet-note">Stock changes each year.</p>
-            {shop.slot === 'weapon' && <>
-              <details><summary>Weapon ranks</summary>
+            <>
+              <details><summary>{shop.title.split(' ')[0]} ranks</summary>
                 <div className="weapon-ranks">{WeaponRankSchema.options.map(rank =>
                   <b key={rank} data-weapon-rank={rank} className="rank-chip">{rank}</b>)}</div>
               </details>
@@ -152,7 +156,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
                 <option value="">All stock</option>
                 {ranks.map(rank => <option key={rank} data-weapon-rank={rank} value={rank}>{rank}</option>)}
               </select></label>}
-            </>}
+            </>
             {!life.guild && <p className="sheet-note">Join a guild to buy rank F equipment.</p>}
             {display.map(item => {
               const offer = offers.get(item.id)
@@ -164,7 +168,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
               </button>
             })}
             <details><summary>Prices</summary><Ledger caption="Shop prices" rows={stock.map(item =>
-              [item.name, <span data-weapon-rank={weaponRank(item)}>{price(life,item,content,world)} gold</span>])}/></details>
+              [item.name, <span data-weapon-rank={gearRank(item)}>{price(life,item,content,world)} gold</span>])}/></details>
           </section>
           {!slot && inventory.length > 0 && <><h3>Inventory</h3>{rows}</>}
 

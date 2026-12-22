@@ -7,7 +7,7 @@ export function secondDawn(state: GameState): GameState {
     ...state,
     bloodline: { ...bloodline, dawnUsed: true },
     life: {
-      ...life, alive: true, deathCause: undefined, health: 30,
+      ...life, alive: true, finalMoment: undefined, deathCause: undefined, health: 30,
       log: [...life.log, { age: life.age, text: "The goddess's gift held one more morning." }],
     },
   }

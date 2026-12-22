@@ -1367,7 +1367,7 @@
       0,
       1000
     ],
-    "weight": 0.35,
+    "weight": 2.5,
     "requires": {
       "earthStrengthMax": 0
     },
@@ -1401,7 +1401,7 @@
       0,
       1000
     ],
-    "weight": 0.35,
+    "weight": 2.5,
     "requires": {
       "earthStrengthMax": 0
     },
@@ -1435,7 +1435,7 @@
       0,
       1000
     ],
-    "weight": 0.35,
+    "weight": 2.5,
     "requires": {
       "earthStrengthMax": 0
     },
@@ -1469,7 +1469,7 @@
       0,
       1000
     ],
-    "weight": 0.35,
+    "weight": 2.5,
     "requires": {
       "earthStrengthMax": 0
     },

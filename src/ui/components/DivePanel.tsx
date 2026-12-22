@@ -1,3 +1,4 @@
+import Modal from './Modal'
 import type { Action, ActionOption } from '../../engine/actions'
 import { bossAhead } from '../../engine/boss'
 import { SupplyLabel } from './ItemIcon'
@@ -21,8 +22,8 @@ export default function DivePanel({ life, dungeon, options, power, party, result
   const dive = life.dive!
   const boss = bossAhead(life, content)
   return (
-    <div className="overlay">
-      <div className="card dive-card" data-field="purpure" role="dialog" aria-modal="true" aria-labelledby="dive-title">
+    <Modal label="dive-title">
+      <div className="card dive-card" data-field="purpure">
         <h2 id="dive-title">{dungeon?.name ?? dive.dungeonId}</h2>
         <p className="dive-floor">Floor {dive.floor}</p>
         {boss && <><h3 className="boss-crest">{boss.name}</h3><p>{boss.text}</p></>}
@@ -41,6 +42,6 @@ export default function DivePanel({ life, dungeon, options, power, party, result
           </button>
         })}
       </div>
-    </div>
+    </Modal>
   )
 }

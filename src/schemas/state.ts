@@ -8,6 +8,7 @@ const Stat = z.number().finite().min(0).max(100)
 const Pct = z.number().finite().min(0).max(100)
 
 export const PersonSchema = z.object({
+  appearance:z.array(z.number().int().min(0).max(23)).length(9).optional(),
   id: z.string(),
   name: z.string(),
   sex: z.enum(['m', 'f']),
@@ -37,7 +38,7 @@ export const BloodlineSchema = z.object({
   name: z.string(),
   generation: z.number().int().min(1),
   inheritedBonus: z.partialRecord(StatKeySchema, z.number().int().min(0).max(20)),
-  ancestors: z.array(z.object({ crest:CrestSchema.optional(), name: z.string(), raceId: z.string(), age: z.number(), endingId: z.string().optional(), epitaph: z.string().optional(), memories: z.array(z.string()).optional() })),
+  ancestors: z.array(z.object({ lastBreakthrough:z.string().optional(), crest:CrestSchema.optional(), name: z.string(), raceId: z.string(), age: z.number(), endingId: z.string().optional(), epitaph: z.string().optional(), memories: z.array(z.string()).optional() })),
   mystery: z.object({ chapter: z.number().int().min(0) }).optional(),
 })
 export type Bloodline = z.infer<typeof BloodlineSchema>
@@ -59,7 +60,17 @@ const GrowthSchema = z.object({
 }).strict()
 
 export const LifeSchema = z.object({
+  acquiredAt:z.record(z.string(),z.number().int().nonnegative()).optional(),
+  enrollment: z.string().optional(),
+  enrolledAt: z.number().int().nonnegative().optional(),
+  theory: z.number().int().min(0).max(5).optional(),
+  weaponPractice: z.record(z.string(),z.object({
+    drills:z.number().int().min(0).max(100), fights:z.number().int().min(0).max(100)
+  })).optional(),
+  appearance: z.array(z.number().int().min(0).max(23)).length(9).optional(),
+  finalMoment: z.string().optional(),
   growth: GrowthSchema.optional(),
+  breakthroughs: z.array(z.object({age:z.number().int().nonnegative(), text:z.string()})).max(8).optional(),
   shopRank: RankSchema.optional(),
   id: z.string(),
   name: z.string(),
@@ -99,6 +110,12 @@ export const LifeSchema = z.object({
   cheatSkill: z.string(),
   jobs: z.array(z.object({ jobId: z.string(), level: z.number().int().min(0).max(15) })),
   focusJob: z.string().optional(),
+  career: z.object({
+    version: z.literal(1),
+    combat: z.string().optional(),
+    profession: z.string().optional(),
+    bank: z.record(z.string(), z.number().finite().nonnegative()),
+  }).optional(),
   xp: z.number(),
   skills: z.array(z.object({
     skillId: z.string(),
@@ -127,9 +144,9 @@ export const LifeSchema = z.object({
     itemId: z.string().min(1),
     years: z.number().int().min(0),
     soulName: z.string().optional(),
-    arcane: z.object({ pathId: z.string(), step: z.number().int().min(5).max(9) }).optional(),
+    arcane: z.object({ pathId: z.string(), step: z.number().int().min(0).max(9) }).optional(),
   })).max(20),
-  path: z.object({ pathId: z.string(), step: z.number().int().min(5).max(9), digestion: Pct }).optional(),
+  path: z.object({ pathId: z.string(), step: z.number().int().min(0).max(9), digestion: Pct }).optional(),
   sanity: Pct.optional(),
   equipped: z.object({
     weapon: z.string().optional(),

@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -25,6 +25,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Make a handle for the smallest apprentice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "You sand the grip until it fits two tiny hands."
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -32,13 +48,13 @@
   {
     "id": "dwarf_hold_map",
     "title": "The Hold's Old Map",
-    "text": "A map of the underground hold has more notes than roads.",
+    "text": "{youthEcho}A map of the underground hold has more notes than roads.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -53,6 +69,19 @@
             "effects": {
               "luk": 2
             }
+          }
+        ]
+      },
+      {
+        "label": "Mark a safe route for visitors",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -87,7 +116,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "dwarf_stone_echo",
@@ -118,7 +147,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "dwarf_market_scale",
@@ -148,7 +177,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "dwarf_cave_crystals",
@@ -178,7 +207,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "dwarf_stonebread",
@@ -209,7 +238,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "dwarf_tunnel_race",
@@ -240,6 +269,6 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   }
 ]

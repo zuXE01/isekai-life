@@ -303,3 +303,55 @@ dialog.sheet { margin:auto; max-height:90dvh; }
 [data-frame=thorned] { --frame:3px dashed #75bc88; }
 [data-frame=starlit] { --frame:3px dotted #bbacff; }
 [data-frame] :is(.death,.library,.arm-row)>svg { outline:var(--frame); }
+
+dialog.game-modal { margin:0; border:0; width:100%; height:100%; max-width:none; max-height:none; color:inherit; box-sizing:border-box; }
+dialog.game-modal:not([open]) { display:none; }
+dialog.game-modal::backdrop { background:transparent; }
+.train-status { position:sticky; top:-16px; z-index:2; background:var(--sable); color:var(--or); padding:8px 0; border-bottom:var(--rule); font-size:.94rem; max-height:25dvh; overflow:auto; }
+.train-status p { margin:.3em 0; color:var(--argent); }
+
+.schools-summary summary,.practice-preview summary,.school-catalog summary { padding:12px 0; cursor:pointer; min-height:44px; }
+.schools-summary summary { padding-inline:16px; }
+.schools-summary button,.train-status button { color:var(--or); background:var(--sable); border:var(--rule); min-height:44px; padding-inline:12px; }
+.schools-summary button { margin-inline:16px; }
+.sheet .choice { scroll-margin-block:26dvh 8px; }
+
+/* Chronicle-first layout and progression */
+.new-ability {color:var(--tier-ink);background:#211d32;border:1px solid currentColor;border-radius:8px;min-height:44px;margin:4px 16px}
+@media(prefers-reduced-motion:no-preference) {
+  .new-ability:is([data-ability-tier="mythical"],[data-ability-tier="unique"],[data-ability-tier="sovereign"],[data-ability-tier="divine"],[data-ability-tier="transcendent"]) {animation:skill-light .8s ease-in-out 4 alternate}
+  .ability-list [data-ability-tier="unique"] summary {background:linear-gradient(110deg,transparent 35%,#f7ce5222 50%,transparent 65%) 0 0/300% 100%;animation:gild 4s ease-in-out infinite}
+  .ability-list [data-ability-tier="divine"] summary::before {content:'✦ ';display:inline-block;animation:starlight 1.6s ease-in-out infinite alternate}
+}
+@keyframes gild {to{background-position:150% 0}}
+@keyframes starlight {to{opacity:.45;transform:translateY(-3px)}}
+.vitals,.power-tabs,.branches,.look-row {display:flex;align-items:center;gap:6px}
+.vitals {padding:6px 14px;justify-content:space-between;font-size:.87rem;flex-wrap:wrap}
+.vitals button,.power-tabs button,.look-row button,.sheet select {background:#241e34;color:var(--or);border:1px solid #635478;border-radius:7px;min-height:44px;padding:7px 10px}
+.power-tabs {flex-wrap:wrap;margin:0 0 14px}
+.power-tabs button[aria-pressed=true] {background:var(--or);color:#211623}
+.tree,.power-goal,.last-moment,.look-editor {background:#191623;border:1px solid #4e435d;border-radius:10px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+.tree .power-node {background:#242034;border:1px dashed #70647e;border-radius:6px;flex:1;min-width:0;color:#d2c7d8;padding:0 6px}
+.power-node summary,.sheet details>summary {cursor:pointer;padding:12px 4px;min-height:44px;box-sizing:border-box}
+.power-node.learned {border:1px solid #72cab7;color:#91f5cc;background:#122e2d}
+.tree>.power-node+.power-node {margin-top:10px}
+.branches {position:relative;margin:16px 0;align-items:stretch}
+.branches:before,.branches:after {content:'';position:absolute;left:25%;right:25%;height:8px;border:solid #9b8663;border-width:1px 1px 0;top:-9px}
+.branches:after {top:auto;bottom:-9px;transform:rotate(180deg)}
+.grade {display:inline-block;margin:4px;padding:6px;background:#302739;border-radius:6px}
+.power-goal p,.last-moment p {margin:6px 0}
+.look-row {justify-content:space-between;margin:4px 0}
+.look-editor .kin-portrait {position:sticky;top:0;display:block;margin:0 auto}
+[data-ability-tier="unique"] {--tier-ink:#ffda69}
+[data-ability-tier="divine"] {--tier-ink:#ffdef0}
+.ability-list [data-ability-tier] summary {color:var(--tier-ink)}
+@media(prefers-reduced-motion:no-preference) {
+  .ability-list :is([data-ability-tier="mythical"],[data-ability-tier="unique"],[data-ability-tier="sovereign"],[data-ability-tier="divine"],[data-ability-tier="transcendent"]) summary {
+    animation:skill-light 2.6s ease-in-out infinite alternate
+  }
+  .ability-list [data-ability-tier="sovereign"] summary::after {content:' ✧';display:inline-block;animation:rune-turn 6s linear infinite}
+  .ability-list [data-ability-tier="transcendent"] summary {animation:prismatic 6s linear infinite;border-bottom:1px solid currentColor}
+}
+@keyframes skill-light {from{text-shadow:none}to{text-shadow:0 0 10px var(--tier-ink)}}
+@keyframes rune-turn {to{transform:rotate(360deg)}}
+@keyframes prismatic {0%,100%{color:#f5ccff}33%{color:#87f6ec}66%{color:#fff0b2}}

@@ -23,6 +23,7 @@ export function pathStatBonus(life: Life, stat: string, content: Content): numbe
 export function brewReason(life: Life, path: Path, content: Content): string | undefined {
   const step = path.steps.find((entry) => entry.step === nextStep(life))
   if (!step) return 'No further step'
+  if (step.step<5 && life.path?.digestion!==100) return 'Fully digest your current step first'
   if (!life.flags[`path_known_${path.id}`]) return 'Path not discovered'
   if (!life.flags[`recipe_${path.id}_${step.step}`]) return 'Recipe unknown'
   for (const id of step.ingredients) {
@@ -62,6 +63,7 @@ export function drinkReason(life: Life, uid: string, content: Content): string |
   if (life.path && life.path.pathId !== pathId) return 'Your path will not mix'
   if (!life.path && step !== 9) return 'Needs Step 9'
   if (life.path && step !== nextStep(life)) return `Needs Step ${nextStep(life)}`
+  if (step < 5 && life.path?.digestion !== 100) return 'Fully digest your current step first'
   if (stepData.ritual && !life.flags[`ritual_${pathId}_${step}`]) return 'Needs a ritual'
   return undefined
 }

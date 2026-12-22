@@ -21,7 +21,7 @@ export async function platformStorage(){
     await db.flush().catch(()=>{})
   })
   await App.addListener('backButton',()=>{
-    const dialog=document.querySelector('[role="dialog"],dialog[open]')
+    const dialog=Array.from(document.querySelectorAll('[role="dialog"],dialog[open]')).at(-1)
     if(dialog){
       dialog.querySelector<HTMLButtonElement>('.sheet-close')?.click()
       return

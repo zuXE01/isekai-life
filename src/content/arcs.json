@@ -1,5 +1,82 @@
 [
   {
+    "id": "empty_bench",
+    "title": "The Empty Bench",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "flag": [
+          "bench_school"
+        ],
+        "notFlag": [
+          "river_school"
+        ]
+      },
+      "chance": 1
+    },
+    "beats": [
+      {
+        "event": "bench_notes",
+        "gap": [
+          0,
+          0
+        ]
+      },
+      {
+        "event": "bench_trial",
+        "gap": [
+          1,
+          1
+        ]
+      },
+      {
+        "event": "bench_dedication",
+        "gap": [
+          6,
+          9
+        ]
+      }
+    ],
+    "maxActive": 2
+  },
+  {
+    "id": "river_lesson",
+    "title": "The River School",
+    "kind": "shared",
+    "trigger": {
+      "requires": {
+        "flag": [
+          "river_school"
+        ]
+      },
+      "chance": 1
+    },
+    "beats": [
+      {
+        "event": "river_notes",
+        "gap": [
+          0,
+          0
+        ]
+      },
+      {
+        "event": "river_trial",
+        "gap": [
+          1,
+          1
+        ]
+      },
+      {
+        "event": "river_dedication",
+        "gap": [
+          6,
+          9
+        ]
+      }
+    ],
+    "maxActive": 2
+  },
+  {
     "id": "the_night_wash",
     "title": "The Night Wash",
     "kind": "shared",

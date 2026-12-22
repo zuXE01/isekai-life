@@ -1,6 +1,6 @@
 # Plan 14 · Keep background actions unreachable
 
-Draft awaiting approval · High · [QA Q1](../../qa-gameplay.md)
+Implemented · [Build results](../../plans10-18-results.md) · High · [QA Q1](../../qa-gameplay.md)
 
 **Goal.** A training session cannot accidentally spend ten years.
 

@@ -59,7 +59,7 @@ describe('Phase 9B story UI', () => {
     const game = makeState()
     const content = loadContent()
     render(
-      <TrainSheet options={availableActions(game, content)} onAct={() => undefined} onClose={() => undefined} />,
+      <TrainSheet life={game.life} content={content} options={availableActions(game, content)} onAct={() => undefined} onClose={() => undefined} />,
     )
     expect(screen.getByRole('heading', { name: 'Faith' })).toBeTruthy()
     expect(screen.getByRole('button', { name: /Pray/ })).toBeTruthy()

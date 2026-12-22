@@ -59,5 +59,12 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log('|',key,'|',v.toFixed(2),'|',min,'|',max,'|',failures.includes(key)?'Fail':'Pass','|')
   console.log('\nUnseen events include',r.neverSeen.join(', ') || 'none')
   console.log('\nOver 60% of lives',Object.entries(r.eventLives).filter(([id,count])=>!milestones.has(id)&&count>n*0.6).map(([id])=>id).join(', ') || 'none')
+  console.log('\n## Automatic evolution\n\nGrouped by discipline and years per tap at first eligibility. Bound ages and stage counts refer to the same cohort. Ready counts include lives that ended before a pending award.\n')
+  console.log('| Discipline / years | Eligible | Bound | Mean binding age | Study | Field | Stage I | Stage II | Study awards | Field awards | Branch changes | Ready |')
+  console.log('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|')
+  for (const [name,c] of Object.entries(r.evolution)) {
+    console.log('| '+[name,c.eligible,c.bound,c.bound?(c.firstAgeTotal/c.bound).toFixed(1):'—',c.study,c.field,c.stage1,c.stage2,c.studyAwards,c.fieldAwards,c.changed,c.ready].join(' | ')+' |')
+  }
+  for (const [name,c] of Object.entries(r.evolution)) console.log('\n'+name+' · '+Object.entries(c.sources).map(([id,n])=>id+' '+n).join(', '))
   if (failures.length) process.exitCode = 1
 }

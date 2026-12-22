@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -26,6 +26,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Warn the keeper before the flock escapes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "She hands you a warm egg and swears to forget your face."
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -33,13 +49,13 @@
   {
     "id": "goblin_chief_temper",
     "title": "The Chief's Temper",
-    "text": "The chief's voice shakes soot from the roof. You learn when to speak and when to wait.",
+    "text": "{youthEcho}The chief's voice shakes soot from the roof. You learn when to speak and when to wait.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -54,6 +70,19 @@
             "effects": {
               "luk": 2
             }
+          }
+        ]
+      },
+      {
+        "label": "Take the blame for your friend",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -89,7 +118,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_rope_bridge",
@@ -119,7 +148,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_scrap_toy",
@@ -150,7 +179,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_watchfire",
@@ -180,7 +209,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_mud_race",
@@ -210,7 +239,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_old_spear",
@@ -241,7 +270,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_berry_map",
@@ -272,7 +301,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_challenge_song",
@@ -303,7 +332,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_shared_stew",
@@ -334,7 +363,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_tribe_story",
@@ -365,7 +394,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "goblin_instinct",

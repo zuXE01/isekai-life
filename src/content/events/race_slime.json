@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -26,6 +26,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Push half the pear to a hungry mouse",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "It sits beside the pool until sunset."
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -33,13 +49,13 @@
   {
     "id": "slime_adventurer_word",
     "title": "A Word from the Road",
-    "text": "An adventurer points at you and says, \"Hello.\" You keep the sound like a bright stone.",
+    "text": "{youthEcho}An adventurer points at you and says, \"Hello.\" You keep the sound like a bright stone.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -57,6 +73,19 @@
                 "first_word": true
               }
             }
+          }
+        ]
+      },
+      {
+        "label": "Shape yourself into a waving hand",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -91,7 +120,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_first_town",
@@ -122,7 +151,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_rain_gathering",
@@ -152,7 +181,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_moth_friend",
@@ -183,7 +212,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_sun_warmth",
@@ -214,7 +243,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_stream_song",
@@ -245,7 +274,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_bird_shadow",
@@ -276,7 +305,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_stolen_salt",
@@ -306,7 +335,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_small_shelter",
@@ -336,7 +365,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "slime_bud_memory",
@@ -368,7 +397,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 4
   },
   {
     "id": "slime_instinct",

@@ -1,3 +1,4 @@
+import Modal from './Modal'
 import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fillNames } from '../../engine/people'
 import { checkOdds, hasSkill } from '../../engine/skills'
@@ -26,8 +27,8 @@ export default function EventCard({ event, life, content, onChoose, busy = false
     (!choice.requires?.arcBranch || meetsRequires(life, { arcBranch: choice.requires.arcBranch }, content)),
   )
   return (
-    <div className="overlay">
-      <div className={`card story-card story-card--${kind}`} data-card-kind={kind} data-field={field} role="dialog" aria-modal="true" aria-labelledby="event-title">
+    <Modal label="event-title" cardKind={kind}>
+      <div className={`card story-card story-card--${kind}`} data-card-kind={kind} data-field={field}>
         <h2 id="event-title">{fillNames(event.title, life, content, worldYear)}</h2>
         {kind === 'letter' && speaker && <p className="card-signature" aria-label={`Letter from ${speaker}`}>Letter from {speaker}</p>}
         {kind === 'rumour' && <p className="card-voice" aria-label="Rumour">They say…</p>}
@@ -37,9 +38,13 @@ export default function EventCard({ event, life, content, onChoose, busy = false
         {kind === 'letter' && speaker && <p className="card-signoff">— {speaker}</p>}
         {choices.map(({ choice: c, index: i }) => {
           const reason = choiceBlockReason(life, c, content)
+          const technique = content.techniques.find(t=>c.requires?.knowsTechnique?.includes(t.id) && life.techniques.includes(t.id))
+          const school = technique && content.schools.find(s=>s.id===technique.school)
+          const binds = school && life.mastery[school.id]?.rank && !life.growth?.[school.kind]
           return (
             <button key={c.id ?? i} className="choice" disabled={busy || reason !== null} onClick={() => onChoose(event.id, c.id ?? String(i))}>
               {fillNames(c.label, life, content, worldYear)}
+              {!!binds && !reason && <span className="reason"> · Binds {school?.name} for life</span>}
               {c.check && (hasSkill(life, 'appraisal_eye') || hasSkill(life, 'eye_of_verdicts')) &&
                 <span className="odds seal"> ({Math.round(checkOdds(life, c.check, content) * 100)}%)</span>}
               {reason !== null && <span className="reason"><span aria-hidden="true"> 🔒</span> — {reason}</span>}
@@ -47,6 +52,6 @@ export default function EventCard({ event, life, content, onChoose, busy = false
           )
         })}
       </div>
-    </div>
+    </Modal>
   )
 }

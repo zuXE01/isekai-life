@@ -1,6 +1,6 @@
 # Plan 11 · Class and work
 
-**Awaiting approval.** The current life.class stores social standing. The age-12 Calling grants a job, and several jobs also represent combat identities. Keep the existing social field so saves and story conditions remain valid.
+Implemented · [Build results](../../plans10-18-results.md) The current life.class stores social standing. The age-12 Calling grants a job, and several jobs also represent combat identities. Keep the existing social field so saves and story conditions remain valid.
 
 | Player sees | Example | Controls |
 |---|---|---|

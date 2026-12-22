@@ -1166,7 +1166,7 @@
   },
   {
     "id": "ascend_heros_calling",
-    "title": "The Hero?s Calling",
+    "title": "The Hero's Calling",
     "text": "With a Calamity defeated and the realm behind you, a final Calling answers.",
     "ageRange": [
       12,
@@ -1185,7 +1185,7 @@
                 "ascended_hero": true
               }
             },
-            "log": "You answered the Hero?s Calling."
+            "log": "You answered the Hero's Calling."
           }
         ]
       }

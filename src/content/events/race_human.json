@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -28,6 +28,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Return the extra coin",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "The baker presses a floury thumb to your palm. \"Come back when you can count the till.\""
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -35,13 +51,13 @@
   {
     "id": "human_school_bell",
     "title": "The First Bell",
-    "text": "A bell rings over the schoolyard, calling every child inside.",
+    "text": "{youthEcho}A bell rings over the schoolyard, calling every child inside.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -56,6 +72,19 @@
             "effects": {
               "mag": 2
             }
+          }
+        ]
+      },
+      {
+        "label": "Invite the child waiting outside",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -90,7 +119,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "human_old_story",
@@ -120,7 +149,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "human_courtyard_game",
@@ -150,7 +179,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "human_first_trade",
@@ -181,7 +210,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "human_roof_watch",
@@ -211,7 +240,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "human_helper_day",
@@ -242,6 +271,6 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   }
 ]

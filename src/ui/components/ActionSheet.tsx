@@ -1,3 +1,4 @@
+import Modal from './Modal'
 import type { ReactNode } from 'react'
 import type { Action, ActionOption } from '../../engine/actions'
 import ActivityIcon, { type ActivityIconName } from './ActivityIcon'
@@ -6,6 +7,7 @@ export interface ActionGroup {
   title: string
   types: Action['type'][]
   icon?: ActivityIconName
+  footer?: ReactNode
 }
 
 interface Props {
@@ -24,8 +26,8 @@ interface Props {
 /** A bottom sheet of grouped actions; disabled options show their reason. */
 export default function ActionSheet({ id, title, icon, groups, options, onAct, onClose, header, renderLabel, busy = false }: Props) {
   return (
-    <div className="overlay sheet-overlay" onClick={onClose}>
-      <div className="sheet" data-sheet={id} role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
+    <Modal sheet label={id} close={onClose}>
+      <div className="sheet" data-sheet={id} onClick={(e) => e.stopPropagation()}>
         <div className="sheet-head">
           <h2 id={id}>
             {icon && <ActivityIcon name={icon} size={32} />}
@@ -36,7 +38,7 @@ export default function ActionSheet({ id, title, icon, groups, options, onAct, o
         {header}
         {groups.map((g) => {
           const items = options.filter((o) => g.types.includes(o.action.type))
-          if (items.length === 0) return null
+          if (items.length === 0 && !g.footer) return null
           return (
             <section key={g.title} className="sheet-group">
               <h3>
@@ -54,10 +56,11 @@ export default function ActionSheet({ id, title, icon, groups, options, onAct, o
                   {o.reason && <span className="reason"> — {o.reason}</span>}
                 </button>
               ))}
+              {g.footer}
             </section>
           )
         })}
       </div>
-    </div>
+    </Modal>
   )
 }

@@ -16,7 +16,9 @@ export default function Threads({ life, content }: Props) {
         {active.map((arc) => {
           const definition = content.arcs.find((entry) => entry.id === arc.id)
           const beat = definition?.beats[arc.beat]
-          const hint = content.eventsById.get(beat?.event ?? '')?.title
+          const hint = (beat?.event === 'bench_trial' || beat?.event === 'river_trial') && !life.flags.bench_trial
+            ? 'Reach 100 school XP to continue'
+            : content.eventsById.get(beat?.event ?? '')?.title
           return (
             <li key={arc.id}>
               <span>Thread: {definition?.title ?? arc.id}</span>

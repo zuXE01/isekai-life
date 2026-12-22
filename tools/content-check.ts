@@ -156,8 +156,8 @@ export function checkContent(content: Content): string[] {
   for (const path of content.paths) {
     if (arcanePathIds.has(path.id)) problems.push(`duplicate Arcane Path "${path.id}"`)
     arcanePathIds.add(path.id)
-    if (path.steps.length !== 5 || [5, 6, 7, 8, 9].some((n) => path.steps.filter((step) => step.step === n).length !== 1)) {
-      problems.push(`path "${path.id}": needs steps 9 through 5 exactly once`)
+    if (path.steps.length !== 10 || [0,1,2,3,4,5, 6, 7, 8, 9].some((n) => path.steps.filter((step) => step.step === n).length !== 1)) {
+      problems.push(`path "${path.id}": needs steps 9 through 0 exactly once`)
     }
     for (const step of path.steps) {
       for (const ingredient of step.ingredients) {
@@ -322,7 +322,8 @@ export function checkContent(content: Content): string[] {
     if (!setFlags.has(`path_known_${path.id}`)) problems.push(`path "${path.id}": no event sets its discovery flag`)
     for (const step of path.steps) {
       const recipeFlag = `recipe_${path.id}_${step.step}`
-      if (!setFlags.has(recipeFlag)) problems.push(`path "${path.id}" step ${step.step}: no event sets recipe flag "${recipeFlag}"`)
+      // The five advanced formulae are mentor research, not random drops.
+      if (step.step >= 5 && !setFlags.has(recipeFlag)) problems.push(`path "${path.id}" step ${step.step}: no event sets recipe flag "${recipeFlag}"`)
       if (step.ritual && !setFlags.has(`ritual_${path.id}_${step.step}`)) {
         problems.push(`path "${path.id}" step ${step.step}: no event sets its ritual flag`)
       }

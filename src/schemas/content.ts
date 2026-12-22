@@ -267,7 +267,7 @@ export const SkillSchema = z.object({
 export type Skill = z.infer<typeof SkillSchema>
 
 export const PathStepSchema = z.object({
-  step: z.number().int().min(5).max(9),
+  step: z.number().int().min(0).max(9),
   title: z.string(),
   role: z.string(),
   roleTags: z.array(z.string()).min(2).max(3),
@@ -281,10 +281,10 @@ export const PathSchema = z.object({
   name: z.string(),
   stat: StatKeySchema,
   text: z.string(),
-  steps: z.array(PathStepSchema).length(5).superRefine((steps, ctx) => {
+  steps: z.array(PathStepSchema).length(10).superRefine((steps, ctx) => {
     const numbers = steps.map((step) => step.step)
-    if ([5, 6, 7, 8, 9].some((step) => numbers.filter((value) => value === step).length !== 1)) {
-      ctx.addIssue({ code: 'custom', message: 'path must contain steps 9 through 5 exactly once' })
+    if ([0,1,2,3,4,5, 6, 7, 8, 9].some((step) => numbers.filter((value) => value === step).length !== 1)) {
+      ctx.addIssue({ code: 'custom', message: 'path must contain steps 9 through 0 exactly once' })
     }
     if (steps.filter((step) => step.ritual).length !== 1 || !steps.some((step) => step.step === 5 && step.ritual)) {
       ctx.addIssue({ code: 'custom', message: 'only step 5 is a ritual step' })
@@ -510,6 +510,8 @@ export function rankPower(rank?: z.infer<typeof WeaponRankSchema>) {
 }
 
 const ItemBaseSchema = z.object({
+  gearRank: WeaponRankSchema.optional(),
+  secondary: z.object({ stat: StatKeySchema, amount: z.number().int().min(1).max(6) }).optional(),
   weaponRank: WeaponRankSchema.optional(),
   scaling: z.number().int().min(1).max(100).optional(),
   id: z.string().min(1),
@@ -524,8 +526,8 @@ const ItemBaseSchema = z.object({
   grade: GradeSchema.optional(),
   stat: StatKeySchema.optional(),
   power: z.number().int().positive().optional(),
-  guard: z.number().int().min(1).max(10).optional(),
-  bonus: z.object({ stat: StatKeySchema, amount: z.number().int().min(1).max(10) }).optional(),
+  guard: z.number().int().min(1).max(12).optional(),
+  bonus: z.object({ stat: StatKeySchema, amount: z.number().int().min(1).max(16) }).optional(),
   use: z.object({
     health: z.number().finite().optional(),
     mana: z.number().finite().optional(),
@@ -547,8 +549,8 @@ export const ItemSchema = ItemBaseSchema.superRefine((item, ctx) => {
   }
   const allowed: Record<Slot, (keyof typeof item)[]> = {
     weapon: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'weaponType', 'material', 'grade', 'stat', 'power', 'weaponRank', 'scaling'],
-    armor: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'guard'],
-    accessory: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'bonus'],
+    armor: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'guard', 'gearRank', 'bonus', 'secondary'],
+    accessory: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'bonus', 'gearRank', 'secondary'],
     consumable: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank', 'use'],
     material: ['id', 'name', 'slot', 'text', 'price', 'shop', 'minRank'],
     vial: ['id', 'name', 'slot', 'text', 'price', 'shop'],

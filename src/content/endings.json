@@ -92,7 +92,7 @@
   {
     "id": "claimed_by_the_dungeon",
     "title": "Claimed by the Dungeon",
-    "text": "The third floor keeps what it takes. Your boots were found later, neatly set side by side.",
+    "text": "The dungeon keeps what it takes. Your boots were found later, neatly set side by side.",
     "priority": 35,
     "requires": {
       "deathCause": [

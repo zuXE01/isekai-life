@@ -14,7 +14,7 @@ export function characterLevel(life: Life): number {
   return life.raceLevels + life.jobs.reduce((n, j) => n + j.level, 0)
 }
 
-export function gainXp(life: Life, amount: number, content: Content): { life: Life; logs: string[] } {
+export function gainXp(life: Life, amount: number, content: Content): { life: Life; logs: string[]; earned: number } {
   const focused = content.jobs.find((job) => job.id === life.focusJob)
   const adjustedAmount = hasSkill(life, 'monster_whisperer') && (focused?.id === 'tamer' || focused?.id === 'beastlord')
     ? Math.floor(amount * 1.5)
@@ -23,7 +23,7 @@ export function gainXp(life: Life, amount: number, content: Content): { life: Li
   const logs: string[] = []
   const entry = next.jobs.find((j) => j.jobId === next.focusJob)
   const job = content.jobs.find((j) => j.id === next.focusJob)
-  if (!entry || !job) return { life: { ...life }, logs }
+  if (!entry || !job) return { life: { ...life }, logs, earned: 0 }
 
   while (
     next.xp >= 100 * Math.max(1, entry.level) &&
@@ -34,7 +34,7 @@ export function gainXp(life: Life, amount: number, content: Content): { life: Li
     entry.level += 1
     logs.push(`${job.name} reached level ${entry.level}.`)
   }
-  return { life: next, logs }
+  return { life: next, logs, earned: adjustedAmount }
 }
 
 export function applyEffects(
@@ -156,7 +156,7 @@ export function applyEffects(
     const school = content.schools.find((item) => item.id === effects.learnSchool)
     if (school) {
       next.magic = { ...next.magic, knownSchools: [...next.magic.knownSchools, school.id] }
-      logs.push(`You learned the ways of ${school.name}.`)
+      logs.push(`You discovered ${school.name}. Enroll in Train to begin.`)
     }
   }
   if (effects.learnTechnique) {

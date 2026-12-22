@@ -19,6 +19,7 @@ export function checkDeath(life: Life, content: Content, rng: Rng, step = 1): st
   if (life.health <= 0) return 'health'
   const race = content.races.find((r) => r.id === life.raceId)
   const ageForDeath = life.age + (life.flags.shortened ? 10 : 0)
+  if (life.skills.some(s=>s.skillId==='true_immortal'))return null
   if (!life.flags.demon_sovereign && race && race.lifespan > 0 && rng.chance(oldAgeChance(ageForDeath, race.lifespan))) return 'old_age'
   const risk = race ? illnessChance(life, race.lifespan, race.family, step) : 0
   if (risk > 0 && rng.chance(risk)) return 'illness'

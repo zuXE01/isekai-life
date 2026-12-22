@@ -11,7 +11,7 @@ export default function BloodlineScreen({game,content}:{game:GameState,content:C
       const ending=content.endings.find(e=>e.id===a.endingId)
       const fallback:Crest={field:raceField(a.raceId,content),division:'plain',charges:[]}
       return <div key={i} className="arm-row"><ShieldView scale={2} arms={a.crest??fallback}/>
-        <p>{a.name}, {race(a.raceId)}, died at {a.age} · {ending?.title??'Unrecorded ending'}<br/>{a.epitaph}</p>
+        <p>{a.name}, {race(a.raceId)}, died at {a.age} · {ending?.title??'Unrecorded ending'}<br/>{a.epitaph}{a.lastBreakthrough && <><br/>{a.lastBreakthrough}</>}</p>
       </div>
     })}
     <div className="arm-row"><ShieldView scale={2} arms={armsFor(game.life,game.bloodline,content)}/>

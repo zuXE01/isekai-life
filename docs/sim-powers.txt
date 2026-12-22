@@ -1,0 +1,74 @@
+lives 200  seed 1
+median age at death 73
+taps median 50  max 89
+
+races
+  human                             63   31.5%
+  dwarf                             36   18.0%
+  elf                               29   14.5%
+  wolfkin                           26   13.0%
+  catkin                            17    8.5%
+  slime                             15    7.5%
+  goblin                            14    7.0%
+
+first jobs
+  brawler                           27   13.5%
+  mage                              25   12.5%
+  farmer                            21   10.5%
+  lancer                            20   10.0%
+  scout                             18    9.0%
+  tamer                             18    9.0%
+  merchant                          15    7.5%
+  bard                              14    7.0%
+  archer                            13    6.5%
+  cleric                            13    6.5%
+  smith                              9    4.5%
+  swordsman                          7    3.5%
+
+endings
+  tavern_keeper                     45   22.5%
+  last_visit                        40   20.0%
+  last_adventure                    30   15.0%
+  the_one_who_was_remembered        21   10.5%
+  slime_outlived_kingdoms           11    5.5%
+  goblin_highlord                    9    4.5%
+  claimed_by_the_dungeon             7    3.5%
+  beloved_bard                       5    2.5%
+  village_elder                      5    2.5%
+  the_inventor_from_elsewhere        3    1.5%
+  bound_to_the_blade                 3    1.5%
+  never_touched_magic_never_needed_it       3    1.5%
+  ordinary_life                      3    1.5%
+  from_dirt_to_crown_court           2    1.0%
+  married_till_the_end               2    1.0%
+  hero_of_the_realm                  2    1.0%
+  peaceful_old_age                   2    1.0%
+  legend_of_the_guild                2    1.0%
+  crowned_by_a_secret                1    0.5%
+  the_peaceful_tavern_keeper         1    0.5%
+  conqueror_of_the_depths            1    0.5%
+  the_merchant_prince                1    0.5%
+  lost_to_recklessness               1    0.5%
+
+death causes
+  old_age                           83   41.5%
+  illness                           54   27.0%
+  health                            32   16.0%
+  last_adventure                    23   11.5%
+  dungeon_trap                       6    3.0%
+  dungeon                            2    1.0%
+race paths: never awakened (no magic gift) 17.2%, class change (Kin) 32.0%, stage 2+ 96.6%, stage 3 89.7%
+race-specific youth share: {"dwarf":0.5210526315789473,"catkin":0.504424778761062,"goblin":0.7220843672456576,"human":0.5268714011516314,"wolfkin":0.53836784409257,"elf":0.5300925925925926,"slime":0.7006369426751592}
+
+mastery: median top rank 5, reached rank 3+ 71.5%
+median manaMax 16
+guild: joined 52.5%  final ranks {"E":35,"D":11,"F":48,"C":2,"A":1,"B":6,"S":2}
+people: married 21.5%, median children 0, companion deaths 0, heirs 3.0%, max generation 3
+gear: equipped 54.0%, median weapon power 13, soul-forged 50.0%, bosses beaten 74
+deep: {"advancedJobPct":31.5,"apexPct":0.5,"sovereignPct":0,"ascendedPct":0.5,"pathPct":71.5,"lostControlPct":0,"ascensionEndingsPct":0}
+dungeons: median deepest floor 0, conquered 2.5%
+economy: {"homeOwnerPct":68.5,"businessPct":25.5,"travelledPct":29.5,"repossessedPct":7.5,"medianPeakGold":1081}
+evolution: {"skill/1":{"eligible":197,"bound":194,"firstAgeTotal":2225,"study":1756,"field":125,"stage1":191,"stage2":180,"studyAwards":358,"fieldAwards":13,"changed":2,"ready":0,"sources":{"quiet_step":14,"monster_whisperer":22,"iron_body":27,"infinite_pantry":16,"second_wind":40,"appraisal_eye":17,"ledger_mind":19,"golden_touch":11,"kindred_heart":11,"silent_casting":12,"second_dawn":1,"fates_favor":4}},"martial/10":{"eligible":11,"bound":7,"firstAgeTotal":430,"study":21,"field":23,"stage1":5,"stage2":3,"studyAwards":3,"fieldAwards":5,"changed":1,"ready":0,"sources":{"serpent_school":4,"still_water_school":3}},"magic/10":{"eligible":28,"bound":23,"firstAgeTotal":1606,"study":77,"field":61,"stage1":14,"stage2":9,"studyAwards":10,"fieldAwards":13,"changed":1,"ready":0,"sources":{"flame":4,"stone":4,"umbral":3,"tide":4,"gale":8}},"magic/1":{"eligible":120,"bound":117,"firstAgeTotal":3336,"study":800,"field":147,"stage1":98,"stage2":76,"studyAwards":143,"fieldAwards":31,"changed":2,"ready":0,"sources":{"flame":23,"stone":19,"radiance":9,"gale":35,"umbral":16,"tide":15}},"sword/1":{"eligible":37,"bound":13,"firstAgeTotal":390,"study":0,"field":15,"stage1":0,"stage2":0,"studyAwards":0,"fieldAwards":0,"changed":0,"ready":0,"sources":{"blade":13}},"martial/1":{"eligible":20,"bound":20,"firstAgeTotal":536,"study":118,"field":14,"stage1":14,"stage2":9,"studyAwards":21,"fieldAwards":2,"changed":0,"ready":0,"sources":{"still_water_school":8,"tempest_school":7,"serpent_school":5}},"skill/10":{"eligible":3,"bound":3,"firstAgeTotal":220,"study":15,"field":6,"stage1":3,"stage2":1,"studyAwards":3,"fieldAwards":1,"changed":0,"ready":0,"sources":{"ledger_mind":1,"silent_casting":2}},"sword/10":{"eligible":2,"bound":0,"firstAgeTotal":0,"study":0,"field":0,"stage1":0,"stage2":0,"studyAwards":0,"fieldAwards":0,"changed":0,"ready":0,"sources":{}}}
+story: {"arcFinishedPct":99,"twoArcsPct":99,"seedsFiredPerLife":3.385,"ambitionsResolvedPerLife":1.575,"worldEventsPerCentury":11.513803480308779,"deedsPerBloodline":7.695,"favourMedian":-6,"ideasIntroducedPct":39.5,"secretRevealedPct":60,"epitaphUniquePct":100}
+
+neverSeen (25): guild_expulsion, slime_bud_memory, power_recipe_chronicler_7, path_losing_control, power_apex_hero_paladin, ascend_heros_calling, ascend_crowning, arc_the_restless_parent_beat_1, arc_the_restless_parent_beat_2, arc_the_restless_parent_beat_3, arc_the_restless_parent_beat_4, the_restless_parent_fade, rumour_12, epilogue_grave_2, epilogue_letter_2, epilogue_ghost, epilogue_ghost_2, earth_myth_1, earth_myth_2, earth_myth_3, earth_myth_4, secret_hint_borrowed_name, secret_hint_quiet_heir, secret_hint_sealed_gift, secret_hint_old_debt

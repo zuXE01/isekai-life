@@ -29,7 +29,7 @@ export default function App({ store, content, restart }: { restart?: () => void;
       )}
       {status === 'dead'
         ? <DeathScreen busy={actionInProgress||saveError} revive={pendingRevive?()=>store.getState().revive():undefined} game={game} content={content} onNewLife={restart ?? (() => void newLife())} onContinueAs={(id) => void continueAs(id)} />
-        : <LifeScreen game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(eventId, choiceId) => void choose(eventId, choiceId)} onAct={(a) => void act(a)} busy={actionInProgress} />}
+        : <LifeScreen retrySave={saveError ? retrySave : undefined} game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(eventId, choiceId) => void choose(eventId, choiceId)} onAct={(a) => void act(a)} busy={actionInProgress} />}
     </>
   )
 }

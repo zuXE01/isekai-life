@@ -1,3 +1,4 @@
+import { roleNames } from '../../engine/career'
 import ProfileScreen from './ProfileScreen'
 import { yearsPerTap } from '../../engine/year'
 import { useState } from 'react'
@@ -16,8 +17,8 @@ import DivePanel from '../components/DivePanel'
 import EventCard from '../components/EventCard'
 import GuildBadge from '../components/GuildBadge'
 import MasteryList from '../components/MasteryList'
-import Abilities from '../components/Abilities'
-import StatLedger from '../components/StatLedger'
+
+import Powers from '../components/Powers'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 import GearSheet from '../components/GearSheet'
@@ -32,12 +33,15 @@ interface Props {
   onAgeUp: () => void
   onChoose: (eventId: string, choiceId: string) => void
   onAct: (action: Action) => void
+  retrySave?: () => Promise<void>
   busy?: boolean
 }
 
-export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, busy = false }: Props) {
+export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, retrySave, busy = false }: Props) {
   const { life } = game
+  const [powers,setPowers]=useState(false)
   const [profile,setProfile]=useState(false)
+  const [showTrials,setShowTrials] = useState(false)
   const [training, setTraining] = useState(false)
   const [adventuring, setAdventuring] = useState(false)
   const [socialising, setSocialising] = useState(false)
@@ -45,7 +49,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
   const [worlding, setWorlding] = useState(false)
   // Log length when the player last acted from a sheet or the dive panel; the lines after it are "what just happened".
   const [mark, setMark] = useState<number | null>(null)
-  const results = mark === null ? [] : life.log.slice(mark).map((l) => l.text)
+  const results = busy || retrySave || mark === null ? [] : life.log.slice(mark).map((l) => l.text)
   const actHere = (a: Action) => {
     setMark(life.log.length)
     onAct(a)
@@ -60,8 +64,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
   }
   const race = raceName(life, content)
   const pathLabel = life.class ? life.class[0].toUpperCase() + life.class.slice(1) : undefined
-  const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
-  const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : undefined
+  const active = roleNames(life,content)
   const kingdom = kingdomOf(life, content)
   const activePath = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
   const activeStep = activePath?.steps.find((step) => step.step === life.path?.step)
@@ -69,14 +72,14 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
   const diving = life.dive !== undefined
   const occupied = game.pending.length > 0 || diving
 
-  const lifespan = life.flags.demon_sovereign ? 0 : content.races.find(r=>r.id===life.raceId)?.lifespan ?? 0
+  const lifespan = life.flags.demon_sovereign || life.skills.some(s=>s.skillId==='true_immortal') ? 0 : content.races.find(r=>r.id===life.raceId)?.lifespan ?? 0
   return (
     <div className="life">
       <header className="life-header">
         <span key={life.age} className="current-age" data-testid="age">Age {life.age}</span>
         <h1>{game.bloodline.name ? `${life.name} ${game.bloodline.name}` : life.name}</h1>
         <p>
-          {pathLabel ? `${pathLabel} · ` : ''}{race} · {jobName ? `${jobName} Lv ${focus.level}` : 'No job yet'}
+          {pathLabel ? `${pathLabel} · ` : ''}{race} · {life.jobs.length ? <>Class {active.combat} · Job {active.profession}</> : 'No job yet'}
           <> · <span data-testid="kingdom">{kingdom?.name ?? life.kingdom}</span> · standing {standingOf(life)}
             {content.races.find((entry) => entry.id === life.raceId)?.family === 'monstrous' && (
               <> (<span className="standing">{standingTier(standingOf(life))}</span>)</>
@@ -93,15 +96,22 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
       <button className="profile-trigger" aria-label="Open profile" disabled={occupied || busy} onClick={()=>setProfile(true)}>
         <ShieldView arms={armsFor(life,game.bloodline,content)} scale={4}/>
       </button>
-      {profile && <ProfileScreen game={game} content={content} close={()=>setProfile(false)}/>}
+      {profile && <ProfileScreen game={game} content={content} busy={busy} saveLook={look=>onAct({type:'customize',look})} close={()=>setProfile(false)}/>}
       <LifeLine age={life.age} lifespan={lifespan}/>
-      <StatLedger life={life} />
-      <MasteryList life={life} content={content} />
-      <Abilities life={life} content={content} />
+      <div className="vitals"><span>♥ {life.health}</span><span>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{life.gold} gold</span>
+        <button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button></div>
+      {powers && <Powers life={life} content={content} close={()=>setPowers(false)} train={()=>{setPowers(false);setMark(null);setTraining(true)}}/>}
+      <MasteryList life={life} content={content} onTrial={() => { setMark(null); setShowTrials(true); setTraining(true) }} />
+
+
+      {Object.entries(life.acquiredAt??{}).filter(([,age])=>age===life.age).slice(-1).map(([id])=>{
+        const ability=content.skills.find(s=>s.id===id)??content.techniques.find(t=>t.id===id)
+        return ability && <button className="new-ability" key={id} data-ability-tier={ability.tier} disabled={busy||occupied} onClick={()=>setProfile(true)}>✦ Learned · {ability.name}</button>
+      })}
       <Chronicle game={game} content={content}/>
       <div className="footer">
         <div className={`footer-buttons${!diving ? ' footer-row-5' : ''}`}>
-          <button className="big-button secondary" onClick={() => setTraining(true)} disabled={busy || occupied}>
+          <button className="big-button secondary" onClick={() => { setMark(null); setTraining(true) }} disabled={busy || occupied}>
             Train
           </button>
           <button
@@ -129,7 +139,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
         </button><Pips value={life.actionPoints} max={ACTION_POINTS_PER_YEAR}/></div>
       </div>
       {training && !event && !diving && (
-        <TrainSheet options={availableActions(game, content)} onAct={onAct} onClose={() => setTraining(false)} busy={busy} />
+        <TrainSheet showTrials={showTrials} retrySave={retrySave} results={results} life={life} content={content} options={availableActions(game, content)} onAct={actHere} onClose={() => { setTraining(false); setShowTrials(false) }} busy={busy} />
       )}
       {adventuring && !event && !diving && (
         <AdventureSheet
@@ -167,7 +177,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, bu
           busy={busy}
         />
       )}
-      {diving && (
+      {diving && !event && (
         <DivePanel
           life={life}
           dungeon={content.dungeons.find((d) => d.id === life.dive!.dungeonId)}

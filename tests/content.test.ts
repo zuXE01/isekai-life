@@ -18,7 +18,7 @@ describe('starter content', () => {
   })
   it('ships the complete Phase 9B story content set', () => {
     const c = loadContent()
-    expect(c.arcs.filter((arc) => arc.kind === 'shared')).toHaveLength(18)
+    expect(c.arcs.filter((arc) => arc.kind === 'shared')).toHaveLength(20)
     expect(c.arcs.filter((arc) => arc.kind === 'race')).toHaveLength(7)
     expect(c.arcs.filter((arc) => arc.kind === 'mystery')).toHaveLength(5)
     expect(c.worldEvents.length).toBeGreaterThanOrEqual(8)

@@ -1,3 +1,4 @@
+import { makePerson } from './people'
 import { activeArcs, fadeArc, startArcs } from './arcs'
 import { meetsRequires } from './conditions'
 import { eligibleSeed, seedExpired } from './seeds'
@@ -28,6 +29,11 @@ export function storyStep(state: GameState, content: Content, rng: Rng, limit = 
     if (cards.length >= limit) break
     const definition = content.arcs.find((entry) => entry.id === arc.id)
     const beat = definition?.beats[arc.beat]
+    if ((beat?.event === 'bench_trial' || beat?.event === 'river_trial') && !next.life.flags.bench_trial) continue
+    if ((beat?.event === 'bench_notes' || beat?.event === 'river_notes') && !next.life.flags.bench_peer && eventEligible(beat.event,next,content)) {
+      const peer = makePerson(next.life,content,rng,'friend',{age:next.life.age,raceId:next.life.raceId})
+      next = {...next,life:{...next.life,people:[...next.life.people,peer],flags:{...next.life.flags,bench_peer:peer.id,bench_name:peer.name}}}
+    }
     if (beat && eventEligible(beat.event, next, content)) {
       if (addPending(cards, beat.event, next, limit)) break
     } else if (next.life.age >= arc.nextAt + 10) {

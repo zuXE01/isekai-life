@@ -17,6 +17,7 @@ import dungeons from './dungeons.json'
 import quests from './quests.json'
 import duelists from './duelists.json'
 import items from './items.json'
+import { regalia } from './regalia'
 import { arsenal } from './arsenal'
 import bosses from './bosses.json'
 import racePaths from './racePaths.json'
@@ -36,6 +37,7 @@ import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
 import elder from './events/elder.json'
+import lessons from './events/lessons.json'
 import training from './events/training.json'
 import guildEvents from './events/guild.json'
 import peopleEvents from './events/people.json'
@@ -79,6 +81,7 @@ export function loadContent(): Content {
     ...parse('events/illness.json', z.array(GameEventSchema), illness),
     ...parse('events/adult.json', z.array(GameEventSchema), adult),
     ...parse('events/elder.json', z.array(GameEventSchema), elder),
+    ...parse('events/lessons.json', z.array(GameEventSchema), lessons),
     ...parse('events/training.json', z.array(GameEventSchema), training),
     ...parse('events/guild.json', z.array(GameEventSchema), guildEvents),
     ...parse('events/people.json', z.array(GameEventSchema), peopleEvents),
@@ -125,7 +128,7 @@ export function loadContent(): Content {
     dungeons: parse('dungeons.json', z.array(DungeonSchema), dungeons),
     quests: parse('quests.json', z.array(QuestTemplateSchema), quests),
     duelists: parse('duelists.json', z.array(DuelistSchema), duelists),
-    items: parse('items.json', z.array(ItemSchema), items).concat(parse('arsenal.ts', z.array(ItemSchema), arsenal)),
+    items: parse('items.json', z.array(ItemSchema), items).concat(parse('arsenal.ts', z.array(ItemSchema), arsenal), parse('regalia.ts', z.array(ItemSchema), regalia)),
     bosses: parse('bosses.json', z.array(BossSchema), bosses),
     racePaths: parse('racePaths.json', z.array(RacePathSchema), racePaths),
     evolutions: parse('evolutions.json', z.array(EvolutionSchema), evolutions),

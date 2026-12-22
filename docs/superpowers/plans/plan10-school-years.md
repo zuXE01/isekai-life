@@ -1,6 +1,6 @@
 # Plan 10 · Learn every year
 
-**Awaiting approval.** A player who only taps Age should see school progress without opening Train. This covers learned magic and martial schools. Childhood academy attendance remains a separate story system.
+Implemented · [Build results](../../plans10-18-results.md) A player who only taps Age should see school progress without opening Train. This covers learned magic and martial schools. Childhood academy attendance remains a separate story system.
 
 ## Proposed rules
 

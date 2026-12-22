@@ -118,3 +118,14 @@ describe('inheritBonus', () => {
     expect(inheritBonus(makeLife({ stats: { str: 100, mag: 100, cha: 100, luk: 100 } }), {})).toEqual({ str: 10 })
   })
 })
+
+it('keeps a family account of a breakthrough without passing on progress',()=>{
+  const parent=dead()
+  parent.life.breakthroughs=[{age:47,text:'Spell Surge II'}]
+  parent.life.career={version:1,combat:'mage',bank:{smith:22}}
+  const child=continueAsHeir(parent,'p2',content)
+  expect(child.bloodline.ancestors.at(-1)?.lastBreakthrough).toBe('Spell Surge II')
+  expect(child.life.breakthroughs).toBeUndefined()
+  expect(child.life.growth).toBeUndefined()
+  expect(child.life.career).toBeUndefined()
+})

@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -25,6 +25,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Climb down to help a frightened kitten",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "You miss the finish. The kitten follows you home."
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -32,13 +48,13 @@
   {
     "id": "catkin_bell_game",
     "title": "The Bell Game",
-    "text": "You try to cross a room without waking the little bells hung above the door.",
+    "text": "{youthEcho}You try to cross a room without waking the little bells hung above the door.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -53,6 +69,19 @@
             "effects": {
               "luk": 2
             }
+          }
+        ]
+      },
+      {
+        "label": "Teach the kitten to cross with you",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -88,7 +117,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "catkin_sunbeam",
@@ -118,7 +147,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "catkin_tutor_scroll",
@@ -149,7 +178,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "catkin_fence_walk",
@@ -180,7 +209,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "catkin_story_trade",
@@ -210,7 +239,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "catkin_night_lantern",
@@ -241,6 +270,6 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   }
 ]

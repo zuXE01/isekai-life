@@ -1,6 +1,6 @@
 # Plan 18 · Measure evolution and fill technique story gaps
 
-Draft awaiting approval · QA and optional content · [QA Q6](../../qa-gameplay.md)
+Implemented · [Build results](../../plans10-18-results.md) · QA and optional content · [QA Q6](../../qa-gameplay.md)
 
 ## Part A · Measure before changing balance
 

@@ -30,6 +30,8 @@ function pickName(life: Life, content: Content, rng: Rng, sex: 'm' | 'f'): strin
 }
 
 /** A new person in this life's frame. The id is the next free `p<n>`. */
+import { face,inheritedFace } from './appearance'
+
 export function makePerson(
   life: Life,
   content: Content,
@@ -55,6 +57,7 @@ export function makePerson(
   const ambitionKind = rng.pickWeighted(content.ambitions.map((ambition) => ({ item: ambition.kind, weight: 1 })))
   return {
     id: `p${life.people.length + 1}`,
+    appearance:role==='child'?inheritedFace(life.id+':'+life.people.length,life.appearance??face(life.id)):face(life.id+':'+life.people.length),
     name: pickName(life, content, rng, sex),
     sex,
     raceId,
@@ -120,6 +123,28 @@ export function partyBonus(life: Life): number {
 export function fillNames(text: string, life: Life, content?: Content, worldYear = 0): string {
   const season = ['spring', 'summer', 'autumn', 'winter'][((worldYear % 4) + 4) % 4] as 'spring' | 'summer' | 'autumn' | 'winter'
   return text.replace(/\{(\w+)(?::([^}]+))?\}/g, (whole, token: string, id?: string) => {
+    if (token === 'youthEcho') return life.flags.youth_echo ? ({
+  "human": "The baker waves from the gate. Today you get to count the lunch money.",
+  "elf": "The feather lifts off the page and points into the wind.",
+  "dwarf": "A new line in the margin reads \"Shortcut to our bench.\"",
+  "goblin": "An eggshell cracks in your pocket. A gosling answers the chief.",
+  "slime": "The mouse stays beside you when the great shadow falls.",
+  "wolfkin": "The pup you waited for saves you a place by the fire.",
+  "catkin": "Your little shadow has learned to silence a bell with one paw."
+} as Record<string,string>)[life.raceId]+' ' : ''
+    if (token === 'tideAfter') return life.flags.used_tide ? 'The books were lost, but the child you helped is here to sign her name.' : 'Your rescued register lies open. The ink still smells faintly of river mud.'
+    if (token === 'galeAfter') return life.flags.used_gale ? 'He has hung a second bell on the shore.' : 'A new coil of rope waits on every post.'
+    if (token === 'stoneAfter') return life.flags.used_stone ? 'Two wedding rings are embroidered on a scrap of canvas.' : 'Inside is a tiny painted umbrella.'
+    if (token === 'lesson') return content?.schools.find(s => s.id === life.flags.bench_school)?.kind === 'martial' ? 'the footwork for a turning guard' : 'the three loops of a casting circle'
+    if (token === 'classmate') return String(life.flags.bench_name ?? 'your classmate')
+    if (token.startsWith('bench')) {
+      const branch = life.arcs.find(a=>a.id==='empty_bench' || a.id==='river_lesson')?.branch
+      const name = String(life.flags.bench_name ?? 'your classmate')
+      const alive = life.people.some(p=>p.id===life.flags.bench_peer && p.alive)
+      if (token === 'benchDelivery') return (alive ? name : 'A relative of ' + name) + ' brings you a new edition of the notebook.'
+      if (token === 'benchCredit') return branch?.trial === 'own' ? 'Your old signature is printed beneath the correction.' : 'The publishers have finally named the first edition as the source.'
+      if (token === 'benchEvidence') return branch?.notes === 'share' ? 'The same bird perches in both margins.' : branch?.notes === 'tutor' ? (alive ? name + ' explains the missing turn.' : 'A note in the margin explains the turn you practised together.') : life.flags.river_school ? 'The other slate bears Iri’s initials.' : 'The second book belongs to Iri.'
+    }
     if (token === 'name') return life.name
     if (token === 'kingdom') return content?.kingdoms.find((entry) => entry.id === life.kingdom)?.name ?? life.kingdom
     if (token === 'class') return life.class ?? 'commoner'

@@ -37,7 +37,7 @@ export const guidance = {
   sword: 'Equip a sword or greatsword. Duels train Mirror Blade. Dungeon entries and hunts train Rending Arc.',
 }
 
-function blade(life: Life, content: Content) {
+export function blade(life: Life, content: Content) {
   const type = equippedItem(life, 'weapon', content)?.weaponType
   return type === 'sword' || type === 'greatsword'
 }
@@ -119,7 +119,9 @@ export function advanceGrowth(life: Life, content: Content): { life: Life; logs:
   const evolved: Practice = { ...p, branch, stage: p.stage === 0 ? 1 : 2 }
   const next = { ...life, growth: { ...growth, lastAge: life.age, [winner]: evolved } }
   const info = describeGrowth(next, content, winner)!
-  return { life: next, logs: [`Breakthrough! ${info.title} (${info.effect}).`] }
+  const prior = describeGrowth(life, content, winner)!
+  const line = 'Breakthrough! ' + prior.title + ' → ' + info.title + ' (' + info.effect + '). ' + info.evidence
+  return { life: { ...next, breakthroughs: [...(life.breakthroughs ?? []), {age: life.age, text: line}].slice(-8) }, logs: [line] }
 }
 
 export function growthBonus(life: Life, content: Content, roll: StatKey | 'battle' | 'duel' | 'expedition') {

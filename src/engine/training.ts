@@ -1,3 +1,4 @@
+import { effectiveStanding } from './society'
 import type { Content, Life, School } from './types'
 
 export const ACTION_POINTS_PER_YEAR = 3
@@ -59,4 +60,31 @@ export function learnTechniques(life: Life, content: Content): { life: Life; log
   }
   if (learned.length === 0) return { life, logs }
   return { life: { ...life, techniques: [...life.techniques, ...learned] }, logs }
+}
+
+export const ANNUAL_MASTERY = 10
+
+/** Called before discovery and awakening. Years do not count as deliberate practice. */
+export function schoolYears(life: Life, content: Content, years: number) {
+  if (!life.magic.awakened || years <= 0) return { life, logs: [] }
+  const mastery = { ...life.mastery }
+  const lines: string[] = []
+  const flags = {...life.flags}
+  for (const school of content.schools) {
+    if (school.id !== life.enrollment || !life.magic.knownSchools.includes(school.id)) continue
+    const m = mastery[school.id] ?? { rank: 0, progress: 0 }
+    if (m.rank >= school.maxRank || m.progress >= 100) continue
+    const eligible = Math.min(years, life.age + years - (school.kind === 'magic' ? 5 : 6) + 1)
+    if (eligible <= 0) continue
+    const gain = Math.min(100 - m.progress, eligible * ANNUAL_MASTERY)
+    const progress = m.progress + gain
+    mastery[school.id] = { ...m, progress }
+    if (!flags.bench_school) {
+      flags.bench_school = school.id
+      if (effectiveStanding(life) < 40) flags.river_school = true
+    }
+    if (progress === 100) flags.bench_trial = true
+    lines.push(school.name + ' +' + gain + (progress === 100 ? ' (trial ready)' : ''))
+  }
+  return lines.length ? {life: {...life, mastery, flags}, logs: ['School year · ' + lines.join(' · ')]} : {life, logs: []}
 }

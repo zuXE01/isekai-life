@@ -64,6 +64,7 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
   let life: Life = {
     id: `life-${state.seed}-${state.meta.totalLives}`,
     name: child.name,
+    appearance:child.appearance,
     sex: child.sex,
     raceId: race.id,
     ...(race.family === 'monstrous' ? {} : { class: parent.class ?? 'commoner' }),
@@ -161,6 +162,7 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
       inheritedBonus,
       ancestors: [...state.bloodline.ancestors, {
         name: parent.name, raceId: parent.raceId, age: parent.age, endingId: state.endingId,
+        lastBreakthrough: parent.breakthroughs?.at(-1)?.text,
         ...(parent.epitaph ? { epitaph: parent.epitaph } : {}),
         memories: parent.memories.filter((memory) => memory.weight >= 2).sort((a, b) => b.weight - a.weight).slice(0, 3).map((memory) => memory.text),
       }],

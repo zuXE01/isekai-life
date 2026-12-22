@@ -16,8 +16,9 @@ export function eligibleEvents(state: GameState, content: Content): GameEvent[] 
 
 function effectiveWeight(e: GameEvent, state: GameState): number {
   let w = e.weight
-  const focus = state.life.focusJob
-  if (focus !== undefined && e.tags?.includes(focus)) w *= 2
+  const { career, focusJob } = state.life
+  const active = career ? [career.combat, career.profession] : [focusJob]
+  if (active.some(id => id && e.tags?.includes(id))) w *= 2
   if (state.meta.recentEvents.some((list) => list.includes(e.id))) w *= 0.3
   return w
 }

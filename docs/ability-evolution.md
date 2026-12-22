@@ -26,3 +26,9 @@ Sword effects require an equipped sword or greatsword at resolution. The signatu
 - Old saves begin with no observations. Heirs start fresh. The optional growth object in `src/schemas/state.ts` rejects unrecognized fields and out-of-range stages or counters.
 
 When extending the table, add observations only for actions with a cost or a resolved story choice. Keep the final caps in combat and checks. Run `npm test -- tests/engine/adaptation.test.ts tests/sim.test.ts` and verify the progression distribution before changing thresholds.
+
+## School years and career actions
+
+Passive school XP stops at a ready trial. It never binds a track or awards evidence. Paid work can contribute to signature growth. Unpaid class training does not count as paid work. Train and qualifying story choices show the binding before the player spends an action. The latest eight breakthroughs remain available in Abilities.
+
+Every school with a learned technique has a field route through Practice in Train. Tide, Gale and Stone also have field choices in the cellar, ferry and wedding scenes in `src/content/events/lessons.json`. Ordinary solutions do not add field evidence.

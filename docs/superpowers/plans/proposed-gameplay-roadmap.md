@@ -1,6 +1,6 @@
 # Plans 10–13 · Gameplay review
 
-**Draft for Aaron. Nothing here is approved for implementation.** Each plan can be approved independently. Start with school progression. Confirm the class model before moving any existing jobs. Numbers are proposed playtest values.
+Implemented · [Build results](../../plans10-18-results.md)
 
 Imagine a commoner who learns fire magic, becomes a Spellblade and earns a living as a smith. A year at the forge advances school mastery. Choosing to practice magic in the field can shape how it evolves. A former teacher later asks the player to demonstrate what they learned. Each system answers a different question about the same person.
 

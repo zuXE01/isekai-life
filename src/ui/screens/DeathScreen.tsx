@@ -1,3 +1,4 @@
+import { roleNames } from '../../engine/career'
 import { canRevive } from '../../engine/revive'
 import ShieldView from '../heraldry/ShieldView'
 import { armsFor, raceField } from '../heraldry/arms'
@@ -17,15 +18,20 @@ interface Props {
 export default function DeathScreen({ busy,revive,game, content, onNewLife, onContinueAs }: Props) {
   const { life, bloodline } = game
   const ending = content.endings.find((e) => e.id === game.endingId)
-  const focus = life.jobs.find((j) => j.jobId === life.focusJob) ?? life.jobs[0]
-  const jobName = focus ? content.jobs.find((j) => j.id === focus.jobId)?.name ?? focus.jobId : 'No job'
+  const active = roleNames(life,content)
   return (
     <div className="death">
       <ShieldView arms={armsFor(life,bloodline,content)} scale={4}/>
       <h1>{ending ? fillNames(ending.title, life) : 'The End'}</h1>
+      <section className="last-moment"><h2>Cause of death</h2>
+        <p>{({old_age:'Old age',health:'Your health fell to zero',illness:'Illness',dungeon:'Fatal dungeon encounter',dungeon_trap:'A trap on the third floor',crowning:'The Crowning overwhelmed you',last_adventure:'You fell on your last adventure'} as Record<string,string>)[life.deathCause??'']??life.deathCause?.replaceAll('_',' ')??'Unrecorded'}</p>
+        <p>{content.kingdoms.find(k=>k.id===life.kingdom)?.name} · Age {life.age}</p>
+        {life.finalMoment && <p>{life.finalMoment}</p>}
+        <details><summary>Final memories</summary>{life.log.slice(-6).map((l,i)=><p key={i}>Age {l.age} · {l.text}</p>)}</details>
+      </section>
       {ending && <p>{fillNames(ending.text, life)}</p>}
       <p>
-        {life.name} died at age {life.age}. Job: {jobName}.
+        {life.name} died at age {life.age}. Class · {active.combat} · Job · {active.profession}
       </p>
       {life.epitaph && <p className="epitaph" aria-label="Epitaph">{life.epitaph}</p>}
       {bloodline.name && <p className="lineage">Generation {bloodline.generation} of the {bloodline.name} line</p>}

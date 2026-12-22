@@ -1,3 +1,5 @@
+import { blade, disciplines, thresholds, type Discipline } from '../src/engine/adaptation'
+import { yearsPerTap } from '../src/engine/year'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContent } from '../src/content/index'
@@ -19,7 +21,13 @@ import { partyBonus } from '../src/engine/people'
 import { rankIndex } from '../src/engine/guild'
 import { price } from '../src/engine/world'
 
+function growthSample() {
+  return {eligible:0,bound:0,firstAgeTotal:0,study:0,field:0,stage1:0,stage2:0,
+    studyAwards:0,fieldAwards:0,changed:0,ready:0,sources:{} as Record<string,number>}
+}
+type GrowthSample = ReturnType<typeof growthSample>
 export interface SimReport {
+  evolution: Record<string,GrowthSample>
   lives: {
     count: number
     neverAwakenedPct: number
@@ -66,7 +74,7 @@ export interface SimReport {
   }
 }
 
-const TRAINING = new Set(['train_mana', 'train_stat', 'study', 'drill', 'trial', 'level_job', 'learn_job', 'brew', 'embody', 'rest'])
+const TRAINING = new Set(['train_mana', 'train_stat', 'weapon_drill', 'theory', 'awaken','research','source_material', 'study', 'drill', 'trial', 'level_job', 'learn_job', 'brew', 'embody', 'rest'])
 const PEOPLE = new Set(['meet', 'talk', 'gift', 'confess', 'marry', 'family', 'invite', 'dismiss', 'bud', 'soul_bond'])
 const ROMANCE = new Set(['confess', 'marry', 'family'])
 const HOLDINGS = new Set(['travel', 'buy_property', 'upgrade', 'move_in', 'sell_property', 'start_business', 'manage', 'sell_business'])
@@ -81,11 +89,67 @@ const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
  */
 function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof createRng>, content: Content): ActionOption | undefined {
   const { health, age } = life
+  // Reserve deliberate purchases for adventurers before training consumes their turn.
+  if (life.guild && !life.dive && !life.equipped.weapon) {
+    const owned=life.inventory.find(i=>itemOf(i,content)?.slot==='weapon')
+    if(owned){
+      const equip=enabled.find(o=>o.action.type==='equip'&&o.action.uid===owned.uid)
+      if(equip)return equip
+    }else{
+      const weapon=enabled.find(o=>o.action.type==='buy'&&content.items.find(i=>o.action.type==='buy'&&i.id===o.action.item)?.slot==='weapon')
+      if(weapon)return weapon
+    }
+  }
+  const enroll=enabled.find(o=>o.action.type==='enroll')
+  if(enroll)return enroll
+  const trial=enabled.find(o=>o.action.type==='trial')
+  if(trial && life.actionPoints===3)return trial
+  // Save enough mana for a full turn of three basic field drills plus a reserve.
+  if (life.magic.awakened && life.manaMax < 12 && life.actionPoints === 3) {
+    const mana = enabled.find(o=>o.action.type === 'train_mana')
+    if (mana) return mana
+  }
+  if (!life.path && life.actionPoints > 0) {
+    // Follow discovered entry recipes using the same stock and ingredient checks as players.
+    const vial = enabled.find(o=>o.action.type==='drink' && life.inventory.some(item =>
+      o.action.type==='drink' && item.uid===o.action.uid && item.arcane?.step===9))
+    if (vial) return vial
+    const brew = enabled.find(o=>o.action.type==='brew')
+    if (brew) return brew
+    const recipe = content.paths.find(path=>life.flags['recipe_'+path.id+'_9'])
+    if (recipe) {
+      const needed = recipe.steps.find(s=>s.step===9)?.ingredients.filter(id=>!life.inventory.some(i=>i.itemId===id))
+      const buy = enabled.find(o=>(o.action.type==='buy'||o.action.type==='source_material') && needed?.includes(o.action.item))
+      if (buy) return buy
+    }
+  }
   // Keep career preferences stable across actions without consuming game RNG.
   const goal=Number(life.id.split('-')[1])%12
   const guildChoice=(pool:ActionOption[])=>{
     const offers=pool.filter(o=>o.action.type==='join_guild')
     return offers.length ? offers[goal%offers.length] : undefined
+  }
+  // A dungeon specialist recruits early and trains the primary stat before pushing deep floors.
+  if(goal===6 && !life.dive && age>=15 && life.actionPoints>0){
+    if(!life.guild){
+      const join=guildChoice(enabled)
+      if(join)return join
+    }
+    const primary=content.jobs.find(j=>j.id===(life.career?.combat??life.focusJob))?.primary??'str'
+    if(life.stats[primary]<88 && life.actionPoints===2){
+      const lesson=enabled.find(o=>o.action.type==='train_stat' && o.action.stat===primary)
+      if(lesson)return lesson
+    }
+    if(health<65){
+      const rest=enabled.find(o=>o.action.type==='rest')
+      if(rest)return rest
+    }
+    if(life.actionPoints===1 && health>=65){
+      const ally=enabled.find(o=>o.action.type==='invite')
+      if(ally)return ally
+      const work=enabled.find(o=>o.action.type==='train_class'||o.action.type==='level_job')
+      if(work)return work
+    }
   }
   const apex=enabled.find(o=>o.action.type==='learn_job' && ['hero','sage'].includes(o.action.job))
   if(apex) return apex
@@ -133,11 +197,11 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     }
   }
   // Make time for exploration before work and study consume all three actions.
-  if (!life.guild && age >= 15 && health >= 70 && life.actionPoints === 3 && rng.chance(0.045)) {
+  if (!life.guild && age >= 15 && health >= 70 && life.actionPoints === 3 && rng.chance(0.065)) {
     const join = guildChoice(enabled)
     if (join) return join
   }
-  if (life.guild && health >= 75 && life.actionPoints === 3 && rng.chance(0.14)) {
+  if (life.guild && health >= 75 && life.actionPoints === 3 && ((goal===6 || goal===7) && combatPower(life,content)>75 || rng.chance(0.16))) {
     const target = content.dungeons.find(d => rankIndex(d.minRank) <= rankIndex(life.guild!.rank) &&
       (life.deepestFloor[d.id] ?? 0) < d.floors)
     if (target) {
@@ -146,8 +210,11 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
       if (trip) return trip
     }
   }
+  // Dedicated guild members spend a second action on a contract when healthy.
+  const guildSpecialist = goal === 4 || goal === 5 || goal === 10 || life.guild?.rank === 'B'
   // Prefer reliable contracts when building reputation. Reserve time for other pursuits.
-  if (life.guild && health >= 70 && life.actionPoints === 2 && rng.chance(rankIndex(life.guild.rank) >= 2 ? 0.9 : 0.65)) {
+  if (life.guild && health >= 70 && ((guildSpecialist && life.actionPoints === 3) ||
+    (life.actionPoints === 2 && rng.chance(rankIndex(life.guild.rank) >= 2 ? 0.9 : 0.65)))) {
     const contract = enabled.filter(o => o.action.type === 'quest').sort((a, b) => {
       const score = (o: ActionOption) => {
         if (o.action.type !== 'quest') return 0
@@ -161,6 +228,14 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   }
   const promotion = enabled.find(o => o.action.type === 'rank_trial')
   if (promotion && health >= 50) return promotion
+  if (life.actionPoints === 1 && goal === 6 && blade(life,content) && health >= 80 && (life.growth?.sword?.stage ?? 0) < 2) {
+    const duel = enabled.find(o => o.action.type === 'duel')
+    if (duel) return duel
+  }
+  if (life.actionPoints === 1 && (goal === 7 || goal === 8)) {
+    const drill = enabled.find(o=>o.action.type === 'drill')
+    if (drill) return drill
+  }
   // Use the first action of some years for family goals before career training.
   if (age >= 16 && health >= 50 && life.actionPoints === 3 && rng.chance(0.35)) {
     const milestone = enabled.find(o => ROMANCE.has(o.action.type))
@@ -354,23 +429,24 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   }
   const deeper = enabled.find((o) => o.action.type === 'dive_deeper')
   if (deeper || enabled.some((option) => option.action.type === 'boss_fight')) {
-    if (health < 40) {
+    if (health < 60) {
       const potion = enabled.find((option) => option.action.type === 'use_item' && option.label.includes('Healing Draught'))
       if (potion) return potion
     }
     const boss = bossAhead(life, content)
     if (boss) {
-      if (combatPower(life, content) + partyBonus(life) >= boss.power + 10) {
+      if (combatPower(life, content, 'expedition') + partyBonus(life) >= boss.power + 10) {
         return enabled.find((option) => option.action.type === 'boss_fight')!
       }
-      if (effectiveStat(life, boss.trick.stat, content) >= 50) return enabled.find((option) => option.action.type === 'boss_trick')!
+      if (health > 40 && effectiveStat(life, boss.trick.stat, content) >= boss.trick.dc - 10) return enabled.find((option) => option.action.type === 'boss_trick')!
       return enabled.find((option) => option.action.type === 'dive_retreat')!
     }
     return health >= 50 ? deeper! : enabled.find((o) => o.action.type === 'dive_retreat')!
   }
   const rest = enabled.find((o) => o.action.type === 'rest')
   if (rest && health < 50) return rest
-  const train = enabled.filter((o) => TRAINING.has(o.action.type))
+  const train = enabled.filter((o) => TRAINING.has(o.action.type) &&
+    (!['research','source_material'].includes(o.action.type) || goal===8 || goal===9))
   const people = enabled.filter((o) => PEOPLE.has(o.action.type))
   const considerBargain = life.goddess.favour >= 20 || life.goddess.favour <= -20
   // Take the same safety margin on world hunts as on dungeon bosses.
@@ -505,6 +581,7 @@ export function simulateLives(
   let resolvedAmbitions = 0
   let worldEventStarts = 0
   let worldYears = 0
+  const evolution: SimReport["evolution"] = {}
   let deedCount = 0
   let introducedIdeas = 0
   let secretsWithReveal = 0
@@ -523,9 +600,24 @@ export function simulateLives(
     let everMarried = false
     let travelled = false
     let lifeSeedsFired = 0
+    const eligible = new Set<Discipline>()
+    const bound = new Set<Discipline>()
+    const buckets = new Map<Discipline,GrowthSample>()
+    const sample = (kind:Discipline,step:number) =>
+      evolution[kind + '/' + step] ??= growthSample()
     const first15Events: string[] = []
     while (state.life.alive && taps < maxTaps && steps < maxSteps) {
       steps++
+      const prior = state.life
+      const step = yearsPerTap(prior,content)
+      if (!eligible.has('skill') && prior.cheatSkill) eligible.add('skill')
+      if (!eligible.has('sword') && blade(prior,content)) eligible.add('sword')
+      if (prior.magic.awakened) for (const id of prior.magic.knownSchools) {
+        if (!prior.mastery[id]?.rank) continue
+        const school = content.schools.find(s=>s.id===id)
+        if (school) eligible.add(school.kind)
+      }
+      for (const kind of eligible) if (!buckets.has(kind)) buckets.set(kind,sample(kind,step))
       ownedHome ||= Boolean(state.life.home && state.life.properties.some((property) => property.uid === state.life.home))
       ownedBusiness ||= state.life.businesses.length > 0
       everMarried ||= !!state.life.flags.married
@@ -567,7 +659,11 @@ export function simulateLives(
         const enabled = availableActions(state, content).filter((o) => o.enabled)
         const selected = enabled.length > 0 ? botPick(enabled, state.life, rng, content) : undefined
         if (selected) {
-          state = performAction(state, content, selected.action).state
+          // A dual-role specialist trains the selected combat class separately from paid work.
+          const focusedClass = state.life.career?.combat === state.life.focusJob && state.life.career?.profession
+          const lesson = focusedClass && selected.action.type === 'level_job' && state.life.gold >= 50
+            ? enabled.find(o=>o.action.type==='train_class') : undefined
+          state = performAction(state, content, lesson?.action ?? selected.action).state
         } else {
           const beforeYear = state.world.year
           const beforeEvents = new Set(state.world.events.map((event) => `${event.id}:${event.start}`))
@@ -577,7 +673,35 @@ export function simulateLives(
           taps++
         }
       }
+      for (const kind of disciplines) {
+        const p = state.life.growth?.[kind]
+        if (!p) continue
+        if (!buckets.has(kind)) buckets.set(kind,sample(kind,step))
+        const counter = buckets.get(kind)!
+        if (!bound.has(kind)) {
+          bound.add(kind)
+          counter.bound++
+          counter.firstAgeTotal += state.life.age
+          counter.sources[p.source] = (counter.sources[p.source] ?? 0) + 1
+        }
+        const prev = prior.growth?.[kind]
+        if (p.stage > (prev?.stage ?? 0)) {
+          if (p.stage === 1) counter.stage1++
+          else counter.stage2++
+          if (p.branch === 'field') counter.fieldAwards++
+          else counter.studyAwards++
+          if (prev?.stage && prev.branch !== p.branch) counter.changed++
+        }
+      }
       peakGold = Math.max(peakGold, state.life.gold)
+    }
+    for (const [kind,counter] of buckets) {
+      counter.eligible++
+      const p = state.life.growth?.[kind]
+      if (!p) continue
+      counter.study += p.study
+      counter.field += p.field
+      if (p.stage < 2 && p.study+p.field >= thresholds[p.stage+1]!) counter.ready++
     }
     if (ownedHome) homeOwners++
     if (ownedBusiness) businessOwners++
@@ -585,6 +709,7 @@ export function simulateLives(
     if (state.life.log.some((entry) => entry.text.includes('was taken for unpaid upkeep'))) repossessed++
     peakGolds.push(peakGold)
     const stuck = state.life.alive
+    if (stuck) console.warn("Simulation limit", {seed:state.seed, taps, steps, age:state.life.age, race:state.life.raceId, health:state.life.health, pending:state.pending[0]})
     const finished = finishLife(state, content)
     options.onFinish?.(finished)
     if (finished.life.arcs.some((arc) => arc.ended && arc.branch.outcome !== 'faded')) finishedArcs++
@@ -664,6 +789,7 @@ export function simulateLives(
   }
 
   return {
+    evolution,
     lives: {
       count: n,
       neverAwakenedPct: noMagicGift > 0 ? (neverAwakened / noMagicGift) * 100 : 0,
@@ -768,6 +894,7 @@ if (isEntry) {
   console.log(`deep: ${JSON.stringify(r.deep)}`)
   console.log(`dungeons: median deepest floor ${r.dungeons.medianDeepest}, conquered ${r.dungeons.conqueredPct.toFixed(1)}%`)
   console.log(`economy: ${JSON.stringify(r.economy)}`)
+  console.log(`evolution: ${JSON.stringify(r.evolution)}`)
   console.log(`story: ${JSON.stringify(r.story)}`)
   console.log(`\nneverSeen (${r.neverSeen.length}): ${r.neverSeen.join(', ') || '-'}`)
 }

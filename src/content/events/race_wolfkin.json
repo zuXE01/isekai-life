@@ -8,7 +8,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -25,6 +25,22 @@
             }
           }
         ]
+      },
+      {
+        "label": "Wait for the last pup",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "You both reach camp long after the stew is gone."
+          }
+        ]
       }
     ],
     "cooldown": 3
@@ -32,13 +48,13 @@
   {
     "id": "wolfkin_pack_song",
     "title": "The Pack Song",
-    "text": "A familiar chorus rises around the fire; you find the harmony without thinking.",
+    "text": "{youthEcho}A familiar chorus rises around the fire; you find the harmony without thinking.",
     "ageRange": [
       1,
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -53,6 +69,19 @@
             "effects": {
               "cha": 2
             }
+          }
+        ]
+      },
+      {
+        "label": "Give the youngest pup the first verse",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
           }
         ]
       }
@@ -87,7 +116,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "wolfkin_rain_watch",
@@ -118,7 +147,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "wolfkin_first_hunt",
@@ -148,7 +177,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "wolfkin_shared_meal",
@@ -179,7 +208,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "wolfkin_moon_howl",
@@ -210,7 +239,7 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   },
   {
     "id": "wolfkin_boundary_mark",
@@ -241,6 +270,6 @@
         ]
       }
     ],
-    "cooldown": 3
+    "cooldown": 4
   }
 ]

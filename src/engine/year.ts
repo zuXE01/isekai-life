@@ -1,3 +1,4 @@
+import { schoolYears } from './training'
 import { advanceGrowth } from './adaptation'
 import { secondDawn } from './dawn'
 import { checkDeath } from './death'
@@ -43,7 +44,7 @@ export function runMilestones(
   const { job, faint } = pickCalling(life, content, rng)
   if (!job) return { life, logs: [] }
   return {
-    life: { ...life, jobs: [{ jobId: job.id, level: 1 }], focusJob: job.id },
+    life: { ...life, flags:{...life.flags,class_offer:true}, jobs: [{ jobId: job.id, level: 1 }], focusJob: job.id },
     logs: [faint ? `Your Calling is faint, but it is there: ${job.name}.` : `At the Awakening Ceremony, your Calling is revealed: ${job.name}.`],
   }
 }
@@ -68,13 +69,14 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const race = content.races.find((r) => r.id === state.life.raceId)
   const step = yearsPerTap(state.life, content)
 
+  const studies = schoolYears(state.life, content, step)
   let life: Life = {
-    ...state.life,
+    ...studies.life,
     age: state.life.age + step,
     shopRank: undefined,
     actionPoints: ACTION_POINTS_PER_YEAR,
     mana: state.life.manaMax,
-    flags: { ...state.life.flags, fates_favor_used: false },
+    flags: { ...studies.life.flags, fates_favor_used: false },
   }
   if (
     hasSkill(life, 'unending_breath') &&
@@ -96,7 +98,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
   }
   const magicGift = life.skills.some((skill) => content.skills.find((entry) => entry.id === skill.skillId)?.magicGift)
   if (magicGift && !life.magic.awakened && life.age >= 6) awakeningEvents.push('magic_mana_stirs')
-  life.health = clamp(life.health - adjustHealthLoss(life, agingLoss(life, race?.lifespan ?? 75)), 0, 100)
+  if(!life.skills.some(s=>s.skillId==='true_immortal')) life.health = clamp(life.health - adjustHealthLoss(life, agingLoss(life, race?.lifespan ?? 75)), 0, 100)
   life = { ...life, people: driftAffinity(life.people, step) }
   const aged = agePeople(life, content, rng)
   life = aged.life
@@ -115,7 +117,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const breakthrough = advanceGrowth(evolvedSkill.life, content)
   life = breakthrough.life
   if (life.guild) life = { ...life, questBoard: rollQuestBoard(life, content, rng) }
-  const logs = [...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs, ...breakthrough.logs]
+  const logs = [...studies.logs, ...aged.logs, ...gear.logs, ...economy.logs, ...ms.logs, ...evolvedSkill.logs, ...breakthrough.logs]
 
   let storyState: GameState = { ...state, life }
   storyState = peopleStep(storyState, content, rng, step)

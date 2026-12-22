@@ -5,11 +5,16 @@
     "stat": "mag",
     "text": "The world leaves its truths in ink, memory and the spaces between words.",
     "steps": [
-      { "step": 9, "title": "Ink-Touched", "role": "Observer", "roleTags": ["study", "record"], "ingredients": ["iron_ore"] },
-      { "step": 8, "title": "Page-Turner", "role": "Archivist", "roleTags": ["study", "debate"], "ingredients": ["steel_ingot"] },
-      { "step": 7, "title": "Memory Keeper", "role": "Witness", "roleTags": ["record", "listen"], "ingredients": ["silversteel_shard"] },
-      { "step": 6, "title": "Living Index", "role": "Interpreter", "roleTags": ["study", "teach"], "ingredients": ["starmetal_fragment"] },
-      { "step": 5, "title": "World Scribe", "role": "Chronicler", "roleTags": ["record", "debate"], "ingredients": ["dragonbone_piece"], "ritual": true }
+      {"step":9,"title":"Ink-Touched","role":"Observer","roleTags":["study","record"],"ingredients":["iron_ore"]},
+      {"step":8,"title":"Page-Turner","role":"Archivist","roleTags":["study","debate"],"ingredients":["steel_ingot"]},
+      {"step":7,"title":"Memory Keeper","role":"Witness","roleTags":["record","listen"],"ingredients":["silversteel_shard"]},
+      {"step":6,"title":"Living Index","role":"Interpreter","roleTags":["study","teach"],"ingredients":["starmetal_fragment"]},
+      {"step":5,"title":"World Scribe","role":"Chronicler","roleTags":["record","debate"],"ingredients":["dragonbone_piece"],"ritual":true},
+      {"step":4,"title":"Keeper of Names","role":"Chronicler","roleTags":["record","debate"],"ingredients":["aetherite_crystal"]},
+      {"step":3,"title":"Time Binder","role":"Chronicler","roleTags":["record","debate"],"ingredients":["silversteel_shard","starmetal_fragment"]},
+      {"step":2,"title":"Last Witness","role":"Chronicler","roleTags":["record","debate"],"ingredients":["dragonbone_piece","starmetal_fragment"]},
+      {"step":1,"title":"Voice of Ages","role":"Chronicler","roleTags":["record","debate"],"ingredients":["aetherite_crystal","dragonbone_piece"]},
+      {"step":0,"title":"Author of Worlds","role":"Chronicler","roleTags":["record","debate"],"ingredients":["aetherite_crystal","dragonbone_piece","starmetal_fragment"]}
     ]
   },
   {
@@ -18,11 +23,16 @@
     "stat": "cha",
     "text": "A face is a promise. A name is a door that only opens from one side.",
     "steps": [
-      { "step": 9, "title": "Borrowed Smile", "role": "Guest", "roleTags": ["deceive", "listen"], "ingredients": ["iron_ore"] },
-      { "step": 8, "title": "Quiet Double", "role": "Impersonator", "roleTags": ["deceive", "perform"], "ingredients": ["steel_ingot"] },
-      { "step": 7, "title": "Many-Faced", "role": "Confidant", "roleTags": ["perform", "debate"], "ingredients": ["silversteel_shard"] },
-      { "step": 6, "title": "Hidden Hand", "role": "Puppeteer", "roleTags": ["deceive", "lead"], "ingredients": ["starmetal_fragment"] },
-      { "step": 5, "title": "Unwritten Face", "role": "Masked One", "roleTags": ["perform", "lead"], "ingredients": ["dragonbone_piece"], "ritual": true }
+      {"step":9,"title":"Borrowed Smile","role":"Guest","roleTags":["deceive","listen"],"ingredients":["iron_ore"]},
+      {"step":8,"title":"Quiet Double","role":"Impersonator","roleTags":["deceive","perform"],"ingredients":["steel_ingot"]},
+      {"step":7,"title":"Many-Faced","role":"Confidant","roleTags":["perform","debate"],"ingredients":["silversteel_shard"]},
+      {"step":6,"title":"Hidden Hand","role":"Puppeteer","roleTags":["deceive","lead"],"ingredients":["starmetal_fragment"]},
+      {"step":5,"title":"Unwritten Face","role":"Masked One","roleTags":["perform","lead"],"ingredients":["dragonbone_piece"],"ritual":true},
+      {"step":4,"title":"Mirror Walker","role":"Masked One","roleTags":["perform","lead"],"ingredients":["aetherite_crystal"]},
+      {"step":3,"title":"Veil Weaver","role":"Masked One","roleTags":["perform","lead"],"ingredients":["silversteel_shard","starmetal_fragment"]},
+      {"step":2,"title":"Thousand Faces","role":"Masked One","roleTags":["perform","lead"],"ingredients":["dragonbone_piece","starmetal_fragment"]},
+      {"step":1,"title":"Nameless Prince","role":"Masked One","roleTags":["perform","lead"],"ingredients":["aetherite_crystal","dragonbone_piece"]},
+      {"step":0,"title":"The Unseen","role":"Masked One","roleTags":["perform","lead"],"ingredients":["aetherite_crystal","dragonbone_piece","starmetal_fragment"]}
     ]
   },
   {
@@ -31,11 +41,16 @@
     "stat": "luk",
     "text": "Chance is not kind, but it can be persuaded to look your way.",
     "steps": [
-      { "step": 9, "title": "Lucky Draw", "role": "Player", "roleTags": ["gamble", "travel"], "ingredients": ["iron_ore"] },
-      { "step": 8, "title": "Loaded Coin", "role": "Risk-Taker", "roleTags": ["gamble", "deceive"], "ingredients": ["steel_ingot"] },
-      { "step": 7, "title": "House Whisper", "role": "Dealer", "roleTags": ["gamble", "debate"], "ingredients": ["silversteel_shard"] },
-      { "step": 6, "title": "Fortune's Edge", "role": "Bookmaker", "roleTags": ["travel", "lead"], "ingredients": ["starmetal_fragment"] },
-      { "step": 5, "title": "Wheel's Keeper", "role": "Gambler", "roleTags": ["gamble", "travel"], "ingredients": ["dragonbone_piece"], "ritual": true }
+      {"step":9,"title":"Lucky Draw","role":"Player","roleTags":["gamble","travel"],"ingredients":["iron_ore"]},
+      {"step":8,"title":"Loaded Coin","role":"Risk-Taker","roleTags":["gamble","deceive"],"ingredients":["steel_ingot"]},
+      {"step":7,"title":"House Whisper","role":"Dealer","roleTags":["gamble","debate"],"ingredients":["silversteel_shard"]},
+      {"step":6,"title":"Fortune's Edge","role":"Bookmaker","roleTags":["travel","lead"],"ingredients":["starmetal_fragment"]},
+      {"step":5,"title":"Wheel's Keeper","role":"Gambler","roleTags":["gamble","travel"],"ingredients":["dragonbone_piece"],"ritual":true},
+      {"step":4,"title":"Lucky Star","role":"Gambler","roleTags":["gamble","travel"],"ingredients":["aetherite_crystal"]},
+      {"step":3,"title":"Dealer of Fates","role":"Gambler","roleTags":["gamble","travel"],"ingredients":["silversteel_shard","starmetal_fragment"]},
+      {"step":2,"title":"Fortune Thief","role":"Gambler","roleTags":["gamble","travel"],"ingredients":["dragonbone_piece","starmetal_fragment"]},
+      {"step":1,"title":"Final Wager","role":"Gambler","roleTags":["gamble","travel"],"ingredients":["aetherite_crystal","dragonbone_piece"]},
+      {"step":0,"title":"Lord of Chance","role":"Gambler","roleTags":["gamble","travel"],"ingredients":["aetherite_crystal","dragonbone_piece","starmetal_fragment"]}
     ]
   },
   {
@@ -44,11 +59,16 @@
     "stat": "str",
     "text": "Every flame begins as a choice to keep burning.",
     "steps": [
-      { "step": 9, "title": "Ashen Spark", "role": "Kindler", "roleTags": ["craft", "aid"], "ingredients": ["iron_ore"] },
-      { "step": 8, "title": "Coal-Bearer", "role": "Smith", "roleTags": ["craft", "protect"], "ingredients": ["steel_ingot"] },
-      { "step": 7, "title": "Hearth Guard", "role": "Guardian", "roleTags": ["aid", "protect"], "ingredients": ["silversteel_shard"] },
-      { "step": 6, "title": "Furnace Heart", "role": "Firekeeper", "roleTags": ["craft", "lead"], "ingredients": ["starmetal_fragment"] },
-      { "step": 5, "title": "World's Cinder", "role": "Ember", "roleTags": ["aid", "protect"], "ingredients": ["dragonbone_piece"], "ritual": true }
+      {"step":9,"title":"Ashen Spark","role":"Kindler","roleTags":["craft","aid"],"ingredients":["iron_ore"]},
+      {"step":8,"title":"Coal-Bearer","role":"Smith","roleTags":["craft","protect"],"ingredients":["steel_ingot"]},
+      {"step":7,"title":"Hearth Guard","role":"Guardian","roleTags":["aid","protect"],"ingredients":["silversteel_shard"]},
+      {"step":6,"title":"Furnace Heart","role":"Firekeeper","roleTags":["craft","lead"],"ingredients":["starmetal_fragment"]},
+      {"step":5,"title":"World's Cinder","role":"Ember","roleTags":["aid","protect"],"ingredients":["dragonbone_piece"],"ritual":true},
+      {"step":4,"title":"Forge Spirit","role":"Ember","roleTags":["aid","protect"],"ingredients":["aetherite_crystal"]},
+      {"step":3,"title":"Ash Phoenix","role":"Ember","roleTags":["aid","protect"],"ingredients":["silversteel_shard","starmetal_fragment"]},
+      {"step":2,"title":"Sun Keeper","role":"Ember","roleTags":["aid","protect"],"ingredients":["dragonbone_piece","starmetal_fragment"]},
+      {"step":1,"title":"Heart of Dawn","role":"Ember","roleTags":["aid","protect"],"ingredients":["aetherite_crystal","dragonbone_piece"]},
+      {"step":0,"title":"Eternal Flame","role":"Ember","roleTags":["aid","protect"],"ingredients":["aetherite_crystal","dragonbone_piece","starmetal_fragment"]}
     ]
   }
 ]
