@@ -46,7 +46,7 @@ export function evolve(life: Life, formId: string, content: Content): { life: Li
     raceLevels: life.raceLevels + form.raceLevels,
     stats: { ...life.stats },
     skills: [...life.skills],
-    evolution: { stage: form.stage, form: form.id, guise: Boolean(form.guise) },
+    evolution: { stage: form.stage, form: form.id, guise: Boolean(form.guise) || life.evolution.guise },
     flags: { ...life.flags, evolved: true, soul_shaken: true },
   }
   for (const [stat, amount] of Object.entries(form.statMods)) {
@@ -54,11 +54,15 @@ export function evolve(life: Life, formId: string, content: Content): { life: Li
     if (key === 'kar') next.stats.kar = clamp(next.stats.kar + amount!, -100, 100)
     else next.stats[key] = clamp(next.stats[key] + amount!, 0, 100)
   }
+  const logs = [`You evolved into ${/^[AEIOU]/.test(form.name) ? 'an' : 'a'} ${form.name}.`]
   if (!next.skills.some((skill) => skill.skillId === form.skill)) {
     const skill = content.skills.find((item) => item.id === form.skill)
-    if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })
+    if (skill) {
+      next.skills.push({ skillId: skill.id, tier: skill.tier })
+      logs.push(`You gained ${skill.name}. ${skill.text}`)
+    }
   }
-  return { life: next, logs: [`You evolved into a ${form.name}.`] }
+  return { life: next, logs }
 }
 
 export function raceName(life: Life, content: Content): string {
@@ -70,6 +74,7 @@ export function raceName(life: Life, content: Content): string {
 export function evolutionChoiceReason(life: Life, formId: string, content: Content): string | undefined {
   const form = content.evolutions.find((item) => item.id === formId)
   if (!form) return 'Unknown form'
+  if (form.stage <= life.evolution.stage) return 'You have grown past this'
   if (form.stage !== life.evolution.stage + 1) return `Needs evolution stage ${form.stage - 1}`
   return formReason(life, form)
 }

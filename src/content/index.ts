@@ -1,5 +1,5 @@
 import {guildFavour,visits,classes,pathways,ascensions,lessons as masterSkills,pathCards} from './destiny'
-import {tree,vocationJobs} from './vocations'
+import {classScenes,describeTrait,skillTraits,tree,vocationJobs} from './vocations'
 import illness from './events/illness.json'
 import { z } from 'zod'
 import {
@@ -84,6 +84,7 @@ const everyJob = [...knownJobs, ...vocationJobs.filter(j => !knownJobs.some(k =>
 export function loadContent(): Content {
   const parsedEvents = [
     ...parse('destiny',z.array(GameEventSchema),[...pathCards,...visits,guildFavour]),
+    ...parse('vocations', z.array(GameEventSchema), classScenes),
     ...parse('climb', z.array(GameEventSchema), climbCards([...paths, ...pathways])),
     ...parse('events/childhood.json', z.array(GameEventSchema), childhood),
     ...parse('events/teen.json', z.array(GameEventSchema), teen),
@@ -129,7 +130,7 @@ export function loadContent(): Content {
     eventsById: new Map(events.map((e) => [e.id, e])),
     races: parse('races.json', z.array(RaceSchema), races),
     jobs: parse('jobs.json', z.array(JobSchema), everyJob),
-    skills: parse('skills.json', z.array(SkillSchema), [...skills,...ascensions,...masterSkills]),
+    skills: parse('skills.json', z.array(SkillSchema), [...skills.map(s => skillTraits[s.id] ? { ...s, text: `${s.text} ${describeTrait(skillTraits[s.id])}` } : s),...ascensions,...masterSkills]),
     endings: parse('endings.json', z.array(EndingSchema), endings),
     names: parse('names.json', NameListsSchema, names),
     schools: parse('schools.json', z.array(SchoolSchema), schools),

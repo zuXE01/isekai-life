@@ -3,7 +3,7 @@
     "id": "appraisal_eye",
     "name": "Appraisal Eye",
     "tier": "unique",
-    "text": "You can read the worth, weight and mood of nearly anything you look at.",
+    "text": "You read the worth, weight and mood of nearly anything. See your odds before every risky story choice.",
     "cheat": true,
     "rarity": "common",
     "evolvesTo": "eye_of_verdicts"
@@ -12,7 +12,7 @@
     "id": "second_wind",
     "name": "Second Wind",
     "tier": "unique",
-    "text": "When you should be down, you get back up. Usually.",
+    "text": "When your health runs out, you get back up with 10, once a life. +1 action point a year.",
     "cheat": true,
     "rarity": "common",
     "evolvesTo": "unending_breath"
@@ -21,7 +21,7 @@
     "id": "monster_whisperer",
     "name": "Monster Whisperer",
     "tier": "unique",
-    "text": "Beasts and monsters take a surprising liking to you.",
+    "text": "Beasts and monsters take a surprising liking to you. +15 to outwit a boss, and Tamers earn 50% more XP.",
     "cheat": true,
     "rarity": "rare"
   },
@@ -29,7 +29,7 @@
     "id": "infinite_pantry",
     "name": "Infinite Pantry",
     "tier": "unique",
-    "text": "A pocket larder that never runs out. Snacks are always on hand.",
+    "text": "A pocket larder that never runs out. Gifts are free, and grief or unpaid rent never takes your happiness below 20.",
     "cheat": true,
     "rarity": "rare"
   },
@@ -37,7 +37,7 @@
     "id": "silent_casting",
     "name": "Silent Casting",
     "tier": "unique",
-    "text": "Spells leave your lips without a sound, and your enemies without a clue.",
+    "text": "Spells leave your lips without a sound. They cost half the mana, and your magic stirs from the age of 6.",
     "cheat": true,
     "rarity": "epic",
     "magicGift": true
@@ -46,7 +46,7 @@
     "id": "golden_touch",
     "name": "Golden Touch",
     "tier": "unique",
-    "text": "Coins seem to find their way into your pockets.",
+    "text": "Coins find their way into your pockets. Gain 25% more gold.",
     "cheat": true,
     "rarity": "epic"
   },
@@ -54,7 +54,7 @@
     "id": "iron_body",
     "name": "Iron Body",
     "tier": "unique",
-    "text": "Your skin turns blades like a stubborn argument.",
+    "text": "Your skin turns blades like a stubborn argument. Lose 25% less health from harm. +1 action point a year.",
     "cheat": true,
     "rarity": "rare"
   },
@@ -62,7 +62,7 @@
     "id": "fates_favor",
     "name": "Fate's Favor",
     "tier": "unique",
-    "text": "The dice, the weather and the odd coincidence all lean your way.",
+    "text": "The odd coincidence leans your way. Once a year, a failed Luck check is rolled again.",
     "cheat": true,
     "rarity": "legendary"
   },
@@ -206,7 +206,7 @@
     "id": "second_dawn",
     "name": "Second Dawn",
     "rarity": "legendary",
-    "text": "Once per bloodline, return from death with 30 health.",
+    "text": "Once per bloodline, return from death with 30 health. If you were old, some of your years come back too.",
     "cheat": true,
     "tier": "unique"
   },

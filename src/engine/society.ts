@@ -1,4 +1,4 @@
-import type { Life } from './types'
+import type { Content, Life } from './types'
 
 export const CLASS_RANK = { commoner: 0, merchant: 1, noble: 2, royal: 3 } as const
 export type LifeClass = keyof typeof CLASS_RANK
@@ -14,6 +14,11 @@ export function standingTier(standing: number): 'feared' | 'tolerated' | 'accept
 export function effectiveStanding(life: Life): number {
   const standing = life.standing[life.kingdom] ?? 0
   return life.evolution.guise ? Math.max(standing, 40) : standing
+}
+
+/** Standing needed to open a business. Beastblood folk start as outsiders everywhere, so being tolerated is enough. */
+export function businessBar(life: Life, content: Content): number {
+  return content.races.find((race) => race.id === life.raceId)?.family === 'beastblood' ? 0 : 40
 }
 
 export function standingTierValue(life: Life): -2 | 0 | 1 {

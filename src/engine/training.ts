@@ -1,4 +1,4 @@
-import { classId, jobLevelOf } from './vocation'
+import { classId, jobLevelOf, traitsOf } from './vocation'
 import { tree } from '../content/vocations'
 import { effectiveStanding } from './society'
 import type { Content, Life, School } from './types'
@@ -21,7 +21,7 @@ export function statTrainGain(value: number): number {
 }
 
 export function studyGain(life: Life, school: School): number {
-  const gain = 10 + Math.floor(life.stats[school.stat] / 5)
+  const gain = Math.floor((10 + Math.floor(life.stats[school.stat] / 5)) * (1 + (traitsOf(life).study ?? 0) / 100))
   return life.cheatSkill === 'ledger_mind' ? Math.floor(gain * 1.5) : gain
 }
 

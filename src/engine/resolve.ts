@@ -8,7 +8,7 @@ import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
 import { fillNames, withAffinity } from './people'
 import { rngFromState } from './rng'
-import { rescue } from './rescue'
+import { rescue, revive } from './rescue'
 import { adjustManaCost } from './skills'
 import { digestEvent, queueLosingControl } from './paths'
 import { updateArc } from './arcs'
@@ -121,6 +121,11 @@ export function resolveChoice(
     }
   }
 
+  const revived = life.alive && life.health <= 0 ? revive(life) : undefined
+  if (revived) {
+    life = revived.life
+    logs.push(revived.log)
+  }
   if (life.alive && life.health <= 0) {
     life.alive = false
     life.deathCause = 'health'
@@ -145,7 +150,7 @@ export function resolveChoice(
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text: fillNames(text, life, content, nextState.world.year) }))]
 
   return {
-    state: secondDawn(queueLosingControl({ ...nextState, life, chains, pending, rngState: rng.state() })),
+    state: secondDawn(queueLosingControl({ ...nextState, life, chains, pending, rngState: rng.state() }), content),
     logs,
   }
 }

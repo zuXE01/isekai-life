@@ -64,7 +64,7 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
       {grades.map((g,i)=><span key={g} data-weapon-rank={g} className="grade">{w.level>=i?'✓ ':''}{g} · {milestones[i]}</span>)}
     </>}
     {tab==='Classes'&&<>
-      <p>{l.vocation || !l.jobs.length ? 'Work any job you like. It pays, but only your class makes you stronger. Your class gains' : 'Declare a combat class in Train after your Calling. Paid work uses a separate profession. Your active class gains'} {l.raceId==='human'?24:20} XP per year.</p>
+      <p>{l.vocation || !l.jobs.length ? 'Work any job you like. It pays, but only your class levels make you stronger. Your class gains' : 'Declare a combat class in Train after your Calling. Paid work uses a separate profession. Your active class gains'} {l.raceId==='human'?24:20} XP per year.</p>
       {current&&practice&&act&&<button className="choice" disabled={busy||!practice.enabled} onClick={act}>{practice.label}
         <small> · Level {current.level} · {active===l.focusJob?l.xp:l.career?.bank[active!]??0} XP · {l.actionPoints} AP left {practice.reason}</small></button>}
       {(l.vocation || !l.jobs.length) && <ClassTree life={l} content={c}/>}
@@ -91,7 +91,7 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
     </>}
     {tab==='Secrets' && <>
       <h3>Power codex</h3><p>Character level {characterLevel(l)} · Goddess favour {l.goddess.favour}</p>
-      {node('Sovereign gift','Appraisal Eye or Second Wind · Level '+SOVEREIGN_LEVEL(l)+' · A soul-shaking event and a Luck check.',l.skills.some(s=>s.tier==='sovereign'))}
+      {node('Sovereign gift','Appraisal Eye or Second Wind · '+(l.vocation?'Class level ':'Level ')+SOVEREIGN_LEVEL(l)+' · A soul-shaking event and a Luck check.',l.skills.some(s=>s.tier==='sovereign'))}
       {node('Soul forging','Keep a weapon equipped for ten years. A named weapon can pass to an heir.',l.inventory.some(i=>!!i.soulName))}
       {node('Goddess bargain','Reach +10 or −10 favour. Awakening needs +20. One bargain per life.',l.goddess.boonUsed)}
       {node('Monster evolution','Slimes and goblins can change form at levels 15, 25 and 40. Build affinity to 80 for a soul bond.',!!l.evolution.form)}

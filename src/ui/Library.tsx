@@ -201,7 +201,7 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
           const fresh=newGame(origin.game.seed,content,origin.game.meta,e.target.value)
           change({origin:{...origin,game:{...origin.game,rngState:fresh.rngState,life:{...fresh.life,name:life.name,appearance:life.appearance}}}})
         }}>{content.races.map(r=><option value={r.id} key={r.id}>{r.name}</option>)}</select></label>
-        <p>{Object.entries(race.statMods).map(([k,v])=>k.toUpperCase()+' '+(v>0?'+':'')+v).join(' · ')||'Balanced stats · faster class training'} · {race.lifespan?race.lifespan+' years':'Ageless'}{life.magic.awakened?' · Innate magic':' · '+(AWAKEN_BASE[race.id]*100).toFixed(1)+'% base awakening chance each year from 5 to 15'}</p>
+        <p>{Object.entries(race.statMods).map(([k,v])=>k.toUpperCase()+' '+(v>0?'+':'')+v).join(' · ')||'Balanced stats · faster class training'} · {race.lifespan?race.lifespan+' years':'Ageless'}{life.magic.awakened?' · Innate magic':' · '+(AWAKEN_BASE[race.id]*100).toFixed(1)+'% base awakening chance each year from 5 until your class is revealed at 12'}</p>
         <AppearanceEditor key={race.id} life={life} busy={waiting} save={appearance=>customize({appearance})}/>
       </details><ShieldView scale={4} arms={{field:raceField(life.raceId,content),division:"plain",charges:[]}}/><p>{life.log[0]?.text}</p>
       <p>Your gift · {content.skills.find(s => s.id === value.chosen)?.name}</p>

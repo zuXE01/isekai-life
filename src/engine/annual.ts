@@ -1,6 +1,7 @@
 import {chooseAvailable, type Action} from './actions'
 import {budget, routineLabels, type Routine} from './ap'
 import {roles} from './career'
+import {withWage} from './vocation'
 import {adjustGold,hasSkill} from './skills'
 import {schoolYears} from './training'
 import type {Content,GameState,Life} from './types'
@@ -19,7 +20,7 @@ export function annual(state:GameState,c:Content,years:number){
   const logs:string[]=[]
   const job=roles(state.life,c).profession
   const employment=state.life.jobs.find(j=>j.jobId===job)
-  const pay=employment?adjustGold(state.life,6+2*employment.level+(hasSkill(state.life,'divine_merchant')?25:0))*years:0
+  const pay=employment?adjustGold(state.life,withWage(state.life,6+2*employment.level+(hasSkill(state.life,'divine_merchant')?25:0)))*years:0
   const routine=state.life.routine??[]
   let spent=0
   const skipped=new Set<string>()

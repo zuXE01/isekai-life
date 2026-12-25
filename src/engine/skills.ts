@@ -1,3 +1,4 @@
+import { EVOLVE_AT } from '../content/vocations'
 import { characterLevel, traitsOf } from './vocation'
 import { effectiveStat } from './gear'
 import { growthBonus } from './adaptation'
@@ -51,15 +52,16 @@ export function checkOdds(life: Life, check: Check, content: Content): number {
   return Math.max(0.05, Math.min(0.95, (101 - dc) / 100))
 }
 
-/** One class line cannot reach what a dozen did, so its bar is lower. */
-export const SOVEREIGN_LEVEL = (life: Life) => life.vocation ? 40 : 60
+/** With one class for life the bar is its level alone, so monster levels give no head start. Older lives count every level. */
+export const SOVEREIGN_LEVEL = (life: Life) => life.vocation ? EVOLVE_AT : 60
+const sovereignLevel = (life: Life) => characterLevel(life) - (life.vocation ? life.raceLevels : 0)
 
 export function tryEvolve(
   life: Life,
   content: Content,
   rng: Rng,
 ): { life: Life; logs: string[] } {
-  if (characterLevel(life) < SOVEREIGN_LEVEL(life) || !life.flags.soul_shaken) {
+  if (sovereignLevel(life) < SOVEREIGN_LEVEL(life) || !life.flags.soul_shaken) {
     return { life, logs: [] }
   }
   if (life.skills.some((entry) => sovereignOrHigher(entry.tier))) {

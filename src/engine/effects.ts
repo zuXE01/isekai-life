@@ -71,7 +71,7 @@ export function applyEffects(
       const reduced = adjustHealthLoss(next, -effects.health)
       const armor = next.inventory.find((item) => item.uid === next.equipped.armor)
       const armorItem = armor && content.items.find((item) => item.id === armor.itemId)
-      delta = -Math.max(1, reduced - (armorItem?.slot === 'armor' ? armorItem.guard ?? 0 : 0))
+      delta = -Math.max(1, reduced - (armorItem?.slot === 'armor' ? armorItem.guard ?? 0 : 0) - (traitsOf(next).guard ?? 0))
     }
     next.health = clamp(next.health + delta, 0, 100)
   }
