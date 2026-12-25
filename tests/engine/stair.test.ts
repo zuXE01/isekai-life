@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { STAIR } from '../../src/content/stair'
 import { availableActions, checkpoint, performAction, type Action } from '../../src/engine/actions'
-import { combatPower, diveRisk, floorDanger, resolveFloor } from '../../src/engine/combat'
+import { combatPower, floorDanger, resolveFloor } from '../../src/engine/combat'
 import { meetsRequires } from '../../src/engine/conditions'
 import { startFloor } from '../../src/engine/stair'
 import type { Rng } from '../../src/engine/rng'
@@ -37,11 +37,11 @@ describe('the Endless Stair', () => {
       events: content.worldEvents.filter((e) => e.dangerMod && e.kingdoms === 'all').map((e) => ({ id: e.id, start: 0, end: 9 })) }
     expect(worldDangerMod(makeLife(), world, content, stair.kingdom)).toBe(1)
   })
-  it('pays no more for floors below twenty', () => {
+  it('pays no more for floors below five', () => {
     const rng = { d100: () => 100, int: (a: number) => a } as unknown as Rng
     const clear = (floor: number) => resolveFloor(makeLife(mighty), content, stair, floor, rng)
-    expect(clear(80)).toEqual(clear(20))
-    expect(clear(20)).toMatchObject({ kind: 'clear', gold: 20, xp: 300 })
+    expect(clear(80)).toEqual(clear(5))
+    expect(clear(5)).toMatchObject({ kind: 'clear', gold: 20, xp: 75 })
   })
   it('stays hidden until someone has heard of it', () => {
     expect(option(at())).toBeUndefined()
@@ -80,16 +80,40 @@ describe('landings', () => {
     const weak = performAction(at({ ...known, stair_landing_50: true }, { raceLevels: -900 }), content, ways[1]!.action).state
     expect(weak.life.finalMoment).toBe('The Endless Stair · Floor 1')
   })
-  it('says when a landing is almost certain death', () => {
-    const danger = floorDanger(stair, 51)
-    const power = (extra: number) => ({ raceLevels: danger - combatPower(makeLife({ age: 30, raceLevels: 0 }), content, 'expedition') + extra })
-    expect(diveRisk(makeLife({ age: 30, ...power(-71) }), content, stair, 51)).toBe(true)
-    expect(diveRisk(makeLife({ age: 30, ...power(-69) }), content, stair, 51)).toBe(false)
+  const power = (extra: number) => ({ raceLevels: floorDanger(stair, 51) - combatPower(makeLife({ age: 30, raceLevels: 0 }), content, 'expedition') + extra })
+  const spouse = makePerson({ id: 'p9', name: 'Dot', role: 'spouse', inParty: true, power: 0, affinity: 80 })
+  const skill = (id: string) => ({ skills: [{ skillId: id, tier: 'unique' as const }] })
+  it.each<[string, Partial<Life>]>([
+    ['hopeless', power(-71)], ['a fair climb', power(0)], ['weak and hurt', { ...power(-60), health: 20 }],
+    ['weaker and hurt', { ...power(-30), health: 10 }], ['strong but nearly dead', { ...power(0), health: 5 }],
+    ['strong and well', power(60)], ['a quiet way out', { ...power(-71), ...skill('quiet_step') }],
+    ['Second Wind left', { ...power(-71), ...skill('second_wind') }], ['a spent Second Wind', { ...power(-71), ...skill('second_wind'), flags: { second_wind_used: true } }],
+    ['the goddess watching', { ...power(-71), flags: { goddess_fight: true } }], ['a last resurrection', { ...power(-71), ...skill('lesson_luciel') }],
+    ['someone beside you', { ...power(-71), people: [spouse] }], ['someone beside you, both hurt', { ...power(-20), health: 5, people: [spouse] }],
+  ])('warns exactly when death is almost certain: %s', (_, life) => {
+    const state = diving(50, {}, life)
+    const label = availableActions(state, content)[0]!.label
+    let died = 0
+    let lost = 0
+    for (let i = 1; i <= 400; i++) {
+      const after = performAction({ ...state, rngState: i * 7919 }, content, { type: 'dive_deeper' }).state.life
+      if (!after.alive) died++
+      if (state.life.people.length && !after.people[0]!.alive) lost++
+    }
+    expect(label.includes('You will almost certainly die'), `${died} of 400 died`).toBe(died >= 320)
+    expect(label.includes('Dot will almost certainly die'), `${lost} of 400 lost Dot`).toBe(lost >= 320)
   })
-  it('warns inside the climb too', () => {
-    const label = (life: Partial<Life>) => availableActions(diving(50, {}, life), content)[0]!.label
-    expect(label({ raceLevels: -900 })).toContain('You will almost certainly die')
-    expect(label(mighty)).not.toContain('die')
+  it('pays for each floor once in a life, and never in guild fame', () => {
+    const guild = { guildId: 'lantern_guild', rank: 'F' as const, reputation: 0 }
+    const first = deeper(diving(30, {}, { ...mighty, guild })).state.life
+    expect(first.dive).toMatchObject({ floor: 31, loot: 20, xp: 75 })
+    expect(first.guild?.reputation).toBe(0)
+    for (let i = 1; i <= 60; i++) {
+      const friend = makePerson({ id: 'p1', role: 'friend', inParty: true, power: 20, affinity: 50 })
+      const again = performAction({ ...diving(3, {}, { ...mighty, people: [friend], deepestFloor: { [STAIR]: 31 } }), rngState: i * 7919 }, content, { type: 'dive_deeper' }).state.life
+      expect(again.dive).toEqual({ dungeonId: STAIR, floor: 4, loot: 0, xp: 0, items: [] })
+      expect(again.people[0]).toMatchObject({ power: 20, affinity: 50 })
+    }
   })
   it('keeps the landing when you die on the next floor', () => {
     const rested = deeper(diving(49))

@@ -87,7 +87,7 @@ const ROMANCE = new Set(['confess', 'marry', 'family'])
 const HOLDINGS = new Set(['travel', 'buy_property', 'upgrade', 'move_in', 'sell_property', 'start_business', 'manage', 'sell_business'])
 const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
 
-/** Start from the landing only when its first floor is more likely than not to go well. */
+/** Climb only when a floor new to this life is within reach, from the deepest safe start. */
 function stairWay(enabled: ActionOption[], life: Life, content: Content) {
   const ways = enabled.filter((o) => o.action.type === 'dive' && o.action.dungeon === STAIR)
   const power = combatPower(life, content, 'expedition') + partyBonus(life)
@@ -95,6 +95,8 @@ function stairWay(enabled: ActionOption[], life: Life, content: Content) {
     const floor = Number(/floor (\d+)/.exec(label)?.[1] ?? 1)
     return power - floorDanger(content.dungeons.find((d) => d.id === STAIR)!, floor) >= 0
   }
+  const stair = content.dungeons.find((d) => d.id === STAIR)!
+  if (power < floorDanger(stair, (life.deepestFloor[STAIR] ?? 0) + 1)) return undefined
   return ways.find((o) => safe(o.label))
 }
 

@@ -8,6 +8,7 @@ import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
 import { STAIR } from '../content/stair'
+import { diveWarning } from './risk'
 import { nextVoidCard } from './void'
 import { checkpoint, reachFloor, startFloor } from './stair'
 export { checkpoint } from './stair'
@@ -15,7 +16,7 @@ import { partyBonus } from './people'
 import { observeAction } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
-import { combatPower, diveRisk, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
+import { combatPower, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
 import { meetsRequires } from './conditions'
 import { characterLevel, clamp, gainXp } from './effects'
 import {
@@ -139,6 +140,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const d = content.dungeons.find((x) => x.id === life.dive!.dungeonId)
     const next = life.dive.floor + 1
     const foe = d && encounter(content.regions, d, next, life.age,life)
+    const warning = d?.id === STAIR ? diveWarning(life, content, d, next) : undefined
     const threat = d ? threatRank(floorDanger(d, next, worldDangerMod(life, state.world, content, d.kingdom)) + (foe?.danger ?? 0)) : '?'
     const boss = bossAhead(life, content)
     const actions: ActionOption[] = boss
@@ -150,7 +152,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       : [
           { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})` +
             (foe ? ` · ${foe.mythical ? 'Mythical ' : ''}${foe.name}` : '') +
-            (d?.id === STAIR && diveRisk(life, content, d, next) ? ' · You will almost certainly die' : ''), enabled: true },
+            (warning ? ` · ${warning}` : ''), enabled: true },
           { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
         ]
     actions.push(...useItemOptions(life, content))
@@ -628,20 +630,24 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[], world
     const hurt = { ...life, health: clamp(life.health - reduceLoss(r.healthLoss, life, content), 0, 100) }
     return hurt.health <= 0 ? hurt : bankDive(hurt, content, logs)
   }
+  const deeper = floor > (life.deepestFloor[d.id] ?? 0)
+  // The Stair never closes, so each of its floors pays once in a life.
+  const pays = deeper || d.id !== STAIR
+  const gold = pays ? r.gold : 0
   let next: Life = {
     ...life,
     health: clamp(life.health - reduceLoss(r.healthLoss, life, content), 0, 100),
-    dive: { ...dive, floor, loot: dive.loot + r.gold, xp: dive.xp + r.xp },
+    dive: { ...dive, floor, loot: dive.loot + gold, xp: dive.xp + (pays ? r.xp : 0) },
     people: life.people.map((p) =>
-      p.alive && p.inParty ? { ...withAffinity(p, 2).person, power: Math.min(150, p.power + 1) } : p,
+      pays && p.alive && p.inParty ? { ...withAffinity(p, 2).person, power: Math.min(150, p.power + 1) } : p,
     ),
   }
-  logs.push(`Floor ${floor} cleared (+${r.gold} gold).`)
-  if (floor > (life.deepestFloor[d.id] ?? 0)) {
+  logs.push(`Floor ${floor} cleared (+${gold} gold).`)
+  if (deeper) {
     next.deepestFloor = { ...next.deepestFloor, [d.id]: floor }
-    if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * Math.min(floor, d.rewardFloor ?? floor) }
+    if (next.guild && d.id !== STAIR) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * floor }
   }
-  next = rollLoot(next, content, rng, floor, logs)
+  if (pays) next = rollLoot(next, content, rng, floor, logs)
   if (d.id !== STAIR && !next.magic.awakened && !next.flags.magic_spring_queued && rng.chance(0.02)) {
     next.flags = { ...next.flags, magic_spring_ready: true }
   }
