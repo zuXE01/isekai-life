@@ -31,12 +31,12 @@ describe('the Void', () => {
   it('shows every place in order, then a quiet street for good', () => {
     let state = at()
     const seen: string[] = []
-    for (let i = 0; i < 8; i++) {
+    for (let i = 0; i < 11; i++) {
       state = visit({ ...state, life: { ...state.life, age: 30 + i, actionPoints: 10, gold: 100 } })
       seen.push(state.pending[0]!)
-      state = resolveChoice(state, content, 0).state
+      state = resolveChoice(state, content, content.eventsById.get(state.pending[0]!)!.choices.length - 1).state
     }
-    expect(seen).toEqual(['void_street', 'void_kitchen', 'void_shop', 'void_school', 'void_shoes', 'void_clock', 'void_quiet', 'void_quiet'])
+    expect(seen).toEqual(['void_street', 'void_kitchen', 'void_shop', 'void_school', 'void_shoes', 'void_clock', 'tenant_1', 'tenant_2', 'tenant_3', 'void_quiet', 'void_quiet'])
   })
   it('never kills anyone', () => {
     for (const event of voidEvents.filter((e) => !e.id.startsWith('tenant') && !e.id.startsWith('finale'))) for (let i = 0; i < event.choices.length; i++) {

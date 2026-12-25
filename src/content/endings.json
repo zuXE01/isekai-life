@@ -172,7 +172,8 @@
     "priority": 40,
     "requires": {
       "deathCause": [
-        "duel"
+        "duel",
+        "villain"
       ]
     }
   },

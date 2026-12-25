@@ -287,3 +287,32 @@ describe('the Pale Auctioneer', () => {
     expect(sales(advanceWorld(warned, content, rng(), 45))).toBe(1)
   })
 })
+
+it('says which age a choice needs', () => {
+  const choice = { label: 'x', requires: { minAge: 18 }, outcomes: [{ chance: 1, effects: {} }] }
+  expect(choiceBlockReason(makeLife({ age: 17 }), choice, content)).toBe('From age 18')
+})
+
+describe('the Tenant', () => {
+  const inVoid = (n: number, flags: Record<string, boolean> = {}) => makeState({
+    life: makeLife({ age: 40, health: 100, raceLevels: 900, vocation: undefined }), world: world({ void_open: true, ...flags }), pending: [`tenant_${n}`],
+  })
+  const cards = [1, 2, 3].map((n) => content.eventsById.get(`tenant_${n}`)!)
+  it('is met the first time, whatever you say', () => {
+    for (const choice of cards[0]!.choices) expect(take(inVoid(1), choice.label).world.flags.tenant_met).toBe(true)
+  })
+  it('strikes a bargain only if you take the key', () => {
+    for (const choice of cards[1]!.choices) {
+      expect(Boolean(take(inVoid(2), choice.label).world.flags.tenant_bargained), choice.label).toBe(choice.label.startsWith('Take the key'))
+    }
+  })
+  it('listens to anyone with a key, even from an earlier life', () => {
+    expect(blocked(inVoid(3), 'Hold the key up')).toBe("Needs the Tenant's key")
+    expect(blocked(inVoid(3, { tenant_bargained: true }), 'Hold the key up')).toBeNull()
+    expect(cards[2]!.choices.find((c) => c.fight)!.fight!.power).toBe(300)
+  })
+  it('is never gone for good', () => {
+    const flags = cards.flatMap((e) => e.choices.flatMap((c) => [c.success, c.failure, ...(c.outcomes ?? [])].flatMap((r) => r?.effects.deed?.flags ?? [])))
+    expect([...new Set(flags)].sort()).toEqual(['tenant_bargained', 'tenant_met'])
+  })
+})

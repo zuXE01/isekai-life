@@ -3,6 +3,7 @@ import type { GameState, Life } from './types'
 
 type World = GameState['world']
 
+/** Dives restart from the last 5th floor reached. */
 export const checkpoint = (deepest: number) => 5 * Math.floor(deepest / 5)
 
 /** The floor a dive starts below. The Stair's landings are shared by every life in the save. */

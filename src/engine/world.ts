@@ -1,4 +1,5 @@
 import { BENEATH } from '../content/stair'
+import { sellHour } from './keepers'
 import {historyStep,record} from './history'
 import { effectiveStanding, standingTier, standingTierValue } from './society'
 import type { Content, GameState, Kingdom, Life } from './types'
@@ -54,6 +55,15 @@ function appendNews(news: GameState['news'], year: number, text: string) {
   return [...news, { year, text }].slice(-12)
 }
 
+const SALE_EVERY = 20
+const WARNED_FOR = 40
+
+/** The Pale Auctioneer sells on a schedule, unless the Keepers were warned. */
+function saleDue({ flags, year, deeds }: GameState['world']): boolean {
+  return !!flags.auctioneer_known && !flags.auctioneer_done && year % SALE_EVERY === 0 &&
+    !deeds.some((deed) => deed.id === 'auctioneer_warned' && year - deed.year <= WARNED_FOR)
+}
+
 /** Advance world history for each resolved year in a tap. */
 export function advanceWorld(state: GameState, content: Content, rng: Rng, years: number, maxNews = 2): GameState {
   let world = state.world
@@ -71,6 +81,7 @@ export function advanceWorld(state: GameState, content: Content, rng: Rng, years
       return false
     })
     world = historyStep({ ...world, year, events },state,content)
+    if (saleDue(world)) ({ world, news } = sellHour({ ...state, world, news }, rng))
     if (events.length >= 2) continue
     for (const definition of content.worldEvents) {
       if (world.events.length >= 2) break

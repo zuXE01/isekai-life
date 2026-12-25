@@ -141,6 +141,7 @@ function blockReason(life: Life, choice: Choice, content: Content, world?: GameS
     if (reason) return reason
   }
   if (!req) return null
+  if (req.minAge !== undefined && life.age < req.minAge) return `From age ${req.minAge}`
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return 'Needs a free bag slot'
   if (req.minHealth !== undefined && life.health < req.minHealth) return `Needs ${req.minHealth} health`
   if (req.minMana !== undefined && life.mana < req.minMana) return `Needs ${req.minMana} mana`

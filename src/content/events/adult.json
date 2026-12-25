@@ -823,7 +823,7 @@
             "gold": 200,
             "happiness": 20
           },
-          "log": "You and the party broke the Ashen King. The realm sang your name wrong, but loudly."
+          "log": "You and the party broke the Ashen King. The realm sang your name wrong, but loudly. By spring he was back."
         },
         "failure": {
           "effects": {

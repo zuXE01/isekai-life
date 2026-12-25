@@ -84,7 +84,7 @@ export function checkContent(content: Content): string[] {
       if (!event.chainOnly) problems.push(`arc "${arc.id}" beat ${index + 1}: event "${beat.event}" must be chainOnly`)
       if (event.requires?.arcActive !== arc.id) problems.push(`arc "${arc.id}" beat ${index + 1}: event "${beat.event}" must require arcActive "${arc.id}"`)
       const branches = new Set(event.choices.map((choice) =>
-        choice.outcomes?.map((outcome) => outcome.effects.arc?.value).find((value) => value !== undefined),
+        [...(choice.outcomes ?? []), choice.success, choice.failure].map((branch) => branch?.effects.arc?.value).find((value) => value !== undefined),
       ).filter((value) => value !== undefined))
       if (branches.size < 2) problems.push(`arc "${arc.id}" beat ${index + 1}: needs at least two branches`)
       if (index > 0) {

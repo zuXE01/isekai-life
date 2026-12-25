@@ -43,5 +43,8 @@ export const voidEvents: GameEvent[] = [
     ['Sit on the kerb', 'You rest for as long as you like. It takes no time at all.', { health: 10 }]),
 ]
 
-/** The order places are found in. The quiet street is what is left. */
-export const voidOrder: string[] = voidEvents.map((event) => event.id).filter((id) => id !== VOID_QUIET)
+/** The order things are found in. The quiet street is what is left. */
+export const voidOrder = [
+  'void_street', 'void_kitchen', 'void_shop', 'void_school', 'void_shoes', 'void_clock',
+  'tenant_1', 'tenant_2', 'tenant_3',
+]

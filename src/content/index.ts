@@ -18,6 +18,7 @@ import { regions } from './bestiary'
 import dungeons from './dungeons.json'
 import { stair } from './stair'
 import { voidEvents } from './void'
+import { tenantEvents, villainArcs, villainEvents } from './villains'
 import quests from './quests.json'
 import duelists from './duelists.json'
 import items from './items.json'
@@ -120,7 +121,8 @@ export function loadContent(): Content {
     ...parse('events/earth.json', z.array(GameEventSchema), earthEvents),
     ...parse('events/secrets.json', z.array(GameEventSchema), secretEvents),
     ...parse('keepers.ts', z.array(GameEventSchema), keeperEvents),
-    ...parse('void.ts', z.array(GameEventSchema), voidEvents),
+    ...parse('villains.ts', z.array(GameEventSchema), villainEvents),
+    ...parse('void.ts', z.array(GameEventSchema), [...voidEvents, ...tenantEvents]),
   ]
   const events = parsedEvents.map((event) => ({
     ...event,
@@ -153,7 +155,7 @@ export function loadContent(): Content {
     kingdoms: parse('kingdoms.json', z.array(KingdomSchema), kingdoms),
     properties: parse('properties.json', z.array(PropertySchema), properties),
     businesses: parse('businesses.json', z.array(BusinessSchema), businesses),
-    arcs: parse('arcs.json', z.array(ArcSchema), arcs),
+    arcs: parse('arcs.json', z.array(ArcSchema), [...arcs, ...villainArcs]),
     worldEvents: parse('worldEvents.json', z.array(WorldEventSchema), worldHistory),
     earthIdeas: parse('earthIdeas.json', z.array(EarthIdeaSchema), earthIdeas),
     secrets: parse('secrets.json', z.array(SecretSchema), secrets),

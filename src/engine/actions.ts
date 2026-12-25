@@ -550,7 +550,6 @@ const updatePerson = (life: Life, id: string, fn: (p: Person) => Person): Life =
   people: life.people.map((p) => (p.id === id ? fn(p) : p)),
 })
 
-/** Dives restart from the last 5th floor reached. */
 /** End the dive, turning its loot and xp into gold and experience. */
 function bankDive(life: Life, content: Content, logs: string[]): Life {
   const dive = life.dive!
