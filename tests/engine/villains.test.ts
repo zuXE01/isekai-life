@@ -258,14 +258,14 @@ describe('the Pale Auctioneer', () => {
   })
   it('is weaker once the labels are swapped', () => {
     const power = (label: string) => content.eventsById.get('auctioneer_3')!.choices.find((c) => c.label.startsWith(label))!.fight!.power
-    expect([power('Climb onto the block'), power('Fight while the labels')]).toEqual([240, 200])
+    expect([power('Climb onto the block'), power('Fight while the labels')]).toEqual([200, 160])
     expect(blocked(inStory('auctioneer', 3), 'Fight while the labels')).not.toBeNull()
     const swapped = take(inStory('auctioneer', 2), 'Swap the labels')
     expect(blocked({ ...swapped, pending: ['auctioneer_3'] }, 'Fight while the labels')).toBeNull()
   })
   it('costs what it says', () => {
-    expect(take(inStory('auctioneer', 3), 'Outbid the room').life.gold).toBe(1000)
-    expect(blocked(inStory('auctioneer', 3, {}, { gold: 1999 }), 'Outbid the room')).toBe('Needs 2000 gold')
+    expect(take(inStory('auctioneer', 3), 'Outbid the room').life.gold).toBe(2200)
+    expect(blocked(inStory('auctioneer', 3, {}, { gold: 799 }), 'Outbid the room')).toBe('Needs 800 gold')
   })
   const pass = (flags: Record<string, boolean>, year: number, years: number, deeds: GameState['world']['deeds'] = []) =>
     advanceWorld(makeState({ world: { ...world(flags, year), deeds } }), content, rng(), years)

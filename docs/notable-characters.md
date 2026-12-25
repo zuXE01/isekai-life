@@ -15,7 +15,10 @@ The notable characters and enemies in Isekai Life, taken from `src/content` and 
 | Linn | Gap-toothed girl who calls Nera by a lost pet name and carries coins stamped with sleeping passengers | The Night Wash |
 | Master Iri | Teacher at the academy, fair on both sides of the fence | The Empty Bench, The River School, lessons |
 | The blind copyist | Remembers you bringing the lantern's name once before | Mystery chapter 2 |
-| The Ashen King | Tyrant whose army swallows villages. One card today; planned as a full villain | Adult guild card |
+| The Ashen King | Mayor of the lost town, who ran before its last evening closed. If tomorrow comes, so does his death. Villain | Adult guild card, The Ashen King |
+| The Unsigner | Tidy clerk who crosses names out of the ledger, and those people were never born. Villain | The Unsigner |
+| The Pale Auctioneer | Hunts Keepers and sells their hours, one every twenty years. Villain | The Pale Auctioneer |
+| The Tenant | Lives in the Void and wants the day kept empty. **Main villain** | The Void |
 | The ferryman | Wants to retire, but still holds a hundred prepaid fares | The Bell Ferry |
 | The palace seamstress | Knows six blankets were made and five came back | A Crown in the Cradle |
 | The retired printer | Carved a signature that looks like yours | The Borrowed Name |
@@ -36,10 +39,6 @@ Parents, siblings, friends, rivals, lovers, spouses and children are also charac
 | Character | Who they are |
 |---|---|
 | The One True Hero | Walked down centuries ago and has held the door shut since. Tired and glad of company |
-| The Tenant | Lives in the Void and wants the day kept empty. **Main villain** |
-| The Ashen King (full story) | Escaped the town. If tomorrow comes, so does his death |
-| The Unsigner | Crosses names out of the ledger, and those people were never born |
-| The Pale Auctioneer | Hunts Keepers and sells their hours |
 
 ## Masters (in the game)
 
@@ -266,11 +265,11 @@ Each guards one world-class item. You can talk, bargain, fight or walk away.
 
 | Group | Count | Status |
 |---|---|---|
-| Story characters | 18 | In the game |
+| Story characters | 21 | In the game |
 | Masters | 20 | In the game |
 | Duelists | 9 | In the game |
 | Dungeon bosses | 61 | In the game |
 | World bosses | 15 | In the game |
 | Mythical creatures | 30 | In the game |
 | Keepers | 30 | In the game |
-| New villains and the Hero | 4 | Planned |
+| The Hero | 1 | Planned |

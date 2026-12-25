@@ -70,6 +70,8 @@ export interface SimReport {
     /** Median deepest Stair floor among lives that went down. */
     stairMedianFloor: number
     voidPct: number
+    /** Of lives past 60 that could meet each villain, how many did; and of those meetings, how many ended them for good. */
+    villains: Record<string, { eligible: number; metPct: number; finishedPct: number }>
     seedsFiredPerLife: number
     ambitionsResolvedPerLife: number
     worldEventsPerCentury: number
@@ -537,6 +539,8 @@ export function simulateLives(
   let keepersMet = 0
   const stairFloors: number[] = []
   let voidVisitors = 0
+  const villains = Object.fromEntries(content.arcs.filter((arc) => arc.kind === 'villain').map((arc) => [arc.id, { eligible: 0, met: 0, finished: 0 }]))
+  const tenant = { eligible: 0, met: 0, finished: 0 }
   let firedSeeds = 0
   let resolvedAmbitions = 0
   let worldEventStarts = 0
@@ -552,6 +556,7 @@ export function simulateLives(
   for (let i = 0; i < n; i++) {
     let state = carry ?? newGame(rng.int(0, 0x7fffffff), content, meta)
     carry = undefined
+    const flagsAtBirth = state.world.flags
     let taps = 0
     let steps = 0
     let peakGold = state.life.gold
@@ -685,6 +690,20 @@ export function simulateLives(
     if (finished.life.flags.keeper_met) keepersMet++
     if (finished.life.deepestFloor[STAIR]) stairFloors.push(finished.life.deepestFloor[STAIR])
     if (finished.life.flags.void_year) voidVisitors++
+    if (finished.life.age >= 60) {
+      for (const [id, count] of Object.entries(villains)) {
+        if (!flagsAtBirth.stair_known || flagsAtBirth[id + '_done']) continue
+        count.eligible++
+        if (!finished.life.arcs.some((arc) => arc.id === id)) continue
+        count.met++
+        if (finished.world.flags[id + '_done']) count.finished++
+      }
+      if (finished.life.flags.void_year) {
+        tenant.eligible++
+        if (finished.world.flags.tenant_met) tenant.met++
+        if (finished.world.flags.tenant_bargained) tenant.finished++
+      }
+    }
     firedSeeds += lifeSeedsFired
     resolvedAmbitions += finished.life.people.filter((person) => person.ambition?.outcome !== undefined).length
     deedCount += finished.world.deeds.length
@@ -821,6 +840,11 @@ export function simulateLives(
       keeperMetPct: n > 0 ? (keepersMet / n) * 100 : 0,
       stairMedianFloor: median(stairFloors),
       voidPct: n > 0 ? (voidVisitors / n) * 100 : 0,
+      villains: Object.fromEntries(Object.entries({ ...villains, tenant }).map(([id, count]) => [id, {
+        eligible: count.eligible,
+        metPct: count.eligible > 0 ? (count.met / count.eligible) * 100 : 0,
+        finishedPct: count.met > 0 ? (count.finished / count.met) * 100 : 0,
+      }])),
       seedsFiredPerLife: n > 0 ? firedSeeds / n : 0,
       ambitionsResolvedPerLife: n > 0 ? resolvedAmbitions / n : 0,
       worldEventsPerCentury: worldYears > 0 ? (worldEventStarts / worldYears) * 100 : 0,

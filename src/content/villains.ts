@@ -3,7 +3,7 @@ import type { ArcDefinition, Choice, Effects, GameEvent, Requires } from '../sch
 type Story = 'ashen_king' | 'unsigner' | 'auctioneer'
 const arc = (id: Story, title: string, gaps: [number, number][], requires: Requires = {}): ArcDefinition => ({
   id, title, kind: 'villain', maxActive: 2,
-  trigger: { requires: { minAge: 18, worldFlag: ['stair_known'], notWorldFlag: [`${id}_done`], ...requires }, chance: 0.03 },
+  trigger: { requires: { minAge: 18, worldFlag: ['stair_known'], notWorldFlag: [`${id}_done`], ...requires }, chance: 0.02 },
   beats: gaps.map((gap, index) => ({ event: `${id}_${index + 1}`, gap })),
 })
 
@@ -62,12 +62,12 @@ const ashenKing: GameEvent[] = [
     ]),
   card('ashen_king', 3, 'The Last Evening',
     'He is alone on a hill, facing the wrong way for the sunset. "If Wednesday comes," says the Ashen King, "I\'m in it for about a minute."{if:ashen_king.talk=torn| He has kept the torn edge of the page.}', [
-      fight('Fight him', 230,
+      fight('Fight him', 200,
         ['He came apart like a log that had only looked whole. This time nobody will be meeting him again by spring.',
           { xp: 150, gold: 200, happiness: 8, ...over('ashen_king', 'beaten'), ...deed(kingDone, 'Beat the Ashen King, and this time it took.', kingDone) }],
         ['You hit him, and it was like hitting a fireplace. He walked off into the evening, which waited for him.',
           { happiness: -5, ...over('ashen_king', 'lost') }]),
-      test('Sit with him until dark', 'cha', 70,
+      test('Sit with him until dark', 'cha', 60,
         ['You talked about gutters, mostly. He had meant to get the gutters done. When it was dark he handed you his crown, and there was nobody holding it.',
           { kar: 8, happiness: 6, ...over('ashen_king', 'mercy'), ...deed(kingDone, 'Sat with the Ashen King until it was dark.', kingDone, 'ashen_king_mercy') }],
         ['You said something hopeful about tomorrow. It was the wrong word. He got up, and the hill was only a hill.',
@@ -106,12 +106,12 @@ const unsigner: GameEvent[] = [
     ]),
   card('unsigner', 3, 'Sign Here',
     'The ledger is open on the counter. {unwritten}\'s line is blank, and there is a pen. The clerk has gone to see about some tea.', [
-      test('Read the name off the plate you kept', 'cha', 60,
+      test('Read the name off the plate you kept', 'cha', 65,
         ['You copied it out, wobbly S and all. The clerk came back, read the line twice and sighed. "Well," they said. "It\'s in ink."',
           { rewrite: true, happiness: 12, ...over('unsigner', 'written'), ...deed(clerkDone, 'Wrote a name back into the Unsigner\'s ledger.', clerkDone) }],
         ['Your hand shook, and it came out as somebody else. The clerk blotted it and shut the book.', { happiness: -12, ...over('unsigner', 'lost') }],
         { requires: { arcBranch: { id: 'unsigner', key: 'plate', value: 'kept' } }, locked: 'Needs the plate you put away' }),
-      test('Write their name from memory', 'cha', 70,
+      test('Write their name from memory', 'cha', 75,
         ['You did not know it until the pen was moving. Then you knew the laugh as well, and the terrible hat.',
           { rewrite: true, happiness: 12, ...over('unsigner', 'written'), ...deed(clerkDone, 'Wrote a name back into the Unsigner\'s ledger.', clerkDone) }],
         ['You wrote three names and none of them turned round. The clerk took back the pen.', { happiness: -12, ...over('unsigner', 'lost') }]),
@@ -140,7 +140,7 @@ const auctioneer: GameEvent[] = [
     ]),
   card('auctioneer', 2, 'The Back Room',
     'Hours in jars, all along the wall. A dawn. A lunch. One of them is ticking at you.', [
-      test('Swap the labels', 'luk', 70,
+      test('Swap the labels', 'luk', 60,
         ['You swapped nine before the footsteps came. Somebody is going to pay a fortune for a lunch and get the washing-up.',
           { ...on('auctioneer', 'labels', 'swapped') }],
         ['You dropped a lid. It rolled all the way to a very clean pair of shoes.', { health: -10, ...on('auctioneer', 'labels', 'caught') }]),
@@ -152,17 +152,17 @@ const auctioneer: GameEvent[] = [
     ]),
   card('auctioneer', 3, 'Going, Going',
     'The paddle comes back in the post. This time it says LOT THIRTY-TWO, and the room is already leaning in. The next lot is you.', [
-      fight('Climb onto the block and fight', 240,
+      fight('Climb onto the block and fight', 200,
         ['You took the gavel off them and used it once. The jars all rang. Then, one by one, they were empty, and it was a little lighter outside.',
           freed('Broke up the Pale Auctioneer\'s last sale.')],
         ['"Sold," they said, before you had landed one. You climbed out of a window, still wearing the ticket.', { happiness: -6, ...over('auctioneer', 'lost') }]),
-      fight('Fight while the labels are wrong', 200,
+      fight('Fight while the labels are wrong', 160,
         ['They reached for a stolen midnight and got somebody\'s lunch. You did the rest.', freed('Broke up the Pale Auctioneer\'s last sale.')],
         ['They reached for a stolen midnight and found it on the second try. You got out in the dark.', { happiness: -6, ...over('auctioneer', 'lost') }],
         { requires: { arcBranch: { id: 'auctioneer', key: 'labels', value: 'swapped' } } }),
-      plain('Outbid the room · 2,000 gold',
+      plain('Outbid the room · 800 gold',
         ['You bought yourself, and then the shelf, and then the building. "Pleasure," whispered the Auctioneer, with nothing left to sell. You opened every jar.',
-          { ...freed('Outbid the Pale Auctioneer for everything on the shelf.'), gold: -2000 }], { requires: { minGold: 2000 } }),
+          { ...freed('Outbid the Pale Auctioneer for everything on the shelf.'), gold: -800 }], { requires: { minGold: 800 } }),
       plain('Slip out', ['You ducked under the last row. Behind you, the room bought your chair.', over('auctioneer', 'left')]),
     ]),
 ]

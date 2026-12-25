@@ -28,8 +28,8 @@
 | What | Value | Why |
 |---|---|---|
 | Starts | age 18+, `stair_known`, 3% a year each, at most two storylines at once (today's limit) | Most long lives meet one or two villains |
-| Fight power | Ashen King 230, Auctioneer 240, Tenant 300 | Below every Keeper. About 1 life in 50 reaches 260, so fighting is for strong lives and each villain has another way out |
-| Checks | dc 65–75 | An average life fails about half the time and can try again in a later life |
+| Fight power | Ashen King 200, Auctioneer 200 (160 after the swap), Tenant 300. Measured: at 230 and 240 almost nobody finished them | Below every Keeper. About 1 life in 50 reaches 260, so fighting is for strong lives and each villain has another way out |
+| Checks | dc 60–75 | An average life fails about half the time and can try again in a later life |
 | Auctioneer's sales | one Keeper every 20 world years while they are known and unbeaten | Slow enough to see coming; each sale makes the news |
 
 ## Flags
@@ -99,8 +99,8 @@ He is the town's old mayor. He ran out through the last evening before the godde
 | Beat | Card | Choices |
 |---|---|---|
 | 1 `ashen_king_1` | **The Ashen King, Again.** "He has been beaten before. It never takes. His army is at the river, and his soldiers cast no shadows at breakfast." | Hold the bridge (str 65) · Ask a prisoner what he wants (cha 65) · Leave it to others, which ends the thread |
-| 2 `ashen_king_2` | **A Man With a Calendar.** His tent holds one chair and a calendar with a single page. If you held the bridge, he respects you; if you asked, he already knows your name. | Tear out the page (he is angry; the last fight is at 230) · Ask about the town (opens the third way in beat 3) |
-| 3 `ashen_king_3` | **The Last Evening.** "If Wednesday comes, I'm in it for about a minute." | Fight him (230) · Sit with him until dark (needs the question from beat 2; cha 70; sets `ashen_king_mercy`) · Walk away |
+| 2 `ashen_king_2` | **A Man With a Calendar.** His tent holds one chair and a calendar with a single page. If you held the bridge, he respects you; if you asked, he already knows your name. | Tear out the page (he is angry; the last fight is at 200) · Ask about the town (opens the third way in beat 3) |
+| 3 `ashen_king_3` | **The Last Evening.** "If Wednesday comes, I'm in it for about a minute." | Fight him (200) · Sit with him until dark (needs the question from beat 2; cha 60; sets `ashen_king_mercy`) · Walk away |
 
 - [ ] **Step 1: Write failing tests:** the arc starts only at 18+ with `stair_known` and without `ashen_king_done`; both endings set `ashen_king_done`; only the second sets `ashen_king_mercy`; the second is locked with "Needs his trust" unless beat 2 was `ask`; walking away sets neither flag, so a later life can meet him.
 - [ ] **Step 2: Run.** Expected: FAIL, missing arc.
@@ -118,7 +118,7 @@ A very tidy clerk who keeps the ledger of everyone born. The goddess's town is t
 |---|---|---|
 | 1 `unsigner_1` | **A Gap at the Table.** Opening it uses `unwrite`. "You have laid one plate too many. You nearly remember why." | Keep the plate (you remember a name) · Put it away (easier now, harder later) |
 | 2 `unsigner_2` | **The Office of Corrections.** The clerk is polite and has your file. "Nobody was hurt. Nobody was anybody." | Steal the ledger page (luk 65) · Argue the sum (mag 65) · Accept the correction, which ends the thread |
-| 3 `unsigner_3` | **Sign Here.** {unwritten}'s line is blank, and there is a pen. | Write their name from memory (cha 70, or 60 if you kept the plate) · Sign your own name instead (always works; lose 10 years; brings them back) · Put the pen down |
+| 3 `unsigner_3` | **Sign Here.** {unwritten}'s line is blank, and there is a pen. | Write their name from memory (cha 75, or 65 if you kept the plate) · Sign your own name instead (always works; lose 10 years; brings them back) · Put the pen down |
 
 - [ ] **Step 1: Write failing tests:** the arc needs a living friend or sibling; beat 1 moves exactly one person out of `life.people`; both signing choices return them; "put the pen down" leaves them gone and does not set `unsigner_done`; an ageless race pays 30 health instead of years.
 - [ ] **Steps 2–5:** run (FAIL), implement, run (PASS), commit "Add the Unsigner". `ArcSchema` triggers check one list of roles together, so `RequiresSchema` gains `anyRole?: Role[]`.
@@ -132,8 +132,8 @@ They never raise their voice, because the room always leans in. They hunt Keeper
 | Beat | Card | Choices |
 |---|---|---|
 | 1 `auctioneer_1` | **Lot Thirty-One.** An invitation, with your name already on a paddle. Sets `auctioneer_known`. | Bid (200 gold; you learn how the sales work) · Look behind the curtain (luk 65) · Leave, which ends the thread |
-| 2 `auctioneer_2` | **The Back Room.** Hours in jars. One of them is ticking at you. | Swap the labels (luk 70; the last fight drops to 200) · Warn the Keepers (cha 65; no sale for 40 years) |
-| 3 `auctioneer_3` | **Going, Going.** The next lot is you. | Fight (240, or 200 after the swap) · Outbid the room (2,000 gold) · Slip out |
+| 2 `auctioneer_2` | **The Back Room.** Hours in jars. One of them is ticking at you. | Swap the labels (luk 60; the last fight drops to 160) · Warn the Keepers (cha 65; no sale for 40 years) |
+| 3 `auctioneer_3` | **Going, Going.** The next lot is you. | Fight (200, or 160 after the swap) · Outbid the room (800 gold) · Slip out |
 
 - [ ] **Step 1: Write failing tests:** beating or outbidding them sets `auctioneer_done` and releases every sold hour plus two; with `auctioneer_known`, world year 20 sells one Keeper and adds news "Sold: one hour, one careful owner."; no sale before they are known or after they are done; a warned save sells nothing for 40 years; a sold Keeper is never met.
 - [ ] **Steps 2–5:** run (FAIL), implement, run (PASS), commit "Add the Pale Auctioneer". Fight power is fixed per choice, so the swap is a second Fight choice shown by `arcBranch`.
