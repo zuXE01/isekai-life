@@ -76,7 +76,9 @@ export function resolveChoice(
     if (r.unlockEnding) life.flags = { ...life.flags, [`ending_${r.unlockEnding}`]: true }
     nextState = { ...nextState, life }
     if (r.story?.arc) {
-      nextState = updateArc(nextState, r.story.arc, content, rng)
+      // With nobody left to cross out, the story has nothing to give back.
+      const nobody = effects.unwrite && !life.unwritten && r.story.arc.advance
+      nextState = updateArc(nextState, nobody ? { end: nobody, outcome: 'nobody' } : r.story.arc, content, rng)
       life = nextState.life
     }
     if (r.story?.seed && !nextState.seeds.some((seed) => seed.id === r.story!.seed!.id)) {

@@ -316,3 +316,37 @@ describe('the Tenant', () => {
     expect([...new Set(flags)].sort()).toEqual(['tenant_bargained', 'tenant_met'])
   })
 })
+
+describe('after the review', () => {
+  const sold = (state: GameState) => Object.keys(state.world.flags).filter((k) => k.endsWith('_sold')).length
+  it('keeps at most three hours on the shelf, however long the life', () => {
+    let state = makeState({ world: world({ auctioneer_known: true }) })
+    for (let tap = 0; tap < 60; tap++) state = advanceWorld(state, content, rng(), 10)
+    expect(sold(state)).toBe(3)
+  })
+  it('stops recruiting against the Ashen King once he is gone', () => {
+    const requires = content.eventsById.get('adult_demon_expedition')!.requires!
+    expect(requires.notWorldFlag).toEqual(['ashen_king_done'])
+  })
+  it('never says you got away from a fight that killed you', () => {
+    for (const choice of content.eventsById.get('auctioneer_3')!.choices.filter((c) => c.fight)) {
+      expect(choice.failure!.log).not.toMatch(/climbed out|got out|escaped/)
+    }
+  })
+  it('locks a check that could kill you', () => {
+    for (const [id, beat, label, needs] of [['ashen_king', 1, 'Hold the bridge', 21], ['auctioneer', 2, 'Swap the labels', 11]] as const) {
+      expect(blocked(inStory(id, beat, {}, { health: needs - 1 }), label)).toBe(`Needs ${needs} health`)
+      const hurt = take(inStory(id, beat, {}, { health: needs, stats: { str: 0, mag: 0, cha: 0, luk: 0, kar: 0 } }), label, false)
+      expect(hurt.life.alive).toBe(true)
+    }
+  })
+  it('ends quietly when there is nobody left to cross out', () => {
+    const after = take(inStory('unsigner', 1, {}, { people: [spouse] }), 'Put it away')
+    expect(after.life.unwritten).toBeUndefined()
+    expect(story(after, 'unsigner').ended).toBe(true)
+  })
+  it('does not give away the name you have to remember', () => {
+    const event = content.eventsById.get('unsigner_3')!
+    expect(fillNames(event.text, makeLife({ unwritten: friend70 }))).not.toContain('Ada')
+  })
+})

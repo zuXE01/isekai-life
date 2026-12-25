@@ -57,10 +57,13 @@ function appendNews(news: GameState['news'], year: number, text: string) {
 
 const SALE_EVERY = 20
 const WARNED_FOR = 40
+/** A long life would otherwise watch every Keeper go. */
+const SHELF_SPACE = 3
 
 /** The Pale Auctioneer sells on a schedule, unless the Keepers were warned. */
 function saleDue({ flags, year, deeds }: GameState['world']): boolean {
   return !!flags.auctioneer_known && !flags.auctioneer_done && year % SALE_EVERY === 0 &&
+    Object.keys(flags).filter((id) => /^keeper_.*_sold$/.test(id) && flags[id]).length < SHELF_SPACE &&
     !deeds.some((deed) => deed.id === 'auctioneer_warned' && year - deed.year <= WARNED_FOR)
 }
 
