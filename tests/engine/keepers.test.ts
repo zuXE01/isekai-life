@@ -1,6 +1,9 @@
 import { expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { keeperEvents, keepers } from '../../src/content/keepers'
+import { KEEPER_CHANCE, keeperVisit } from '../../src/engine/keepers'
+import type { GameState, Life } from '../../src/engine/types'
+import { makeLife, makeState } from '../helpers/fixtures'
 
 const content = loadContent()
 const world = content.items.filter((i) => i.weaponRank === 'World' || i.gearRank === 'World')
@@ -55,4 +58,50 @@ it('gives both cards the same four ways out', () => {
     })
     expect(leave!.outcomes![0]!.effects.deed!.flags).toEqual([known])
   }
+})
+
+const at = (id: string, age: number, over: Partial<Life> = {}, flags: Record<string, boolean> = {}): GameState => {
+  const base = makeState({ life: { ...makeLife({ id, age }), ...over } })
+  return { ...base, world: { ...base.world, flags } }
+}
+const ids = Array.from({ length: 10_000 }, (_, i) => `life-${i}-0`)
+const meeting = ids.find((id) => keeperVisit(at(id, 40)))!
+const goneFlags = (except?: string) =>
+  Object.fromEntries(keepers.filter((k) => k.itemId !== except).map((k) => [`keeper_${k.itemId}_gone`, true]))
+
+it('fixes the meeting by the life, so a reload cannot reroll it', () => {
+  const state = at(meeting, 40)
+  const before = structuredClone(state)
+  expect(keeperVisit(structuredClone(state))).toBe(keeperVisit(state))
+  expect(state).toEqual(before)
+})
+
+it('comes once per life, at an age between 16 and 40', () => {
+  const firstAges = ids.filter((id) => keeperVisit(at(id, 40))).map((id) => {
+    for (let age = 0; ; age++) if (keeperVisit(at(id, age))) return age
+  })
+  expect(Math.min(...firstAges)).toBe(16)
+  expect(Math.max(...firstAges)).toBe(40)
+  expect(keeperVisit(at(meeting, 300))).toBe(keeperVisit(at(meeting, 40)))
+  expect(keeperVisit(at(meeting, 40, { flags: { keeper_met: true } }))).toBeUndefined()
+})
+
+it('uses the second card once the world knows the Keeper', () => {
+  const first = keeperVisit(at(meeting, 40))!
+  expect(keeperVisit(at(meeting, 40, {}, { [`${first}_known`]: true }))).toBe(`${first}_again`)
+})
+
+it('skips Keepers who are gone or whose item you carry', () => {
+  const only = goneFlags('world_sword')
+  expect(keeperVisit(at(meeting, 40, {}, only))).toBe('keeper_world_sword')
+  expect(keeperVisit(at(meeting, 40, { inventory: [{ uid: 'i1', itemId: 'world_sword', years: 0 }] }, only))).toBeUndefined()
+  expect(keeperVisit(at(meeting, 40, {}, goneFlags()))).toBeUndefined()
+})
+
+it('chooses about 12% of lives, and every Keeper gets a turn', () => {
+  const visits = ids.map((id) => keeperVisit(at(id, 40))).filter((id) => id !== undefined)
+  expect(visits.length / ids.length).toBeGreaterThan(KEEPER_CHANCE - 0.01)
+  expect(visits.length / ids.length).toBeLessThan(KEEPER_CHANCE + 0.01)
+  expect(KEEPER_CHANCE).toBe(0.12)
+  expect(new Set(visits).size).toBe(30)
 })
