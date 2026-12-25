@@ -805,6 +805,9 @@
     "weight": 7,
     "once": true,
     "requires": {
+      "notWorldFlag": [
+        "ashen_king_done"
+      ],
       "flag": [
         "guild_member"
       ]
