@@ -1,9 +1,23 @@
 import {masters,routes} from '../content/destiny'
 import {focusRole,roles} from './career'
+import {pathStep} from './paths'
 import {characterLevel,gainXp} from './effects'
 import {levelCap,traitsOf} from './vocation'
 import {adjustGold} from './skills'
-import type {Life,Content,GameState} from './types'
+import type {Life,Content,GameEvent,GameState} from './types'
+
+// Martial schools teach a way of fighting, so any master of a fitting weapon may come.
+const schoolWeapons:Record<string,string[]>={
+  tempest_school:['greatsword','axe','gauntlets'],
+  still_water_school:['sword','spear','hammer'],
+  serpent_school:['dagger','whip','scythe'],
+}
+
+/** Two school ranks are worth about ten weapon practices. */
+function schoolScore(l:Life,id:string){
+  const m=l.mastery[id]
+  return m?m.rank*5+Math.floor(m.progress/20):0
+}
 
 export function director(l:Life,c:Content){
   if(l.age<10 || l.flags.apprentice || l.age-Number(l.flags.last_teacher??-10)<4)return
@@ -11,8 +25,8 @@ export function director(l:Life,c:Content){
   const candidates=masters.flatMap(m=>{
     if(l.flags['met_'+m.id] || l.skills.some(s=>s.skillId===m.id))return []
     const w=l.weaponPractice?.[m.discipline]
-    const school=l.mastery[m.discipline]
-    const score=w?w.drills+w.fights:school&&l.magic.awakened?school.rank*10+Math.floor(school.progress/10):0
+    const martial=Object.keys(schoolWeapons).filter(id=>schoolWeapons[id].includes(m.discipline)).map(id=>schoolScore(l,id))
+    const score=(w?w.drills+w.fights:0)+(l.magic.awakened?schoolScore(l,m.discipline):0)+Math.max(0,...martial)
     if(!score)return []
     const setback=Number(l.flags.lost_duels??0)
     const need=score+Math.min(6,setback*2)
@@ -74,12 +88,14 @@ export function teacherChoice(l:Life,event:string){
   return {...l,flags:{...l.flags,last_teacher:l.age,['met_'+m.id]:true,['met_age_'+m.id]:l.age,lost_duels:0}}
 }
 
-export function storyWeight(state:GameState,tags:string[]=[],rolesInScene:string[]=[]){
+/** How strongly a random card suits this life. The strongest single reason counts. */
+export function storyWeight(state:GameState,c:Content,event:Pick<GameEvent,'tags'|'requires'>){
   const l=state.life
-  if(!tags.length)return 1
-  if(l.path && tags.includes('study') && l.path.digestion<100)return 1.5
-  if(Number(l.flags.lost_duels??0)>=2 && tags.some(t=>['train','training','battle','duel'].includes(t)))return 3
-  if(tags.includes('people') && rolesInScene.length && l.people.some(p=>p.alive&&p.affinity<25&&rolesInScene.includes(p.role)))return 2
-  if(l.businesses.length && tags.some(t=>['merchant','trade','craft'].includes(t)))return 2
+  const has=(tags:string[])=>event.tags?.some(t=>tags.includes(t))
+  if(Number(l.flags.lost_duels??0)>=2 && has(['training']))return 3
+  // The same tags digest the step, so a favoured card is one that moves the pathway forward.
+  if(l.path && l.path.digestion<100 && has(pathStep(l,c)?.roleTags??[]))return 2
+  if(l.people.some(p=>p.alive&&p.affinity<25&&event.requires?.hasRole?.includes(p.role)))return 2
+  if(l.businesses.length && has(['merchant','craft']))return 2
   return 1
 }

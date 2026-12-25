@@ -2,6 +2,7 @@ import {rich} from './Rich'
 import Modal from './Modal'
 import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fightPower, nearlyHopeless } from '../../engine/combat'
+import { costsControl } from '../../engine/paths'
 import { fillNames } from '../../engine/people'
 import { couldKill } from '../../engine/risk'
 import { checkOdds, hasSkill } from '../../engine/skills'
@@ -54,6 +55,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
               {!c.fight && !reason && couldKill(life, c, content) && <span className="reason"> · This could kill you</span>}
               {c.fight && <span className="reason"> · Their power {c.fight.power} · yours {fightPower(life, content)}
                 {nearlyHopeless(life, content, c.fight.power) && ' · You will almost certainly die'}</span>}
+              {reason === null && costsControl(life, c) && <span className="reason"> · This could kill you</span>}
               {reason !== null && <span className="reason"><span aria-hidden="true"> 🔒</span> — {reason}</span>}
             </button>
           )

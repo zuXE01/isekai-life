@@ -34,7 +34,7 @@ export const pathCards=routes.map(r=>({
   id:'power_legacy_'+r.id,title:r.path,text:r.hook,ageRange:[16,1000],once:true,weight:8,
   requires:{minJobLevel:{[r.job]:1},notFlag:['on_path','path_known_'+r.id],pathOpen:r.id},
   choices:[
-    {label:'Follow the clue',requires:{pathOpen:r.id},outcomes:[{chance:1,log:'You found the first six formulas for '+r.path+'. The fifth step still needs its ingredients.',
+    {label:'Follow the clue · closes all other pathways',requires:{pathOpen:r.id},outcomes:[{chance:1,log:'You found the first five formulas for '+r.path+'. Each one still needs its ingredients.',
       effects:{flag:{['path_known_'+r.id]:true,['ritual_'+r.id+'_5']:true,...Object.fromEntries([9,8,7,6,5].map(n=>['recipe_'+r.id+'_'+n,true]))}}}]},
     {label:'Pass the clue to another apprentice',outcomes:[{chance:1,log:'A young apprentice promises to remember your kindness.',effects:{kar:3}}]}
   ]
@@ -72,10 +72,13 @@ const teachers=[
  ['Noctis','umbral','Abyssal Eclipse','Your shadow walks away. A stranger offers to help you catch it.'],
  ['Chrona','staff','Moment Reversal','A clockmaker spills a cup of tea. You watch the drops climb back into it.'],
  ['Aether','wand','Dimensional Severance','A door opens in the middle of a field. Aether steps out of it twice.'],
+ ['Ottoline','crossbow','Patient Quarrel','A bolt hangs from a string above the inn door. Ottoline says it has not finished its flight.'],
+ ['Ibbet','grimoire','Margin of Error','A librarian hands you a book that corrects you. She wrote the corrections.'],
+ ['Corvane','whip','Borrowed Horizon','A drover cracks a whip once. Every cow in the valley turns left.'],
 ]
 export const masters=teachers.map(([name,discipline,art,story],i)=>({
   name,discipline,art,story,id:'lesson_'+slug(name),years:3,
-  bonus:3+i%4,focus:i%2?'expedition':'duel',age:38+i*7%31
+  bonus:3+i%4,focus:i%2||name==='Corvane'?'expedition':'duel',age:38+i*7%31
 }))
 export const visits=masters.map(m=>({
   id:'visit_'+m.id,chainOnly:true,ageRange:[10,10000],title:m.name+' · '+m.discipline,
@@ -83,7 +86,7 @@ export const visits=masters.map(m=>({
   choices:[
     {label:'Become an apprentice · 3 years',outcomes:[{chance:1,log:'You train with '+m.name+'. Your lessons start next year.',effects:{flag:{apprentice:true,['study_'+m.id]:true}}}]},
     {label:'Ask for one lesson instead',outcomes:[{chance:1,log:m.name+' corrects a habit you never noticed. You leave with a new way to practice.',effects:{xp:60}}]},
-    {label:'Challenge '+m.name,check:{stat:['flame','tide','gale','stone','radiance','umbral','staff','wand'].includes(m.discipline)?'mag':'str',dc:50},
+    {label:'Challenge '+m.name,check:{stat:['flame','tide','gale','stone','radiance','umbral','staff','wand','grimoire'].includes(m.discipline)?'mag':'str',dc:50},
       success:{log:'You catch '+m.name+' off guard. “Good. Tomorrow you start as my apprentice.”',effects:{xp:80,flag:{apprentice:true,['study_'+m.id]:true}}},
       failure:{log:'You hit the ground hard. '+m.name+' helps you up, then walks on.',effects:{health:-8,xp:20}}},
     {label:'Keep your own style',outcomes:[{chance:1,log:'You part as equals. The road ahead is yours.',effects:{happiness:4}}]}

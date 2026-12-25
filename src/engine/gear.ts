@@ -14,10 +14,19 @@ export interface OwnedItem {
   itemId: string
   years: number
   soulName?: string
+  arcane?: { pathId: string; step: number }
 }
 
 export function itemOf(owned: OwnedItem, content: Content): Item | undefined {
   return content.items.find((item) => item.id === owned.itemId)
+}
+
+/** Vials are named by what is in them; everything else by its item. */
+export function itemName(owned: OwnedItem, content: Content): string {
+  const name = itemOf(owned, content)?.name ?? owned.itemId
+  const path = owned.arcane && content.paths.find((entry) => entry.id === owned.arcane!.pathId)
+  if (!path) return name
+  return owned.itemId === 'essence' ? `${path.name} Essence` : `${path.name} Elixir · Step ${owned.arcane!.step}`
 }
 
 export function equippedItem(life: Life, slot: 'weapon' | 'armor' | 'accessory', content: Content): Item | undefined {

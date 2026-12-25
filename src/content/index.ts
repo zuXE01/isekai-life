@@ -41,6 +41,7 @@ import secrets from './secrets.json'
 import ambitions from './ambitions.json'
 import epitaphs from './epitaphs.json'
 import seasons from './seasons.json'
+import {cardTags} from './tags'
 import childhood from './events/childhood.json'
 import teen from './events/teen.json'
 import adult from './events/adult.json'
@@ -129,6 +130,7 @@ export function loadContent(): Content {
   ]
   const events = parsedEvents.map((event) => ({
     ...event,
+    tags: event.tags ?? cardTags[event.id],
     choices: event.choices.map((choice, index) => ({ ...choice, id: choice.id ?? `${event.id}_${index + 1}` })),
   }))
   return {

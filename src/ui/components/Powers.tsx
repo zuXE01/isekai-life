@@ -3,6 +3,7 @@ import {roles} from '../../engine/career'
 import {rich} from './Rich'
 import {DestinyTree} from './Journal'
 import { combinations } from '../../engine/resonance'
+import { pathStatus } from '../../engine/paths'
 import { higherCallings } from '../../engine/ascension'
 import { useState } from 'react'
 import type { Content, Life } from '../../engine/types'
@@ -74,8 +75,8 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
     </>}
     {tab==='Paths'&&<>
       <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. You can take only one Path per life. Discovering it closes the others.</p>
-      <p>Embody or follow your role until digestion reaches 100%, or the next drink costs extra sanity. Steps 4 to 0 always cost 20. Full digestion restores 5 each time you age. At zero sanity you may lose yourself.</p>
-      {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {l.path?.pathId===p.id?'Step '+l.path.step:l.flags['path_known_'+p.id]?'Known':'Undiscovered'}</summary><p>{rich(p.text)}</p>
+      <p>Embody or follow your role until digestion reaches 100%, or the next drink costs extra sanity. Steps 4 to 0 always cost 20. Full digestion restores 5 each time you age. Each time it falls to zero you may lose yourself, and die.</p>
+      {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {pathStatus(l,p.id)}</summary><p>{rich(p.text)}</p>
         <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,s.role+' · '+s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', ')+(s.ritual?' · Ritual':'')+(l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'),l.path?.pathId===p.id&&l.path.step<=s.step))}</div>
       </details>)}
     </>}

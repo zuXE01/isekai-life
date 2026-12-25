@@ -66,6 +66,6 @@ describe('Phase 5B UI', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Gear' }))
     const sheet = within(screen.getByRole('dialog', { name: 'Gear' }))
     expect(sheet.getByRole('heading', { name: 'Vials' })).toBeTruthy()
-    expect(sheet.getByRole('button', { name: 'Drink Arcane Elixir' })).toBeTruthy()
+    expect(sheet.getByRole('button', { name: 'Drink Chronicler Elixir · Step 9' })).toBeTruthy()
   })
 })

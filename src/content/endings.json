@@ -354,7 +354,7 @@
     "id": "the_thing_in_the_bell_tower",
     "title": "The Thing in the Bell Tower",
     "text": "The bells rang for a name that no longer belonged to the world.",
-    "priority": 80,
+    "priority": 94,
     "requires": {
       "deathCause": [
         "lost_control"
