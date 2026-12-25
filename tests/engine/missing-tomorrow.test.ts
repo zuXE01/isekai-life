@@ -77,7 +77,6 @@ function play(reload: boolean) {
     game = { ...resolveChoice(bare, content, fight).state, pending: [] }
     game = { ...game, life: { ...game.life, raceLevels: 95 } }
   }
-  while (!cards.slice(cards.lastIndexOf('finale_held_by_you') + 1).includes('tenant_3')) game = year(answer(visit(game)))
   game = answer(visit(game), `Free ${holder}`)
   expect(finaleState(game.world)).toBe('free')
   game = die(game)

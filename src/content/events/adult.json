@@ -9,8 +9,11 @@
     ],
     "weight": 20,
     "requires": {
-      "flag": [
-        "guild_member"
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
       ]
     },
     "cooldown": 5,
@@ -80,8 +83,11 @@
     ],
     "weight": 12,
     "requires": {
-      "flag": [
-        "guild_member"
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
       ]
     },
     "cooldown": 3,
@@ -836,10 +842,14 @@
     "once": true,
     "requires": {
       "notWorldFlag": [
-        "ashen_king_done"
+        "ashen_king_done",
+        "tomorrow_came"
       ],
-      "flag": [
-        "guild_member"
+      "inGuild": [
+        "lantern_guild",
+        "ninth_spire",
+        "quiet_hands",
+        "coinwright_league"
       ]
     },
     "choices": [

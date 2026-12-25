@@ -118,7 +118,7 @@ describe('landings', () => {
   it('keeps the landing when you die on the next floor', () => {
     const rested = deeper(diving(49))
     expect(rested.state.world.flags.stair_landing_50).toBe(true)
-    expect(rested.logs).toContain('You rest on the landing. Whoever comes next can start from here.')
+    expect(rested.logs).toContain('You reach a landing. Whoever comes next can start from here.')
     const child = makePerson({ id: 'kid', role: 'child', bornAt: 10 })
     const doomed = { ...rested.state, life: { ...rested.state.life, raceLevels: -900, people: [child] } }
     const dead = deeper(doomed).state

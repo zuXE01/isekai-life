@@ -452,7 +452,7 @@
             "effects": {
               "evolve": "goblin_scrapper"
             },
-            "log": "You put on everything that others had thrown away, and nothing got through it. You are a Scrapguard now."
+            "log": "You put on everything that others had thrown away, and nothing got through it."
           }
         ]
       },
@@ -464,7 +464,7 @@
             "effects": {
               "evolve": "goblin_shadow"
             },
-            "log": "You stood still, and the room forgot you. You are a Moss Sneak now."
+            "log": "You stood still, and the room forgot you."
           }
         ]
       },
@@ -476,7 +476,7 @@
             "effects": {
               "evolve": "goblin_veil"
             },
-            "log": "You walked past the last fire in somebody else's shape, and nobody called out. You are a Veil Runner now."
+            "log": "You walked past the last fire in somebody else's shape, and nobody called out."
           }
         ]
       },
@@ -488,7 +488,7 @@
             "effects": {
               "evolve": "goblin_chieftain"
             },
-            "log": "They'd begun waiting for you to sit down first. You are a Hearth Chieftain now."
+            "log": "They'd begun waiting for you to sit down first."
           }
         ]
       },
@@ -500,7 +500,7 @@
             "effects": {
               "evolve": "goblin_heartbound"
             },
-            "log": "You tied your life to another, and it held them all. You are Heartbound Kin now."
+            "log": "You tied your life to another, and it held them all."
           }
         ]
       },
@@ -512,7 +512,7 @@
             "effects": {
               "evolve": "goblin_highlord"
             },
-            "log": "The clans came down out of the hills with their spears pointing at the ground. You are a Highland Crown now."
+            "log": "The clans came down out of the hills with their spears pointing at the ground."
           }
         ]
       },
@@ -524,7 +524,7 @@
             "effects": {
               "evolve": "goblin_nightlord"
             },
-            "log": "You led them out between two armies, and neither one heard a baby cry. You are a Nightpath Lord now."
+            "log": "You led them out between two armies, and neither one heard a baby cry."
           }
         ]
       },

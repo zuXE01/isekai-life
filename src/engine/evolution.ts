@@ -58,7 +58,7 @@ export function evolve(life: Life, formId: string, content: Content): { life: Li
     const skill = content.skills.find((item) => item.id === form.skill)
     if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })
   }
-  return { life: next, logs: [`You evolved into a ${form.name}.`] }
+  return { life: next, logs: [`You evolved into ${/^[AEIOU]/.test(form.name) ? 'an' : 'a'} ${form.name}.`] }
 }
 
 export function raceName(life: Life, content: Content): string {

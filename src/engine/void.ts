@@ -9,7 +9,7 @@ export function nextVoidCard(state: GameState, content: Content): string {
   if (state.world.flags.tomorrow_came) return MORNING
   const last = finaleCard(state)
   const seen = (id: string) => state.life.seenEvents.includes(id)
-  // Once somebody has met the Hero, every later life knows the way.
-  if (state.world.flags.hero_met && !seen(last)) return last
+  // Once somebody has met the Hero, everyone knows the way to the door.
+  if (state.world.flags.hero_met) return last
   return voidOrder.find((id) => !seen(id) && meetsRequires(state.life, content.eventsById.get(id)?.requires, content, state)) ?? last
 }

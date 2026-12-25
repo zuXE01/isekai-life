@@ -94,11 +94,11 @@ describe('meeting Wendell', () => {
     expect(text({ ashen_king_mercy: true })).toContain('mayor')
     expect(text({})).not.toContain('mayor')
   })
-  it('lets later lives go straight to the door once, then look around', () => {
+  it('lets later lives go straight to the door, every time', () => {
     const later = visit(below(met, { seenEvents: ['hero_talk'] }))
     expect(later.pending).toEqual(['finale_held'])
     const waited = choose(later, 'Not today')
-    expect(visit(waited).pending).toEqual(['void_street'])
+    expect(visit(waited).pending).toEqual(['finale_held'])
   })
 })
 
@@ -128,7 +128,7 @@ describe('the three ways out', () => {
     expect(out.life).toMatchObject({ alive: true, gold: atDoor().life.gold + 300 })
     expect(out.world.flags.tenant_loose).toBe(true)
     expect(ending(out)).toBe('do_not_disturb')
-    expect(labels(atDoor({ tenant_bargained: true })).join()).toContain('Give the Tenant your key')
+    expect(labels(atDoor({ tenant_bargained: true }, { flags: { tenant_key: true } })).join()).toContain('Give the Tenant your key')
   })
   it('puts the day back, and forgets the bad ending', () => {
     const out = atDoor({ tenant_loose: true })

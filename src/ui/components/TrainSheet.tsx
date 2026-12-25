@@ -26,6 +26,7 @@ const GROUPS: ActionGroup[] = [
   { title: 'Path', types: ['research','source_material','brew', 'embody'] },
   { title: 'Rest', types: ['rest'] },
   { title: 'Faith', types: ['pray', 'defy', 'bargain'] },
+  { title: 'Leaving', types: ['depart'] },
 ]
 
 interface Props {

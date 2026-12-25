@@ -4,7 +4,7 @@ import { observeTechnique } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { resolveCardFight } from './combat'
-import { choiceBlockReason } from './conditions'
+import { choiceBlockReason, dropStale } from './conditions'
 import { applyEffects } from './effects'
 import { fillNames, withAffinity } from './people'
 import { rngFromState } from './rng'
@@ -89,7 +89,7 @@ export function resolveChoice(
         id, event: seedEvent, from, to: now + inYears[1], carry, plantedBy: life.name,
       }]
     }
-    if (r.story?.releaseHours) nextState.world = releaseHours(nextState.world, r.story.releaseHours, rng)
+    if (r.story?.releaseHours) nextState.world = releaseHours(nextState.world, r.story.releaseHours, rng, state.pending)
     const deed = r.story?.deed ?? (r.story?.introduceIdea
       ? {
           id: `introduced_${r.story.introduceIdea}`,
@@ -141,7 +141,7 @@ export function resolveChoice(
   if (choice.requires?.knowsTechnique) life = learnCombination(observeTechnique(life, content, choice.requires.knowsTechnique),content)
   life.seenEvents = life.seenEvents.includes(event.id) ? life.seenEvents : [...life.seenEvents, event.id]
   if (event.cooldown) life.cooldowns = { ...life.cooldowns, [event.id]: life.age + event.cooldown }
-  let pending = state.pending.slice(1)
+  let pending = dropStale(life, state.pending.slice(1), content)
   if (life.alive && life.age >= 16 && !life.magic.awakened && life.health <= 10 && !life.flags.magic_near_death_queued) {
     life.flags = { ...life.flags, magic_near_death_queued: true }
     pending = ['magic_near_death', ...pending.filter((id) => id !== 'magic_near_death')]

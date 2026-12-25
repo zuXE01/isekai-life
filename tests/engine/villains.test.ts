@@ -251,10 +251,10 @@ describe('the Pale Auctioneer', () => {
   it.each(['Bid on it', 'Look behind the curtain', 'Leave'])('is known from then on: %s', (label) => {
     expect(take(inStory('auctioneer', 1), label).world.flags.auctioneer_known).toBe(true)
   })
-  it.each(['Climb onto the block', 'Outbid the room'])('frees the shelf and two more hours: %s', (label) => {
+  it.each(['Climb onto the block', 'Outbid the room'])('frees the shelf and three more hours: %s', (label) => {
     const won = take(inStory('auctioneer', 3, {}, {}, shelf), label)
     expect(won.world.flags.auctioneer_done).toBe(true)
-    expect(releasedHours(won.world)).toBe(3)
+    expect(releasedHours(won.world)).toBe(4)
   })
   it('is weaker once the labels are swapped', () => {
     const power = (label: string) => content.eventsById.get('auctioneer_3')!.choices.find((c) => c.label.startsWith(label))!.fight!.power
@@ -306,9 +306,11 @@ describe('the Tenant', () => {
       expect(Boolean(take(inVoid(2), choice.label).world.flags.tenant_bargained), choice.label).toBe(choice.label.startsWith('Take the key'))
     }
   })
-  it('listens to anyone with a key, even from an earlier life', () => {
+  it('listens to whoever took the key themselves', () => {
     expect(blocked(inVoid(3), 'Hold the key up')).toBe("Needs the Tenant's key")
-    expect(blocked(inVoid(3, { tenant_bargained: true }), 'Hold the key up')).toBeNull()
+    expect(blocked(inVoid(3, { tenant_bargained: true }), 'Hold the key up')).not.toBeNull()
+    const keyed = inVoid(3)
+    expect(blocked({ ...keyed, life: { ...keyed.life, flags: { ...keyed.life.flags, tenant_key: true } } }, 'Hold the key up')).toBeNull()
     expect(cards[2]!.choices.find((c) => c.fight)!.fight!.power).toBe(300)
   })
   it('is never gone for good', () => {
@@ -326,7 +328,7 @@ describe('after the review', () => {
   })
   it('stops recruiting against the Ashen King once he is gone', () => {
     const requires = content.eventsById.get('adult_demon_expedition')!.requires!
-    expect(requires.notWorldFlag).toEqual(['ashen_king_done'])
+    expect(requires.notWorldFlag).toEqual(['ashen_king_done', 'tomorrow_came'])
   })
   it('never says you got away from a fight that killed you', () => {
     for (const choice of content.eventsById.get('auctioneer_3')!.choices.filter((c) => c.fight)) {

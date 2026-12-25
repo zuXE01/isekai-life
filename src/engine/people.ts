@@ -30,7 +30,7 @@ export function livingWithRole(life: Life, role: Role): Person[] {
 
 function pickName(life: Life, content: Content, rng: Rng, sex: 'm' | 'f'): string {
   const list = content.names.given[sex]
-  const taken = new Set([life.name, ...life.people.filter((p) => p.alive).map((p) => p.name)])
+  const taken = new Set([life.name, ...(life.unwritten ? [life.unwritten.name] : []), ...life.people.filter((p) => p.alive).map((p) => p.name)])
   let name = list[rng.int(0, list.length - 1)]
   for (let i = 0; i < 5 && taken.has(name); i++) name = list[rng.int(0, list.length - 1)]
   return name
@@ -62,9 +62,11 @@ export function makePerson(
     if (!traits.includes(second)) traits.push(second)
   }
   const ambitionKind = rng.pickWeighted(content.ambitions.map((ambition) => ({ item: ambition.kind, weight: 1 })))
+  // Somebody unwritten still has a face, and nobody else gets it.
+  const faceSeed = life.id + ':' + (life.people.length + (life.unwritten ? 1 : 0))
   return {
     id: nextPersonId(life),
-    appearance:role==='child'?inheritedFace(life.id+':'+life.people.length,life.appearance??face(life.id)):face(life.id+':'+life.people.length),
+    appearance: role === 'child' ? inheritedFace(faceSeed, life.appearance ?? face(life.id)) : face(faceSeed),
     name: pickName(life, content, rng, sex),
     sex,
     raceId,

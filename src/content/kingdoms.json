@@ -183,7 +183,7 @@
     "festivals": [
       {
         "id": "mistral_coast_festival_1",
-        "name": "the Mistral Coast Lanternwake",
+        "name": "The Mistral Coast Lanternwake",
         "season": "summer",
         "cards": [
           "festival_mistral_coast_1_1",
@@ -193,7 +193,7 @@
       },
       {
         "id": "mistral_coast_festival_2",
-        "name": "the Mistral Coast Harvest Bell",
+        "name": "The Mistral Coast Harvest Bell",
         "season": "winter",
         "cards": [
           "festival_mistral_coast_2_1",

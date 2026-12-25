@@ -18,7 +18,8 @@ import { observeAction } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
 import { combatPower, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
-import { meetsRequires } from './conditions'
+import { deathless } from './ageing'
+import { dropStale, meetsRequires } from './conditions'
 import { characterLevel, clamp, gainXp } from './effects'
 import {
   canRequestPromotion, nextRank, promotionDc, questNumbers, rankIndex, rollQuestBoard,
@@ -112,6 +113,7 @@ export type Action =
   | { type: 'pray' }
   | { type: 'defy' }
   | { type: 'bargain' }
+  | { type: 'depart' }
 
 export interface ActionOption {
   action: Action
@@ -300,9 +302,10 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const faithReason = faithUsed ? 'Once per year' : undefined
   out.push(opt({ type: 'pray' }, `Pray (+${life.flags.pious ? 5 : 3} favour)`, faithReason))
   out.push(opt({ type: 'defy' }, 'Defy the goddess (−5 favour)', faithReason))
-  const bargainReason = life.goddess.boonUsed ? 'Already bargained in this life'
-    : Math.abs(life.goddess.favour) < 10 ? 'Needs favour of 10 or −10' : undefined
+  const bargainReason = tooYoung(12) ?? (life.goddess.boonUsed ? 'Already bargained in this life'
+    : Math.abs(life.goddess.favour) < 10 ? 'Needs favour of 10 or −10' : undefined)
   out.push(opt({ type: 'bargain' }, 'Bargain with the goddess', bargainReason))
+  if (deathless(life)) out.push(opt({ type: 'depart' }, 'Walk out of the story · This life ends here', undefined, true))
 
   const young = tooYoung(MIN_AGE.adventure)
   if (!life.guild) {
@@ -957,6 +960,11 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       logs.push(`You defied the goddess. Her favour is ${life.goddess.favour}.`)
       break
     }
+    case 'depart':
+      life = { ...life, alive: false, deathCause: 'departed', finalMoment: 'The open road' }
+      pending = []
+      logs.push('You put down your name, neatly, where somebody would find it. Then you walked until nobody could say how far you had gone.')
+      break
     case 'bargain': {
       if (!canBargain(life) || bargainPriceOptions(life).every((price) => !price.enabled)) throw new Error('No price can be paid')
       life = { ...life, goddess: { ...life.goddess, boonUsed: true } }
@@ -1061,9 +1069,9 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       break
     }
     case 'visit_void':
-      life.flags = { ...life.flags, void_year: life.age, ...doorFlags(state.world) }
+      life.flags = { ...life.flags, void_year: life.age, ...doorFlags(state.world, life) }
       pending = [nextVoidCard(state, content)]
-      logs.push('You went down to a day that has not happened yet.')
+      logs.push(state.world.flags.tomorrow_came ? 'You went down to see the town. It has a tomorrow now, and is using it.' : 'You went down to a day that has not happened yet.')
       break
     case 'dive_deeper': {
       const rng = rngFromState(rngState)
@@ -1357,5 +1365,5 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
   }
   life = learnCombination(observeAction(life, content, action),content)
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
-  return { state: secondDawn(queueLosingControl({ ...state, world, life, rngState, pending })), logs }
+  return { state: secondDawn(queueLosingControl({ ...state, world, life, rngState, pending: dropStale(life, pending, content) })), logs }
 }

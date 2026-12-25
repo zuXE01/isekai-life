@@ -145,7 +145,8 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
 
   const hasGhostThread = parent.arcs.some((arc) => !arc.ended) &&
     content.eventsById.get('epilogue_ghost')?.chainOnly
-  const epilogueKinds = hasGhostThread ? ['will', 'grave', 'ghost'] : ['will', 'grave', 'letter']
+  // Whoever holds the door is not dead, so there is no grave to visit.
+  const epilogueKinds = ['will', ...(parent.deathCause === 'the_door' ? [] : ['grave']), hasGhostThread ? 'ghost' : 'letter']
   const chains = epilogueKinds.flatMap((kind, index) => {
     const base = 'epilogue_' + kind
     const alternate = content.eventsById.get(base + '_2')

@@ -178,9 +178,7 @@
     "weight": 18,
     "once": true,
     "requires": {
-      "notFlag": [
-        "guild_member"
-      ]
+      "noGuild": true
     },
     "choices": [
       {
@@ -190,12 +188,12 @@
             "chance": 1,
             "effects": {
               "flag": {
-                "guild_member": true
+                "guild_runner": true
               },
               "gold": 10,
               "xp": 5
             },
-            "log": "You signed the roster. Your name is spelled wrong, but it is there."
+            "log": "You signed the runners' roster. It isn't membership, but your name is up there, spelled wrong."
           }
         ]
       },

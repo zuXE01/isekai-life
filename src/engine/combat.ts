@@ -10,6 +10,7 @@ import { characterLevel } from './effects'
 import type { Rng } from './rng'
 import { maxCircle, rankIn } from './training'
 import { effectiveStat, weaponPower } from './gear'
+import { rescue } from './rescue'
 import { pathBonus } from './paths'
 import type { Content, Duelist, Dungeon, Life, Rank } from './types'
 
@@ -117,7 +118,7 @@ export function fightPower(life: Life, content: Content): number {
 
 /** Whether at least 80 of the 100 rolls would be deadly. */
 export function nearlyHopeless(life: Life, content: Content, power: number): boolean {
-  return power - fightPower(life, content) > 60
+  return !rescue(life) && power - fightPower(life, content) > 60
 }
 
 /** A fight on an event card uses the same thresholds as a boss. */

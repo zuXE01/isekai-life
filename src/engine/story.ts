@@ -21,6 +21,13 @@ function addPending(cards: string[], id: string | undefined, state: GameState, l
 /** Resolve the scheduled story layer for one Age +1 tap without consuming blocked cards. */
 export function storyStep(state: GameState, content: Content, rng: Rng, limit = 4): { state: GameState; cards: string[] } {
   let next = startArcs(state, content, rng)
+  // Once the lost day is back, the lantern and the villains have nothing left to want.
+  if (next.world.flags.tomorrow_came) {
+    for (const { id } of activeArcs(next)) {
+      const kind = content.arcs.find((arc) => arc.id === id)?.kind
+      if (kind === 'villain' || kind === 'mystery') next = fadeArc(next, id)
+    }
+  }
   const cards: string[] = []
 
   const due = activeArcs(next).filter(entry => entry.nextAt <= next.life.age)

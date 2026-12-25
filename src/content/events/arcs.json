@@ -487,7 +487,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Finish Line — I chose to leave it there."
+            "log": "You stepped off. They ran it by themselves, and looked back twice."
           }
         ]
       }
@@ -754,7 +754,7 @@
                 "advance": "the_cursed_heirloom"
               }
             },
-            "log": "The Borrowed Bell — Wrap it in wool."
+            "log": "You wrapped it in two socks and a hat. It still rang when you said you weren't bothered."
           }
         ]
       },
@@ -771,7 +771,7 @@
                 "advance": "the_cursed_heirloom"
               }
             },
-            "log": "The Borrowed Bell — Ask a merchant about prices."
+            "log": "\"Priceless,\" said the merchant, and the bell went off like a fire alarm."
           }
         ]
       },
@@ -796,7 +796,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Borrowed Bell — I chose to leave it there."
+            "log": "It's in the attic now, under a blanket. You're very careful what you say on the stairs."
           }
         ]
       }
@@ -832,7 +832,7 @@
                 "advance": "the_cursed_heirloom"
               }
             },
-            "log": "An Honest Mistake — Visit immediately."
+            "log": "You went at once, with soup. It didn't ring again until you said that you'd been meaning to come."
           }
         ]
       },
@@ -849,7 +849,7 @@
                 "advance": "the_cursed_heirloom"
               }
             },
-            "log": "An Honest Mistake — Admit you are afraid."
+            "log": "You said it out loud, and the bell kept still. You went the next day, afraid, with soup."
           }
         ]
       }
@@ -885,7 +885,7 @@
                 "advance": "the_cursed_heirloom"
               }
             },
-            "log": "The Bellmaker — Ask for the clapper."
+            "log": "She put it in your palm. It's very small, for something that knew so much about you."
           }
         ]
       },
@@ -902,7 +902,7 @@
                 "advance": "the_cursed_heirloom"
               }
             },
-            "log": "The Bellmaker — Ask about her promises."
+            "log": "She opened her mouth to answer, and it rang before she'd said a word."
           }
         ]
       }
@@ -940,7 +940,7 @@
               },
               "remember": {
                 "id": "the_cursed_heirloom_final",
-                "text": "the final chime",
+                "text": "the bell that rang at lies",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -948,7 +948,7 @@
               },
               "happiness": 5
             },
-            "log": "The Final Chime — Melt them into one village bell."
+            "log": "It hangs in the square now. Market days are very loud, and prices have come down."
           }
         ]
       },
@@ -967,7 +967,7 @@
               },
               "remember": {
                 "id": "the_cursed_heirloom_final",
-                "text": "the final chime",
+                "text": "the bell that rang at lies",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -975,7 +975,7 @@
               },
               "kar": 3
             },
-            "log": "The Final Chime — Give each bell to a witness."
+            "log": "They wear them at weddings, mostly. There have been fewer weddings, and better ones."
           }
         ]
       }
@@ -1052,7 +1052,7 @@
                 "advance": "the_missing_sibling"
               }
             },
-            "log": "An Empty Bed — Search along the river."
+            "log": "You walked the bank until your lamp ran out. There was one crooked heel mark, heading for the road."
           }
         ]
       },
@@ -1069,7 +1069,7 @@
                 "advance": "the_missing_sibling"
               }
             },
-            "log": "An Empty Bed — Question the carters."
+            "log": "One carter remembered a passenger who sang the whole way. You had never heard {sibling} sing."
           }
         ]
       },
@@ -1094,7 +1094,7 @@
                 "carry": "life"
               }
             },
-            "log": "An Empty Bed — I chose to leave it there."
+            "log": "The watch wrote it down and shut the book. You've left the back door unlocked."
           }
         ]
       }
@@ -1133,7 +1133,7 @@
                 "advance": "the_missing_sibling"
               }
             },
-            "log": "The Boot Print — Buy a ticket."
+            "log": "You sat in the third row with your heart going. In the second act, somebody walked on in your boots."
           }
         ]
       },
@@ -1150,7 +1150,7 @@
                 "advance": "the_missing_sibling"
               }
             },
-            "log": "The Boot Print — Wait by the stage door."
+            "log": "It opened at midnight. A stranger in paint came out laughing, and stopped when they saw you."
           }
         ]
       }
@@ -1189,7 +1189,7 @@
                 "advance": "the_missing_sibling"
               }
             },
-            "log": "A New Name — Applaud from the back."
+            "log": "You clapped until your hands stung. {sibling} looked right at the back row, and missed a line."
           }
         ]
       },
@@ -1206,7 +1206,7 @@
                 "advance": "the_missing_sibling"
               }
             },
-            "log": "A New Name — Leave flowers backstage."
+            "log": "You left them with no note. {sibling} knew the string: it was off your parcel box."
           }
         ]
       }
@@ -1247,7 +1247,7 @@
               },
               "remember": {
                 "id": "the_missing_sibling_final",
-                "text": "the tour",
+                "text": "the sibling who ran away to the theatre",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -1255,7 +1255,7 @@
               },
               "happiness": 5
             },
-            "log": "The Tour — Promise to write every month."
+            "log": "You promised. The first letter came back in a week, with a playbill and one of your boots."
           }
         ]
       },
@@ -1274,7 +1274,7 @@
               },
               "remember": {
                 "id": "the_missing_sibling_final",
-                "text": "the tour",
+                "text": "the sibling who ran away to the theatre",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -1282,7 +1282,7 @@
               },
               "kar": 3
             },
-            "log": "The Tour — Go along for the first town."
+            "log": "You went as far as the first town, and held the ladder. You played a tree. It was a good tree."
           }
         ]
       }
@@ -1356,7 +1356,7 @@
                 "advance": "the_gifted_cult"
               }
             },
-            "log": "A Seat of Honour — Put down the cup."
+            "log": "You put it down full. The wine left a ring on the table that was still smoking in the morning."
           }
         ]
       },
@@ -1373,7 +1373,7 @@
                 "advance": "the_gifted_cult"
               }
             },
-            "log": "A Seat of Honour — Ask who paid for dinner."
+            "log": "Nobody knew. They each thought it had been one of the others. A white glove folded up the bill."
           }
         ]
       },
@@ -1398,7 +1398,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Seat of Honour — I chose to leave it there."
+            "log": "You sent your regrets. They sent a white glove, with nothing in it."
           }
         ]
       }
@@ -1434,7 +1434,7 @@
                 "advance": "the_gifted_cult"
               }
             },
-            "log": "The Waiting Room — Return the money."
+            "log": "You went down the queue with the cash box. Most of them wouldn't take it back. They asked you to touch the box."
           }
         ]
       },
@@ -1451,7 +1451,7 @@
                 "advance": "the_gifted_cult"
               }
             },
-            "log": "The Waiting Room — Ask what they need."
+            "log": "They needed a doctor, a roof, a son, and a letter read out. You could do the letter."
           }
         ]
       }
@@ -1487,7 +1487,7 @@
                 "advance": "the_gifted_cult"
               }
             },
-            "log": "An Unpaid Miracle — Tell her the truth."
+            "log": "\"I can't,\" you said. She was quiet, and then she thanked you. She said you were the first to tell her."
           }
         ]
       },
@@ -1504,7 +1504,7 @@
                 "advance": "the_gifted_cult"
               }
             },
-            "log": "An Unpaid Miracle — Expose the organiser."
+            "log": "You turned out his pockets on the stage. It took a while. There were a lot of pockets."
           }
         ]
       }
@@ -1542,7 +1542,7 @@
               },
               "remember": {
                 "id": "the_gifted_cult_final",
-                "text": "an empty shrine",
+                "text": "the woman who stayed when the crowd had gone",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -1550,7 +1550,7 @@
               },
               "happiness": 5
             },
-            "log": "An Empty Shrine — Open a free class."
+            "log": "Six people came to the first one. She sat at the front, and corrected you twice."
           }
         ]
       },
@@ -1569,7 +1569,7 @@
               },
               "remember": {
                 "id": "the_gifted_cult_final",
-                "text": "an empty shrine",
+                "text": "the woman who stayed when the crowd had gone",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -1577,7 +1577,7 @@
               },
               "kar": 3
             },
-            "log": "An Empty Shrine — Walk her home."
+            "log": "She knew the way better than you did. She showed you a shortcut, in the dark, by the smell of the bread."
           }
         ]
       }
@@ -1651,7 +1651,7 @@
                 "advance": "the_growing_debt"
               }
             },
-            "log": "One Copper — Ask for the receipt."
+            "log": "He gave you a receipt for asking. That was another copper."
           }
         ]
       },
@@ -1668,7 +1668,7 @@
                 "advance": "the_growing_debt"
               }
             },
-            "log": "One Copper — Follow him to the kitchen."
+            "log": "There was a place laid for you, and the soup was still warm. It had been warm for thirty years."
           }
         ]
       },
@@ -1693,7 +1693,7 @@
                 "carry": "life"
               }
             },
-            "log": "One Copper — I chose to leave it there."
+            "log": "You tore it up. That evening it was on your pillow, with a charge for paper."
           }
         ]
       }
@@ -1729,7 +1729,7 @@
                 "advance": "the_growing_debt"
               }
             },
-            "log": "Compound Interest — Check the sums."
+            "log": "The sums were right. It was the numbers that were wrong. The seven had teeth."
           }
         ]
       },
@@ -1746,7 +1746,7 @@
                 "advance": "the_growing_debt"
               }
             },
-            "log": "Compound Interest — Examine the ink."
+            "log": "It was fresh, though the date was old. It moved away from your finger."
           }
         ]
       }
@@ -1782,7 +1782,7 @@
                 "advance": "the_growing_debt"
               }
             },
-            "log": "A Hungry Book — Feed it scrap metal."
+            "log": "It ate a hinge, two nails and a spoon. Then it rolled over and showed you a page it had been hiding."
           }
         ]
       },
@@ -1799,7 +1799,7 @@
                 "advance": "the_growing_debt"
               }
             },
-            "log": "A Hungry Book — Read the original contract."
+            "log": "It was signed by a cook, two hundred years ago, in gravy. All he'd ever wanted was company at dinner."
           }
         ]
       }
@@ -1837,7 +1837,7 @@
               },
               "remember": {
                 "id": "the_growing_debt_final",
-                "text": "payment in full",
+                "text": "the ledger that ate coins",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -1845,7 +1845,7 @@
               },
               "happiness": 5
             },
-            "log": "Payment in Full — Make it the town rubbish bin."
+            "log": "It hasn't been hungry since. The streets are spotless, and on feast days it burps."
           }
         ]
       },
@@ -1864,7 +1864,7 @@
               },
               "remember": {
                 "id": "the_growing_debt_final",
-                "text": "payment in full",
+                "text": "the ledger that ate coins",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -1872,7 +1872,7 @@
               },
               "kar": 3
             },
-            "log": "Payment in Full — Put it in charge of counterfeit coins."
+            "log": "It can taste a bad coin through a wall. The bookkeeper takes it for walks."
           }
         ]
       }
@@ -1946,7 +1946,7 @@
                 "advance": "the_restless_parent"
               }
             },
-            "log": "Three Knocks — Break the seal."
+            "log": "It broke like ice. \"Good,\" it began, \"you're up.\" You could hear {lateParent} saying it."
           }
         ]
       },
@@ -1963,7 +1963,7 @@
                 "advance": "the_restless_parent"
               }
             },
-            "log": "Three Knocks — Hold it against the light."
+            "log": "There was a key in there, and a line of writing. The writing said not to hold it against the light."
           }
         ]
       },
@@ -1988,7 +1988,7 @@
                 "carry": "life"
               }
             },
-            "log": "Three Knocks — I chose to leave it there."
+            "log": "You put it in a drawer. Every dawn since, there have been three knocks, a little softer."
           }
         ]
       }
@@ -2024,7 +2024,7 @@
                 "advance": "the_restless_parent"
               }
             },
-            "log": "The Unfinished Errand — Search the foundation."
+            "log": "You dug where the hearth had been. The key got warm in your hand near the old garden wall."
           }
         ]
       },
@@ -2041,7 +2041,7 @@
                 "advance": "the_restless_parent"
               }
             },
-            "log": "The Unfinished Errand — Find the old owner."
+            "log": "He was very old, and he knew the key. \"So {lateParent} kept it,\" he said. He pointed to the garden."
           }
         ]
       }
@@ -2077,7 +2077,7 @@
                 "advance": "the_restless_parent"
               }
             },
-            "log": "The Locked Tin — Read them aloud."
+            "log": "You read them to the empty garden, one by one. A bird waited until you'd finished."
           }
         ]
       },
@@ -2094,7 +2094,7 @@
                 "advance": "the_restless_parent"
               }
             },
-            "log": "The Locked Tin — Track down the names."
+            "log": "You found eleven of them. Nine cried. One had been waiting for it, and one had forgotten the whole thing."
           }
         ]
       }
@@ -2132,7 +2132,7 @@
               },
               "remember": {
                 "id": "the_restless_parent_final",
-                "text": "the last knock",
+                "text": "three knocks at dawn",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2140,7 +2140,7 @@
               },
               "happiness": 5
             },
-            "log": "The Last Knock — Say you forgive them."
+            "log": "You said it, and you meant most of it. The door closed very gently, and it hasn't knocked since."
           }
         ]
       },
@@ -2159,7 +2159,7 @@
               },
               "remember": {
                 "id": "the_restless_parent_final",
-                "text": "the last knock",
+                "text": "three knocks at dawn",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2167,7 +2167,7 @@
               },
               "kar": 3
             },
-            "log": "The Last Knock — Say you need more time."
+            "log": "\"Take all you like,\" said {lateParent}. \"I'm in no hurry.\" There's one knock now, once a year."
           }
         ]
       }
@@ -2216,7 +2216,7 @@
     "title": "The Blank Street",
     "text": "Your street ends at the edge of the royal map. The houses beyond the ink pay taxes anyway.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2241,7 +2241,7 @@
                 "advance": "race_human"
               }
             },
-            "log": "The Blank Street — Sketch the missing houses."
+            "log": "You drew all forty. The baker asked if his could have a taller chimney."
           }
         ]
       },
@@ -2258,7 +2258,7 @@
                 "advance": "race_human"
               }
             },
-            "log": "The Blank Street — Ask who collects the taxes."
+            "log": "The collector had a map of his own. Your street was on that one, in red."
           }
         ]
       },
@@ -2283,7 +2283,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Blank Street — I chose to leave it there."
+            "log": "You left it off the map. The tax collector still found it."
           }
         ]
       }
@@ -2294,7 +2294,7 @@
     "title": "The Surveyor",
     "text": "The surveyor offers to add three houses. There are forty. “Choose wisely,” she says.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2319,7 +2319,7 @@
                 "advance": "race_human"
               }
             },
-            "log": "The Surveyor — Draw a single courtyard."
+            "log": "You drew one courtyard with forty doors in it. She measured it twice, and stamped it."
           }
         ]
       },
@@ -2336,7 +2336,7 @@
                 "advance": "race_human"
               }
             },
-            "log": "The Surveyor — Invite her to count the doors."
+            "log": "She lost count at the third washing line, and gave up. She put down \"many\"."
           }
         ]
       }
@@ -2347,7 +2347,7 @@
     "title": "Room in the Atlas",
     "text": "The printer has made space for your street. He wants to name it after himself.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2374,7 +2374,7 @@
               },
               "remember": {
                 "id": "race_human_final",
-                "text": "room in the atlas",
+                "text": "the street that got onto the map",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2382,7 +2382,7 @@
               },
               "happiness": 5
             },
-            "log": "Room in the Atlas — Vote on a name."
+            "log": "The vote was a tie, twice. It's called Both Street now."
           }
         ]
       },
@@ -2401,7 +2401,7 @@
               },
               "remember": {
                 "id": "race_human_final",
-                "text": "room in the atlas",
+                "text": "the street that got onto the map",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2409,7 +2409,7 @@
               },
               "kar": 3
             },
-            "log": "Room in the Atlas — Name it after the first tenant."
+            "log": "She was a washerwoman, and nobody had ever written her name down. It's in ink now."
           }
         ]
       }
@@ -2458,7 +2458,7 @@
     "title": "Winter Pears",
     "text": "You are given a seed that takes a century to bear fruit. Your human neighbour asks for a pear.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2483,7 +2483,7 @@
                 "advance": "race_elf"
               }
             },
-            "log": "Winter Pears — Promise one to their grandchildren."
+            "log": "You gave your word to a baby. The baby bit your finger, which settled it."
           }
         ]
       },
@@ -2500,7 +2500,7 @@
                 "advance": "race_elf"
               }
             },
-            "log": "Winter Pears — Graft it onto an older tree."
+            "log": "The old tree took the graft. Your neighbour had a pear by winter, and cried into it."
           }
         ]
       },
@@ -2525,7 +2525,7 @@
                 "carry": "life"
               }
             },
-            "log": "Winter Pears — I chose to leave it there."
+            "log": "You gave it to a child, who planted it at once in the wrong place."
           }
         ]
       }
@@ -2536,7 +2536,7 @@
     "title": "The Mark on the Gate",
     "text": "Somebody has scratched a new height mark beneath yours on the orchard gate.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2561,7 +2561,7 @@
                 "advance": "race_elf"
               }
             },
-            "log": "The Mark on the Gate — Leave a measuring stick."
+            "log": "By spring there were nine marks on it. One of them was a dog's."
           }
         ]
       },
@@ -2578,7 +2578,7 @@
                 "advance": "race_elf"
               }
             },
-            "log": "The Mark on the Gate — Carve the date beside it."
+            "log": "You carved the year. Somebody has added \"and still growing\" underneath."
           }
         ]
       }
@@ -2589,7 +2589,7 @@
     "title": "The First Blossom",
     "text": "The tree flowers early. A crowd gathers at the gate with spoons. Nobody brought a ladder.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2616,7 +2616,7 @@
               },
               "remember": {
                 "id": "race_elf_final",
-                "text": "the first blossom",
+                "text": "the first pear in a hundred years",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2624,7 +2624,7 @@
               },
               "happiness": 5
             },
-            "log": "The First Blossom — Reserve the first pear for next door."
+            "log": "You kept one back. Your neighbour's great-granddaughter ate it, core and all, without a word."
           }
         ]
       },
@@ -2643,7 +2643,7 @@
               },
               "remember": {
                 "id": "race_elf_final",
-                "text": "the first blossom",
+                "text": "the first pear in a hundred years",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2651,7 +2651,7 @@
               },
               "kar": 3
             },
-            "log": "The First Blossom — Turn the harvest into a feast."
+            "log": "They ate until dark, off one another's plates. Somebody finally went and found a ladder."
           }
         ]
       }
@@ -2700,7 +2700,7 @@
     "title": "A Hollow Ring",
     "text": "Your first hammer blow wakes an echo under the forge. It answers with three taps.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2725,7 +2725,7 @@
                 "advance": "race_dwarf"
               }
             },
-            "log": "A Hollow Ring — Tap back."
+            "log": "You tapped three times. There was a pause, and then something down there laughed, in brass."
           }
         ]
       },
@@ -2742,7 +2742,7 @@
                 "advance": "race_dwarf"
               }
             },
-            "log": "A Hollow Ring — Lift a flagstone."
+            "log": "There were stairs under it. They'd been swept that morning."
           }
         ]
       },
@@ -2767,7 +2767,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Hollow Ring — I chose to leave it there."
+            "log": "You put the hammer away. Some evenings you still hear three taps, very polite."
           }
         ]
       }
@@ -2778,7 +2778,7 @@
     "title": "The Lower Workshop",
     "text": "Below the floor a brass apprentice has been hammering the same bent nail for eighty years.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2803,7 +2803,7 @@
                 "advance": "race_dwarf"
               }
             },
-            "log": "The Lower Workshop — Show it a better grip."
+            "log": "It copied your hands exactly, even the bad thumb. The nail went straight on the next blow."
           }
         ]
       },
@@ -2820,7 +2820,7 @@
                 "advance": "race_dwarf"
               }
             },
-            "log": "The Lower Workshop — Replace the worn spring."
+            "log": "You changed the spring. It stopped, looked at the nail, and picked up a different one."
           }
         ]
       }
@@ -2831,7 +2831,7 @@
     "title": "The Maker’s Mark",
     "text": "The brass apprentice makes a perfect hinge. The guild will accept only one signature.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2858,7 +2858,7 @@
               },
               "remember": {
                 "id": "race_dwarf_final",
-                "text": "the maker’s mark",
+                "text": "the brass apprentice under the forge",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2866,7 +2866,7 @@
               },
               "happiness": 5
             },
-            "log": "The Maker’s Mark — Stamp the apprentice’s initials."
+            "log": "The guild asked who that was. You brought them down to meet it, and they took their hats off."
           }
         ]
       },
@@ -2885,7 +2885,7 @@
               },
               "remember": {
                 "id": "race_dwarf_final",
-                "text": "the maker’s mark",
+                "text": "the brass apprentice under the forge",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -2893,7 +2893,7 @@
               },
               "kar": 3
             },
-            "log": "The Maker’s Mark — Invent a mark for both of you."
+            "log": "Two hammers, crossed, one of them brass. It's the only mark in the hold that anybody copies."
           }
         ]
       }
@@ -2942,7 +2942,7 @@
     "title": "Against the Wind",
     "text": "You smell smoke on a trail the pack marked safe. The wind is blowing the wrong way.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -2967,7 +2967,7 @@
                 "advance": "race_wolfkin"
               }
             },
-            "log": "Against the Wind — Warn the rear guard."
+            "log": "You howled it back down the line. The pack turned as one, and the trail behind you went up in sparks."
           }
         ]
       },
@@ -2984,7 +2984,7 @@
                 "advance": "race_wolfkin"
               }
             },
-            "log": "Against the Wind — Follow the scent uphill."
+            "log": "You climbed into the smoke with your nose in your sleeve. Somebody up there was howling."
           }
         ]
       },
@@ -3009,7 +3009,7 @@
                 "carry": "life"
               }
             },
-            "log": "Against the Wind — I chose to leave it there."
+            "log": "You took the long way. All night you could smell it on your own coat."
           }
         ]
       }
@@ -3020,7 +3020,7 @@
     "title": "A Familiar Howl",
     "text": "A lost scout answers your call from inside a burned watchtower. The stairs are gone.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3045,7 +3045,7 @@
                 "advance": "race_wolfkin"
               }
             },
-            "log": "A Familiar Howl — Weave a rope from cloaks."
+            "log": "Eleven cloaks and a belt. It held, but nobody has had a warm neck since."
           }
         ]
       },
@@ -3062,7 +3062,7 @@
                 "advance": "race_wolfkin"
               }
             },
-            "log": "A Familiar Howl — Climb the outer wall."
+            "log": "You climbed it with your claws and a lot of bad language. The scout came down on your back."
           }
         ]
       }
@@ -3073,7 +3073,7 @@
     "title": "The New Route",
     "text": "The scout offers you the lead on the next migration. The old route still smells of ash.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3100,7 +3100,7 @@
               },
               "remember": {
                 "id": "race_wolfkin_final",
-                "text": "the new route",
+                "text": "the scout in the burned tower",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3108,7 +3108,7 @@
               },
               "happiness": 5
             },
-            "log": "The New Route — Take the longer river trail."
+            "log": "It took nine days longer, and everyone arrived. The pups learned to fish."
           }
         ]
       },
@@ -3127,7 +3127,7 @@
               },
               "remember": {
                 "id": "race_wolfkin_final",
-                "text": "the new route",
+                "text": "the scout in the burned tower",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3135,7 +3135,7 @@
               },
               "kar": 3
             },
-            "log": "The New Route — Rebuild the tower and stand watch."
+            "log": "You built it again in stone. There's always somebody up there now, and there's always a rope."
           }
         ]
       }
@@ -3184,7 +3184,7 @@
     "title": "The Blue Ribbon",
     "text": "A ribbon tied around your tail bears the seal of a house you have never entered.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3209,7 +3209,7 @@
                 "advance": "race_catkin"
               }
             },
-            "log": "The Blue Ribbon — Untie it with your teeth."
+            "log": "It took an hour, and you swallowed some. The seal tasted of old money."
           }
         ]
       },
@@ -3226,7 +3226,7 @@
                 "advance": "race_catkin"
               }
             },
-            "log": "The Blue Ribbon — Wear it to the market."
+            "log": "Three guards bowed, and one ran away. You bought fish, and it was free."
           }
         ]
       },
@@ -3251,7 +3251,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Blue Ribbon — I chose to leave it there."
+            "log": "You left it on a fence. By morning somebody had tied it to a different tail."
           }
         ]
       }
@@ -3262,7 +3262,7 @@
     "title": "The Rooftop Post",
     "text": "A courier on the tiles mistakes you for the evening delivery. The ribbon is a letter written in knots.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3287,7 +3287,7 @@
                 "advance": "race_catkin"
               }
             },
-            "log": "The Rooftop Post — Learn the alphabet."
+            "log": "You learned it by lantern, with your paws. Your shoelaces have been saying rude things for years."
           }
         ]
       },
@@ -3304,7 +3304,7 @@
                 "advance": "race_catkin"
               }
             },
-            "log": "The Rooftop Post — Ask where it goes."
+            "log": "\"Up,\" said the courier, and ran. You kept up, mostly by falling in the right direction."
           }
         ]
       }
@@ -3315,7 +3315,7 @@
     "title": "The Last Knot",
     "text": "The letter pardons a thief due to lose a paw at dawn. The court is closed.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3342,7 +3342,7 @@
               },
               "remember": {
                 "id": "race_catkin_final",
-                "text": "the last knot",
+                "text": "the pardon tied in a ribbon",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3350,7 +3350,7 @@
               },
               "happiness": 5
             },
-            "log": "The Last Knot — Wake the judge."
+            "log": "You sat on his chest until he woke. He signed it to make you get off."
           }
         ]
       },
@@ -3369,7 +3369,7 @@
               },
               "remember": {
                 "id": "race_catkin_final",
-                "text": "the last knot",
+                "text": "the pardon tied in a ribbon",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3377,7 +3377,7 @@
               },
               "kar": 3
             },
-            "log": "The Last Knot — Slip it under the jailer’s door."
+            "log": "The jailer read it three times, and opened the cell. The thief shook your hand with the paw in question."
           }
         ]
       }
@@ -3426,7 +3426,7 @@
     "title": "One Ripple Too Many",
     "text": "You wobble once. Two rings spread across the pool. Something underneath is copying you.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3451,7 +3451,7 @@
                 "advance": "race_slime"
               }
             },
-            "log": "One Ripple Too Many — Pulse very slowly."
+            "log": "You pulsed. It pulsed. You've never been understood so quickly."
           }
         ]
       },
@@ -3468,7 +3468,7 @@
                 "advance": "race_slime"
               }
             },
-            "log": "One Ripple Too Many — Bounce as hard as you can."
+            "log": "You bounced. It bounced higher. There's rather less water in the pool now."
           }
         ]
       },
@@ -3493,7 +3493,7 @@
                 "carry": "life"
               }
             },
-            "log": "One Ripple Too Many — I chose to leave it there."
+            "log": "You drifted off. The second ring followed you halfway, and then let go."
           }
         ]
       }
@@ -3504,7 +3504,7 @@
     "title": "A Taste of Copper",
     "text": "A smaller blob surfaces with a coin inside it. The coin is eating through its skin.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3529,7 +3529,7 @@
                 "advance": "race_slime"
               }
             },
-            "log": "A Taste of Copper — Draw out the copper."
+            "log": "You drew it out a green bit at a time. The little one shivered, and leaned on you."
           }
         ]
       },
@@ -3546,7 +3546,7 @@
                 "advance": "race_slime"
               }
             },
-            "log": "A Taste of Copper — Wrap the blob in clean gel."
+            "log": "You wrapped it round until the burning stopped. When you let go, it had kept some of your colour."
           }
         ]
       }
@@ -3557,7 +3557,7 @@
     "title": "Two Ways Out",
     "text": "Rain fills the pool. Your small companion presses against the bars of the drain.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3584,7 +3584,7 @@
               },
               "remember": {
                 "id": "race_slime_final",
-                "text": "two ways out",
+                "text": "the little one from the bottom of the pool",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3592,7 +3592,7 @@
               },
               "happiness": 5
             },
-            "log": "Two Ways Out — Squeeze through together."
+            "log": "You went through the bars as one, and came out as two. It checked to see that you were still there."
           }
         ]
       },
@@ -3611,7 +3611,7 @@
               },
               "remember": {
                 "id": "race_slime_final",
-                "text": "two ways out",
+                "text": "the little one from the bottom of the pool",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3619,7 +3619,7 @@
               },
               "kar": 3
             },
-            "log": "Two Ways Out — Make a home above the flood line."
+            "log": "You carried mud all night. It's not much of a house, but it's higher than the water."
           }
         ]
       }
@@ -3668,7 +3668,7 @@
     "title": "The Split Hide",
     "text": "A drum calls the warren to supper. Tonight the head splits and the smallest mouths go unheard.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3693,7 +3693,7 @@
                 "advance": "race_goblin"
               }
             },
-            "log": "The Split Hide — Pass the bowl down the line."
+            "log": "You passed it down. It came back empty, and licked, with a flower in it."
           }
         ]
       },
@@ -3710,7 +3710,7 @@
                 "advance": "race_goblin"
               }
             },
-            "log": "The Split Hide — Beat a spoon against a pot."
+            "log": "It was a terrible noise. Everybody came, even the ones who'd already eaten."
           }
         ]
       },
@@ -3735,7 +3735,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Split Hide — I chose to leave it there."
+            "log": "The elder mended it in silence. Supper was late, and somebody small went to bed without."
           }
         ]
       }
@@ -3746,7 +3746,7 @@
     "title": "The Second Beat",
     "text": "The little ones tap a new rhythm that means “still hungry”. Three hunters answer from the tunnels.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3771,7 +3771,7 @@
                 "advance": "race_goblin"
               }
             },
-            "log": "The Second Beat — Teach the hunters the rhythm."
+            "log": "The hunters tap it before they set out now. They have been bringing back more."
           }
         ]
       },
@@ -3788,7 +3788,7 @@
                 "advance": "race_goblin"
               }
             },
-            "log": "The Second Beat — Send the drummers to the cook."
+            "log": "The cook held out for an hour. Nobody has ever held out for two."
           }
         ]
       }
@@ -3799,7 +3799,7 @@
     "title": "The Head Table",
     "text": "The chief hands you the repaired drum. There is enough food for one more feast.",
     "ageRange": [
-      0,
+      8,
       1000
     ],
     "weight": 0,
@@ -3826,7 +3826,7 @@
               },
               "remember": {
                 "id": "race_goblin_final",
-                "text": "the head table",
+                "text": "the night the smallest ate first",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3834,7 +3834,7 @@
               },
               "happiness": 5
             },
-            "log": "The Head Table — Call the smallest first."
+            "log": "They came up in order of size. The biggest hunter waited till last, and got the ladle."
           }
         ]
       },
@@ -3853,7 +3853,7 @@
               },
               "remember": {
                 "id": "race_goblin_final",
-                "text": "the head table",
+                "text": "the night the smallest ate first",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -3861,7 +3861,7 @@
               },
               "kar": 3
             },
-            "log": "The Head Table — Make the chief serve supper."
+            "log": "The chief served everyone, and spilled a good deal. By the end they were singing, and so was the chief."
           }
         ]
       }
@@ -3910,8 +3910,8 @@
     "title": "The Hill That Glows",
     "text": "At sunset your shadow points toward a hill instead of away from the sun.",
     "ageRange": [
-      0,
-      1000
+      8,
+      1200
     ],
     "weight": 0,
     "chainOnly": true,
@@ -3935,7 +3935,7 @@
                 "advance": "mystery_chapter_1"
               }
             },
-            "log": "The Hill That Glows — Follow the shadow."
+            "log": "You walked behind your own shadow all evening. It stopped at a door in the hillside, and waited for you."
           }
         ]
       },
@@ -3952,7 +3952,7 @@
                 "advance": "mystery_chapter_1"
               }
             },
-            "log": "The Hill That Glows — Wait for moonrise."
+            "log": "The moon came up, and you had two shadows. They both pointed at the hill."
           }
         ]
       },
@@ -3977,7 +3977,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Hill That Glows — I chose to leave it there."
+            "log": "You turned your back on it. Your shadow took a while to turn round with you."
           }
         ]
       }
@@ -3988,8 +3988,8 @@
     "title": "Below the Roots",
     "text": "A lantern burns beneath a mass of roots. Its wick is a folded piece of paper.",
     "ageRange": [
-      0,
-      1000
+      8,
+      1200
     ],
     "weight": 0,
     "chainOnly": true,
@@ -4013,7 +4013,7 @@
                 "advance": "mystery_chapter_1"
               }
             },
-            "log": "Below the Roots — Shield the flame."
+            "log": "You put your hands round it, and it stood up straight. The light went right through your fingers."
           }
         ]
       },
@@ -4030,7 +4030,7 @@
                 "advance": "mystery_chapter_1"
               }
             },
-            "log": "Below the Roots — Unfold the wick."
+            "log": "The flame went on burning with nothing in it. There was writing on the paper, under the soot."
           }
         ]
       }
@@ -4041,8 +4041,8 @@
     "title": "A Line of Ink",
     "text": "There is writing under the soot. The first word is “Again”.",
     "ageRange": [
-      0,
-      1000
+      8,
+      1200
     ],
     "weight": 0,
     "chainOnly": true,
@@ -4075,7 +4075,7 @@
               },
               "remember": {
                 "id": "mystery_chapter_1_final",
-                "text": "a line of ink",
+                "text": "the lantern under the hill",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -4083,7 +4083,7 @@
               },
               "happiness": 5
             },
-            "log": "A Line of Ink — Take a rubbing."
+            "log": "You took it home on a sheet of butcher's paper. \"Again,\" it says. The handwriting is a bit like yours."
           }
         ]
       },
@@ -4109,7 +4109,7 @@
               },
               "remember": {
                 "id": "mystery_chapter_1_final",
-                "text": "a line of ink",
+                "text": "the lantern under the hill",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -4117,7 +4117,7 @@
               },
               "kar": 3
             },
-            "log": "A Line of Ink — Carry the lantern home."
+            "log": "You carried it home lit. It was raining, and it didn't seem to mind. It's on the shelf now, waiting for something."
           }
         ]
       }
@@ -4166,8 +4166,8 @@
     "title": "A Name in Smoke",
     "text": "The lantern writes a name in smoke. Every time you read it you forget the first letter.",
     "ageRange": [
-      0,
-      1000
+      8,
+      1200
     ],
     "weight": 0,
     "chainOnly": true,
@@ -4191,7 +4191,7 @@
                 "advance": "mystery_chapter_2"
               }
             },
-            "log": "A Name in Smoke — Read it backwards."
+            "log": "Backwards, it stayed put long enough to write down. You knew the name. You couldn't think from where."
           }
         ]
       },
@@ -4208,7 +4208,7 @@
                 "advance": "mystery_chapter_2"
               }
             },
-            "log": "A Name in Smoke — Make a stencil."
+            "log": "You cut round the smoke with a small knife. The stencil has one letter more than the name does."
           }
         ]
       },
@@ -4233,7 +4233,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Name in Smoke — I chose to leave it there."
+            "log": "You blew it out. It lit itself again, but it kept quiet after that."
           }
         ]
       }
@@ -4244,8 +4244,8 @@
     "title": "The Copyist",
     "text": "A blind copyist traces the letters. “You brought this to me once before.”",
     "ageRange": [
-      0,
-      1000
+      8,
+      1200
     ],
     "weight": 0,
     "chainOnly": true,
@@ -4269,7 +4269,7 @@
                 "advance": "mystery_chapter_2"
               }
             },
-            "log": "The Copyist — Ask for the old copy."
+            "log": "It was in a drawer, tied up with string. The knot was one that only you do."
           }
         ]
       },
@@ -4286,7 +4286,7 @@
                 "advance": "mystery_chapter_2"
               }
             },
-            "log": "The Copyist — Ask what you paid."
+            "log": "\"A morning,\" the copyist said. \"You told me you had plenty.\""
           }
         ]
       }
@@ -4297,8 +4297,8 @@
     "title": "The Ledger of Returns",
     "text": "The copyist opens a ledger of people who came back. One signature runs down every page.",
     "ageRange": [
-      0,
-      1000
+      8,
+      1200
     ],
     "weight": 0,
     "chainOnly": true,
@@ -4324,7 +4324,7 @@
               },
               "remember": {
                 "id": "mystery_chapter_2_final",
-                "text": "the ledger of returns",
+                "text": "the ledger with one signature on every page",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -4332,7 +4332,7 @@
               },
               "happiness": 5
             },
-            "log": "The Ledger of Returns — Compare the signatures."
+            "log": "You laid them side by side, page after page. The hand gets older. It never gets different."
           }
         ]
       },
@@ -4354,7 +4354,7 @@
               },
               "remember": {
                 "id": "mystery_chapter_2_final",
-                "text": "the ledger of returns",
+                "text": "the ledger with one signature on every page",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -4362,7 +4362,7 @@
               },
               "kar": 3
             },
-            "log": "The Ledger of Returns — Trust the goddess."
+            "log": "You shut the book. You could feel somebody, a long way up, let go of a breath."
           }
         ]
       },
@@ -4384,7 +4384,7 @@
               },
               "remember": {
                 "id": "mystery_chapter_2_final",
-                "text": "the ledger of returns",
+                "text": "the ledger with one signature on every page",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -4392,7 +4392,7 @@
               },
               "kar": 3
             },
-            "log": "The Ledger of Returns — Defy the goddess."
+            "log": "\"I want to know,\" you said, to the ceiling. The lamp went out. The ledger stayed open."
           }
         ]
       },
@@ -4411,7 +4411,7 @@
               },
               "remember": {
                 "id": "mystery_chapter_2_final",
-                "text": "the ledger of returns",
+                "text": "the ledger with one signature on every page",
                 "weight": 2,
                 "tags": [
                   "arc"
@@ -4419,7 +4419,7 @@
               },
               "kar": 3
             },
-            "log": "The Ledger of Returns — Steal a glance at the final page."
+            "log": "The final page has a date on it, and a space. The pen was lying ready."
           }
         ]
       }
@@ -4536,7 +4536,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Crooked Bird — I chose to leave it there."
+            "log": "She sewed the bird back on without a word. She used a double thread."
           }
         ]
       }
@@ -4765,7 +4765,7 @@
                 "carry": "life"
               }
             },
-            "log": "Two Library Cards — I chose to leave it there."
+            "log": "You paid the fine for whoever you were. The librarian waited until you'd gone to write something down."
           }
         ]
       }
@@ -4994,7 +4994,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Second Fitting — I chose to leave it there."
+            "log": "You gave them to a man at the gate. They fitted him exactly, and he seemed very surprised by that."
           }
         ]
       }
@@ -5223,7 +5223,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Wrong Note — I chose to leave it there."
+            "log": "You swept it up. The screw wasn't there when you looked for it later."
           }
         ]
       }
@@ -5452,7 +5452,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Small Receipt — I chose to leave it there."
+            "log": "The ink ran down the drain. For a moment the water said \"with thanks\"."
           }
         ]
       }
@@ -5732,7 +5732,7 @@
                 "carry": "life"
               }
             },
-            "log": "One Fare Too Many — I chose to leave it there."
+            "log": "You walked a day upstream to a bridge. From the middle, you could hear a bell."
           }
         ]
       }
@@ -6050,7 +6050,7 @@
                 "carry": "life"
               }
             },
-            "log": "White Roots — I chose to leave it there."
+            "log": "You sold it for firewood. It burned blue, and hissed."
           }
         ]
       }
@@ -6368,7 +6368,7 @@
                 "carry": "life"
               }
             },
-            "log": "An Extra Apron — I chose to leave it there."
+            "log": "You hung it on the hook. In the morning it had been ironed."
           }
         ]
       }
@@ -6686,7 +6686,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Blank Corner — I chose to leave it there."
+            "log": "You left it off. Somebody has put a loaf on your doorstep, and no note."
           }
         ]
       }
@@ -7004,7 +7004,7 @@
                 "carry": "life"
               }
             },
-            "log": "Dinner for Three — I chose to leave it there."
+            "log": "You put the plate back in the cupboard. Your friend looked at the door for the whole of supper."
           }
         ]
       }
@@ -7322,7 +7322,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Clear Note — I chose to leave it there."
+            "log": "You stayed in. It rang against the shutters all night, very nearly a tune."
           }
         ]
       }
@@ -7571,7 +7571,7 @@
     "title": "A Familiar Hand",
     "text": "The name beneath the lantern is yours. The ink is older than your bones.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -7640,7 +7640,7 @@
                 "carry": "life"
               }
             },
-            "log": "A Familiar Hand — I chose to leave it there."
+            "log": "You put it back face down. The ink came through anyway."
           }
         ]
       }
@@ -7651,7 +7651,7 @@
     "title": "The Other Signer",
     "text": "The goddess points to her signature. “You asked me to forget. I did a poor job.”",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -7706,7 +7706,7 @@
     "title": "One Day Missing",
     "text": "Every calendar in the town ends on the same date. Someone cut away the next page.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -7844,7 +7844,7 @@
     "title": "Morning Again",
     "text": "A cup falls from a windowsill. You catch it. The morning starts again.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -7913,7 +7913,7 @@
                 "carry": "life"
               }
             },
-            "log": "Morning Again — I chose to leave it there."
+            "log": "It fell. It has been falling, very slightly, at the edge of your hearing ever since."
           }
         ]
       }
@@ -7924,7 +7924,7 @@
     "title": "The Bargain",
     "text": "The goddess held this day still while you searched other lives for a way to save the town.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -7979,7 +7979,7 @@
     "title": "An Hour Borrowed",
     "text": "You can free one hour before the spell closes. A hundred people wait in the square.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -8117,7 +8117,7 @@
     "title": "The Last Door",
     "text": "Behind the lantern is a door with a handle on each side. Someone inside is turning theirs.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -8186,7 +8186,7 @@
                 "carry": "life"
               }
             },
-            "log": "The Last Door — I chose to leave it there."
+            "log": "You let go. After a while, so did they."
           }
         ]
       }
@@ -8197,7 +8197,7 @@
     "title": "Why You Returned",
     "text": "“You kept asking for one more life,” the goddess says. “I kept hoping you would learn to let them choose.”",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,
@@ -8252,7 +8252,7 @@
     "title": "Tomorrow",
     "text": "The townsfolk open the door. The sun rises on a perfectly ordinary wet Tuesday. The goddess offers you the last page.",
     "ageRange": [
-      5,
+      8,
       1200
     ],
     "chainOnly": true,

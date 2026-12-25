@@ -26,14 +26,14 @@ export default function DeathScreen({ busy,revive,reviveFailed,game, content, on
       <ShieldView arms={armsFor(life,bloodline,content)} scale={4}/>
       <h1>{ending ? fillNames(ending.title, life) : 'The End'}</h1>
       <section className="last-moment"><h2>Cause of death</h2>
-        <p>{({old_age:'Old age',health:'Your health fell to zero',illness:'Illness',dungeon:'Fatal dungeon encounter',keeper:'You fought a Keeper',the_door:'You took over at the door',villain:'You fought someone out of a legend',dungeon_trap:'A trap on the third floor',crowning:'The Crowning overwhelmed you',last_adventure:'You fell on your last adventure'} as Record<string,string>)[life.deathCause??'']??life.deathCause?.replaceAll('_',' ')??'Unrecorded'}</p>
+        <p>{({old_age:'Old age',health:'Your health fell to zero',illness:'Illness',dungeon:'Fatal dungeon encounter',keeper:'You fought a Keeper',the_door:'You took over at the door',departed:'You walked out of the story',villain:'You fought someone out of a legend',dungeon_trap:'A trap on the third floor',crowning:'The Crowning overwhelmed you',last_adventure:'You fell on your last adventure'} as Record<string,string>)[life.deathCause??'']??life.deathCause?.replaceAll('_',' ')??'Unrecorded'}</p>
         <p>{content.kingdoms.find(k=>k.id===life.kingdom)?.name} · Age {life.age}</p>
         {life.finalMoment && <p>{life.finalMoment}</p>}
         <details><summary>Final memories</summary>{life.log.slice(-6).map((l,i)=><p key={i}>Age {l.age} · {rich(l.text)}</p>)}</details>
       </section>
       {ending && <p>{fillNames(ending.text, life)}</p>}
       <p>
-        {life.name} {life.deathCause==='the_door'?'took over at the door':'died'} at age {life.age}. Class · {active.combat} · Job · {active.profession}
+        {life.name} {life.deathCause==='the_door'?'took over at the door':life.deathCause==='departed'?'walked away':'died'} at age {life.age}. Class · {active.combat} · Job · {active.profession}
       </p>
       {life.epitaph && <p className="epitaph" aria-label="Epitaph">{life.epitaph}</p>}
       {bloodline.name && <p className="lineage">Generation {bloodline.generation} of the {bloodline.name} line</p>}

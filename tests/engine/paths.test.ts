@@ -264,7 +264,7 @@ describe('Sanity and the church', () => {
     const cards = ids(on('ember', { sanity: 50 }), 'power_frayed_')
     expect(cards).toHaveLength(3)
     for (const id of cards) {
-      const state = { ...on('ember', { sanity: 50 }), pending: [id] }
+      const state = { ...on('ember', { sanity: 50, gold: 50 }), pending: [id] }
       expect(resolveChoice(state, content, 0).state.life.sanity).toBeGreaterThan(50)
       expect(resolveChoice(state, content, 1).state.life.sanity).toBeLessThan(50)
     }

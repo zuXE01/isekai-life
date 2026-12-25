@@ -6,6 +6,11 @@ import { defineConfig } from 'vite'
 // `// @vitest-environment jsdom` docblock at the top of the file.
 export default defineConfig({
   plugins: [react()],
+  build: {
+    // The story is bigger than the game, and changes more often than React does.
+    chunkSizeWarningLimit: 900,
+    rollupOptions: { output: { manualChunks: (id) => id.includes('node_modules') ? 'vendor' : id.includes('/src/content/') ? 'content' : undefined } },
+  },
   server: {
     allowedHosts: ['.trycloudflare.com'],
   },

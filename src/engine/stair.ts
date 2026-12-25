@@ -21,7 +21,7 @@ export function reachFloor(state: GameState, floor: number): { world: World; log
   const logs: string[] = []
   if (floor % 10 === 0 && !world.flags[`stair_landing_${floor}`]) {
     world = { ...world, flags: { ...world.flags, [`stair_landing_${floor}`]: true } }
-    logs.push('You rest on the landing. Whoever comes next can start from here.')
+    logs.push('You reach a landing. Whoever comes next can start from here.')
   }
   if (floor === VOID_FLOOR && !world.flags.void_open) {
     const deed = {

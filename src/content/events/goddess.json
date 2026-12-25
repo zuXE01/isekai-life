@@ -368,12 +368,16 @@
             },
             "log": "The pain went out like a lamp. So did ten years. You both agreed it was a fair price, though only one of you had read it."
           }
-        ]
+        ],
+        "requires": {
+          "maxHealth": 99
+        }
       },
       {
         "label": "Be cured; surrender a memory",
         "requires": {
-          "minMemoryCount": 1
+          "minMemoryCount": 1,
+          "maxHealth": 99
         },
         "outcomes": [
           {

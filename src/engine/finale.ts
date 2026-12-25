@@ -31,9 +31,9 @@ export function doorHolder({ deeds }: World): string {
   return deeds.findLast((deed) => deed.id === 'door_held')?.by ?? 'someone you used to be'
 }
 
-/** What the cards at the bottom need to know about the world, kept on the life that is reading them. */
-export function doorFlags(world: World): Life['flags'] {
-  return { door_holder: doorHolder(world), tenant_key: !!world.flags.tenant_bargained, sat_with_mayor: !!world.flags.ashen_king_mercy }
+/** What the cards at the bottom need to know, kept on the life that is reading them. */
+export function doorFlags(world: World, life: Life): Life['flags'] {
+  return { door_holder: doorHolder(world), tenant_key: !!life.flags.tenant_key, sat_with_mayor: !!world.flags.ashen_king_mercy }
 }
 
 /** While the Tenant is out, every fifth year is short of a day. */

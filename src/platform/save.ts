@@ -30,11 +30,7 @@ export const localSaveStore: SaveStore = {
     }
   },
   async save(raw) {
-    try {
-      if (hasLS()) localStorage.setItem(KEY, raw)
-    } catch (error) {
-      throw error
-    }
+    if (hasLS()) localStorage.setItem(KEY, raw)
   },
   async clear() {
     try {
@@ -257,7 +253,7 @@ function migrateV8(data: unknown): unknown {
     ...s,
     version: 9,
     bloodline: {
-      ...(s.bloodline ?? {}),
+      ...s.bloodline,
       mystery: s.bloodline?.mystery ?? { chapter: 0 },
     },
     life: {
@@ -267,7 +263,7 @@ function migrateV8(data: unknown): unknown {
       arcs: Array.isArray(oldLife.arcs) ? oldLife.arcs : [],
       goddess: oldLife.goddess ?? { favour: 0, boonUsed: false },
       earth: oldLife.earth ?? { strength: generation >= 4 ? 0 : 1 / (2 ** (generation - 1)), introduced: [] },
-      flags: generation >= 4 ? { ...(oldLife.flags as Record<string, unknown> ?? {}), earth_myth: true } : oldLife.flags,
+      flags: generation >= 4 ? { ...(oldLife.flags as Record<string, unknown> | undefined), earth_myth: true } : oldLife.flags,
     },
     seeds: Array.isArray(s.seeds) ? s.seeds : [],
     world: s.world ?? { year: 0, events: [], deeds: [], flags: {}, festivalsSeen: {} },

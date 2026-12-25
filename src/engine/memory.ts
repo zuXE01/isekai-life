@@ -97,6 +97,7 @@ export function epitaph(life: Life, content: Content, ending?: Ending): string {
   const memories = life.memories
     .filter((memory) => memory.weight >= 2 && !memory.inherited)
     .sort((a, b) => b.weight - a.weight || a.age - b.age || a.id.localeCompare(b.id))
+    .filter((memory, index, all) => all.findIndex((other) => other.text === memory.text) === index)
     .slice(0, 2)
     .map((memory, index) => retell(memory.text, templates[(offset + index) % templates.length]!, life))
   const middle = [greatestFeat(life, content), family(life), ...memories].filter((line) => line !== undefined).slice(0, 3)

@@ -124,7 +124,9 @@ export function advanceYear(state: GameState, content: Content): GameState {
   life = storyState.life
   const peopleNews = storyState.news.filter((entry) => entry.year > state.world.year && entry.year <= state.world.year + step).length
   storyState = advanceWorld(storyState, content, rng, step, Math.max(0, 2 - peopleNews))
-  storyState = { ...storyState, world: hearOfStair(storyState.world) }
+  const heard = hearOfStair(storyState.world)
+  if (heard !== storyState.world) logs.push('People are talking about the Endless Stair. It goes down past the cellar, past where the ground stops. Someone has swept it.')
+  storyState = { ...storyState, world: heard }
   life = storyState.life
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.
@@ -204,6 +206,8 @@ export function advanceYear(state: GameState, content: Content): GameState {
     logs.push(`You died (${cause.replace('_', ' ')}).`)
     return secondDawn({
       ...story.state,
+      // A family story that came due this year waits for the next of the line.
+      seeds: [...story.state.seeds, ...storyState.seeds.filter((seed) => seed.carry === 'bloodline' && story.cards.includes(seed.event) && !story.state.seeds.includes(seed))],
       life: { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] },
       chains: story.state.chains,
       pending,

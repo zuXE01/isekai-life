@@ -100,12 +100,12 @@ const unsigner: GameEvent[] = [
         ['You found the mistake on the second page. The clerk went pink. "I shall have to look into that," they said, and stamped nothing for a whole minute.',
           { mag: 1, happiness: 4, ...on('unsigner', 'office', 'argued') }],
         ['You carried the one. The clerk showed you, kindly, where it should have gone.', { happiness: -4, ...on('unsigner', 'office', 'corrected') }]),
-      plain('Accept the correction',
+      plain('Accept the correction · They are gone for good',
         ['"Very sensible," said the clerk. On the way home you kept leaving room on the path for someone.',
           { happiness: -6, kar: -3, ...over('unsigner', 'accepted') }]),
     ]),
   card('unsigner', 3, 'Sign Here',
-    'The ledger is open on the counter. One line is blank, and there is a pen. The clerk has gone to see about some tea.', [
+    'The ledger is open on the counter. One line is blank, and there is a pen. {if:unsigner.office=stolen|The page you stole has been put back, and ironed. }{if:unsigner.office=argued|The sum on the second page has been crossed out, twice. }The clerk has gone to see about some tea.', [
       test('Read the name off the plate you kept', 'cha', 65,
         ['You copied it out, wobbly S and all. The clerk came back, read the line twice and sighed. "Well," they said. "It\'s in ink."',
           { rewrite: true, happiness: 12, ...over('unsigner', 'written'), ...deed(clerkDone, 'Wrote a name back into the Unsigner\'s ledger.', clerkDone) }],
@@ -125,7 +125,7 @@ const unsigner: GameEvent[] = [
 
 const saleDone = 'auctioneer_done'
 const invited = deed('auctioneer_known', 'Was sent a paddle by the Pale Auctioneer.', 'auctioneer_known')
-const freed = (text: string): Effects => ({ releaseHours: 2, happiness: 8, ...over('auctioneer', 'closed'), ...deed(saleDone, text, saleDone) })
+const freed = (text: string): Effects => ({ releaseHours: 3, happiness: 8, ...over('auctioneer', 'closed'), ...deed(saleDone, text, saleDone) })
 const auctioneer: GameEvent[] = [
   card('auctioneer', 1, 'Lot Thirty-One',
     'An invitation comes, with a paddle. Your name is already on the paddle. The Pale Auctioneer never raises their voice, because the room always leans in. "Lot thirty-one," they say. "One hour. Barely used."', [
@@ -151,7 +151,7 @@ const auctioneer: GameEvent[] = [
       plain('Keep your hands in your pockets', ['You counted the full jars instead. It did not take long. It felt long.', on('auctioneer', 'labels', 'looked')]),
     ]),
   card('auctioneer', 3, 'Going, Going',
-    'The paddle comes back in the post. This time it says LOT THIRTY-TWO, and the room is already leaning in. The next lot is you.', [
+    'The paddle comes back in the post. This time it says LOT THIRTY-TWO{if:auctioneer.sale=bid|, with your two hundred gold taken off}{if:auctioneer.sale=peeked|, and there is a new curtain}. The room is already leaning in. The next lot is you.', [
       fight('Climb onto the block and fight', 200,
         ['You took the gavel off them and used it once. The jars all rang. Then, one by one, they were empty, and it was a little lighter outside.',
           freed('Broke up the Pale Auctioneer\'s last sale.')],
@@ -186,19 +186,19 @@ export const tenantEvents: GameEvent[] = [
     '"No whistling. No mornings," says the Tenant. "It\'s not much to ask." They hold out a key. "There is a room, if you would like to be left alone. People do."', [
       plain('Take the key',
         ['The room is exactly as warm as you like. Nothing in it will ever need doing. You catch yourself staying a little too long.',
-          { happiness: 15, ...deed('tenant_bargained', 'Took a room in the Void, and its key.', 'tenant_bargained') }]),
+          { happiness: 15, flag: { tenant_key: true }, ...deed('tenant_bargained', 'Took a room in the Void, and its key.', 'tenant_bargained') }]),
       plain('Refuse', ['"No," says the Tenant, sadly. "You have the look of somebody who opens curtains."', { kar: 2 }]),
       plain('Knock over the milk', ['It goes everywhere. It is the loudest thing that has ever happened here. It is very satisfying.', { kar: -5, happiness: 6 }]),
     ]),
   inVoid(3, 'Notice to Quit',
     'At the end of the road there is a door standing on its own. It shakes a little. Someone is leaning on the far side of it. The Tenant would like you to stop looking at it.', [
       fight('Fight the Tenant', 300,
-        ['They fold up like a chair. They will be back; it is their house. But for one quiet year nobody stands between you and that door, and somebody behind it says, "Hello?"',
-          { xp: 150, happiness: 6 }],
+        ['They fold up like a chair. They will be back; it is their house. A jar rolls out of one slipper, with an hour in it. You let it go. Behind the door somebody says, "Hello?"',
+          { xp: 150, happiness: 6, releaseHours: 1 }],
         ['The Tenant shows you out. All the way out. You are on the stairs before you notice that your feet have stopped touching anything.', { happiness: -5 }]),
       plain('Hold the key up',
         ['The Tenant looks at the key for some time. "I did give you that," they say, and stand aside. Behind the door somebody coughs, and tries to make it sound casual.', { luk: 1 }],
-        { requires: { worldFlag: ['tenant_bargained'] }, locked: "Needs the Tenant's key" }),
+        { requires: { flag: ['tenant_key'] }, locked: "Needs the Tenant's key" }),
       plain('Say you will be back', ['"Everyone says that," says the Tenant. From behind the door, quite clearly, somebody says, "Good."', { happiness: 2 }]),
     ]),
 ]

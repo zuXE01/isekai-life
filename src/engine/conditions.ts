@@ -123,10 +123,21 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.minMemoryCount !== undefined && life.memories.length < req.minMemoryCount) return false
   if (req.hasLivingPerson !== undefined && life.people.some((person) => person.alive) !== req.hasLivingPerson) return false
   if (req.mysteryChapter !== undefined && (state?.bloodline?.mystery?.chapter ?? 0) !== req.mysteryChapter) return false
+  if (req.minMysteryChapter !== undefined && (state?.bloodline?.mystery?.chapter ?? 0) < req.minMysteryChapter) return false
+  if (req.noGuild && life.guild) return false
+  if (req.maxHealth !== undefined && life.health > req.maxHealth) return false
   if (req.minIdeas !== undefined && life.earth.introduced.length < req.minIdeas) return false
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return false
   if (req.minHealth !== undefined && life.health < req.minHealth) return false
   return true
+}
+
+/** Leave out waiting cards about somebody who has died or left since they were dealt. */
+export function dropStale(life: Life, pending: string[], content: Content): string[] {
+  return pending.filter((id) => {
+    const requires = content.eventsById.get(id)?.requires
+    return meetsRequires(life, { hasRole: requires?.hasRole, anyRole: requires?.anyRole }, content)
+  })
 }
 
 /** Why this choice cannot be taken, or null. Pass the world for choices that depend on it. */
@@ -153,6 +164,7 @@ function blockReason(life: Life, choice: Choice, content: Content, world?: GameS
   if (req.minAge !== undefined && life.age < req.minAge) return `From age ${req.minAge}`
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return 'Needs a free bag slot'
   if (req.minHealth !== undefined && life.health < req.minHealth) return `Needs ${req.minHealth} health`
+  if (req.maxHealth !== undefined && life.health > req.maxHealth) return 'You are already well'
   if (req.minMana !== undefined && life.mana < req.minMana) return `Needs ${req.minMana} mana`
   if (req.minMastery) {
     for (const [id, rank] of Object.entries(req.minMastery)) {

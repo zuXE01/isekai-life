@@ -634,7 +634,10 @@
     "kind": "mystery",
     "trigger": {
       "requires": {
-        "mysteryChapter": 0
+        "mysteryChapter": 0,
+        "notWorldFlag": [
+          "tomorrow_came"
+        ]
       },
       "chance": 0.014
     },
@@ -672,6 +675,9 @@
         "mysteryChapter": 1,
         "worldFlag": [
           "mystery_clue"
+        ],
+        "notWorldFlag": [
+          "tomorrow_came"
         ]
       },
       "chance": 0.014
@@ -1132,7 +1138,10 @@
     "kind": "mystery",
     "trigger": {
       "requires": {
-        "mysteryChapter": 2
+        "mysteryChapter": 2,
+        "notWorldFlag": [
+          "tomorrow_came"
+        ]
       },
       "chance": 0.014
     },
@@ -1166,7 +1175,10 @@
     "kind": "mystery",
     "trigger": {
       "requires": {
-        "mysteryChapter": 3
+        "mysteryChapter": 3,
+        "notWorldFlag": [
+          "tomorrow_came"
+        ]
       },
       "chance": 0.014
     },
@@ -1200,7 +1212,10 @@
     "kind": "mystery",
     "trigger": {
       "requires": {
-        "mysteryChapter": 4
+        "mysteryChapter": 4,
+        "notWorldFlag": [
+          "tomorrow_came"
+        ]
       },
       "chance": 0.014
     },

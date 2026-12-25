@@ -457,7 +457,7 @@
             "effects": {
               "evolve": "slime_ooze"
             },
-            "log": "You held a shape until it held you. You are an Ooze Warden now."
+            "log": "You held a shape until it held you."
           }
         ]
       },
@@ -469,7 +469,7 @@
             "effects": {
               "evolve": "slime_mote"
             },
-            "log": "The light came in and didn't leave. You are a Glimmer Mote now."
+            "log": "The light came in and didn't leave."
           }
         ]
       },
@@ -481,7 +481,7 @@
             "effects": {
               "evolve": "slime_prism"
             },
-            "log": "You came apart into every colour, and back together with all of them. You are a Prismatic Slime now."
+            "log": "You came apart into every colour, and back together with all of them."
           }
         ]
       },
@@ -493,7 +493,7 @@
             "effects": {
               "evolve": "slime_mire"
             },
-            "log": "You sank in and took root. Something has already started to grow on you. You are a Mire Keeper now."
+            "log": "You sank in and took root. Something has already started to grow on you."
           }
         ]
       },
@@ -505,7 +505,7 @@
             "effects": {
               "evolve": "slime_oracle"
             },
-            "log": "You thought something, and heard it said aloud in a friend's voice. You are an Echo Oracle now."
+            "log": "You thought something, and heard it said aloud in a friend's voice."
           }
         ]
       },
@@ -517,7 +517,7 @@
             "effects": {
               "evolve": "slime_tide"
             },
-            "log": "You lifted, and the whole pool came with you. You are a Tide Sovereign now."
+            "log": "You lifted, and the whole pool came with you."
           }
         ]
       },
@@ -529,7 +529,7 @@
             "effects": {
               "evolve": "slime_grove"
             },
-            "log": "Birds had moved in by evening. You are a Grove Heart now."
+            "log": "Birds had moved in by evening."
           }
         ]
       },

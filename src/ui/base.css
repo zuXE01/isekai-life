@@ -319,7 +319,7 @@ dialog.game-modal::backdrop { background:transparent; }
 /* Chronicle-first layout and progression */
 .new-ability {color:var(--tier-ink);background:#211d32;border:1px solid currentColor;border-radius:8px;min-height:44px;margin:4px 16px}
 .vitals,.power-tabs,.branches,.look-row {display:flex;align-items:center;gap:6px}
-.vitals {padding:6px 14px;justify-content:space-between;font-size:.87rem;flex-wrap:wrap}
+.vitals {padding:6px 16px;justify-content:space-between;font-size:.87rem;flex-wrap:wrap}
 .vitals button,.power-tabs button,.look-row button,.sheet select {background:#241e34;color:var(--or);border:1px solid #635478;border-radius:7px;min-height:44px;padding:7px 10px}
 .power-tabs {flex-wrap:wrap;margin:0 0 14px}
 .power-tabs button[aria-pressed=true] {background:var(--or);color:#211623}

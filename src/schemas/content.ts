@@ -62,6 +62,7 @@ export const RequiresSchema = z.object({
   minJobLevel: z.record(z.string(), z.number().int().min(0)).optional(),
   minMana: z.number().finite().min(0).optional(),
   inGuild: z.array(z.string()).optional(),
+  noGuild: z.literal(true).optional(),
   minBossKills: z.number().int().positive().optional(),
   adultChild: z.boolean().optional(),
   minGuildRank: RankSchema.optional(),
@@ -122,10 +123,13 @@ export const RequiresSchema = z.object({
   /** A deed with this id, done in this very life. */
   ownDeed: z.string().optional(),
   mysteryChapter: z.number().int().min(0).optional(),
+  /** This lantern chapter or any later one. */
+  minMysteryChapter: z.number().int().min(0).optional(),
   minIdeas: z.number().int().min(0).optional(),
   /** At least one free bag slot. */
   inventorySpace: z.boolean().optional(),
   minHealth: z.number().finite().min(0).max(100).optional(),
+  maxHealth: z.number().finite().min(0).max(100).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 

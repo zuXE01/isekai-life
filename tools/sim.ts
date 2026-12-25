@@ -416,7 +416,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   }
   const adventure = health >= 70 ? enabled.filter((o) =>
     safeHunt(o.action) &&
-    (o.action.type !== 'bargain' || considerBargain) &&
+    (o.action.type !== 'bargain' || considerBargain) && o.action.type !== 'depart' &&
     !TRAINING.has(o.action.type) && !PEOPLE.has(o.action.type) && !SHOP_ACTIONS.has(o.action.type) &&
     !HOLDINGS.has(o.action.type) && o.action.type !== 'focus_job',
   ) : []
@@ -427,7 +427,7 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
   ].filter((p) => p.item.length > 0)
   const pool = rng.pickWeighted(pools)
   if (!pool) {
-    const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type) && !HOLDINGS.has(option.action.type) && option.action.type !== 'focus_job')
+    const useful = enabled.filter((option) => !SHOP_ACTIONS.has(option.action.type) && !HOLDINGS.has(option.action.type) && option.action.type !== 'focus_job' && option.action.type !== 'depart')
     return useful.length > 0 ? useful[rng.int(0, useful.length - 1)] : undefined
   }
   if (pool === adventure && !life.guild) {

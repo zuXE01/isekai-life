@@ -172,7 +172,17 @@
     "priority": 40,
     "requires": {
       "deathCause": [
-        "duel",
+        "duel"
+      ]
+    }
+  },
+  {
+    "id": "footnote_to_a_legend",
+    "title": "A Footnote to a Legend",
+    "text": "You stood in front of somebody out of a story and told them no. The story went on. It mentions you, though, and gets your name right.",
+    "priority": 40,
+    "requires": {
+      "deathCause": [
         "villain"
       ]
     }
@@ -360,7 +370,7 @@
   },
   {
     "id": "the_peaceful_tavern_keeper",
-    "title": "The Peaceful Tavern Keeper",
+    "title": "The Lamps Stayed Lit",
     "text": "You made a home for travellers and friends, and the tavern kept its lamps lit long after you were gone.",
     "priority": 52,
     "requires": {
@@ -415,11 +425,11 @@
   {
     "id": "the_heretic_who_was_right",
     "title": "The Heretic Who Was Right",
-    "text": "The second mystery chapter proved that your doubts had teeth.",
+    "text": "You always said the goddess was hiding something. You said it to her face, with the ledger open at the page.",
     "priority": 75,
     "requires": {
       "maxFavour": -50,
-      "mysteryChapter": 2
+      "minMysteryChapter": 2
     }
   },
   {
