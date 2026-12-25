@@ -81,7 +81,7 @@
   {
     "id": "tavern_keeper",
     "title": "Peaceful Tavern Keeper",
-    "text": "You poured, you listened, and you never once drew a sword in the taproom.",
+    "text": "You poured, you listened, and the ghost in the cellar never once paid its tab.",
     "priority": 40,
     "requires": {
       "flag": [

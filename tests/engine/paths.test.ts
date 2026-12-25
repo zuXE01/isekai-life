@@ -7,6 +7,7 @@ import { continueAsHeir } from '../../src/engine/heir'
 import { createRng } from '../../src/engine/rng'
 import { resolveChoice } from '../../src/engine/resolve'
 import { checkOdds } from '../../src/engine/skills'
+import { eligibleEvents } from '../../src/engine/events'
 import { nextStep, pathBonus, queueLosingControl } from '../../src/engine/paths'
 import { advanceYear } from '../../src/engine/year'
 import { makeLife, makePerson, makeState } from '../helpers/fixtures'
@@ -72,7 +73,7 @@ describe('Arcane Paths', () => {
     })
     const embodied = performAction(makeState({ life }), content, { type: 'embody' }).state.life
     expect(embodied.path?.digestion).toBe(10)
-    const tagged = { ...content.events[0], id: 'phase5b_tagged', tags: ['record'] }
+    const tagged = { ...content.eventsById.get('guild_night_shift')!, id: 'phase5b_tagged', tags: ['record'] }
     const eventContent = { ...content, events: [...content.events, tagged], eventsById: new Map([...content.eventsById, [tagged.id, tagged]]) }
     const resolved = resolveChoice(makeState({ life: embodied, pending: [tagged.id] }), eventContent, 0).state.life
     expect(resolved.path?.digestion).toBe(25)
@@ -140,5 +141,57 @@ describe('Arcane Paths', () => {
     expect(heir.life.log[0].text.indexOf('You carry Kindling.')).toBeLessThan(heir.life.log[0].text.indexOf("Your parent's power waits in a vial."))
     const drank = performAction(heir, content, { type: 'drink', uid: heir.life.inventory[1].uid }).state.life
     expect(drank).toMatchObject({ path: { pathId: 'ember', step: 6, digestion: 0 }, sanity: 60 })
+  })
+})
+
+describe('One pathway per life', () => {
+  const adult = (extra: object = {}) => makeState({ life: makeLife({ age: 20, gold: 500, actionPoints: 10, ...extra }) })
+  const pathsInTrain = (state: ReturnType<typeof makeState>) => [...new Set(availableActions(state, content)
+    .flatMap((o) => o.action.type === 'research' || o.action.type === 'brew' ? [o.action.pathId] : []))]
+  const cards = (state: ReturnType<typeof makeState>) => eligibleEvents(state, content).map((e) => e.id)
+    .filter((id) => /^power_(discover|recipe|legacy)_/.test(id))
+
+  it('offers every pathway until one is taken, then only that one', () => {
+    const fresh = adult()
+    expect(pathsInTrain(fresh)).toHaveLength(content.paths.length)
+    const taken = performAction(fresh, content, { type: 'research', pathId: 'ember' }).state
+    expect(pathsInTrain(taken)).toEqual(['ember'])
+    expect(() => performAction(taken, content, { type: 'research', pathId: 'gambler' })).toThrow()
+  })
+
+  it('stops story cards from offering or teaching a second pathway', () => {
+    const jobs = [{ jobId: 'swordmaster', level: 1 }]
+    expect(cards(adult({ jobs }))).toEqual(expect.arrayContaining(['power_discover_gambler', 'power_legacy_blade_sovereign']))
+    const taken = cards(adult({ jobs, flags: { path_known_ember: true } }))
+    expect(taken).toContain('power_recipe_ember_9')
+    expect(taken.filter((id) => !id.includes('ember'))).toEqual([])
+    // An essence sets the path without a discovery flag.
+    expect(cards(adult({ jobs, path: { pathId: 'ember', step: 6, digestion: 0 } }))
+      .filter((id) => !id.includes('ember'))).toEqual([])
+  })
+
+  it('lets a clue be declined, and blocks a second clue queued in the same year', () => {
+    const queued = { ...adult(), pending: ['power_discover_ember', 'power_discover_gambler'] }
+    const first = resolveChoice(queued, content, 0).state
+    expect(first.life.flags.path_known_ember).toBe(true)
+    expect(() => resolveChoice(first, content, 0)).toThrow()
+    const declined = resolveChoice(first, content, 1).state
+    expect(declined.life.flags.path_known_gambler).toBeUndefined()
+    expect(declined.pending).toEqual([])
+  })
+
+  it('refuses a vial from another pathway once one is taken', () => {
+    const essence = { uid: 'v1', itemId: 'essence', years: 0, arcane: { pathId: 'ember', step: 6 } }
+    const other = adult({ flags: { path_known_gambler: true }, inventory: [essence] })
+    expect(() => performAction(other, content, { type: 'drink', uid: 'v1' })).toThrow('Your path will not mix')
+    const own = adult({ flags: { path_known_ember: true }, inventory: [essence] })
+    expect(performAction(own, content, { type: 'drink', uid: 'v1' }).state.life.path?.pathId).toBe('ember')
+  })
+
+  it('keeps older saves with several discovered pathways playable until the first drink', () => {
+    const old = adult({ flags: { path_known_ember: true, path_known_gambler: true } })
+    expect(pathsInTrain(old).sort()).toEqual(['ember', 'gambler'])
+    const drunk = adult({ flags: old.life.flags, path: { pathId: 'gambler', step: 9, digestion: 0 } })
+    expect(pathsInTrain(drunk)).toEqual(['gambler'])
   })
 })

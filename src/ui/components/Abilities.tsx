@@ -42,7 +42,7 @@ export default function Abilities({ life, content, expanded=false }: { life: Lif
         return <section key={tier} data-ability-tier={tier}>
           <h3>{tierLabel(tier)} <span>{entries.length || '—'}</span></h3>
           {entries.map(a => <details key={a.id}>
-            <summary>{a.name} <span>{a.kind}</span></summary>
+            <summary><b className="tier-name">{a.name}</b> <span>{a.kind}</span></summary>
             <p>{rich(a.text)}</p>
             {life.acquiredAt?.[a.id]!==undefined && <p>Learned at age {life.acquiredAt[a.id]}</p>}
             {a.id===life.cheatSkill && <p>Chosen at rebirth</p>}

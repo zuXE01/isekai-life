@@ -21,7 +21,7 @@ import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gea
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
 import { CLASS_RANK, effectiveStanding, standingTierValue } from './society'
 import { jobBlockReason, jobCost } from './jobs'
-import { brewPath, brewReason, drinkReason, drinkVial, embody, queueLosingControl } from './paths'
+import { brewPath, brewReason, drinkReason, drinkVial, embody, pathOpen, queueLosingControl } from './paths'
 import { adjustGold, adjustManaCost, hasSkill, shake } from './skills'
 import { price, worldDangerMod } from './world'
 import { bargainPriceOptions, canBargain, changeFavour } from './goddess'
@@ -249,13 +249,13 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     out.push(opt({ type: 'embody' }, 'Embody', life.path.digestion >= 100 ? 'Fully digested' : undefined))
   }
   for (const path of content.paths) {
-    if (life.path && life.path.pathId!==path.id) continue
+    if (!pathOpen(life, path.id)) continue
     const step=path.steps.find(s=>s.step===(life.path?life.path.step-1:9))
     if(!step)continue
     const known=life.flags['path_known_'+path.id]
     const recipe=life.flags['recipe_'+path.id+'_'+step.step]
     if(life.age>=16 && (!known || !recipe || (step.ritual && !life.flags['ritual_'+path.id+'_'+step.step])))
-      out.push(opt({type:'research',pathId:path.id},(known?'Research ':'Discover ')+path.name+' · Step '+step.step+' · 25 gold',life.gold<25?'Needs 25 gold':undefined))
+      out.push(opt({type:'research',pathId:path.id},(known?'Research ':'Discover ')+path.name+' · Step '+step.step+' · 25 gold'+(known||life.path?'':' · closes all other paths'),life.gold<25?'Needs 25 gold':undefined))
     if (!known) continue
     if(recipe && life.age>=16)for(const id of step.ingredients){
       const item=content.items.find(i=>i.id===id)!

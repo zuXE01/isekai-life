@@ -84,6 +84,8 @@ export const RequiresSchema = z.object({
   evolutionStage: z.number().int().min(0).max(3).optional(),
   form: z.array(z.string()).optional(),
   onPath: z.array(z.string()).optional(),
+  /** Pathway that must still be available: none taken yet, or this one. */
+  pathOpen: z.string().optional(),
   maxStep: z.number().int().min(5).max(9).optional(),
   minSanity: z.number().finite().min(0).max(100).optional(),
   maxSanity: z.number().finite().min(0).max(100).optional(),

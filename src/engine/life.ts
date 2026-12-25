@@ -67,7 +67,7 @@ export function newGame(seed: number, content: Content, meta?: Meta, raceId?: st
     age: 0,
     alive: true,
     kingdom,
-    origin: { earthDeath: earthDeath.id, kingdom },
+    origin: { earthDeath: earthDeath.id, kingdom, ...(raceFamily === 'monstrous' ? {} : { class: className }) },
     stats,
     health: 100,
     happiness: 70,

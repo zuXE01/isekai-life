@@ -25,7 +25,7 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
   {tab==='People'&&<>{!l.people.length&&<p>Meet someone through People.</p>}{l.people.map(p=><p key={p.id}>{p.name} · {p.role} · {p.alive?'Affinity '+p.affinity:'Remembered'}</p>)}</>}
   {tab==='Skills'&&<>{l.skills.map(s=>{
     const def=c.skills.find(k=>k.id===s.skillId)
-    return <details key={s.skillId} data-ability-tier={s.tier}><summary>{def?.name} · {s.tier}</summary>{def?.text}</details>
+    return <details key={s.skillId} data-ability-tier={s.tier}><summary><b className="tier-name">{def?.name}</b> · {s.tier}</summary>{def?.text}</details>
   })}{c.techniques.filter(t=>l.techniques.includes(t.id)).map(t=><p key={t.id}>{t.name} · {t.text}</p>)}</>}
   {tab==='Classes'&&c.jobs.map(j=><details key={j.id}><summary>{j.name} · {level(j.id)===undefined?j.tier:'Level '+level(j.id)}</summary>
    <p>{j.kind==='combat'?'Class':'Profession'} · {Object.entries(j.minStats).map(([k,v])=>k.toUpperCase()+' '+v).join(' · ')}{j.caster?' · Awaken mana':''}</p>

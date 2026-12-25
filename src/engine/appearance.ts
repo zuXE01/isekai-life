@@ -13,49 +13,71 @@ const tones=['17182e','67434b','a14635','e28c33','f6cf69','3da592','648abc','614
 export function inheritedFace(seed:string,parent:number[]){
   return face(seed).map((v,i)=>[0,2,5].includes(i)?parent[i]:v)
 }
-export function stylePixels(data:Uint8ClampedArray,look:number[],race:string,age:number){
+// Coordinates measured on the painted portraits, in percent of the image.
+const landmarks:Record<string,number[]> = {
+  human_m:[52,42,64], human_f:[54,46,64], elf_m:[52,42,64], elf_f:[52,46,64],
+  dwarf_m:[52,36,53], dwarf_f:[54,42,57], wolfkin_m:[53,43,64], wolfkin_f:[55,49,66],
+  catkin_m:[52,44,65], catkin_f:[55,49,66], slime_m:[52,48,65], slime_f:[54,49,65],
+  goblin_m:[53,40,59], goblin_f:[55,45,62],
+}
+function rgb(hex:string){
+  return [0,2,4].map(i=>parseInt(hex.slice(i,i+2),16))
+}
+export function stylePixels(data:Uint8ClampedArray,look:number[],id:string,age:number){
   const [skin,eyes,iris,brows,mouth,hair,cut,mark,jewel]=look
-  const slime=race==='slime'
-  const ink='17182e'
-  const offset=(x:number,y:number)=>(y*24+x)*4
-  function dot(x:number,y:number,col:string,scale=1){
-    const i=offset(x,y),rgb=parseInt(col,16)
-    for(let j=0;j<3;j++)data[i+j]=((rgb>>(16-j*8))&255)*scale
-  }
-  const sample=(x:number,y:number)=>data.slice(offset(x,y),offset(x,y)+3).join()
-  const skinKey=sample(11,race==='dwarf'?13:14),hairKey=sample(11,6)
-  const tint=age>=60?'b6afbf':tones[hair]
-  for(let y=2;y<=18;y++)for(let x=2;x<22;x++){
-    const key=sample(x,y)
-    if(!slime && skin && key===skinKey && skinKey!=='23,24,46')dot(x,y,race==='goblin'?tones[skin]:skins[skin])
-    if(!slime && key===hairKey && hairKey!=='23,24,46' && (hair||age>=60))dot(x,y,tint)
-  }
-  if(slime && skin)for(let y=5;y<21;y++)for(let x=3;x<21;x++){
-    if(sample(x,y)===skinKey)dot(x,y,tones[skin],1.2)
-  }
-  if(!slime && cut){
-    const start=5+cut%12
-    for(let i=0;i<3;i++)for(let j=0;j<=cut%4;j++)dot(start+i,7+j+(i===1?1:0),tint,i===0?0.8:1)
-    if(cut>=12)for(let i=8;i<=15;i++)dot(5,i,tint)
-  }
-  for(const side of [0,1]){
-    const x=side?15:9,y=slime?13:11
-    for(let i=0;i<2;i++){
-      dot(x+i,y+1,tones[iris],0.8)
-      dot(x+i,y+2,tones[iris])
-      dot(x+i,y,ink)
+  const [cx,ey,my]=landmarks[id]
+  const slime=id.startsWith('slime'), goblin=id.startsWith('goblin')
+  const tint=rgb(age>=60?'c5bcca':tones[hair])
+  const complexion=rgb((slime||goblin?tones:skins)[skin]||'ffffff')
+  const eye=rgb(tones[iris]), gem=rgb(tones[jewel])
+  const source=data.slice(), size=Math.sqrt(data.length/4)
+  const clamp=(n:number)=>Math.max(0,Math.min(1,n))
+  const index=(v:number)=>Math.round(clamp(v/100)* (size-1))
+  for(let row=0;row<size;row++)for(let col=0;col<size;col++){
+    const x=col*100/(size-1)-cx,y=row*100/(size-1)
+    const dx=Math.abs(x)-12,dy=y-ey
+    let u=x,v=y
+    // Taper changes to zero at the edge of each feature.
+    if(Math.abs(dx)<11 && Math.abs(dy)<7 && eyes){
+      const weight=(1-Math.abs(dx)/11)*(1-Math.abs(dy)/7)
+      v+=weight*((eyes%4-1.5)*.35*dy+(Math.floor(eyes/4)-1)*dx*.38)
     }
-    dot(x+eyes%2,y+1,'fff8df')
-    if(eyes%3)dot(x+(side?2:-1),y+eyes%3-1,ink)
-    if(eyes>=6)dot(x,y+2,ink)
-    if(brows)for(let i=0;i<3;i++)dot(x-1+i,y-2+(i===(side?0:2)?brows%3-1:0),brows>=5?tint:ink)
+    if(brows && Math.abs(dx)<12 && dy< -3 && dy> -14)
+      v+=(1-Math.abs(dy+8)/6)*(1-Math.abs(dx)/12)*((brows%5-2)*.24*dx+(brows>=5?2:-1))
+    if(mouth && Math.abs(x)<13 && Math.abs(y-my)<6){
+      const weight=(1-Math.abs(x)/13)*(1-Math.abs(y-my)/6)
+      v+=weight*((mouth%5-2)*Math.abs(x)*.43+(mouth>=5?-.55:.5)*(y-my))
+    }
+    if(cut && y<ey-9){
+      const weight=Math.sin(Math.PI*y/(ey-9))*clamp(1-Math.abs(x)/42)
+      u+=weight*(cut%6-2.5)*4
+      v+=weight*(Math.floor(cut/6)-1.5)*4
+    }
+    const i=(row*size+col)*4,j=(index(v)*size+index(u+cx))*4
+    const r=source[j],g=source[j+1],b=source[j+2]
+    const face=Math.abs(x)<24 && y>15 && y<79
+    let dye:number[]|undefined,amount=0,brightness=1
+    if(Math.abs(dx)<5 && Math.abs(dy)<5 && g>r+10 && b>r+12){
+      dye=eye; amount=.88; brightness=g/146
+    }else if(slime && g>r+15 && b>r+15){
+      dye=y<ey-6?tint:complexion
+      amount=(y<ey-6 || skin) ? .72 : 0; brightness=g/175
+    }else if(b>r+5 && b>g && (y<66 || id.startsWith('dwarf')&&y<85)){
+      dye=tint; amount=clamp((b-r)/30)*.86; brightness=(r+g+b)/276
+    }else if(face && skin && r>g && g>b && (goblin?g>r*.78:g<r*.94)){
+      dye=complexion; amount=clamp((g-b)/25)*.92; brightness=r/(goblin?201:245)
+    }
+    if(mark && Math.abs(x-(mark<6?-16:16))<3 && Math.abs(dy-9)<4){
+      const d=x-(mark<6?-16:16)
+      if(Math.abs(d-(dy-9)*.4)<.65 || (mark%3===1 && Math.abs(d+(dy-9)*.4)<.65) || (mark%3===2 && Math.abs(d)+Math.abs(dy-9)<2)){
+        dye=mark%2?[145,50,51]:[255,211,117]; amount=.85; brightness=1
+      }
+    }
+    if(jewel && Math.abs(x-26)+Math.abs(dy-15)*.65<2.9){
+      dye=gem; amount=1; brightness=x<26?1.4:.8
+      if(Math.abs(x-26)+Math.abs(dy-15)*.65>2)dye=[246,194,100]
+    }
+    for(let k=0;k<3;k++)data[i+k]=dye?source[j+k]*(1-amount)+dye[k]*brightness*amount:source[j+k]
+    data[i+3]=source[j+3]
   }
-  const my=slime?16:15
-  if(mouth){
-    for(let i=0;i<2+mouth%3;i++)dot(11+i,my,mouth>6?'913f57':ink)
-    dot(10,my+(mouth%3)-1,ink)
-    if(mouth>=4)dot(13,my+1,'fbd6b0')
-  }
-  if(mark)for(let j=0;j<1+mark%3;j++)dot(mark<6?7:17,13+j,mark%2?'ab474d':'f8c877')
-  if(jewel){dot(19,15,tones[jewel]);dot(19,16,'fff4b2');if(jewel%2)dot(19,17,tones[jewel])}
 }

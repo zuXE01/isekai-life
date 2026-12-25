@@ -43,9 +43,11 @@ describe('pickEnding', () => {
     expect(pickEnding(makeLife({ age: 8, deathCause: 'old_age' }), makeContent({ endings: e })).id).toBe('young')
     expect(pickEnding(makeLife({ age: 30, deathCause: 'old_age' }), makeContent({ endings: e })).id).toBe('low')
   })
-  it('an event-unlocked ending outranks priority', () => {
-    const life = makeLife({ age: 20, deathCause: 'health', flags: { ending_low: true } })
-    expect(pickEnding(life, makeContent({ endings })).id).toBe('low')
+  it('an event-unlocked ending skips its requirements but still competes on priority', () => {
+    const young = makeLife({ age: 5, deathCause: 'old_age', flags: { ending_low: true } })
+    expect(pickEnding(young, makeContent({ endings })).id).toBe('low')
+    const grander = makeLife({ age: 20, deathCause: 'health', flags: { ending_low: true } })
+    expect(pickEnding(grander, makeContent({ endings })).id).toBe('high')
   })
   it('ties go to the first in content order', () => {
     const e = [

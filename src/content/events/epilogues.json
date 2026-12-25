@@ -23,7 +23,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_will_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -60,7 +60,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_will_2_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -97,7 +97,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_grave_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -134,7 +134,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_grave_2_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -171,7 +171,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_letter_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -208,7 +208,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_letter_2_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -245,7 +245,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_ghost_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"
@@ -285,7 +285,7 @@
             "effects": {
               "remember": {
                 "id": "epilogue_ghost_2_memory",
-                "text": "A message from {lateParent}.",
+                "text": "the message {lateParent} left behind",
                 "tags": [
                   "inheritance",
                   "family"

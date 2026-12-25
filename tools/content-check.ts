@@ -361,6 +361,7 @@ export function checkContent(content: Content): string[] {
     for (const id of req.cheatSkill ?? []) if (!skillIds.has(id)) problems.push(`${owner}: requires missing cheat skill "${id}"`)
     for (const id of Object.keys(req.minMastery ?? {})) if (!schoolIds.has(id)) problems.push(`${owner}: requires missing school "${id}"`)
     for (const id of Object.keys(req.minJobLevel ?? {})) if (!jobIds.has(id)) problems.push(`${owner}: requires missing job "${id}"`)
+    if (req.pathOpen && !arcanePathIds.has(req.pathOpen)) problems.push(`${owner}: requires missing path "${req.pathOpen}"`)
     for (const id of req.onPath ?? []) if (!arcanePathIds.has(id)) problems.push(`${owner}: requires missing path "${id}"`)
     for (const id of req.knowsTechnique ?? []) if (!techniqueIds.has(id)) problems.push(`${owner}: requires missing technique "${id}"`)
     for (const id of req.inGuild ?? []) if (!guildIds.has(id)) problems.push(`${owner}: requires missing guild "${id}"`)

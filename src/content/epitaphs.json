@@ -1,51 +1,67 @@
 {
   "openers": {
     "human": [
-      "{name}, once a child of Verdane, became a story people told."
+      "{name}, once a child of {kingdom}, became a story people told.",
+      "{name} had one human lifetime and wasted very little of it."
     ],
     "elf": [
-      "{name} walked the long years and left the road kinder."
+      "{name} walked the long years and left the road kinder.",
+      "{name} outlasted three fashions in hats and most of their enemies."
     ],
     "dwarf": [
-      "{name} built a life sturdy enough to outlast the stone."
+      "{name} built a life sturdy enough to outlast the stone.",
+      "{name} never left a job half done or a mug half full."
     ],
     "wolfkin": [
-      "{name} followed the moonlit trail farther than most."
+      "{name} followed the moonlit trail farther than most.",
+      "{name} always came back when the pack called."
     ],
     "catkin": [
-      "{name} slipped through trouble and left it waving."
+      "{name} slipped through trouble and left it waving.",
+      "{name} landed on their feet more often than anyone could explain."
     ],
     "slime": [
-      "{name} changed shape, but never lost their own name."
+      "{name} changed shape, but never lost their own name.",
+      "{name} started as a puddle and refused to stay one."
     ],
     "goblin": [
-      "{name} beat the drum until the valley answered."
+      "{name} beat the drum until the valley answered.",
+      "{name} was underestimated for years and enjoyed every minute."
     ],
     "commoner": [
-      "{name} began with little and made it matter."
+      "{name} began with little and made it matter.",
+      "{name} was born in a plain house in {kingdom} and outgrew it."
     ],
     "merchant": [
-      "{name} knew the worth of a promise and a good price."
+      "{name} knew the worth of a promise and a good price.",
+      "{name} was born between a ledger and a till, and learned to read both."
     ],
     "noble": [
-      "{name} carried a title without letting it carry them."
+      "{name} was born to a title and never let it do the talking.",
+      "{name} grew up with a family crest on the spoons and opinions about it."
     ],
     "royal": [
-      "{name} wore a crown lightly, and a life fully."
+      "{name} was born in a palace and kept finding the side door.",
+      "{name} was born close to a crown and learned how heavy it looked."
     ],
     "fallback": [
       "{name} crossed into a world that did not know what to expect."
     ]
   },
   "memory": [
-    "The world remembers {memory}."
+    "They never forgot {memory}.",
+    "Near the end they still talked about {memory}.",
+    "What stayed with them longest was {memory}.",
+    "Ask anyone who knew them about {memory}."
   ],
   "arc": [
     "The thread of {arc} found its ending."
   ],
   "closers": {
     "the_one_who_was_remembered": [
-      "Their name stayed in the telling."
+      "Their name stayed in the telling.",
+      "Children still play a game with their name in it.",
+      "Someone leaves fresh flowers. Nobody has admitted to it."
     ],
     "the_goddess_s_chosen": [
       "The goddess kept a candle burning for them."
@@ -54,13 +70,48 @@
       "Even the shrine had to admit they were right."
     ],
     "the_inventor_from_elsewhere": [
-      "Their ideas outlived their first explanation."
+      "Their ideas outlived their first explanation.",
+      "The instructions are still pinned to the workshop wall."
     ],
     "crowned_by_a_secret": [
       "The truth changed the crown, not the person."
     ],
+    "tavern_keeper": [
+      "The regulars drank the house dry in their honour.",
+      "The ghost still sets out their favourite mug."
+    ],
+    "last_adventure": [
+      "Their blade was never found.",
+      "The road kept its secret.",
+      "The innkeeper at the pass says they left a good tip."
+    ],
+    "dungeon": [
+      "The dungeon kept their lantern.",
+      "Every party that passes the spot lowers its voice."
+    ],
+    "dungeon_trap": [
+      "The dungeon kept their lantern.",
+      "Someone has since put up a warning sign."
+    ],
+    "illness": [
+      "The window was open, and the room smelled of rain.",
+      "Their friends stayed until the candle burned out.",
+      "The healer wrote down the time and then sat a while."
+    ],
+    "old_age": [
+      "They went in their sleep, with the lamp still lit.",
+      "The kettle was still warm when the neighbours came.",
+      "The bells rang once, and the whole street stopped to listen.",
+      "They had already picked out the spot, under the good tree.",
+      "It rained on the funeral, and everybody stayed anyway."
+    ],
     "fallback": [
-      "The last page turned, but the story did not vanish."
+      "The last page turned, but the story did not vanish.",
+      "There was more to do. There always is.",
+      "The house was quiet for a long time afterwards.",
+      "Their boots are still by the door.",
+      "People still lower their voices when they tell it.",
+      "Somebody kept their coat."
     ]
   },
   "fallback": [

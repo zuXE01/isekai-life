@@ -22,13 +22,31 @@
             },
             "log": "The mysterious club left you with a path to follow."
           }
+        ],
+        "requires": {
+          "pathOpen": "chronicler"
+        }
+      },
+      {
+        "label": "Leave them to their reading",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            },
+            "log": "You closed the door softly. The club did not ask you back."
+          }
         ]
       }
     ],
     "tags": [
       "study",
       "record"
-    ]
+    ],
+    "requires": {
+      "pathOpen": "chronicler"
+    }
   },
   {
     "id": "power_discover_masked_one",
@@ -53,13 +71,31 @@
             },
             "log": "The forbidden book left you with a path to follow."
           }
+        ],
+        "requires": {
+          "pathOpen": "masked_one"
+        }
+      },
+      {
+        "label": "Put the book back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            },
+            "log": "You returned the book to its shelf. By morning the shelf was empty."
+          }
         ]
       }
     ],
     "tags": [
       "deceive",
       "listen"
-    ]
+    ],
+    "requires": {
+      "pathOpen": "masked_one"
+    }
   },
   {
     "id": "power_discover_ember",
@@ -84,13 +120,31 @@
             },
             "log": "The dying stranger left you with a path to follow."
           }
+        ],
+        "requires": {
+          "pathOpen": "ember"
+        }
+      },
+      {
+        "label": "Give the vial to the healers",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            },
+            "log": "You handed the vial to the healers and stayed with the stranger until dawn."
+          }
         ]
       }
     ],
     "tags": [
       "craft",
       "aid"
-    ]
+    ],
+    "requires": {
+      "pathOpen": "ember"
+    }
   },
   {
     "id": "power_discover_gambler",
@@ -115,13 +169,31 @@
             },
             "log": "The gambling den left you with a path to follow."
           }
+        ],
+        "requires": {
+          "pathOpen": "gambler"
+        }
+      },
+      {
+        "label": "Fold and walk away",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2
+            },
+            "log": "You left the table with your own coins and no regrets."
+          }
         ]
       }
     ],
     "tags": [
       "gamble",
       "travel"
-    ]
+    ],
+    "requires": {
+      "pathOpen": "gambler"
+    }
   },
   {
     "id": "power_recipe_chronicler_9",
@@ -159,7 +231,8 @@
       ],
       "notFlag": [
         "recipe_chronicler_9"
-      ]
+      ],
+      "pathOpen": "chronicler"
     }
   },
   {
@@ -198,7 +271,8 @@
       ],
       "notFlag": [
         "recipe_chronicler_8"
-      ]
+      ],
+      "pathOpen": "chronicler"
     }
   },
   {
@@ -240,7 +314,8 @@
       ],
       "minFloor": {
         "drowned_archive": 1
-      }
+      },
+      "pathOpen": "chronicler"
     }
   },
   {
@@ -279,7 +354,8 @@
       ],
       "notFlag": [
         "recipe_chronicler_6"
-      ]
+      ],
+      "pathOpen": "chronicler"
     }
   },
   {
@@ -319,7 +395,8 @@
       ],
       "notFlag": [
         "recipe_chronicler_5"
-      ]
+      ],
+      "pathOpen": "chronicler"
     }
   },
   {
@@ -358,7 +435,8 @@
       ],
       "notFlag": [
         "recipe_masked_one_9"
-      ]
+      ],
+      "pathOpen": "masked_one"
     }
   },
   {
@@ -397,7 +475,8 @@
       ],
       "notFlag": [
         "recipe_masked_one_8"
-      ]
+      ],
+      "pathOpen": "masked_one"
     }
   },
   {
@@ -436,7 +515,8 @@
       ],
       "notFlag": [
         "recipe_masked_one_7"
-      ]
+      ],
+      "pathOpen": "masked_one"
     }
   },
   {
@@ -475,7 +555,8 @@
       ],
       "notFlag": [
         "recipe_masked_one_6"
-      ]
+      ],
+      "pathOpen": "masked_one"
     }
   },
   {
@@ -515,7 +596,8 @@
       ],
       "notFlag": [
         "recipe_masked_one_5"
-      ]
+      ],
+      "pathOpen": "masked_one"
     }
   },
   {
@@ -554,7 +636,8 @@
       ],
       "notFlag": [
         "recipe_gambler_9"
-      ]
+      ],
+      "pathOpen": "gambler"
     }
   },
   {
@@ -593,7 +676,8 @@
       ],
       "notFlag": [
         "recipe_gambler_8"
-      ]
+      ],
+      "pathOpen": "gambler"
     }
   },
   {
@@ -632,7 +716,8 @@
       ],
       "notFlag": [
         "recipe_gambler_7"
-      ]
+      ],
+      "pathOpen": "gambler"
     }
   },
   {
@@ -671,7 +756,8 @@
       ],
       "notFlag": [
         "recipe_gambler_6"
-      ]
+      ],
+      "pathOpen": "gambler"
     }
   },
   {
@@ -711,7 +797,8 @@
       ],
       "notFlag": [
         "recipe_gambler_5"
-      ]
+      ],
+      "pathOpen": "gambler"
     }
   },
   {
@@ -750,7 +837,8 @@
       ],
       "notFlag": [
         "recipe_ember_9"
-      ]
+      ],
+      "pathOpen": "ember"
     }
   },
   {
@@ -789,7 +877,8 @@
       ],
       "notFlag": [
         "recipe_ember_8"
-      ]
+      ],
+      "pathOpen": "ember"
     }
   },
   {
@@ -828,7 +917,8 @@
       ],
       "notFlag": [
         "recipe_ember_7"
-      ]
+      ],
+      "pathOpen": "ember"
     }
   },
   {
@@ -867,7 +957,8 @@
       ],
       "notFlag": [
         "recipe_ember_6"
-      ]
+      ],
+      "pathOpen": "ember"
     }
   },
   {
@@ -907,7 +998,8 @@
       ],
       "notFlag": [
         "recipe_ember_5"
-      ]
+      ],
+      "pathOpen": "ember"
     }
   },
   {

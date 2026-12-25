@@ -229,11 +229,10 @@
         },
         "success": {
           "effects": {
-            "unlockEnding": "last_adventure",
             "happiness": 25,
             "xp": 40
           },
-          "log": "You set out at dawn and vanished into legend."
+          "log": "You set out at dawn and came home a month later with a limp and a much better story."
         },
         "failure": {
           "effects": {

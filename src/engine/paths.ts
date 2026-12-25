@@ -5,6 +5,13 @@ export function nextStep(life: Life): number {
   return life.path ? life.path.step - 1 : 9
 }
 
+/** One pathway per life: taking one closes the rest. Older saves may know several until their first drink. */
+export function pathOpen(life: Life, pathId: string): boolean {
+  if (life.path) return life.path.pathId === pathId
+  if (life.flags[`path_known_${pathId}`]) return true
+  return !Object.keys(life.flags).some((flag) => flag.startsWith('path_known_') && life.flags[flag])
+}
+
 export function pathBonus(life: Life): number {
   return life.path ? (10 - life.path.step) * 4 : 0
 }
@@ -58,9 +65,9 @@ export function drinkReason(life: Life, uid: string, content: Content): string |
   const path = content.paths.find((entry) => entry.id === pathId)
   const stepData = path?.steps.find((entry) => entry.step === step)
   if (!path || !stepData) return 'Unknown path'
-  if (item.id === 'essence') return life.path ? 'Your path will not mix' : undefined
+  if (item.id === 'essence') return life.path || !pathOpen(life, pathId) ? 'Your path will not mix' : undefined
   if (item.id !== 'elixir') return 'Unknown vial'
-  if (life.path && life.path.pathId !== pathId) return 'Your path will not mix'
+  if (!pathOpen(life, pathId)) return 'Your path will not mix'
   if (!life.path && step !== 9) return 'Needs Step 9'
   if (life.path && step !== nextStep(life)) return `Needs Step ${nextStep(life)}`
   if (step < 5 && life.path?.digestion !== 100) return 'Fully digest your current step first'

@@ -1,6 +1,7 @@
 import {AWAKEN_BASE} from '../engine/magic'
 import {newGame} from '../engine/life'
 import AppearanceEditor from './components/AppearanceEditor'
+import Pull, { type Pulled } from './components/Pull'
 import EndingsScreen from './screens/EndingsScreen'
 import BloodlineScreen from './screens/BloodlineScreen'
 import { useEffect } from 'react'
@@ -70,6 +71,7 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
   })
   const [meta, setMeta] = useState(slots.meta)
   const [error, setError] = useState('')
+  const [gift, setGift] = useState<Pulled>()
   function attempt(action: () => void) {
     try { setError(''); action() }
     catch { setError('Could not access this save. Check browser storage and try again.') }
@@ -180,8 +182,8 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
     if (step === 'goddess') return <><h1>The goddess offers a gift</h1><p>Favour · 0</p>
       {origin.offers.map(id => {
         const skill = content.skills.find(s => s.id === id)
-        return skill && <section key={id} data-ability-tier={skill.tier}><h2>{skill.name} · Tier {tierLabel(skill.tier)}</h2><p>{skill.text}</p>
-          <button disabled={waiting} onClick={() => change({step:'rebirth', chosen:id})}>Choose {skill.name}</button></section>
+        return skill && <section key={id} data-ability-tier={skill.tier}><h2><b className="tier-name">{skill.name}</b> · Tier {tierLabel(skill.tier)}</h2><p>{skill.text}</p>
+          <button disabled={waiting} onClick={() => { change({step:'rebirth', chosen:id}); setGift(skill) }}>Choose {skill.name}</button></section>
       })}
       {!origin.rerolls && <button onClick={() => change({origin:rerollOffers(origin,content)})}>Ask for other gifts (1 left)</button>}
       {origin.rerolls===1 && <button disabled={waiting || (!rights.removeAds&&!ads.ready('reroll'))} onClick={async()=>{
@@ -217,6 +219,7 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
       {screen()}
       {!playing && page !== 'title' && <button disabled={waiting} data-back onClick={() => attempt(back)}>Back to title</button>}
     </div>
+    {gift && <Pull ability={gift} content={content} close={() => setGift(undefined)}/>}
     {meta.settings.largeText && <style>{'html { font-size: 120% }'}</style>}
   </div>
 }

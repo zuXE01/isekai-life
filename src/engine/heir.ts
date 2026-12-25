@@ -81,7 +81,7 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     age,
     alive: true,
     kingdom: parent.kingdom,
-    origin: { earthDeath: '', kingdom: parent.kingdom },
+    origin: { earthDeath: '', kingdom: parent.kingdom, ...(race.family === 'monstrous' ? {} : { class: parent.class ?? 'commoner' }) },
     stats,
     health: 100,
     happiness: 70,

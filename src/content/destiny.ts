@@ -32,9 +32,9 @@ export const pathways=routes.map((r,i)=>({
 }))
 export const pathCards=routes.map(r=>({
   id:'power_legacy_'+r.id,title:r.path,text:r.hook,ageRange:[16,1000],once:true,weight:8,
-  requires:{minJobLevel:{[r.job]:1},notFlag:['on_path','path_known_'+r.id]},
+  requires:{minJobLevel:{[r.job]:1},notFlag:['on_path','path_known_'+r.id],pathOpen:r.id},
   choices:[
-    {label:'Follow the clue',outcomes:[{chance:1,log:'You found the first six formulas for '+r.path+'. The fifth step still needs its ingredients.',
+    {label:'Follow the clue',requires:{pathOpen:r.id},outcomes:[{chance:1,log:'You found the first six formulas for '+r.path+'. The fifth step still needs its ingredients.',
       effects:{flag:{['path_known_'+r.id]:true,['ritual_'+r.id+'_5']:true,...Object.fromEntries([9,8,7,6,5].map(n=>['recipe_'+r.id+'_'+n,true]))}}}]},
     {label:'Pass the clue to another apprentice',outcomes:[{chance:1,log:'A young apprentice promises to remember your kindness.',effects:{kar:3}}]}
   ]

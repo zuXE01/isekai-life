@@ -393,33 +393,7 @@ const seedEvents = [
 ]
 saveEvents('earth.json', [...earthEvents, ...seedEvents])
 
-save('epitaphs.json', {
-  openers: {
-    human: ['{name}, once a child of Verdane, became a story people told.'],
-    elf: ['{name} walked the long years and left the road kinder.'],
-    dwarf: ['{name} built a life sturdy enough to outlast the stone.'],
-    wolfkin: ['{name} followed the moonlit trail farther than most.'],
-    catkin: ['{name} slipped through trouble and left it waving.'],
-    slime: ['{name} changed shape, but never lost their own name.'],
-    goblin: ['{name} beat the drum until the valley answered.'],
-    commoner: ['{name} began with little and made it matter.'],
-    merchant: ['{name} knew the worth of a promise and a good price.'],
-    noble: ['{name} carried a title without letting it carry them.'],
-    royal: ['{name} wore a crown lightly, and a life fully.'],
-    fallback: ['{name} crossed into a world that did not know what to expect.'],
-  },
-  memory: ['The world remembers {memory}.'],
-  arc: ['The thread of {arc} found its ending.'],
-  closers: {
-    the_one_who_was_remembered: ['Their name stayed in the telling.'],
-    the_goddess_s_chosen: ['The goddess kept a candle burning for them.'],
-    the_heretic_who_was_right: ['Even the shrine had to admit they were right.'],
-    the_inventor_from_elsewhere: ['Their ideas outlived their first explanation.'],
-    crowned_by_a_secret: ['The truth changed the crown, not the person.'],
-    fallback: ['The last page turned, but the story did not vanish.'],
-  },
-  fallback: ['A life was lived, and it left its mark.'],
-})
+// epitaphs.json is written by hand. Do not regenerate it here.
 save('seasons.json', {
   spring: ['Spring returned, muddy and hopeful.', 'The first warm wind smelled of wet earth.'],
   summer: ['Summer laid a bright hand across the land.', 'The long days made even the road seem patient.'],

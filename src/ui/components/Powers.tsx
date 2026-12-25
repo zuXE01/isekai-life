@@ -67,7 +67,7 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
       {goal('Sage',[['Mage 15',job('mage')>=15],['Magic school rank 5',c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=5)],['Magic 70',l.stats.mag>=70],['Invitation',!!l.flags.apex_sage_offered]])}
     </>}
     {tab==='Paths'&&<>
-      <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. Your first drink commits you to one Path.</p>
+      <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. You can take only one Path per life. Discovering it closes the others.</p>
       <p>Embody or follow your role until digestion reaches 100% to avoid sanity loss.</p>
       {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {l.path?.pathId===p.id?'Step '+l.path.step:l.flags['path_known_'+p.id]?'Known':'Undiscovered'}</summary><p>{rich(p.text)}</p>
         <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,s.role+' · '+s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', ')+(s.ritual?' · Ritual':'')+(l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'),l.path?.pathId===p.id&&l.path.step<=s.step))}</div>

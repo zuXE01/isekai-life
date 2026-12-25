@@ -96,6 +96,8 @@ export const LifeSchema = z.object({
   origin: z.object({
     earthDeath: z.string(),
     kingdom: z.string(),
+    /** Class at birth. Missing for monstrous races and older saves. */
+    class: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
   }),
   stats: z.object({
     str: Stat,

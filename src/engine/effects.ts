@@ -3,7 +3,7 @@ import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
 import { chooseMonsterCalling } from './callings'
 import { adjustGold, adjustHealthLoss, hasSkill } from './skills'
-import { addMemory } from './memory'
+import { addMemory, memoryLog } from './memory'
 import { reactToRise } from './lives'
 import type { Rng } from './rng'
 import type { Content, Effects, Life } from './types'
@@ -198,8 +198,9 @@ export function applyEffects(
     logs.push(...r.logs)
   }
   if (effects.remember) {
-    next = addMemory(next, { ...effects.remember, text: fillNames(effects.remember.text, next, content) })
-    logs.push(`You will remember ${effects.remember.text}.`)
+    const text = fillNames(effects.remember.text, next, content)
+    next = addMemory(next, { ...effects.remember, text })
+    logs.push(memoryLog(text))
   }
   if (effects.forget && next.memories.length > 0) {
     const target = effects.forget === 'oldest'

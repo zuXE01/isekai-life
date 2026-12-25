@@ -318,13 +318,6 @@ dialog.game-modal::backdrop { background:transparent; }
 
 /* Chronicle-first layout and progression */
 .new-ability {color:var(--tier-ink);background:#211d32;border:1px solid currentColor;border-radius:8px;min-height:44px;margin:4px 16px}
-@media(prefers-reduced-motion:no-preference) {
-  .new-ability:is([data-ability-tier="mythical"],[data-ability-tier="unique"],[data-ability-tier="sovereign"],[data-ability-tier="divine"],[data-ability-tier="transcendent"]) {animation:skill-light .8s ease-in-out 4 alternate}
-  .ability-list [data-ability-tier="unique"] summary {background:linear-gradient(110deg,transparent 35%,#f7ce5222 50%,transparent 65%) 0 0/300% 100%;animation:gild 4s ease-in-out infinite}
-  .ability-list [data-ability-tier="divine"] summary::before {content:'✦ ';display:inline-block;animation:starlight 1.6s ease-in-out infinite alternate}
-}
-@keyframes gild {to{background-position:150% 0}}
-@keyframes starlight {to{opacity:.45;transform:translateY(-3px)}}
 .vitals,.power-tabs,.branches,.look-row {display:flex;align-items:center;gap:6px}
 .vitals {padding:6px 14px;justify-content:space-between;font-size:.87rem;flex-wrap:wrap}
 .vitals button,.power-tabs button,.look-row button,.sheet select {background:#241e34;color:var(--or);border:1px solid #635478;border-radius:7px;min-height:44px;padding:7px 10px}
@@ -345,19 +338,74 @@ dialog.game-modal::backdrop { background:transparent; }
 [data-ability-tier="unique"] {--tier-ink:#ffda69}
 [data-ability-tier="divine"] {--tier-ink:#ffdef0}
 .ability-list [data-ability-tier] summary {color:var(--tier-ink)}
-@media(prefers-reduced-motion:no-preference) {
-  .ability-list :is([data-ability-tier="mythical"],[data-ability-tier="unique"],[data-ability-tier="sovereign"],[data-ability-tier="divine"],[data-ability-tier="transcendent"]) summary {
-    animation:skill-light 2.6s ease-in-out infinite alternate
-  }
-  .ability-list [data-ability-tier="sovereign"] summary::after {content:' ✧';display:inline-block;animation:rune-turn 6s linear infinite}
-  .ability-list [data-ability-tier="transcendent"] summary {animation:prismatic 6s linear infinite;border-bottom:1px solid currentColor}
-}
-@keyframes skill-light {from{text-shadow:none}to{text-shadow:0 0 10px var(--tier-ink)}}
-@keyframes rune-turn {to{transform:rotate(360deg)}}
-@keyframes prismatic {0%,100%{color:#f5ccff}33%{color:#87f6ec}66%{color:#fff0b2}}
 
 .advance,.routine-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .advance {margin-top:8px}
 .advance .age-plate {margin:0}
 .advance .routine-open {font-size:.85rem;padding-inline:2px}
 .routine-grid .choice {margin:0;min-height:44px}
+
+/* Profile: face and shield side by side, then who you are, stats, abilities. */
+.profile-age { margin:12px 0 0; color:var(--or); }
+.profile-heads { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:center; justify-items:center; margin:12px 0; }
+.profile-heads .kin-portrait { width:min(100%,144px); height:auto; aspect-ratio:1; margin:0; }
+.profile-heads svg { max-width:100%; height:auto; }
+.profile-facts { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:0 0 16px; }
+.profile-facts dt { color:var(--or); }
+.profile-facts dd { margin:0; overflow-wrap:anywhere; }
+.profile-facts dd span { display:block; }
+.profile-facts + .stat-ledger { margin:0; }
+.profile-abilities h3 { margin:18px 0 4px; }
+.profile-abilities details { border-bottom:1px solid #514957; }
+.profile-abilities summary { color:var(--tier-ink); }
+.profile-abilities p { margin:0 4px 10px; }
+.profile-more { margin-top:14px; }
+
+/* Rarity: every ability name moves in its own way. */
+.tier-name { font-weight:600; color:var(--tier-ink); }
+[data-ability-tier=sovereign] .tier-name::after { content:' ✧'; display:inline-block; white-space:pre; }
+[data-ability-tier=divine] .tier-name::before { content:'✦ '; }
+.new-ability[data-ability-tier=divine] .tier-name::before { content:none; }
+:is([data-ability-tier=rare],[data-ability-tier=epic],[data-ability-tier=legendary],[data-ability-tier=unique],[data-ability-tier=transcendent]) .tier-name {
+  -webkit-background-clip:text; background-clip:text; color:transparent; background-size:300% 100%;
+}
+[data-ability-tier=rare] .tier-name { background-image:linear-gradient(110deg,#80baff 42%,#fff 50%,#80baff 58%); }
+[data-ability-tier=epic] .tier-name { background-image:linear-gradient(90deg,#c29aff,#8d6bff,#f0b8ff,#c29aff); }
+[data-ability-tier=legendary] .tier-name { background-image:linear-gradient(0deg,#ff6a2b,#ffac5c,#ffe08a,#ffac5c,#ff6a2b); background-size:100% 300%; background-position:0 50%; }
+[data-ability-tier=unique] .tier-name { background-image:linear-gradient(110deg,#ffda69 40%,#fffbe0 50%,#ffda69 60%); filter:drop-shadow(0 0 5px #ffda6977); }
+[data-ability-tier=transcendent] .tier-name { background-image:linear-gradient(90deg,#f5ccff,#87f6ec,#fff0b2,#ff9fc4,#f5ccff); filter:drop-shadow(0 0 7px #f5ccff88); }
+@media (prefers-reduced-motion:no-preference) {
+  [data-ability-tier=uncommon] .tier-name { animation:tier-glow 3s ease-in-out infinite alternate; }
+  [data-ability-tier=rare] .tier-name { animation:tier-slide 6s linear infinite reverse; }
+  [data-ability-tier=epic] .tier-name { animation:tier-slide 6s linear infinite; }
+  [data-ability-tier=legendary] .tier-name { animation:tier-rise 2.6s linear infinite; }
+  [data-ability-tier=mythical] .tier-name { animation:tier-arc 3.2s linear infinite; }
+  [data-ability-tier=unique] .tier-name { animation:tier-slide 3.5s linear infinite reverse; }
+  [data-ability-tier=sovereign] .tier-name { animation:tier-glow 1.8s ease-in-out infinite alternate; }
+  [data-ability-tier=sovereign] .tier-name::after { animation:tier-turn 6s linear infinite; }
+  [data-ability-tier=divine] .tier-name { animation:tier-halo 2.6s ease-in-out infinite alternate; }
+  [data-ability-tier=transcendent] .tier-name { animation:tier-slide 5s linear infinite; }
+  .pull-words h2 { animation:pull-slam .45s cubic-bezier(.2,1.5,.4,1); }
+  .pull-words p,.pull-words button { animation:pull-in .5s .35s backwards; }
+}
+@keyframes tier-slide { to { background-position:300% 0; } }
+@keyframes tier-rise { from { background-position:0 0; } to { background-position:0 300%; } }
+@keyframes tier-glow { to { text-shadow:0 0 12px var(--tier-ink); } }
+@keyframes tier-arc { 0%,88%,100% { text-shadow:none; } 90% { text-shadow:0 0 16px var(--tier-ink); } 94% { text-shadow:0 0 4px var(--tier-ink); } }
+@keyframes tier-turn { to { transform:rotate(1turn); } }
+@keyframes tier-halo { to { text-shadow:0 0 14px var(--tier-ink),0 -5px 12px #fff8; } }
+@keyframes pull-slam { from { transform:scale(2.1); opacity:0; } }
+@keyframes pull-in { from { opacity:0; } }
+
+/* The full-screen pull, Legendary and above. */
+dialog.pull { position:fixed; inset:0; z-index:30; padding:0; background:#08060d; color:var(--argent); overflow:hidden; text-align:center; }
+.pull canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
+.pull-star { position:absolute; inset:0 0 auto; height:76%; background:radial-gradient(circle,color-mix(in srgb,var(--tier-ink) 45%,transparent),transparent 180px); }
+.pull-star::before { content:''; position:absolute; left:50%; top:50%; width:150px; height:190px; transform:translate(-50%,-50%); background:var(--tier-ink); clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%); }
+.pull-words,.pull-reel { position:absolute; inset:60% 16px auto; margin:0; }
+.pull-words h2 { margin:0; font:700 clamp(2rem,9vw,3.4rem)/1.1 var(--display); overflow-wrap:anywhere; }
+.pull-words .tier-name { font-weight:700; }
+.pull-words p { max-width:34ch; margin:10px auto 18px; font:1.05rem/1.4 var(--body); text-shadow:0 0 6px #08060d,0 0 6px #08060d; }
+.pull-words .plate { min-width:160px; }
+.pull-reel { font:700 1.6rem/1.1 var(--display); }
+.pull-hint { position:absolute; inset:auto 0 max(20px,env(safe-area-inset-bottom)); margin:0; color:#b9b3c8; font:.9rem var(--body); }

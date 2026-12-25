@@ -27,13 +27,10 @@ export function checkDeath(life: Life, content: Content, rng: Rng, step = 1): st
 }
 
 export function pickEnding(life: Life, content: Content, state?: GameState): Ending {
-  // An ending unlocked by an event takes precedence over priority rules.
-  const unlocked = content.endings.find((e) => life.flags[`ending_${e.id}`] === true)
-  if (unlocked) return unlocked
-
   let best: Ending | undefined
   for (const e of content.endings) {
-    const req = e.requires
+    // An event can unlock an ending early, but a greater achievement still outranks it.
+    const req = life.flags[`ending_${e.id}`] === true ? undefined : e.requires
     if (req) {
       if (req.minAge !== undefined && life.age < req.minAge) continue
       if (req.maxAge !== undefined && life.age > req.maxAge) continue
@@ -55,7 +52,7 @@ export function finishLife(state: GameState, content: Content): GameState {
     ...liquidated.life,
     flags: { ...liquidated.life.flags, [`ending_${ending.id}`]: true },
   }
-  const life = { ...completedLife, epitaph: epitaph(completedLife, content) }
+  const life = { ...completedLife, epitaph: epitaph(completedLife, content, ending) }
   const endingsUnlocked = state.meta.endingsUnlocked.includes(ending.id)
     ? state.meta.endingsUnlocked
     : [...state.meta.endingsUnlocked, ending.id]

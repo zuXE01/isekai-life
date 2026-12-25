@@ -5882,7 +5882,7 @@
               "happiness": 2,
               "remember": {
                 "id": "bell_ferry_first",
-                "text": "You honoured a hundred old promises",
+                "text": "You honoured a hundred old promises.",
                 "tags": [
                   "arc"
                 ],
@@ -5909,7 +5909,7 @@
               "kar": 1,
               "remember": {
                 "id": "bell_ferry_second",
-                "text": "You spent a summer finding every passenger",
+                "text": "You spent a summer finding every passenger.",
                 "tags": [
                   "arc"
                 ],
@@ -6200,7 +6200,7 @@
               "happiness": 2,
               "remember": {
                 "id": "salt_orchard_first",
-                "text": "Your orchard paid for a new aqueduct",
+                "text": "Your orchard paid for a new aqueduct.",
                 "tags": [
                   "arc"
                 ],
@@ -6227,7 +6227,7 @@
               "kar": 1,
               "remember": {
                 "id": "salt_orchard_second",
-                "text": "Every lane grew a little sweeter",
+                "text": "Every lane grew a little sweeter.",
                 "tags": [
                   "arc"
                 ],
@@ -6518,7 +6518,7 @@
               "happiness": 2,
               "remember": {
                 "id": "blue_apron_first",
-                "text": "The first teacher finally got the credit",
+                "text": "The first teacher finally got the credit.",
                 "tags": [
                   "arc"
                 ],
@@ -6545,7 +6545,7 @@
               "kar": 1,
               "remember": {
                 "id": "blue_apron_second",
-                "text": "The seventh place became a scholarship",
+                "text": "The seventh place became a scholarship.",
                 "tags": [
                   "arc"
                 ],
@@ -6836,7 +6836,7 @@
               "happiness": 2,
               "remember": {
                 "id": "second_map_first",
-                "text": "Travellers found a warm hearth on the ridge",
+                "text": "Travellers found a warm hearth on the ridge.",
                 "tags": [
                   "arc"
                 ],
@@ -6863,7 +6863,7 @@
               "kar": 1,
               "remember": {
                 "id": "second_map_second",
-                "text": "The village kept its privacy and its doctor",
+                "text": "The village kept its privacy and its doctor.",
                 "tags": [
                   "arc"
                 ],
@@ -7154,7 +7154,7 @@
               "happiness": 2,
               "remember": {
                 "id": "empty_chair_first",
-                "text": "Your street ate supper together every spring",
+                "text": "Your street ate supper together every spring.",
                 "tags": [
                   "arc"
                 ],
@@ -7181,7 +7181,7 @@
               "kar": 1,
               "remember": {
                 "id": "empty_chair_second",
-                "text": "An empty chair became a welcome sign in every district",
+                "text": "An empty chair became a welcome sign in every district.",
                 "tags": [
                   "arc"
                 ],
@@ -7472,7 +7472,7 @@
               "happiness": 2,
               "remember": {
                 "id": "glass_rain_first",
-                "text": "A daughter heard her mother sing again",
+                "text": "A daughter heard her mother sing again.",
                 "tags": [
                   "arc"
                 ],
@@ -7499,7 +7499,7 @@
               "kar": 1,
               "remember": {
                 "id": "glass_rain_second",
-                "text": "The fountain hummed every time it rained",
+                "text": "The fountain hummed every time it rained.",
                 "tags": [
                   "arc"
                 ],
@@ -7735,7 +7735,7 @@
               "favour": 2,
               "remember": {
                 "id": "mystery_chapter_3_first",
-                "text": "You carried the last day out of the archive",
+                "text": "You carried the last day out of the archive.",
                 "tags": [
                   "arc"
                 ],
@@ -7769,7 +7769,7 @@
               "favour": -2,
               "remember": {
                 "id": "mystery_chapter_3_second",
-                "text": "You drew a sunrise where the world had ended",
+                "text": "You drew a sunrise where the world had ended.",
                 "tags": [
                   "arc"
                 ],
@@ -8008,7 +8008,7 @@
               "favour": 2,
               "remember": {
                 "id": "mystery_chapter_4_first",
-                "text": "The town voted to face tomorrow",
+                "text": "The town voted to face tomorrow.",
                 "tags": [
                   "arc"
                 ],
@@ -8042,7 +8042,7 @@
               "favour": -2,
               "remember": {
                 "id": "mystery_chapter_4_second",
-                "text": "A hundred people ran home to their families",
+                "text": "A hundred people ran home to their families.",
                 "tags": [
                   "arc"
                 ],
@@ -8281,7 +8281,7 @@
               "favour": 2,
               "remember": {
                 "id": "mystery_chapter_5_first",
-                "text": "You gave a stolen day back to its people",
+                "text": "You gave a stolen day back to its people.",
                 "tags": [
                   "arc"
                 ],
@@ -8315,7 +8315,7 @@
               "favour": -2,
               "remember": {
                 "id": "mystery_chapter_5_second",
-                "text": "For the first time tomorrow belonged to nobody",
+                "text": "For the first time tomorrow belonged to nobody.",
                 "tags": [
                   "arc"
                 ],

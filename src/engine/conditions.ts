@@ -3,6 +3,7 @@ import { masteryTitle, rankIn } from './training'
 import { CLASS_RANK, effectiveStanding } from './society'
 import { evolutionChoiceReason } from './evolution'
 import { adjustManaCost } from './skills'
+import { pathOpen } from './paths'
 import { seasonOf, tierCode } from './world'
 import type { Choice, Content, GameState, Life, Requires, StatKey } from './types'
 
@@ -65,6 +66,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.minTribeRank !== undefined && (life.tribeRank ?? -1) < req.minTribeRank) return false
   if (req.evolutionStage !== undefined && life.evolution.stage !== req.evolutionStage) return false
   if (req.form && (!life.evolution.form || !req.form.includes(life.evolution.form))) return false
+  if (req.pathOpen && !pathOpen(life, req.pathOpen)) return false
   if (req.onPath && (!life.path || !req.onPath.includes(life.path.pathId))) return false
   if (req.maxStep !== undefined && (!life.path || life.path.step > req.maxStep)) return false
   if (req.minSanity !== undefined && (life.sanity ?? 100) < req.minSanity) return false
@@ -181,6 +183,7 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
   }
   if (req.minTribeRank !== undefined && (life.tribeRank ?? -1) < req.minTribeRank) return `Needs tribe rank ${req.minTribeRank}`
   if (req.evolutionStage !== undefined && life.evolution.stage !== req.evolutionStage) return `Needs evolution stage ${req.evolutionStage}`
+  if (req.pathOpen && !pathOpen(life, req.pathOpen)) return 'You already follow another path'
   if (req.onPath && (!life.path || !req.onPath.includes(life.path.pathId))) {
     const path = content.paths.find((entry) => entry.id === req.onPath![0])
     return `Needs the ${path?.name ?? req.onPath[0]}`

@@ -35,7 +35,9 @@ describe('saves', () => {
     const old = { ...s, version: 0 }
     migrations[0] = (x) => ({ ...(x as object), version: 1 })
     try {
-      expect(deserialize(JSON.stringify(old))).toEqual(s)
+      // Old saves never recorded the class at birth, so migration leaves it out.
+      const { class: _birthClass, ...origin } = s.life.origin
+      expect(deserialize(JSON.stringify(old))).toEqual({ ...s, life: { ...s.life, origin } })
     } finally {
       delete migrations[0]
     }

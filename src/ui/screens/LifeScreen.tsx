@@ -22,6 +22,7 @@ import MasteryList from '../components/MasteryList'
 
 import Journal from '../components/Journal'
 import Powers from '../components/Powers'
+import { NewAbilityPulls } from '../components/Pull'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 import GearSheet from '../components/GearSheet'
@@ -102,7 +103,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
       <button className="profile-trigger" aria-label="Open profile" disabled={occupied || busy} onClick={()=>setProfile(true)}>
         <ShieldView arms={armsFor(life,game.bloodline,content)} scale={4}/>
       </button>
-      {profile && <ProfileScreen game={game} content={content} busy={busy} saveLook={look=>onAct({type:'customize',look})} close={()=>setProfile(false)}/>}
+      {profile && <ProfileScreen game={game} content={content} close={()=>setProfile(false)}/>}
       <LifeLine age={life.age} lifespan={lifespan}/>
       <div className="vitals"><span><img src={import.meta.env.BASE_URL+'art/icons/stats/health.png'} alt="Health" width="18"/> {life.health}</span><span><img src={import.meta.env.BASE_URL+'art/icons/stats/mana.png'} alt="Mana" width="18"/>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{rich(life.gold+' gold')}</span>
         <button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button><button disabled={occupied||busy} onClick={()=>setJournal(true)}>Journal</button></div>
@@ -114,8 +115,9 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
 
       {Object.entries(life.acquiredAt??{}).filter(([,age])=>age===life.age).slice(-1).map(([id])=>{
         const ability=content.skills.find(s=>s.id===id)??content.techniques.find(t=>t.id===id)
-        return ability && <button className="new-ability" key={id} data-ability-tier={ability.tier} disabled={busy||occupied} onClick={()=>setProfile(true)}>✦ Learned · {ability.name}</button>
+        return ability && <button className="new-ability" key={id} data-ability-tier={ability.tier} disabled={busy||occupied} onClick={()=>setProfile(true)}>✦ Learned · <b className="tier-name">{ability.name}</b></button>
       })}
+      <NewAbilityPulls life={life} content={content}/>
       <Chronicle game={game} content={content}/>
       <div className="footer">
         <div className={`footer-buttons${!diving ? ' footer-row-5' : ''}`}>
