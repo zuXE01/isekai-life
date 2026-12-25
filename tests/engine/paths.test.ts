@@ -83,7 +83,7 @@ describe('Arcane Paths', () => {
     expect(checkOdds(life, { stat: 'mag', dc: 50 }, content)).toBeGreaterThan(checkOdds(base, { stat: 'mag', dc: 50 }, content))
   })
 
-  it('queues Losing Control once at zero sanity and resolves both outcomes', () => {
+  it('queues Losing Control at zero sanity and resolves both outcomes', () => {
     const life = makeLife({
       age: 20,
       path: { pathId: 'chronicler', step: 9, digestion: 0 },
@@ -98,7 +98,7 @@ describe('Arcane Paths', () => {
 
     const passingSeed = Array.from({ length: 1000 }, (_, i) => i + 1).find((seed) => createRng(seed).d100() >= 89)!
     const survivor = resolveChoice({ ...drank, rngState: createRng(passingSeed).state() }, content, 0).state
-    expect(survivor.life).toMatchObject({ sanity: 30, flags: { soul_shaken: true, path_losing_control_queued: true } })
+    expect(survivor.life).toMatchObject({ sanity: 30, flags: { soul_shaken: true } })
     expect(queueLosingControl(survivor)).toEqual(survivor)
 
     const failureSeed = Array.from({ length: 1000 }, (_, i) => i + 1).find((seed) => {

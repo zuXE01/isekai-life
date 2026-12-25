@@ -11,7 +11,7 @@
     "once": true,
     "choices": [
       {
-        "label": "Accept what you have found",
+        "label": "Follow it · closes all other pathways",
         "outcomes": [
           {
             "chance": 1,
@@ -45,7 +45,11 @@
       "record"
     ],
     "requires": {
-      "pathOpen": "chronicler"
+      "pathOpen": "chronicler",
+      "notFlag": [
+        "on_path",
+        "path_known_chronicler"
+      ]
     }
   },
   {
@@ -60,7 +64,7 @@
     "once": true,
     "choices": [
       {
-        "label": "Accept what you have found",
+        "label": "Follow it · closes all other pathways",
         "outcomes": [
           {
             "chance": 1,
@@ -94,13 +98,17 @@
       "listen"
     ],
     "requires": {
-      "pathOpen": "masked_one"
+      "pathOpen": "masked_one",
+      "notFlag": [
+        "on_path",
+        "path_known_masked_one"
+      ]
     }
   },
   {
     "id": "power_discover_ember",
     "title": "The Dying Stranger",
-    "text": "A dying stranger presses a stoppered vial into your hand and asks you to keep the flame alive.",
+    "text": "A dying stranger shows you an empty vial, still warm, and asks you to keep the flame alive.",
     "ageRange": [
       16,
       1000
@@ -109,7 +117,7 @@
     "once": true,
     "choices": [
       {
-        "label": "Accept what you have found",
+        "label": "Follow it · closes all other pathways",
         "outcomes": [
           {
             "chance": 1,
@@ -126,14 +134,14 @@
         }
       },
       {
-        "label": "Give the vial to the healers",
+        "label": "Carry the stranger to the healers",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 2
             },
-            "log": "You handed the vial to the healers and stayed with the stranger until dawn."
+            "log": "You carried the stranger to the healers and stayed until dawn."
           }
         ]
       }
@@ -143,7 +151,11 @@
       "aid"
     ],
     "requires": {
-      "pathOpen": "ember"
+      "pathOpen": "ember",
+      "notFlag": [
+        "on_path",
+        "path_known_ember"
+      ]
     }
   },
   {
@@ -158,7 +170,7 @@
     "once": true,
     "choices": [
       {
-        "label": "Accept what you have found",
+        "label": "Follow it · closes all other pathways",
         "outcomes": [
           {
             "chance": 1,
@@ -192,7 +204,11 @@
       "travel"
     ],
     "requires": {
-      "pathOpen": "gambler"
+      "pathOpen": "gambler",
+      "notFlag": [
+        "on_path",
+        "path_known_gambler"
+      ]
     }
   },
   {
@@ -722,8 +738,8 @@
   },
   {
     "id": "power_recipe_gambler_6",
-    "title": "A Recipe for Fortune's Edge",
-    "text": "You find a careful set of instructions for the Fortune's Edge elixir.",
+    "title": "A Recipe for Fortune’s Edge",
+    "text": "You find a careful set of instructions for the Fortune’s Edge elixir.",
     "ageRange": [
       16,
       1000
@@ -1005,7 +1021,7 @@
   {
     "id": "path_losing_control",
     "title": "The World Slips Sideways",
-    "text": "Your thoughts divide into too many lives. Hold on to the name that is yours.",
+    "text": "Your thoughts divide into too many lives. Hold on to the name that is yours, or you will not come back.",
     "ageRange": [
       0,
       1000

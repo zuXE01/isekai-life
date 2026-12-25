@@ -1,5 +1,5 @@
 import { addItem, itemOf } from './gear'
-import type { Content, GameState, Life, Path } from './types'
+import type { Choice, Content, GameState, Life, Path } from './types'
 
 export function nextStep(life: Life): number {
   return life.path ? life.path.step - 1 : 9
@@ -12,6 +12,23 @@ export function pathOpen(life: Life, pathId: string): boolean {
   return !Object.keys(life.flags).some((flag) => flag.startsWith('path_known_') && life.flags[flag])
 }
 
+/** An essence sets the path itself, and older saves drank it before the discovery flag was set. */
+export function pathKnown(life: Life, pathId: string): boolean {
+  return !!life.flags[`path_known_${pathId}`] || life.path?.pathId === pathId
+}
+
+export function pathStatus(life: Life, pathId: string): string {
+  if (life.path?.pathId === pathId) return `Step ${life.path.step}`
+  if (!pathOpen(life, pathId)) return 'Closed'
+  return pathKnown(life, pathId) ? 'Known' : 'Undiscovered'
+}
+
+/** The elixir for the next step, if it is already in the bags. */
+export function nextElixir(life: Life, pathId: string) {
+  return life.inventory.find((owned) => owned.itemId === 'elixir' &&
+    owned.arcane?.pathId === pathId && owned.arcane.step === nextStep(life))
+}
+
 /** A parent's essence carries an heir this far at most. The rest of the climb is their own. */
 const ESSENCE_STEP = 6
 
@@ -19,6 +36,16 @@ const ESSENCE_STEP = 6
 export function drinkSanityCost(life: Life, step: number): number {
   if (!life.path) return 0
   return Math.floor((100 - life.path.digestion) / 2) + (step < 5 ? 20 : 0)
+}
+
+/** Losing this much sanity would bring on the card that can end the life. */
+export function losesControl(life: Life, loss: number): boolean {
+  return !!life.path && loss > 0 && (life.sanity ?? 100) - loss <= 0
+}
+
+export function costsControl(life: Life, choice: Choice): boolean {
+  const results = [...(choice.outcomes ?? []), choice.success, choice.failure]
+  return results.some((result) => losesControl(life, -(result?.effects.sanity ?? 0)))
 }
 
 /** The story card that follows a late step. */
@@ -46,7 +73,8 @@ export function brewReason(life: Life, path: Path, content: Content): string | u
   const step = path.steps.find((entry) => entry.step === nextStep(life))
   if (!step) return 'No further step'
   if (step.step<5 && life.path?.digestion!==100) return 'Fully digest your current step first'
-  if (!life.flags[`path_known_${path.id}`]) return 'Path not discovered'
+  if (!pathKnown(life, path.id)) return 'Path not discovered'
+  if (nextElixir(life, path.id)) return 'Already brewed'
   if (!life.flags[`recipe_${path.id}_${step.step}`]) return 'Recipe unknown'
   for (const id of step.ingredients) {
     if (!life.inventory.some((entry) => entry.itemId === id)) {
@@ -114,7 +142,7 @@ export function drinkVial(
       inventory,
       path: { pathId, step, digestion: 0 },
       sanity: 60,
-      flags: { ...life.flags, on_path: true },
+      flags: { ...life.flags, on_path: true, [`path_known_${pathId}`]: true },
     }
     return { life: next, logs: [`You drank the essence. You are now ${stepData.title} of the ${path.name}.`] }
   }
@@ -142,13 +170,19 @@ export function digestEvent(life: Life, tags: string[] | undefined, content: Con
   return { ...life, path: { ...life.path, digestion: Math.min(100, life.path.digestion + 15) } }
 }
 
+/** Sanity left to anyone who comes back from losing control. */
+export const STEADY_SANITY = 30
+
+/** Zero sanity always brings the card, however often it has been survived. */
 export function queueLosingControl(state: GameState): GameState {
-  if (!state.life.path || (state.life.sanity ?? 100) > 0 || state.life.flags.path_losing_control_queued) return state
-  return {
-    ...state,
-    life: { ...state.life, flags: { ...state.life.flags, path_losing_control_queued: true } },
-    pending: ['path_losing_control', ...state.pending.filter((event) => event !== 'path_losing_control')],
+  const { life } = state
+  if (!life.alive || !life.path || (life.sanity ?? 100) > 0 || state.pending.includes('path_losing_control')) return state
+  // Older saves could live on at zero after surviving once. They start again from steadier ground.
+  if (life.flags.path_losing_control_queued) {
+    const { path_losing_control_queued: _survived, ...flags } = life.flags
+    return { ...state, life: { ...life, sanity: STEADY_SANITY, flags } }
   }
+  return { ...state, pending: ['path_losing_control', ...state.pending] }
 }
 
 export function tickPath(life: Life): Life {

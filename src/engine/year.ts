@@ -16,7 +16,7 @@ import { revive } from './rescue'
 import { characterLevel, nextForms } from './evolution'
 
 import { adjustHealthLoss, hasSkill, tryEvolve } from './skills'
-import { tickPath } from './paths'
+import { queueLosingControl, tickPath } from './paths'
 import { ascensionOfferEvents, eligibleAscensionEvents } from './ascension'
 import { runEconomy } from './holdings'
 import { standingTierValue } from './society'
@@ -161,10 +161,9 @@ export function advanceYear(state: GameState, content: Content): GameState {
     newPathEvents.push('magic_cheat_flare')
     life.flags = { ...life.flags, magic_flare_queued: true }
   }
-  const controlEvent = life.path && (life.sanity ?? 100) <= 0 && !life.flags.path_losing_control_queued
-    ? 'path_losing_control'
-    : undefined
-  if (controlEvent) life.flags = { ...life.flags, path_losing_control_queued: true }
+  const control = queueLosingControl({ ...current, life, pending: [] })
+  life = control.life
+  const controlEvent = control.pending[0]
   const visitor=director(life,content)
   const priorityEvents = [
 

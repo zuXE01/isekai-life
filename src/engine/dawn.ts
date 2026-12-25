@@ -1,4 +1,5 @@
 import { ages, yearsLost } from './ageing'
+import { STEADY_SANITY } from './paths'
 import type { Content, GameState } from './types'
 
 export function secondDawn(state: GameState, content: Content): GameState {
@@ -13,6 +14,7 @@ export function secondDawn(state: GameState, content: Content): GameState {
     bloodline: { ...bloodline, dawnUsed: true },
     life: {
       ...life, alive: true, finalMoment: undefined, deathCause: undefined, health: 30,
+      ...(life.deathCause === 'lost_control' ? { sanity: STEADY_SANITY } : {}),
       ...(younger ? { flags: { ...life.flags, shortened: spare } } : {}),
       log: [...life.log, { age: life.age, text: "The goddess's gift held one more morning." + (younger ? ' Some of your years came back with it.' : '') }],
     },

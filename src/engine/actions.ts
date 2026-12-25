@@ -21,11 +21,11 @@ import {
 import { dungeonRankReason } from './evolution'
 import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
-import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
+import { addItem, effectiveStat, itemName, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
 import { businessBar, CLASS_RANK, effectiveStanding, standingTierValue } from './society'
 import { jobBlockReason, jobCost } from './jobs'
-import { brewPath, brewReason, climbCard, drinkReason, drinkSanityCost, drinkVial, embody, pathOpen, queueLosingControl } from './paths'
+import { brewPath, brewReason, climbCard, drinkReason, drinkSanityCost, drinkVial, embody, losesControl, nextElixir, pathKnown, pathOpen, pathStep, queueLosingControl } from './paths'
 import { adjustGold, adjustManaCost, hasSkill, shake } from './skills'
 import { price, worldDangerMod } from './world'
 import { bargainPriceOptions, canBargain, changeFavour } from './goddess'
@@ -270,12 +270,12 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (!pathOpen(life, path.id)) continue
     const step=path.steps.find(s=>s.step===(life.path?life.path.step-1:9))
     if(!step)continue
-    const known=life.flags['path_known_'+path.id]
+    const known=pathKnown(life,path.id)
     const recipe=life.flags['recipe_'+path.id+'_'+step.step]
     if(life.age>=16 && (!known || !recipe || (step.ritual && !life.flags['ritual_'+path.id+'_'+step.step])))
       out.push(opt({type:'research',pathId:path.id},(known?'Research ':'Discover ')+path.name+' · Step '+step.step+' · 25 gold'+(known||life.path?'':' · closes all other paths'),life.gold<25?'Needs 25 gold':undefined))
     if (!known) continue
-    if(recipe && life.age>=16)for(const id of step.ingredients){
+    if(recipe && life.age>=16 && !nextElixir(life,path.id))for(const id of step.ingredients){
       const item=content.items.find(i=>i.id===id)!
       if(!life.inventory.some(i=>i.itemId===id) && !out.some(o=>o.action.type==='source_material'&&o.action.item===id))
         out.push(opt({type:'source_material',item:id},'Commission '+item.name+' · '+item.price*2+' gold',life.inventory.length>=INVENTORY_MAX?'Your bags are full':life.gold<item.price*2?'Not enough gold':undefined))
@@ -285,7 +285,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   for (const owned of life.inventory) {
     if (itemOf(owned, content)?.slot !== 'vial') continue
     const cost = owned.arcane ? drinkSanityCost(life, owned.arcane.step) : 0
-    out.push(opt({ type: 'drink', uid: owned.uid }, `Drink ${itemOf(owned, content)!.name}${cost ? ` · −${cost} sanity` : ''}`, drinkReason(life, owned.uid, content)))
+    out.push(opt({ type: 'drink', uid: owned.uid }, `Drink ${itemName(owned, content)}${cost ? ` · −${cost} sanity` : ''}${losesControl(life, cost) ? ' · This could kill you' : ''}`, drinkReason(life, owned.uid, content)))
   }
   out.push(opt({ type: 'rest' }, 'Rest'))
 
@@ -349,7 +349,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (!item) continue
     const sale = Math.floor(item.price / 2)
     const reason = owned.soulName ? 'It would not forgive you' : tooYoungForShop
-    out.push(opt({ type: 'sell', uid: owned.uid }, `Sell ${item.name} (${sale} gold)`, reason, true))
+    out.push(opt({ type: 'sell', uid: owned.uid }, `Sell ${itemName(owned, content)} (${sale} gold)`, reason, true))
   }
   for (const owned of life.inventory) {
     const item = itemOf(owned, content)
@@ -845,6 +845,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     }
     case 'embody': {
       life = embody(life)
+      logs.push(`You practised your role: ${pathStep(life, content)?.role}. Digestion ${life.path!.digestion}%.`)
       break
     }
     case 'train_mana': {

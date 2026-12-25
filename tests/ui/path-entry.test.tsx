@@ -34,7 +34,7 @@ describe('Path and Ascension entry points', () => {
     await waitFor(()=>expect(store.getState().game!.life.inventory[0]?.itemId).toBe('elixir'))
     click('Close')
     click('Gear')
-    click(/Drink Arcane Elixir/)
+    click(/Drink Chronicler Elixir/)
     await waitFor(()=>expect(store.getState().game!.life.path?.step).toBe(9))
     click('Close')
     click('Train')

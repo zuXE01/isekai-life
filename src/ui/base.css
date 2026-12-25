@@ -124,6 +124,7 @@ button:disabled { cursor:default; }
 .sheet,.card,.story-card,.library section { border:var(--rule); border-radius:0; background:var(--sable); color:var(--argent); }
 .sheet-head { padding-bottom:12px; border-bottom:var(--rule); }
 .sheet-close,.sheet .choice,.card .choice,.library button,.big-button.secondary,.return-title { min-height:var(--target); border:2px solid var(--argent); border-radius:0; background:var(--sable); color:var(--argent); }
+.frayed { color:#ff9a8a; font-weight:700; }
 .sheet-group h3,.log .log-age,.choice .reason { color:var(--or); }
 .age-plate,.library section button:first-child,.library section h2 + p + button,.death .big-button { background:var(--or); color:var(--sable); border:0; border-radius:0; }
 .library button:hover:not(:disabled),.choice:hover:not(:disabled),.big-button:hover:not(:disabled) { color:var(--argent); background:var(--azure); }

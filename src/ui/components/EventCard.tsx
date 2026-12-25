@@ -2,6 +2,7 @@ import {rich} from './Rich'
 import Modal from './Modal'
 import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fightPower, nearlyHopeless } from '../../engine/combat'
+import { costsControl } from '../../engine/paths'
 import { fillNames } from '../../engine/people'
 import { checkOdds, hasSkill } from '../../engine/skills'
 import type { Content, GameEvent, Life } from '../../engine/types'
@@ -51,6 +52,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
                 <span className="odds seal"> ({Math.round(checkOdds(life, c.check, content) * 100)}%)</span>}
               {c.fight && <span className="reason"> · Their power {c.fight.power} · yours {fightPower(life, content)}
                 {nearlyHopeless(life, content, c.fight.power) && ' · You will almost certainly die'}</span>}
+              {reason === null && costsControl(life, c) && <span className="reason"> · This could kill you</span>}
               {reason !== null && <span className="reason"><span aria-hidden="true"> 🔒</span> — {reason}</span>}
             </button>
           )

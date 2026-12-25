@@ -7,7 +7,7 @@ import { shopStock } from '../../engine/shop'
 import { useState } from 'react'
 import { WeaponRankSchema, type Item } from '../../schemas/content'
 import type { Action, ActionOption } from '../../engine/actions'
-import { equippedItem, itemOf, weaponPower } from '../../engine/gear'
+import { equippedItem, itemName, itemOf, weaponPower } from '../../engine/gear'
 import type { Content, GameState, Life } from '../../engine/types'
 import ActionSheet, { type ActionGroup } from './ActionSheet'
 
@@ -80,7 +80,7 @@ export default function GearSheet({ life, world, content, options, results, onAc
   const inventory = life.inventory.flatMap(owned => {
     const item = itemOf(owned, content)
     if (!item || (slot && item.slot !== slot)) return []
-    const name = owned.soulName ? `${owned.soulName} (${item.name})` : item.name
+    const name = owned.soulName ? `${owned.soulName} (${item.name})` : itemName(owned, content)
     const equipped = Object.values(life.equipped).includes(owned.uid)
     const change = options.find(({action}) => equipped
       ? action.type === 'unequip' && action.slot === item.slot

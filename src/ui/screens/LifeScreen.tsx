@@ -75,6 +75,8 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
   const active = roleNames(life,content)
   const kingdom = kingdomOf(life, content)
   const activePath = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
+  // The same line where the strange days begin.
+  const frayed = (life.sanity ?? 100) <= 55
   const activeStep = activePath?.steps.find((step) => step.step === life.path?.step)
   const event = game.pending.length > 0 ? content.eventsById.get(game.pending[0]) : undefined
   const diving = life.dive !== undefined
@@ -96,7 +98,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
         </p>
         {activePath && activeStep && (
           <p data-testid="path-state">
-            {activePath.name} · Step {activeStep.step}, {activeStep.title} · Digestion {life.path!.digestion}% · Sanity {life.sanity ?? 100}
+            {activePath.name} · Step {activeStep.step}, {activeStep.title} · Digestion {life.path!.digestion}% · <span className={frayed ? 'frayed' : undefined}>Sanity {life.sanity ?? 100}{frayed && ', fraying'}</span>
           </p>
         )}
       </header>

@@ -1,3 +1,4 @@
+import { STEADY_SANITY } from './paths'
 import type { GameState } from './types'
 
 const permanent=new Set(['the_hero_who_answered','the_demon_sovereign','the_saint_of_small_mercies'])
@@ -12,6 +13,7 @@ export function reviveLife(state:GameState):GameState {
   const {life}=state
   return {...state,endingId:undefined,pending:[],chains:[],life:{
     ...life,alive:true,finalMoment:undefined,health:30,deathCause:undefined,epitaph:undefined,dive:undefined,
+    ...(life.deathCause==='lost_control'?{sanity:STEADY_SANITY}:{}),
     flags:{...life.flags,revived:true},
     log:[...life.log,{age:life.age,text:'You woke, gasping. The goddess looked away, just this once.'}],
   }}

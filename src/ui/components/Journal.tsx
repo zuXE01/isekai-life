@@ -1,3 +1,4 @@
+import { pathStatus } from '../../engine/paths'
 import {useState} from 'react'
 import {masters,routes} from '../../content/destiny'
 import type {GameState,Content} from '../../engine/types'
@@ -36,7 +37,7 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
    <p>{j.kind==='combat'?'Class':'Profession'} · {Object.entries(j.minStats).map(([k,v])=>k.toUpperCase()+' '+v).join(' · ')}{j.caster?' · Awaken mana':''}</p>
    {Object.entries(j.requires?.minJobLevel??{}).map(([id,v])=><p key={id}>Requires {c.jobs.find(x=>x.id===id)?.name} {v}</p>)}
   </details>)}
-  {tab==='Pathways'&&c.paths.map(p=><details key={p.id}><summary>{p.name} · {l.path?.pathId===p.id?'Step '+l.path.step:l.flags['path_known_'+p.id]?'Known':'Undiscovered'}</summary>
+  {tab==='Pathways'&&c.paths.map(p=><details key={p.id}><summary>{p.name} · {pathStatus(l,p.id)}</summary>
    <p>{rich(p.text)}</p>{p.steps.map(s=><p key={s.step}>{s.step} · {l.flags['recipe_'+p.id+'_'+s.step]?s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', '):'Recipe unknown'}</p>)}
   </details>)}
   {tab==='Economy'&&<><p>{rich(l.gold+' gold')} · {l.properties.length} properties · {l.businesses.length} businesses</p>
@@ -66,6 +67,6 @@ export function DestinyTree({life:l,content:c}:{life:GameState['life'],content:C
  {routes.map(r=><details key={r.id} className="power-node"><summary>{r.name} → {r.apex}</summary>
   <div className="tree"><p>{c.jobs.find(j=>j.id===(l.vocation?tree[r.job].from[0]:r.base))?.name} · level {l.vocation?EVOLVE_AT:4}</p>
   <p>{r.name} · {Math.max(0,jobLevelOf(l,r.job))}/{goal}</p>
-  <p>{r.path} · {l.path?.pathId===r.id?'Step '+l.path.step+' · '+l.path.digestion+'%':'Discover in Train'}</p>
+  <p>{r.path} · {l.path?.pathId===r.id?'Step '+l.path.step+' · '+l.path.digestion+'%':pathStatus(l,r.id)==='Closed'?'Closed by your pathway':'Discover in Train'}</p>
   <p>{r.apex} · {c.skills.find(s=>s.id===r.skill)?.text}</p></div></details>)}</>
 }
