@@ -24,6 +24,7 @@ import bosses from './bosses.json'
 import racePaths from './racePaths.json'
 import evolutions from './evolutions.json'
 import paths from './paths.json'
+import { climbCards } from './climb'
 import kingdoms from './kingdoms.json'
 import properties from './properties.json'
 import businesses from './businesses.json'
@@ -78,6 +79,7 @@ function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
 export function loadContent(): Content {
   const parsedEvents = [
     ...parse('destiny',z.array(GameEventSchema),[...pathCards,...visits,guildFavour]),
+    ...parse('climb', z.array(GameEventSchema), climbCards([...paths, ...pathways])),
     ...parse('events/childhood.json', z.array(GameEventSchema), childhood),
     ...parse('events/teen.json', z.array(GameEventSchema), teen),
     ...parse('events/illness.json', z.array(GameEventSchema), illness),

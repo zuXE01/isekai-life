@@ -1,4 +1,4 @@
-import basePaths from './paths.json'
+import {stepsFor} from './climb'
 
 // Each route has a preferred class, a story hook and a distinct field of power.
 const lines=[
@@ -26,9 +26,9 @@ export const classes=[...routes.map(r=>[r.name,r.base,r.stat]),...extra].map(([n
   minStats:{[primary]:35},requires:{minJobLevel:{[base]:4}}
 }))
 export const ascensions=routes.map(r=>({id:r.skill,name:r.apex,tier:'transcendent',text:gifts[r.gift],cheat:false}))
-export const pathways=routes.map((r,i)=>({
+export const pathways=routes.map(r=>({
   id:r.id,name:r.path,stat:r.stat,text:r.name+' → '+r.apex+'. '+gifts[r.gift],
-  steps:basePaths[i%4].steps.map((s,j)=>({...s,title:r.path+' · '+['Spark','Oath','Trial','Mark','Crossing','Awakening','Crown','Legacy','Eclipse','Origin'][j],role:r.name}))
+  steps:stepsFor(r.id)
 }))
 export const pathCards=routes.map(r=>({
   id:'power_legacy_'+r.id,title:r.path,text:r.hook,ageRange:[16,1000],once:true,weight:8,

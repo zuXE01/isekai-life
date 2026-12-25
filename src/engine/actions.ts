@@ -21,7 +21,7 @@ import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gea
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
 import { CLASS_RANK, effectiveStanding, standingTierValue } from './society'
 import { jobBlockReason, jobCost } from './jobs'
-import { brewPath, brewReason, drinkReason, drinkVial, embody, pathOpen, queueLosingControl } from './paths'
+import { brewPath, brewReason, climbCard, drinkReason, drinkSanityCost, drinkVial, embody, pathOpen, queueLosingControl } from './paths'
 import { adjustGold, adjustManaCost, hasSkill, shake } from './skills'
 import { price, worldDangerMod } from './world'
 import { bargainPriceOptions, canBargain, changeFavour } from './goddess'
@@ -266,7 +266,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   for (const owned of life.inventory) {
     if (itemOf(owned, content)?.slot !== 'vial') continue
-    out.push(opt({ type: 'drink', uid: owned.uid }, `Drink ${itemOf(owned, content)!.name}`, drinkReason(life, owned.uid, content)))
+    const cost = owned.arcane ? drinkSanityCost(life, owned.arcane.step) : 0
+    out.push(opt({ type: 'drink', uid: owned.uid }, `Drink ${itemOf(owned, content)!.name}${cost ? ` · −${cost} sanity` : ''}`, drinkReason(life, owned.uid, content)))
   }
   out.push(opt({ type: 'rest' }, 'Rest'))
 
@@ -791,6 +792,8 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     case 'drink': {
       const result = drinkVial(life, action.uid, content)
       life = result.life
+      const story = climbCard(life, content)
+      if (story) pending = [...pending, story]
       logs.push(...result.logs)
       break
     }

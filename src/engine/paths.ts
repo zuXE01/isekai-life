@@ -12,6 +12,21 @@ export function pathOpen(life: Life, pathId: string): boolean {
   return !Object.keys(life.flags).some((flag) => flag.startsWith('path_known_') && life.flags[flag])
 }
 
+/** A parent's essence carries an heir this far at most. The rest of the climb is their own. */
+const ESSENCE_STEP = 6
+
+/** What the next drink costs: a rushed step frays the mind, and Steps 4 to 0 always do. */
+export function drinkSanityCost(life: Life, step: number): number {
+  if (!life.path) return 0
+  return Math.floor((100 - life.path.digestion) / 2) + (step < 5 ? 20 : 0)
+}
+
+/** The story card that follows a late step. */
+export function climbCard(life: Life, content: Content): string | undefined {
+  const id = life.path && life.path.step < 5 ? `climb_${life.path.pathId}_${life.path.step}` : undefined
+  return id && content.eventsById.has(id) ? id : undefined
+}
+
 export function pathBonus(life: Life): number {
   return life.path ? (10 - life.path.step) * 4 : 0
 }
@@ -65,7 +80,10 @@ export function drinkReason(life: Life, uid: string, content: Content): string |
   const path = content.paths.find((entry) => entry.id === pathId)
   const stepData = path?.steps.find((entry) => entry.step === step)
   if (!path || !stepData) return 'Unknown path'
-  if (item.id === 'essence') return life.path || !pathOpen(life, pathId) ? 'Your path will not mix' : undefined
+  if (item.id === 'essence') {
+    if (life.path || !pathOpen(life, pathId)) return 'Your path will not mix'
+    return life.age < 16 ? 'Needs age 16' : undefined
+  }
   if (item.id !== 'elixir') return 'Unknown vial'
   if (!pathOpen(life, pathId)) return 'Your path will not mix'
   if (!life.path && step !== 9) return 'Needs Step 9'
@@ -85,7 +103,8 @@ export function drinkVial(
   const owned = life.inventory.find((entry) => entry.uid === uid)!
   const item = itemOf(owned, content)!
   const pathId = owned.arcane!.pathId
-  const step = owned.arcane!.step
+  // Older saves may hold a stronger essence, so the limit applies here too.
+  const step = item.id === 'essence' ? Math.max(ESSENCE_STEP, owned.arcane!.step) : owned.arcane!.step
   const path = content.paths.find((entry) => entry.id === pathId)!
   const stepData = path.steps.find((entry) => entry.step === step)!
   const inventory = life.inventory.filter((entry) => entry.uid !== uid)
@@ -100,7 +119,7 @@ export function drinkVial(
     return { life: next, logs: [`You drank the essence. You are now ${stepData.title} of the ${path.name}.`] }
   }
   const firstStep = !life.path
-  const sanity = firstStep ? 100 : Math.max(0, (life.sanity ?? 100) - Math.floor((100 - life.path!.digestion) / 2))
+  const sanity = firstStep ? 100 : Math.max(0, (life.sanity ?? 100) - drinkSanityCost(life, step))
   const next = {
     ...life,
     inventory,
@@ -137,7 +156,8 @@ export function tickPath(life: Life): Life {
   return { ...life, sanity: Math.min(100, (life.sanity ?? 100) + 5) }
 }
 
-export function inheritEssence(life: Life, pathId: string, step: number): Life {
+export function inheritEssence(life: Life, pathId: string, parentStep: number): Life {
+  const step = Math.max(ESSENCE_STEP, parentStep)
   const added = addItem(life, 'essence')
   if (!added.added) {
     const uid = `i${life.nextItemUid}`
