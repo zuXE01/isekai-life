@@ -27,6 +27,17 @@ describe('Adventure sheet', () => {
     await start({ age: 14 })
     expect((screen.getByRole('button', { name: 'Adventure' }) as HTMLButtonElement).disabled).toBe(true)
   })
+  it('offers the Stair both ways, with a warning where it is deadly', async () => {
+    const save = memorySaveStore()
+    const g = newGame(42, content)
+    await save.save(serialize({ ...g, pending: [], world: { ...g.world, flags: { stair_known: true, stair_landing_90: true } }, life: { ...g.life, age: 30, health: 100 } }))
+    const store = createGameStore(save, content, { seedSource: () => 42 })
+    await store.getState().init()
+    render(<App store={store} content={content} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
+    expect(screen.getByRole('button', { name: /from floor 91/ }).textContent).toContain('You will almost certainly die')
+    expect(screen.getByRole('button', { name: /from the top/ }).textContent).not.toContain('almost certainly')
+  })
   it('joins a guild, shows the badge and a 3-quest board', async () => {
     await start(strong)
     fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
