@@ -642,7 +642,7 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[], world
     if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * Math.min(floor, d.rewardFloor ?? floor) }
   }
   next = rollLoot(next, content, rng, floor, logs)
-  if (!next.magic.awakened && !next.flags.magic_spring_queued && rng.chance(0.02)) {
+  if (d.id !== STAIR && !next.magic.awakened && !next.flags.magic_spring_queued && rng.chance(0.02)) {
     next.flags = { ...next.flags, magic_spring_ready: true }
   }
   if (next.health <= 0) return next

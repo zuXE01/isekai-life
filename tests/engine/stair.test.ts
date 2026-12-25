@@ -112,6 +112,13 @@ describe('landings', () => {
     expect(on.state.life.dive?.floor).toBe(101)
     expect(deeper(diving(99, { void_open: true })).state.world.deeds).toEqual([])
   })
+  it('never wakes magic, or its extra floors would leave few people without any', () => {
+    const springs = (id: string, floor: number) => Array.from({ length: 400 }, (_, i) => performAction(
+      { ...at(known, { ...mighty, dive: { dungeonId: id, floor, loot: 0, xp: 0, items: [] } }), rngState: i * 7919 + 1 }, content, { type: 'dive_deeper' })
+      .state.pending.includes('magic_spring')).filter(Boolean).length
+    expect(springs('mossgrave_hollow', 1)).toBeGreaterThan(0)
+    expect(springs(STAIR, 1)).toBe(0)
+  })
   it('sets no landing in other dungeons', () => {
     const cave = at({}, { ...mighty, flags: { boss_mossgrave_hollow_10: true }, dive: { dungeonId: 'mossgrave_hollow', floor: 9, loot: 0, xp: 0, items: [] } })
     expect(Object.keys(deeper(cave).state.world.flags)).toEqual([])
