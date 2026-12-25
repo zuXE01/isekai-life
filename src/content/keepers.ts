@@ -1,3 +1,5 @@
+import { arsenal } from './arsenal'
+import { regalia } from './regalia'
 import type { Effects, GameEvent, StatKey } from '../schemas/content'
 
 /** Someone who stopped ageing when a splinter of the missing day found them. */
@@ -56,7 +58,7 @@ const cast: Omit<Keeper, 'power'>[] = [
     again: "The land is flatter than your family remembers. Dunmar Holt waves from a long way off. \"I've been practising losing,\" he calls.",
     hour: "\"The quarry bell, at noon,\" Dunmar says. \"It rang and we all went to lunch. I hear it from underneath sometimes. There's a stair. I didn't dig that one.\"",
     accepts: "You beat him at arm wrestling, or he lets you. He shakes your hand for a long time, then goes to apologise to the horizon.",
-    refuses: "Your arm meets the table. So does the table's leg. \"Ah well,\" says Dunmar, and picks you up.",
+    refuses: "Your arm meets the table. The table meets the floor. \"Ah well,\" says Dunmar, and picks you up.",
     falls: "The hammer lands and stays down. Dunmar looks relieved to be tired.",
     wins: "He is very gentle about it. You still end up some distance from your boots.",
   },
@@ -93,7 +95,7 @@ const cast: Omit<Keeper, 'power'>[] = [
   {
     itemId: 'world_scythe', name: 'Madam Quill', stat: 'luk',
     meeting: "Madam Quill pays for your drink, your lodging and a hat you haven't bought yet. \"I like to be ahead,\" she says. \"The scythe is for sale. The price is a debt, forgiven. A real one, dear.\"",
-    again: "\"Your account is in good order,\" says Madam Quill. \"Your grandfather's was a scandal.\" You were, you suspect, your grandfather.",
+    again: "\"Your account is in good order,\" says Madam Quill. \"Your last one was a scandal, dear. I paid it off.\"",
     hour: "\"The rent was due that Tuesday,\" she says. \"It never came, so nobody ever paid. The ledger's still open, at the foot of a stair that hasn't got one.\"",
     accepts: "You cross out a name and mean it. Madam Quill closes her purse for the first time in memory. \"Now I shall have to owe somebody,\" she says, thrilled.",
     refuses: "\"You'd ask for it back by spring,\" says Madam Quill. She pays for your disappointment, too.",
@@ -103,7 +105,7 @@ const cast: Omit<Keeper, 'power'>[] = [
   {
     itemId: 'world_wand', name: 'Little Ode', stat: 'cha',
     meeting: "A nine-year-old stands alone at the crossroads. The birds stop when she speaks. \"I've been nine for six hundred years,\" says Little Ode. \"I'd like a bedtime story. A good one. I've heard the others.\"",
-    again: "\"You told me one before,\" says Little Ode. \"You did the voices wrong.\" She has already sat down to listen.",
+    again: "\"You came by before, with a different nose,\" says Little Ode. \"I'm still not asleep.\" She has already sat down to listen.",
     hour: "\"It's somebody saying good morning,\" Ode says. \"I say it down the long stairs sometimes. Something says it back. It isn't very good at it yet.\"",
     accepts: "You are halfway through when she yawns. It is her first. She puts the wand in your hand so she can hold her blanket. In the morning her sleeves are too short.",
     refuses: "\"The fox did it,\" says Little Ode, one page in. The fox did do it. She wanders off to find someone better.",
@@ -113,7 +115,7 @@ const cast: Omit<Keeper, 'power'>[] = [
   {
     itemId: 'world_greatsword', name: 'Harrow', stat: 'str',
     meeting: "A man in half a crown is mending a fence. The sword holding up the gate has ended nine kingdoms, his own included. \"I'm Harrow,\" he says. \"Nobody in particular. Stand there and don't bow. It's harder than it looks.\"",
-    again: "The fence is finished. Harrow has started on a second one. \"Your family still doesn't bow,\" he says. \"I noticed. It was nice.\"",
+    again: "The fence is finished. Harrow has started on a second one. \"I met you before you were you,\" he says. \"I've been trying not to make a thing of it.\"",
     hour: "\"An empty court,\" says Harrow. \"One morning nobody came, and the roof stayed up. There's a throne at the bottom of the stairs, too, if they had a bottom. Leave it empty.\"",
     accepts: "Your knees complain. Crowds you cannot see hold their breath. You stay standing. \"There,\" says Harrow. He gives you the sword, and props the gate with a stick.",
     refuses: "Your head dips. It is only a little. \"Everyone does,\" says Harrow, and passes you a nail.",
@@ -153,9 +155,9 @@ const cast: Omit<Keeper, 'power'>[] = [
   {
     itemId: 'armor_heart_of_the_volcano', name: 'Orrik Cindermaw', stat: 'cha',
     meeting: "The bakery is built around a man, and the man is the oven. \"Try the rye,\" says Orrik Cindermaw. Everyone in town says it is wonderful. \"I want an honest opinion. I'd give my breastplate for one.\"",
-    again: "Orrik Cindermaw slides you a loaf before you sit. \"New recipe,\" he says. \"Your last life was very hurtful about the crust.\"",
+    again: "Orrik Cindermaw slides you a loaf before you sit. \"Your last life said it was lovely,\" he says. \"I haven't slept.\"",
     hour: "\"Bread rising,\" says Orrik. \"That's my hour. It smells right, but it never gets baked. The kitchen it belongs to is down the stairs. All of the stairs. I've not found the last.\"",
-    accepts: "\"It's dry,\" you say. The town gasps. Orrik takes a bite, chews, and weeps with joy. He hangs the volcano round your neck and opens a window.",
+    accepts: "\"It's dry,\" you say. The town gasps. Orrik takes a bite, chews, and weeps with joy. He buckles the volcano onto you and opens a window.",
     refuses: "\"It's lovely,\" you hear yourself say. Orrik's face falls. He wraps you a second loaf.",
     falls: "The oven goes cold. Orrik sits among the loaves and, for the first time in an age, blows on his hands.",
     wins: "He opens the oven door. That is really all he does.",
@@ -182,18 +184,18 @@ const cast: Omit<Keeper, 'power'>[] = [
   },
   {
     itemId: 'armor_the_ivory_sentinel', name: 'Sir Emmerant', stat: 'cha',
-    meeting: "A white knight guards an empty field. There was a city here once. \"None may pass,\" says Sir Emmerant, then, more quietly, \"Has anyone said when I finish? I would need it said properly.\"",
+    meeting: "A white knight guards an empty field. There was a city here once. \"This way is closed,\" says Sir Emmerant, then, more quietly, \"Has anyone said when I finish? I would need it said properly.\"",
     again: "\"Halt,\" says Sir Emmerant. \"Oh. It's you. Pass, friend.\" There is still nothing to pass into.",
     hour: "\"The changing of the guard,\" he says. \"I hold the moment just before it. My relief is on the way up. I hear boots on the stairs. I have heard them for five hundred years.\"",
     accepts: "You stand up straight and tell him the watch is ended, and well kept. His visor stays down for some time. When he walks away, the armor is still at attention.",
     refuses: "\"You lack the rank,\" says Sir Emmerant, apologetically. He goes back to guarding the grass.",
     falls: "\"The post has fallen,\" he reports, to nobody. He sounds as if he has put down something heavy.",
-    wins: "None may pass. He did mention it.",
+    wins: "The way was closed. He did mention it.",
   },
   {
     itemId: 'armor_shroud_of_the_red_moon', name: 'Widow Sanguine', stat: 'cha',
     meeting: "She is dressed for a funeral and holding a wedding invitation. \"They call me Widow Sanguine, but he's only late,\" she says. \"Dance with me while I wait. Dance well and I'll give you the shroud. I won't be needing black.\"",
-    again: "\"You trod on my foot in one of your lives,\" says Widow Sanguine. \"I shan't say which.\" The moon behind her is red, and a little bigger.",
+    again: "\"I watched you go, a lifetime ago,\" says Widow Sanguine. \"You walk like someone who can dance.\" The moon behind her is red, and a little bigger.",
     hour: "\"The wedding was that Tuesday,\" she says. \"He'll be on the stairs, straightening his collar. It's a long way up. I call down, now and then, to say I'm not cross.\"",
     accepts: "You dance until the moon goes white. She thanks you, folds the shroud into your arms, and goes to put on something yellow. She looks her age. It suits her.",
     refuses: "You count the steps out loud. She is very gracious. She goes back to watching the road.",
@@ -203,7 +205,7 @@ const cast: Omit<Keeper, 'power'>[] = [
   {
     itemId: 'armor_garden_of_arms', name: 'Hesper Thorne', stat: 'str',
     meeting: "The scarecrow is wearing legendary armor and the roses are growing swords. \"Weeds,\" says Hesper Thorne, pointing at the swords. \"Give me an hour on your knees out here and you can have what the scarecrow's got.\"",
-    again: "\"You missed a bit,\" says Hesper Thorne, and hands you the same trowel. Your initials are on it. They are not your initials now.",
+    again: "\"You came back,\" says Hesper Thorne, and hands you a trowel. \"So did the weeds. Everything does, if you leave it long enough.\"",
     hour: "\"Rain on the beans,\" says Hesper. \"It's always just about to stop. The bean rows go down in steps, past the wall, past the well. I've never got to the end to weed it.\"",
     accepts: "The hour takes all day. Your back will never forgive you. Hesper undresses the scarecrow, looks over the clean beds, and sits down to be tired in them.",
     refuses: "You pull up a prize marrow. There is a silence. You are shown the gate.",
@@ -327,8 +329,10 @@ export const keepers: Keeper[] = cast.map((keeper, index) => ({ ...keeper, power
 function cards(keeper: Keeper): GameEvent[] {
   const known = `keeper_${keeper.itemId}_known`
   const gone = `keeper_${keeper.itemId}_gone`
+  const item = [...arsenal, ...regalia].find((entry) => entry.id === keeper.itemId)!.name
+  const name = keeper.name.replace(/^The /, 'the ')
   const met = (...flags: string[]): Effects['deed'] =>
-    ({ id: known, text: `Met ${keeper.name}, who does not age.`, flags: [known, ...flags] })
+    ({ id: known, text: `Met ${name}, untouched by the years.`, flags: [known, ...flags] })
   const released = { id: gone, text: `${keeper.name} began to age. One lost hour is free.`, flags: [known, gone] }
   const card = (id: string, text: string): GameEvent => ({
     id, title: keeper.name, text, ageRange: [16, 9999], weight: 0, chainOnly: true, tags: ['keeper'],
@@ -338,13 +342,13 @@ function cards(keeper: Keeper): GameEvent[] {
         outcomes: [{
           chance: 1, log: keeper.hour,
           effects: {
-            remember: { id: `keeper_${keeper.itemId}`, text: `You asked ${keeper.name} about a lost hour.`, tags: ['keeper'], weight: 2 },
+            remember: { id: `keeper_${keeper.itemId}`, text: `You asked ${name} about a lost hour.`, tags: ['keeper'], weight: 2 },
             deed: met('stair_rumoured'),
           },
         }],
       },
       {
-        label: 'Bargain · ten years of your life', requires: { inventorySpace: true },
+        label: `Bargain for ${item} · ten years and 20 health`, requires: { inventorySpace: true, minHealth: 21 },
         check: { stat: keeper.stat, dc: 85 },
         success: {
           log: keeper.accepts,
@@ -353,11 +357,11 @@ function cards(keeper: Keeper): GameEvent[] {
         failure: { log: keeper.refuses, effects: { happiness: -3, deed: met() } },
       },
       {
-        label: 'Fight', requires: { inventorySpace: true }, fight: { power: keeper.power },
+        label: `Fight for ${item}`, requires: { inventorySpace: true }, fight: { power: keeper.power },
         success: { log: keeper.falls, effects: { gainItem: keeper.itemId, kar: -5, deed: released } },
         failure: { log: keeper.wins, effects: { deed: met() } },
       },
-      { label: 'Walk away', outcomes: [{ chance: 1, log: `You left ${keeper.name} to it.`, effects: { deed: met() } }] },
+      { label: 'Walk away', outcomes: [{ chance: 1, log: `You left ${name} to it.`, effects: { deed: met() } }] },
     ],
   })
   return [card(`keeper_${keeper.itemId}`, keeper.meeting), card(`keeper_${keeper.itemId}_again`, keeper.again)]

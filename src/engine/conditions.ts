@@ -113,6 +113,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.mysteryChapter !== undefined && (state?.bloodline.mystery?.chapter ?? 0) !== req.mysteryChapter) return false
   if (req.minIdeas !== undefined && life.earth.introduced.length < req.minIdeas) return false
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return false
+  if (req.minHealth !== undefined && life.health < req.minHealth) return false
   return true
 }
 
@@ -129,6 +130,7 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
   }
   if (!req) return null
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return 'Needs a free bag slot'
+  if (req.minHealth !== undefined && life.health < req.minHealth) return `Needs ${req.minHealth} health`
   if (req.minMana !== undefined && life.mana < req.minMana) return `Needs ${req.minMana} mana`
   if (req.minMastery) {
     for (const [id, rank] of Object.entries(req.minMastery)) {

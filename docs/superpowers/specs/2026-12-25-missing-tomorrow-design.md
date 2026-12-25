@@ -54,7 +54,7 @@ From `PRODUCT.md`: original names and text only; wry, warm, short sentences; dec
 | Fight | Power 600–890; the strongest current boss is 520. The button shows both powers. Win: the item, and the Keeper is gone. Lose narrowly: 10 health left. Lose badly: death. |
 | Walk away | Nothing lost. The world remembers you met. |
 
-Bargain and Fight need a free inventory slot. A later life that meets a known Keeper gets a different opening line. **(my call)** Ageless races have no years to lose, so they pay only the health.
+Bargain and Fight need a free inventory slot, and Bargain needs more than 20 health, so its cost can never kill you. Anything that saves you from a deadly fight elsewhere, such as Second Wind, also works here. A later life that meets a known Keeper gets a different opening line. **(my call)** Ageless races have no years to lose, so they pay only the health.
 
 **World items leave the shop.** Items already owned in existing saves stay owned.
 

@@ -199,6 +199,8 @@ export function advanceYear(state: GameState, content: Content): GameState {
   const cause = checkDeath(life, content, rng, step)
   if (cause) {
     life = { ...life, alive: false, deathCause: cause }
+    // Dying drops the card, so whoever comes back is still owed the meeting.
+    if (keeper) life.flags = { ...life.flags, keeper_met: false }
     pending = []
     logs.push(`You died (${cause.replace('_', ' ')}).`)
     return secondDawn({

@@ -116,6 +116,7 @@ export const RequiresSchema = z.object({
   minIdeas: z.number().int().min(0).optional(),
   /** At least one free bag slot. */
   inventorySpace: z.boolean().optional(),
+  minHealth: z.number().finite().min(0).max(100).optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 

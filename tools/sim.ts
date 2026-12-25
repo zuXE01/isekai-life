@@ -14,7 +14,7 @@ import type { Content, GameState, Life, Meta, Rank } from '../src/engine/types'
 import { choiceBlockReason } from '../src/engine/conditions'
 import { chooseAvailable, type Action, type ActionOption } from '../src/engine/actions'
 import { bossAhead } from '../src/engine/boss'
-import { combatPower } from '../src/engine/combat'
+import { combatPower, nearlyHopeless } from '../src/engine/combat'
 import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
 import { characterLevel } from '../src/engine/effects'
 import { partyBonus } from '../src/engine/people'
@@ -631,7 +631,7 @@ export function simulateLives(
         const life = state.life
         if (ev && life.age <= 15 && !ev.chainOnly && (ev.kind === undefined || ev.kind === 'card')) first15Events.push(ev.id)
         if (ev && seedEvents.has(ev.id)) lifeSeedsFired++
-        const open = (ev?.choices ?? []).map((c, i) => (choiceBlockReason(life, c, content) === null ? i : -1)).filter((i) => i >= 0)
+        const open = (ev?.choices ?? []).map((c, i) => (choiceBlockReason(life, c, content) === null && !(c.fight && nearlyHopeless(life, content, c.fight.power)) ? i : -1)).filter((i) => i >= 0)
         const findEffect = (choiceIndex: number, kind: 'learnSchool' | 'evolve') => {
           const choice = ev?.choices[choiceIndex]
           const effects = [choice?.success?.effects, choice?.failure?.effects, ...(choice?.outcomes ?? []).map((o) => o.effects)]

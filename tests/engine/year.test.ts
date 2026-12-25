@@ -103,6 +103,14 @@ describe('a Keeper visit', () => {
     expect(next.life.flags.keeper_met).toBeUndefined()
     expect(advanceYear({ ...next, pending: [] }, busy).pending).toContain(card)
   })
+  it('comes back if you die that same year and return', () => {
+    const dying = makeState({ life: { ...life, health: 0, cheatSkill: 'second_dawn', flags: {} } })
+    const next = advanceYear(dying, real)
+    expect(next.life.alive).toBe(true)
+    expect(next.pending).toEqual([])
+    expect(next.life.flags.keeper_met).toBeFalsy()
+    expect(advanceYear({ ...next, pending: [], life: { ...next.life, health: 100 } }, real).pending).toContain(card)
+  })
   it('passes quietly once every Keeper is gone', () => {
     const base = makeState({ life })
     const flags = Object.fromEntries(keepers.map((k) => [`keeper_${k.itemId}_gone`, true]))

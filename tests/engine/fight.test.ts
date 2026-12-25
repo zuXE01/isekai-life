@@ -65,3 +65,27 @@ it('locks the choice when the bags are full', () => {
   expect(meetsRequires(life, { inventorySpace: true }, content)).toBe(false)
   expect(meetsRequires({ ...life, inventory: full.slice(1) }, { inventorySpace: true }, content)).toBe(true)
 })
+
+it('says you lived after a narrow loss, and not after a win', () => {
+  const content = contentWith(combatPower(makeLife({ age: 20 }), contentWith(0), 'duel'))
+  for (let i = 0; i < 60; i++) {
+    const { state, logs } = resolveChoice({ ...start(), rngState: i * 7919 + 1 }, content, 0)
+    const narrow = state.life.alive && state.life.inventory.length === 0
+    expect(logs.includes('You got away, barely.')).toBe(narrow)
+  }
+})
+
+it.each([
+  ['the goddess', { flags: { goddess_fight: true } }, { goddess_fight: false }, 'The goddess turned the deadly blow aside.', 80],
+  ['Second Wind', { skills: [{ skillId: 'second_wind', tier: 'unique' as const }] }, { second_wind_used: true }, 'Second Wind pulled you back from death.', 10],
+  ['Sacred Resurrection', { skills: [{ skillId: 'lesson_luciel', tier: 'unique' as const }] }, { resurrection_spent: true }, 'Sacred Resurrection brings you back. The mark on your hand fades.', 12],
+])('lets %s save you once from a deadly fight', (_, life, flags, line, health) => {
+  const content = contentWith(890)
+  const first = resolveChoice(start(life), content, 0)
+  expect(first.state.life).toMatchObject({ alive: true, health, flags })
+  expect(first.state.life.deathCause).toBeUndefined()
+  expect(first.state.life.inventory).toEqual([])
+  expect(first.logs).toContain(line)
+  const second = resolveChoice({ ...first.state, pending: ['brawl'] }, content, 0)
+  expect(second.state.life.alive).toBe(false)
+})

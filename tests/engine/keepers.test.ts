@@ -3,6 +3,8 @@ import { loadContent } from '../../src/content'
 import { keeperEvents, keepers } from '../../src/content/keepers'
 import { KEEPER_CHANCE, keeperVisit } from '../../src/engine/keepers'
 import type { GameState, Life } from '../../src/engine/types'
+import { choiceBlockReason } from '../../src/engine/conditions'
+import { resolveChoice } from '../../src/engine/resolve'
 import { makeLife, makeState } from '../helpers/fixtures'
 
 const content = loadContent()
@@ -47,12 +49,13 @@ it('gives both cards the same four ways out', () => {
     expect(event.choices).toHaveLength(4)
     expect(ask!.outcomes![0]!.effects.deed!.flags).toEqual([known, 'stair_rumoured'])
     expect(bargain).toMatchObject({
-      check: { stat: k.stat, dc: 85 }, requires: { inventorySpace: true },
+      label: `Bargain for ${itemName(k.itemId)} · ten years and 20 health`,
+      check: { stat: k.stat, dc: 85 }, requires: { inventorySpace: true, minHealth: 21 },
       success: { log: k.accepts, effects: { gainItem: k.itemId, health: -20, flag: { shortened: true }, deed: { flags: [known, gone] } } },
       failure: { log: k.refuses, effects: { happiness: -3, deed: { flags: [known] } } },
     })
     expect(fight).toMatchObject({
-      fight: { power: k.power }, requires: { inventorySpace: true },
+      label: `Fight for ${itemName(k.itemId)}`, fight: { power: k.power }, requires: { inventorySpace: true },
       success: { log: k.falls, effects: { gainItem: k.itemId, kar: -5, deed: { flags: [known, gone] } } },
       failure: { log: k.wins, effects: { deed: { flags: [known] } } },
     })
@@ -104,4 +107,19 @@ it('chooses about 10% of lives, and every Keeper gets a turn', () => {
   expect(visits.length / ids.length).toBeLessThan(KEEPER_CHANCE + 0.01)
   expect(KEEPER_CHANCE).toBe(0.1)
   expect(new Set(visits).size).toBe(30)
+})
+
+it('never lets a bargain cost more health than you have', () => {
+  const bargain = content.eventsById.get('keeper_world_sword')!.choices[1]!
+  expect(choiceBlockReason(makeLife({ health: 20 }), bargain, content)).toBe('Needs 21 health')
+  expect(choiceBlockReason(makeLife({ health: 21 }), bargain, content)).toBeNull()
+  const survivors = Array.from({ length: 60 }, (_, i) => resolveChoice(
+    { ...makeState({ life: makeLife({ health: 21, stats: { cha: 100 } }), pending: ['keeper_world_sword'] }), rngState: i * 7919 + 1 }, content, 1).state.life)
+  expect(survivors.some((life) => life.inventory.length === 1)).toBe(true)
+  expect(survivors.every((life) => life.alive)).toBe(true)
+})
+
+it('names Keepers correctly in the middle of a sentence', () => {
+  const texts = JSON.stringify(keeperEvents.map((e) => e.choices.map((c) => [c.outcomes, c.success, c.failure])))
+  expect(texts).not.toMatch(/(Met|asked|left) The /)
 })

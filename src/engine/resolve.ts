@@ -8,6 +8,7 @@ import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
 import { fillNames, withAffinity } from './people'
 import { rngFromState } from './rng'
+import { rescue } from './rescue'
 import { adjustManaCost } from './skills'
 import { digestEvent, queueLosingControl } from './paths'
 import { updateArc } from './arcs'
@@ -104,11 +105,20 @@ export function resolveChoice(
     }
   }
 
-  if (fight === 'driven') life.health = Math.min(life.health, 10)
+  if (fight === 'driven') {
+    life.health = Math.min(life.health, 10)
+    logs.push('You got away, barely.')
+  }
   if (fight === 'deadly') {
-    life.health = 0
-    life.alive = false
-    life.deathCause = 'duel'
+    const saved = rescue(life)
+    if (saved) {
+      life = saved.life
+      logs.push(saved.log)
+    } else {
+      life.health = 0
+      life.alive = false
+      life.deathCause = 'duel'
+    }
   }
 
   if (life.alive && life.health <= 0) {
