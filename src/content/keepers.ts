@@ -46,7 +46,7 @@ const cast: Omit<Keeper, 'power'>[] = [
     itemId: 'world_grimoire', name: 'Sister Vellum', stat: 'mag',
     meeting: "The library has one librarian, one chair and one book. \"It's blank,\" says Sister Vellum. \"I'd swap it for a page you're ashamed of. I am very short of reading.\"",
     again: "Sister Vellum has kept your place with a ribbon. \"You're a sequel,\" she says. \"I had hoped you would be.\"",
-    hour: "\"Nobody wrote this hour down,\" she whispers, \"because it hasn't happened. The other volumes are shelved below. Follow the stairs and don't expect a landing.\"",
+    hour: "\"Nobody wrote this hour down,\" she whispers, \"because it hasn't happened. The other volumes are shelved below. Follow the stairs and mind the landings.\"",
     accepts: "She reads your page twice and does not look up. Then she gives you the blank book and goes to find her spectacles. She has not needed them in six hundred years.",
     refuses: "\"Everyone is ashamed of that,\" says Sister Vellum kindly. She stamps your hand and shows you the door.",
     falls: "The book closes on its own. Sister Vellum sits in the one chair and asks you, politely, to keep your voice down.",

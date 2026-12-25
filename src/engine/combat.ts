@@ -80,7 +80,7 @@ export function isBossFloor(dungeon: Dungeon, floor: number): boolean {
 }
 
 export function floorDanger(dungeon: Dungeon, floor: number, dangerMod = 1): number {
-  const base = floor * dungeon.dangerPerFloor
+  const base = (dungeon.baseDanger ?? 0) + floor * dungeon.dangerPerFloor
   return Math.round((isBossFloor(dungeon, floor) ? base * 1.5 : base) * dangerMod)
 }
 
@@ -102,8 +102,9 @@ export type FloorResult =
 export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, floor: number, rng: Rng, dangerMod = 1): FloorResult {
   const enemy = encounter(content.regions, dungeon, floor, life.age,life)
   const score = rng.d100() + combatPower(life, content, 'expedition') + partyBonus(life) - floorDanger(dungeon, floor, dangerMod) - (enemy?.danger ?? 0)
-  const gold = dungeon.goldPerFloor * floor + (enemy?.bounty ?? 0)
-  if (score >= 80) return { kind: 'clear', gold, xp: 15 * floor, healthLoss: 0 }
+  const paid = Math.min(floor, dungeon.rewardFloor ?? floor)
+  const gold = dungeon.goldPerFloor * paid + (enemy?.bounty ?? 0)
+  if (score >= 80) return { kind: 'clear', gold, xp: 15 * paid, healthLoss: 0 }
   if (score >= 40) return { kind: 'clear', gold, xp: 0, healthLoss: rng.int(5, 15) }
   if (score >= 10) return { kind: 'retreat', healthLoss: rng.int(20, 40) }
   return { kind: 'deadly' }

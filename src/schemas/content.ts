@@ -45,6 +45,7 @@ export const CheckSchema = z.object({
 export type Check = z.infer<typeof CheckSchema>
 
 export const RequiresSchema = z.object({
+  minAge: z.number().optional(),
   minStat: StatNumbers.optional(),
   maxStat: StatNumbers.optional(),
   race: z.array(z.string()).optional(),
@@ -501,6 +502,10 @@ export const DungeonSchema = z
     minRank: RankSchema,
     floors: z.number().int().min(1),
     dangerPerFloor: z.number().finite().positive(),
+    /** Danger before the first floor adds any. */
+    baseDanger: nonNegative.optional(),
+    /** Floors below this one pay no more than it does. */
+    rewardFloor: z.number().int().positive().optional(),
     goldPerFloor: nonNegative,
     /** Floor number (as a string key) → boss name. */
     bosses: z.record(z.string(), z.string()),

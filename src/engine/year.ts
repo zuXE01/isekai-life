@@ -23,6 +23,7 @@ import { peopleStep } from './lives'
 import { advanceWorld } from './world'
 import { storyStep } from './story'
 import { keeperVisit } from './keepers'
+import { hearOfStair } from './stair'
 import type { Content, GameState, Life } from './types'
 
 /** Years one tap advances for a race of this lifespan at this age (lifespan 0 = ageless). */
@@ -122,6 +123,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
   life = storyState.life
   const peopleNews = storyState.news.filter((entry) => entry.year > state.world.year && entry.year <= state.world.year + step).length
   storyState = advanceWorld(storyState, content, rng, step, Math.max(0, 2 - peopleNews))
+  storyState = { ...storyState, world: hearOfStair(storyState.world) }
   life = storyState.life
 
   // Due chains: eligible ones go to the front of pending, ineligible are dropped.

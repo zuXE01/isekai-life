@@ -8,7 +8,7 @@ const content = loadContent()
 
 it('exposes every species on playable floors and keeps boss floors separate', () => {
   const seen = new Set<string>()
-  for (const d of content.dungeons) {
+  for (const d of content.dungeons.filter((dungeon) => dungeon.id !== 'endless_stair')) {
     for (let floor = 1; floor <= d.floors; floor++) {
       for (let age = 15; age <= 70; age++) {
         const foe = encounter(content.regions, d, floor, age)

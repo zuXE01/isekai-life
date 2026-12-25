@@ -1,3 +1,4 @@
+import { STAIR } from '../src/content/stair'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadContent } from '../src/content/index'
@@ -203,7 +204,7 @@ export function checkContent(content: Content): string[] {
   if (content.items.length < 30) problems.push(`items: needs at least 30, has ${content.items.length}`)
   if (content.names.soulNames.length < 20) problems.push(`names.soulNames: needs at least 20, has ${content.names.soulNames.length}`)
   for (const dungeon of content.dungeons) {
-    if (!kingdomIds.has(dungeon.kingdom)) problems.push(`dungeon "${dungeon.id}": kingdom "${dungeon.kingdom}" does not exist`)
+    if (!kingdomIds.has(dungeon.kingdom) && dungeon.id !== STAIR) problems.push(`dungeon "${dungeon.id}": kingdom "${dungeon.kingdom}" does not exist`)
     if (dungeon.loot.length < 4 || dungeon.loot.length > 8) problems.push(`dungeon "${dungeon.id}": loot needs 4–8 items`)
     for (const id of dungeon.loot) if (!itemIds.has(id)) problems.push(`dungeon "${dungeon.id}": loot item "${id}" does not exist`)
   }
@@ -289,7 +290,8 @@ export function checkContent(content: Content): string[] {
 
   const chained = new Set<string>()
   const setFlags = new Set<string>()
-  const deedFlags = new Set<string>()
+  // Set by the engine rather than by a card's deed.
+  const deedFlags = new Set<string>(['stair_known', 'void_open'])
   for (const { eventId, effects } of allEffects(content)) {
     for (const [flag, value] of Object.entries(effects.flag ?? {})) if (value) setFlags.add(flag)
     for (const flag of effects.deed?.flags ?? []) deedFlags.add(flag)

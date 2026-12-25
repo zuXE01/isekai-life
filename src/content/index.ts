@@ -16,6 +16,7 @@ import techniques from './techniques.json'
 import guilds from './guilds.json'
 import { regions } from './bestiary'
 import dungeons from './dungeons.json'
+import { stair } from './stair'
 import quests from './quests.json'
 import duelists from './duelists.json'
 import items from './items.json'
@@ -139,7 +140,7 @@ export function loadContent(): Content {
       id:'rift_'+k.id,name:k.name+' · Broken Gate',kingdom:k.id,minRank:'F',floors:4,dangerPerFloor:12,goldPerFloor:14,
       text:'A temporary passage into a ruined city. Reach the fourth floor before the gate shuts.',
       loot:['iron_ore','steel_ingot','silversteel_shard','healing_draught'],bosses:{}
-    }))]),
+    })),stair]),
     quests: parse('quests.json', z.array(QuestTemplateSchema), quests),
     duelists: parse('duelists.json', z.array(DuelistSchema), duelists),
     items: parse('items.json', z.array(ItemSchema), items).concat(parse('arsenal.ts', z.array(ItemSchema), arsenal), parse('regalia.ts', z.array(ItemSchema), regalia)),

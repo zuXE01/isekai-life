@@ -1,3 +1,4 @@
+import { BENEATH } from '../content/stair'
 import {historyStep,record} from './history'
 import { effectiveStanding, standingTier, standingTierValue } from './society'
 import type { Content, GameState, Kingdom, Life } from './types'
@@ -39,6 +40,7 @@ export function price(life: Life, item: { price: number }, content: Content, wor
 }
 
 export function worldDangerMod(life: Life, world: GameState['world'], content: Content, kingdom = life.kingdom): number {
+  if (kingdom === BENEATH) return 1
   const f=world.flags
   return (f['war_'+kingdom]?1.2:1)*(f['guild_'+kingdom]?0.85:1)*(f['lord_'+kingdom]?1.25:1)*world.events.reduce((mod, event) => {
     const definition = content.worldEvents.find((entry) => entry.id === event.id)

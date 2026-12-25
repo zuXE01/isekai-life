@@ -1,4 +1,4 @@
-import {checkpoint} from '../../engine/actions'
+import {startFloor} from '../../engine/stair'
 import {floorDanger,threatRank} from '../../engine/combat'
 import {worldDangerMod} from '../../engine/world'
 import type {GameState} from '../../engine/types'
@@ -41,7 +41,7 @@ export default function AdventureSheet({ content, world, life, options, power, r
       busy={busy}
       renderLabel={({action,label})=>{
         const dungeon=action.type==='dive'?content.dungeons.find(d=>d.id===action.dungeon):undefined
-        const floor=dungeon?checkpoint(life.deepestFloor[dungeon.id]??0)+1:1
+        const floor=dungeon?startFloor(life,world,dungeon.id)+1:1
         const foe=dungeon?encounter(content.regions,dungeon,floor,life.age,life):undefined
         const danger=dungeon?floorDanger(dungeon,floor,world?worldDangerMod(life,world,content,dungeon.kingdom):1)+(foe?.danger??0):0
         const name=action.type==='hunt'?label.split(' · ')[0]:foe?.name

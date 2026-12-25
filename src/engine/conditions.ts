@@ -11,6 +11,7 @@ import type { Choice, Content, GameState, Life, Requires, StatKey } from './type
 
 export function meetsRequires(life: Life, req: Requires | undefined, content: Content, state?: GameState): boolean {
   if (!req) return true
+  if (req.minAge !== undefined && life.age < req.minAge) return false
   if (req.minBossKills && Object.keys(life.flags).filter(k => k.startsWith('boss_') && life.flags[k]).length < req.minBossKills) return false
   if (req.adultChild && !life.people.some(p => p.alive && p.role === 'child' && life.age - p.bornAt >= 18)) return false
 

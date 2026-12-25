@@ -50,7 +50,7 @@ describe('starter content', () => {
     expect(c.properties).toHaveLength(12)
     expect(c.businesses).toHaveLength(8)
     expect(c.events.filter((event) => /^(world_|home_|business_)/.test(event.id))).toHaveLength(16)
-    expect(new Set(c.dungeons.map(d => d.kingdom))).toEqual(new Set(c.kingdoms.map(k => k.id)))
+    expect(new Set(c.dungeons.filter(d => d.id !== 'endless_stair').map(d => d.kingdom))).toEqual(new Set(c.kingdoms.map(k => k.id)))
   })
 
   it('reports a dangling chainEvent by event id', () => {
@@ -238,7 +238,7 @@ describe('training content', () => {
   it('has guilds, dungeons, quests, duelists, guild events and endings', () => {
     const c = loadContent()
     expect(c.guilds).toHaveLength(4)
-    expect(c.dungeons.filter(d=>!d.id.startsWith('rift_'))).toHaveLength(9)
+    expect(c.dungeons.filter(d=>!d.id.startsWith('rift_') && d.id!=='endless_stair')).toHaveLength(9)
     expect(c.dungeons.filter(d=>d.id.startsWith('rift_'))).toHaveLength(6)
     expect(c.quests.length).toBeGreaterThanOrEqual(18)
     for (const g of c.guilds) expect(c.quests.filter((q) => q.guilds.includes(g.id)).length).toBeGreaterThanOrEqual(4)

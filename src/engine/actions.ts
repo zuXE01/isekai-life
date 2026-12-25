@@ -7,6 +7,9 @@ import { classId, evolveClass, keepClass, levelCap, needsMagic, nextClasses, rer
 import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
+import { STAIR } from '../content/stair'
+import { checkpoint, reachFloor, startFloor } from './stair'
+export { checkpoint } from './stair'
 import { partyBonus } from './people'
 import { observeAction } from './adaptation'
 import { secondDawn } from './dawn'
@@ -325,6 +328,13 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   for (const d of content.dungeons) {
     if(d.id.startsWith('rift_')&&!state.world.flags[d.id])continue
     const deepest = life.deepestFloor[d.id] ?? 0
+    if (d.id === STAIR) {
+      if (state.world.flags.stair_known) {
+        out.push(opt({ type: 'dive', dungeon: STAIR }, `Go down the Endless Stair (from floor ${startFloor(life, state.world, STAIR) + 1})`,
+          life.age < 16 ? 'From age 16' : undefined))
+      }
+      continue
+    }
     const reason = young ??
       (!life.guild
         ? 'Join a guild first'
@@ -530,8 +540,6 @@ const updatePerson = (life: Life, id: string, fn: (p: Person) => Person): Life =
 })
 
 /** Dives restart from the last 5th floor reached. */
-export const checkpoint = (deepest: number) => 5 * Math.floor(deepest / 5)
-
 /** End the dive, turning its loot and xp into gold and experience. */
 function bankDive(life: Life, content: Content, logs: string[]): Life {
   const dive = life.dive!
@@ -622,7 +630,7 @@ function diveFloor(life: Life, content: Content, rng: Rng, logs: string[], world
   logs.push(`Floor ${floor} cleared (+${r.gold} gold).`)
   if (floor > (life.deepestFloor[d.id] ?? 0)) {
     next.deepestFloor = { ...next.deepestFloor, [d.id]: floor }
-    if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * floor }
+    if (next.guild) next.guild = { ...next.guild, reputation: next.guild.reputation + 5 * Math.min(floor, d.rewardFloor ?? floor) }
   }
   next = rollLoot(next, content, rng, floor, logs)
   if (!next.magic.awakened && !next.flags.magic_spring_queued && rng.chance(0.02)) {
@@ -1030,7 +1038,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     }
     case 'dive': {
       const d = content.dungeons.find((x) => x.id === action.dungeon)!
-      life.dive = { dungeonId: d.id, floor: checkpoint(life.deepestFloor[d.id] ?? 0), loot: 0, xp: 0, items: [] }
+      life.dive = { dungeonId: d.id, floor: startFloor(life, state.world, d.id), loot: 0, xp: 0, items: [] }
       const rng = rngFromState(rngState)
       life = diveFloor(life, content, rng, logs, state.world)
       rngState = rng.state()
@@ -1286,6 +1294,13 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
   }
   life.mana = clamp(life.mana, 0, life.manaMax)
   life.actionPoints = life.actionPoints - (AP_COST[action.type] ?? 1)
+  const cleared = life.deepestFloor[STAIR] ?? 0
+  let world = state.world
+  if (cleared > (state.life.deepestFloor[STAIR] ?? 0)) {
+    const reached = reachFloor(state, cleared)
+    world = reached.world
+    logs.push(...reached.logs)
+  }
   const cause = DEATH_CAUSE[action.type]
   if ((cause === 'quest' || cause === 'duel') && life.health <= 0 &&
     hasSkill(life, 'second_wind') && !life.flags.second_wind_used) {
@@ -1300,7 +1315,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     life.alive = false
     life.deathCause = cause
     const dungeon=action.type==='dive'?action.dungeon:state.life.dive?.dungeonId
-    life.finalMoment=dungeon ? (content.dungeons.find(d=>d.id===dungeon)?.name??dungeon)+' · Floor '+(action.type==='dive'?checkpoint(state.life.deepestFloor[dungeon]??0)+1:(state.life.dive?.floor??0)+1) : option.label
+    life.finalMoment=dungeon ? (content.dungeons.find(d=>d.id===dungeon)?.name??dungeon)+' · Floor '+(action.type==='dive'?startFloor(state.life,state.world,dungeon)+1:(state.life.dive?.floor??0)+1) : option.label
     life.dive = undefined
     pending = []
     logs.push(`You died (${cause}).`)
@@ -1321,5 +1336,5 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
   }
   life = learnCombination(observeAction(life, content, action),content)
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
-  return { state: secondDawn(queueLosingControl({ ...state, life, rngState, pending })), logs }
+  return { state: secondDawn(queueLosingControl({ ...state, world, life, rngState, pending })), logs }
 }
