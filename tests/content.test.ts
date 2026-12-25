@@ -16,6 +16,13 @@ describe('starter content', () => {
   it('passes the content checker', () => {
     expect(checkContent(loadContent())).toEqual([])
   })
+  it('gives every dungeon boss its own line and trick', () => {
+    const { bosses } = loadContent()
+    // Blank out names so a template with the name swapped counts as a repeat.
+    const lines = bosses.map((boss) => boss.text.replaceAll(boss.name, ''))
+    expect(new Set(lines).size).toBe(bosses.length)
+    expect(new Set(bosses.map((boss) => boss.trick.label)).size).toBe(bosses.length)
+  })
   it('ships the complete Phase 9B story content set', () => {
     const c = loadContent()
     expect(c.arcs.filter((arc) => arc.kind === 'shared')).toHaveLength(20)
