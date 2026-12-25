@@ -110,6 +110,11 @@ export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, flo
   return { kind: 'deadly' }
 }
 
+/** Whether at least 80 of the 100 rolls on this floor would be deadly. */
+export function diveRisk(life: Life, content: Content, dungeon: Dungeon, floor: number): boolean {
+  return floorDanger(dungeon, floor) - combatPower(life, content, 'expedition') - partyBonus(life) > 70
+}
+
 /** What you bring to a fight on an event card, party included. */
 export function fightPower(life: Life, content: Content): number {
   return combatPower(life, content, 'duel') + partyBonus(life)

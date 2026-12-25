@@ -17,6 +17,7 @@ import guilds from './guilds.json'
 import { regions } from './bestiary'
 import dungeons from './dungeons.json'
 import { stair } from './stair'
+import { voidEvents } from './void'
 import quests from './quests.json'
 import duelists from './duelists.json'
 import items from './items.json'
@@ -119,6 +120,7 @@ export function loadContent(): Content {
     ...parse('events/earth.json', z.array(GameEventSchema), earthEvents),
     ...parse('events/secrets.json', z.array(GameEventSchema), secretEvents),
     ...parse('keepers.ts', z.array(GameEventSchema), keeperEvents),
+    ...parse('void.ts', z.array(GameEventSchema), voidEvents),
   ]
   const events = parsedEvents.map((event) => ({
     ...event,

@@ -1,3 +1,4 @@
+import { STAIR } from '../src/content/stair'
 import { blade, disciplines, thresholds, type Discipline } from '../src/engine/adaptation'
 import { yearsPerTap } from '../src/engine/year'
 import { resolve } from 'node:path'
@@ -16,7 +17,7 @@ import { chooseAvailable, type Action, type ActionOption } from '../src/engine/a
 import { classId, jobLevelOf, levelCap, nextClasses } from '../src/engine/vocation'
 import { tree } from '../src/content/vocations'
 import { bossAhead } from '../src/engine/boss'
-import { combatPower, nearlyHopeless } from '../src/engine/combat'
+import { combatPower, floorDanger, nearlyHopeless } from '../src/engine/combat'
 import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
 import { characterLevel } from '../src/engine/effects'
 import { partyBonus } from '../src/engine/people'
@@ -66,6 +67,9 @@ export interface SimReport {
     arcFinishedPct: number
     twoArcsPct: number
     keeperMetPct: number
+    /** Median deepest Stair floor among lives that went down. */
+    stairMedianFloor: number
+    voidPct: number
     seedsFiredPerLife: number
     ambitionsResolvedPerLife: number
     worldEventsPerCentury: number
@@ -82,6 +86,17 @@ const PEOPLE = new Set(['meet', 'talk', 'gift', 'confess', 'marry', 'family', 'i
 const ROMANCE = new Set(['confess', 'marry', 'family'])
 const HOLDINGS = new Set(['travel', 'buy_property', 'upgrade', 'move_in', 'sell_property', 'start_business', 'manage', 'sell_business'])
 const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
+
+/** Start from the landing only when its first floor is more likely than not to go well. */
+function stairWay(enabled: ActionOption[], life: Life, content: Content) {
+  const ways = enabled.filter((o) => o.action.type === 'dive' && o.action.dungeon === STAIR)
+  const power = combatPower(life, content, 'expedition') + partyBonus(life)
+  const safe = (label: string) => {
+    const floor = Number(/floor (\d+)/.exec(label)?.[1] ?? 1)
+    return power - floorDanger(content.dungeons.find((d) => d.id === STAIR)!, floor) >= 0
+  }
+  return ways.find((o) => safe(o.label))
+}
 
 /**
  * The bot plays like a cautious player: in a dive it pushes on above 50 health; when hurt (below 50) it rests;
@@ -187,6 +202,9 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     const join = guildChoice(enabled)
     if (join) return join
   }
+  const below = enabled.find(o => o.action.type === 'visit_void') ??
+    (health >= 75 ? stairWay(enabled, life, content) : undefined)
+  if (below && rng.chance(0.12)) return below
   if (life.guild && health >= 75 && life.actionPoints === 3 && ((goal===6 || goal===7) && combatPower(life,content)>75 || rng.chance(0.16))) {
     const target = content.dungeons.find(d => rankIndex(d.minRank) <= rankIndex(life.guild!.rank) &&
       (life.deepestFloor[d.id] ?? 0) < d.floors)
@@ -376,7 +394,9 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
       if (health > 40 && effectiveStat(life, boss.trick.stat, content) >= boss.trick.dc - 10) return enabled.find((option) => option.action.type === 'boss_trick')!
       return enabled.find((option) => option.action.type === 'dive_retreat')!
     }
-    return health >= 50 ? deeper! : enabled.find((o) => o.action.type === 'dive_retreat')!
+    const below = life.dive!.dungeonId === STAIR && combatPower(life, content, 'expedition') + partyBonus(life) <
+      floorDanger(content.dungeons.find((d) => d.id === STAIR)!, life.dive!.floor + 1)
+    return health >= 50 && !below ? deeper! : enabled.find((o) => o.action.type === 'dive_retreat')!
   }
   const rest = enabled.find((o) => o.action.type === 'rest')
   if (rest && health < 50) return rest
@@ -513,6 +533,8 @@ export function simulateLives(
   let finishedArcs = 0
   let twoArcs = 0
   let keepersMet = 0
+  const stairFloors: number[] = []
+  let voidVisitors = 0
   let firedSeeds = 0
   let resolvedAmbitions = 0
   let worldEventStarts = 0
@@ -659,6 +681,8 @@ export function simulateLives(
     if (finished.life.arcs.some((arc) => arc.ended && arc.branch.outcome !== 'faded')) finishedArcs++
     if (finished.life.arcs.length >= 2) twoArcs++
     if (finished.life.flags.keeper_met) keepersMet++
+    if (finished.life.deepestFloor[STAIR]) stairFloors.push(finished.life.deepestFloor[STAIR])
+    if (finished.life.flags.void_year) voidVisitors++
     firedSeeds += lifeSeedsFired
     resolvedAmbitions += finished.life.people.filter((person) => person.ambition?.outcome !== undefined).length
     deedCount += finished.world.deeds.length
@@ -793,6 +817,8 @@ export function simulateLives(
       arcFinishedPct: n > 0 ? (finishedArcs / n) * 100 : 0,
       twoArcsPct: n > 0 ? (twoArcs / n) * 100 : 0,
       keeperMetPct: n > 0 ? (keepersMet / n) * 100 : 0,
+      stairMedianFloor: median(stairFloors),
+      voidPct: n > 0 ? (voidVisitors / n) * 100 : 0,
       seedsFiredPerLife: n > 0 ? firedSeeds / n : 0,
       ambitionsResolvedPerLife: n > 0 ? resolvedAmbitions / n : 0,
       worldEventsPerCentury: worldYears > 0 ? (worldEventStarts / worldYears) * 100 : 0,

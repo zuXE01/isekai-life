@@ -1,5 +1,6 @@
 import {startFloor} from '../../engine/stair'
-import {floorDanger,threatRank} from '../../engine/combat'
+import {STAIR} from '../../content/stair'
+import {diveRisk,floorDanger,threatRank} from '../../engine/combat'
 import {worldDangerMod} from '../../engine/world'
 import type {GameState} from '../../engine/types'
 import {rich,Monster} from './Rich'
@@ -14,6 +15,7 @@ const GROUPS: ActionGroup[] = [
   { title: 'Duels', types: ['duel'] },
   { title: 'World bosses', types: ['hunt'] },
   { title: 'Dungeons', types: ['dive'], icon: 'dungeon' },
+  { title: 'The Void', types: ['visit_void'] },
 ]
 
 interface Props {
@@ -41,11 +43,11 @@ export default function AdventureSheet({ content, world, life, options, power, r
       busy={busy}
       renderLabel={({action,label})=>{
         const dungeon=action.type==='dive'?content.dungeons.find(d=>d.id===action.dungeon):undefined
-        const floor=dungeon?startFloor(life,world,dungeon.id)+1:1
+        const floor=action.type==='dive'&&action.top?1:dungeon?startFloor(life,world,dungeon.id)+1:1
         const foe=dungeon?encounter(content.regions,dungeon,floor,life.age,life):undefined
         const danger=dungeon?floorDanger(dungeon,floor,world?worldDangerMod(life,world,content,dungeon.kingdom):1)+(foe?.danger??0):0
         const name=action.type==='hunt'?label.split(' · ')[0]:foe?.name
-        return <>{name&&<Monster name={name} kingdom={foe?.kingdom??dungeon?.kingdom??life.kingdom}/>}{rich(label)}{dungeon && floor<=dungeon.floors && <small> · {rich('Threat '+threatRank(danger))}</small>}{foe&&<small> · {foe.name}</small>}</>
+        return <>{name&&<Monster name={name} kingdom={foe?.kingdom??dungeon?.kingdom??life.kingdom}/>}{rich(label)}{dungeon && floor<=dungeon.floors && <small> · {rich('Threat '+threatRank(danger))}</small>}{foe&&<small> · {foe.name}</small>}{dungeon?.id===STAIR && diveRisk(life,content,dungeon,floor) && <small className="reason"> · You will almost certainly die</small>}</>
       }}
       header={
         <>

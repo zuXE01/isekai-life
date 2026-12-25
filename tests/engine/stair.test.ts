@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
 import { STAIR } from '../../src/content/stair'
 import { availableActions, checkpoint, performAction, type Action } from '../../src/engine/actions'
-import { floorDanger, resolveFloor } from '../../src/engine/combat'
+import { combatPower, diveRisk, floorDanger, resolveFloor } from '../../src/engine/combat'
 import { meetsRequires } from '../../src/engine/conditions'
 import { startFloor } from '../../src/engine/stair'
 import type { Rng } from '../../src/engine/rng'
@@ -37,11 +37,11 @@ describe('the Endless Stair', () => {
       events: content.worldEvents.filter((e) => e.dangerMod && e.kingdoms === 'all').map((e) => ({ id: e.id, start: 0, end: 9 })) }
     expect(worldDangerMod(makeLife(), world, content, stair.kingdom)).toBe(1)
   })
-  it('pays no more for floors below fifty', () => {
+  it('pays no more for floors below twenty', () => {
     const rng = { d100: () => 100, int: (a: number) => a } as unknown as Rng
     const clear = (floor: number) => resolveFloor(makeLife(mighty), content, stair, floor, rng)
-    expect(clear(80)).toEqual(clear(50))
-    expect(clear(50)).toMatchObject({ kind: 'clear', gold: 300, xp: 750 })
+    expect(clear(80)).toEqual(clear(20))
+    expect(clear(20)).toMatchObject({ kind: 'clear', gold: 20, xp: 300 })
   })
   it('stays hidden until someone has heard of it', () => {
     expect(option(at())).toBeUndefined()
@@ -71,6 +71,25 @@ describe('landings', () => {
     expect(option(at({ ...known, stair_landing_50: true }))?.label).toBe('Go down the Endless Stair (from floor 51)')
     const entered = performAction(at({ ...known, stair_landing_50: true }, mighty), content, enter).state
     expect(entered.life.dive?.floor).toBe(51)
+  })
+  it('still lets a weaker life start from the top', () => {
+    const state = at({ ...known, stair_landing_50: true }, mighty)
+    const ways = availableActions(state, content).filter((o) => o.action.type === 'dive' && o.action.dungeon === STAIR)
+    expect(ways.map((o) => o.label)).toEqual(['Go down the Endless Stair (from floor 51)', 'Go down the Endless Stair (from the top)'])
+    expect(performAction(state, content, ways[1]!.action).state.life.dive?.floor).toBe(1)
+    const weak = performAction(at({ ...known, stair_landing_50: true }, { raceLevels: -900 }), content, ways[1]!.action).state
+    expect(weak.life.finalMoment).toBe('The Endless Stair · Floor 1')
+  })
+  it('says when a landing is almost certain death', () => {
+    const danger = floorDanger(stair, 51)
+    const power = (extra: number) => ({ raceLevels: danger - combatPower(makeLife({ age: 30, raceLevels: 0 }), content, 'expedition') + extra })
+    expect(diveRisk(makeLife({ age: 30, ...power(-71) }), content, stair, 51)).toBe(true)
+    expect(diveRisk(makeLife({ age: 30, ...power(-69) }), content, stair, 51)).toBe(false)
+  })
+  it('warns inside the climb too', () => {
+    const label = (life: Partial<Life>) => availableActions(diving(50, {}, life), content)[0]!.label
+    expect(label({ raceLevels: -900 })).toContain('You will almost certainly die')
+    expect(label(mighty)).not.toContain('die')
   })
   it('keeps the landing when you die on the next floor', () => {
     const rested = deeper(diving(49))

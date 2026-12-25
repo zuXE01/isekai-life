@@ -8,13 +8,14 @@ import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
 import { STAIR } from '../content/stair'
+import { nextVoidCard } from './void'
 import { checkpoint, reachFloor, startFloor } from './stair'
 export { checkpoint } from './stair'
 import { partyBonus } from './people'
 import { observeAction } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
-import { combatPower, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
+import { combatPower, diveRisk, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
 import { meetsRequires } from './conditions'
 import { characterLevel, clamp, gainXp } from './effects'
 import {
@@ -77,8 +78,9 @@ export type Action =
   | { type: 'rank_trial' }
   | { type: 'hunt'; target: string }
   | { type: 'duel'; duelist: string }
-  | { type: 'dive'; dungeon: string }
+  | { type: 'dive'; dungeon: string; top?: true }
   | { type: 'dive_deeper' }
+  | { type: 'visit_void' }
   | { type: 'dive_retreat' }
   | { type: 'meet' }
   | { type: 'talk'; person: string }
@@ -117,7 +119,7 @@ export interface ActionOption {
 }
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
-  buy_property:0, start_business:0, routine:0, customize:0, quest:2, brew:2, train_class:2, dive:3, hunt:3, duel:3,
+  buy_property:0, start_business:0, routine:0, customize:0, quest:2, brew:2, train_class:2, dive:3, hunt:3, duel:3, visit_void:2,
   dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, choose_class: 0, keep_class: 0, reroll_class: 0, evolve_class: 0,
   move_in: 0, sell_property: 0, sell_business: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
@@ -147,7 +149,8 @@ export function availableActions(state: GameState, content: Content): ActionOpti
         ]
       : [
           { action: { type: 'dive_deeper' }, label: `Go deeper (floor ${next}, threat ${threat})` +
-            (foe ? ` · ${foe.mythical ? 'Mythical ' : ''}${foe.name}` : ''), enabled: true },
+            (foe ? ` · ${foe.mythical ? 'Mythical ' : ''}${foe.name}` : '') +
+            (d?.id === STAIR && diveRisk(life, content, d, next) ? ' · You will almost certainly die' : ''), enabled: true },
           { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
         ]
     actions.push(...useItemOptions(life, content))
@@ -325,13 +328,19 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       young ?? (life.flags['slain_' + boss.id] ? 'Already slain'
         : huntingPower + 100 < boss.power + 50 ? `Needs party power ${boss.power - 50}` : undefined)))
   }
+  if (state.world.flags.void_open) {
+    out.push(opt({ type: 'visit_void' }, 'Visit the Void', life.age < 16 ? 'From age 16'
+      : life.flags.void_year === life.age ? 'Once a year' : undefined))
+  }
   for (const d of content.dungeons) {
     if(d.id.startsWith('rift_')&&!state.world.flags[d.id])continue
     const deepest = life.deepestFloor[d.id] ?? 0
     if (d.id === STAIR) {
       if (state.world.flags.stair_known) {
-        out.push(opt({ type: 'dive', dungeon: STAIR }, `Go down the Endless Stair (from floor ${startFloor(life, state.world, STAIR) + 1})`,
-          life.age < 16 ? 'From age 16' : undefined))
+        const from = startFloor(life, state.world, STAIR)
+        const early = life.age < 16 ? 'From age 16' : undefined
+        out.push(opt({ type: 'dive', dungeon: STAIR }, `Go down the Endless Stair (from floor ${from + 1})`, early))
+        if (from > 0) out.push(opt({ type: 'dive', dungeon: STAIR, top: true }, 'Go down the Endless Stair (from the top)', early))
       }
       continue
     }
@@ -1038,12 +1047,17 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     }
     case 'dive': {
       const d = content.dungeons.find((x) => x.id === action.dungeon)!
-      life.dive = { dungeonId: d.id, floor: startFloor(life, state.world, d.id), loot: 0, xp: 0, items: [] }
+      life.dive = { dungeonId: d.id, floor: action.top ? 0 : startFloor(life, state.world, d.id), loot: 0, xp: 0, items: [] }
       const rng = rngFromState(rngState)
       life = diveFloor(life, content, rng, logs, state.world)
       rngState = rng.state()
       break
     }
+    case 'visit_void':
+      life.flags = { ...life.flags, void_year: life.age }
+      pending = [nextVoidCard(state, content)]
+      logs.push('You went down to a day that has not happened yet.')
+      break
     case 'dive_deeper': {
       const rng = rngFromState(rngState)
       life = diveFloor(life, content, rng, logs, state.world)
@@ -1315,7 +1329,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     life.alive = false
     life.deathCause = cause
     const dungeon=action.type==='dive'?action.dungeon:state.life.dive?.dungeonId
-    life.finalMoment=dungeon ? (content.dungeons.find(d=>d.id===dungeon)?.name??dungeon)+' · Floor '+(action.type==='dive'?startFloor(state.life,state.world,dungeon)+1:(state.life.dive?.floor??0)+1) : option.label
+    life.finalMoment=dungeon ? (content.dungeons.find(d=>d.id===dungeon)?.name??dungeon)+' · Floor '+(action.type==='dive'?(action.top?0:startFloor(state.life,state.world,dungeon))+1:(state.life.dive?.floor??0)+1) : option.label
     life.dive = undefined
     pending = []
     logs.push(`You died (${cause}).`)
