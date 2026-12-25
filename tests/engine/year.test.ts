@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { loadContent } from '../../src/content'
+import { keepers } from '../../src/content/keepers'
+import { keeperVisit } from '../../src/engine/keepers'
 import { advanceYear } from '../../src/engine/year'
 import { makeContent, makeEvent, makeLife, makeState } from '../helpers/fixtures'
 
@@ -72,5 +75,39 @@ describe('advanceYear', () => {
     const out = advanceYear(makeState(), c)
     expect(out.pending).toEqual([])
     expect(out.life.log.at(-1)?.text).toBe('A quiet year passes.')
+  })
+})
+
+describe('a Keeper visit', () => {
+  const real = loadContent()
+  const due = Array.from({ length: 200 }, (_, i) => `life-${i}-0`)
+    .find((id) => keeperVisit(makeState({ life: makeLife({ id, age: 40 }) })))!
+  const card = keeperVisit(makeState({ life: makeLife({ id: due, age: 40 }) }))!
+  const life = makeLife({ id: due, age: 40, health: 100 })
+
+  it('queues the card once and marks the life', () => {
+    const next = advanceYear(makeState({ life }), real)
+    expect(next.pending.filter((id) => id === card)).toHaveLength(1)
+    expect(next.pending.length).toBeLessThanOrEqual(4)
+    expect(next.life.flags.keeper_met).toBe(true)
+    const after = advanceYear({ ...next, pending: [] }, real)
+    expect(after.pending.some((id) => id.startsWith('keeper_'))).toBe(false)
+  })
+  it('waits a year when four cards are already due', () => {
+    const names = ['c1', 'c2', 'c3', 'c4']
+    const extra = names.map((id) => makeEvent({ id, chainOnly: true, ageRange: [0, 200] }))
+    const busy = { ...real, events: [...real.events, ...extra], eventsById: new Map([...real.eventsById, ...extra.map((e) => [e.id, e] as const)]) }
+    const next = advanceYear(makeState({ life, chains: names.map((id) => ({ id, atAge: 41 })) }), busy)
+    expect(next.pending).toEqual(expect.arrayContaining(names))
+    expect(next.pending).not.toContain(card)
+    expect(next.life.flags.keeper_met).toBeUndefined()
+    expect(advanceYear({ ...next, pending: [] }, busy).pending).toContain(card)
+  })
+  it('passes quietly once every Keeper is gone', () => {
+    const base = makeState({ life })
+    const flags = Object.fromEntries(keepers.map((k) => [`keeper_${k.itemId}_gone`, true]))
+    const next = advanceYear({ ...base, world: { ...base.world, flags } }, real)
+    expect(next.pending.some((id) => id.startsWith('keeper_'))).toBe(false)
+    expect(next.life.age).toBe(41)
   })
 })

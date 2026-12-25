@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { continueAsHeir, heirCandidates, inheritBonus } from '../../src/engine/heir'
+import { loadContent } from '../../src/content'
+import { finishLife } from '../../src/engine/death'
+import { resolveChoice } from '../../src/engine/resolve'
 import { personAge } from '../../src/engine/people'
 import type { GameState } from '../../src/engine/types'
 import { makeContent, makeLife, makePerson, makeState } from '../helpers/fixtures'
@@ -128,4 +131,20 @@ it('keeps a family account of a breakthrough without passing on progress',()=>{
   expect(child.life.breakthroughs).toBeUndefined()
   expect(child.life.growth).toBeUndefined()
   expect(child.life.career).toBeUndefined()
+})
+
+it('leaves an heir a world where a freed Keeper stays gone', () => {
+  const real = loadContent()
+  const life = makeLife({ age: 40, health: 100, people: kids, stats: { cha: 100, luk: 100 } })
+  // A roll of 96+ always succeeds and 5 or less always fails, so search for a seed that wins.
+  const won = Array.from({ length: 20 }, (_, i) =>
+    resolveChoice(makeState({ life, rngState: i * 7919 + 1, pending: ['keeper_world_sword'] }), real, 1).state)
+    .find((state) => state.life.inventory.length > 0)!
+  expect(won.life.inventory[0]!.itemId).toBe('world_sword')
+  expect(won.life.flags.shortened).toBe(true)
+  expect(won.life.health).toBe(80)
+  const ended = finishLife({ ...won, life: { ...won.life, alive: false, deathCause: 'old_age' } }, real)
+  const heir = continueAsHeir(ended, 'p2', real)
+  expect(heir.world.flags.keeper_world_sword_gone).toBe(true)
+  expect(heir.life.inventory).toEqual([])
 })

@@ -22,6 +22,7 @@ import { standingTierValue } from './society'
 import { peopleStep } from './lives'
 import { advanceWorld } from './world'
 import { storyStep } from './story'
+import { keeperVisit } from './keepers'
 import type { Content, GameState, Life } from './types'
 
 /** Years one tap advances for a race of this lifespan at this age (lifespan 0 = ageless). */
@@ -181,6 +182,12 @@ export function advanceYear(state: GameState, content: Content): GameState {
     all.indexOf(id) === i && !state.pending.includes(id),
   )
   const basePending = [...new Set([...current.pending, ...priorityEvents, ...chained])]
+  // A full year keeps the Keeper waiting rather than losing the one meeting.
+  const keeper = basePending.length < 4 ? keeperVisit({ ...storyState, life }) : undefined
+  if (keeper && content.eventsById.has(keeper)) {
+    basePending.push(keeper)
+    life.flags = { ...life.flags, keeper_met: true }
+  }
   const draft: GameState = { ...storyState, life, chains: remaining, pending: basePending }
   const story = storyStep(draft, content, rng, Math.max(0, 4 - basePending.length))
   life = story.state.life
