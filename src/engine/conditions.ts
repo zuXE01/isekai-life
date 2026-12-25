@@ -2,7 +2,7 @@ import { jobLevelOf } from './vocation'
 import { rankIndex } from './guild'
 import { betrothed } from './people'
 import { masteryTitle, rankIn } from './training'
-import { CLASS_RANK, effectiveStanding } from './society'
+import { CLASS_RANK, effectiveStanding, standingReason } from './society'
 import { evolutionChoiceReason } from './evolution'
 import { adjustManaCost } from './skills'
 import { pathOpen } from './paths'
@@ -201,7 +201,7 @@ function blockReason(life: Life, choice: Choice, content: Content, world?: GameS
   if (req.minClass && (!life.class || CLASS_RANK[life.class] < CLASS_RANK[req.minClass])) return `Needs ${req.minClass} standing`
   if (req.maxClass && life.class && CLASS_RANK[life.class] > CLASS_RANK[req.maxClass]) return `Needs ${req.maxClass} class or lower`
   if (req.minStanding !== undefined && effectiveStanding(life) < req.minStanding) {
-    return effectiveStanding(life) < -20 ? 'People here fear you' : 'You are not accepted here'
+    return standingReason(life, req.minStanding)!
   }
   if (req.maxStanding !== undefined && effectiveStanding(life) > req.maxStanding) return 'You are accepted here'
   if (req.awakened !== undefined && life.magic.awakened !== req.awakened) return req.awakened ? 'Needs awakened magic' : 'Magic is already awakened'

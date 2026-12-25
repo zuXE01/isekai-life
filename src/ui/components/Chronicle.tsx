@@ -11,7 +11,7 @@ export default function Chronicle({game,content}:{game:GameState,content:Content
       <Threads life={life} content={content}/>
       <NewsStrip news={game.news}/>
       <ol>{life.log.slice().sort((a,b)=>b.age-a.age).map((entry,index)=>
-        <li key={index}><span className="log-age">{entry.age}</span>{rich(entry.text)}</li>
+        <li key={index}><span className="log-age">{entry.age}</span><span>{rich(entry.text)}</span></li>
       )}</ol>
     </div>
   </section>

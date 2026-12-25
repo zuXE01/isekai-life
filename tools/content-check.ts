@@ -410,7 +410,7 @@ export function checkContent(content: Content): string[] {
   }
 
   for (const e of content.events) {
-    const engineQueued = e.tags?.some((tag) => tag === 'keeper' || tag === 'void') || content.skills.some(s=>s.id.startsWith("lesson_") && e.id==="visit_"+s.id) || /^(magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|climb_.*|business_trouble|evolve_(slime|goblin)|(slime|goblin)_instinct|goddess_bargain|epilogue_.*)$/.test(e.id)
+    const engineQueued = e.tags?.some((tag) => tag === 'keeper' || tag === 'void') || content.skills.some(s=>s.id.startsWith("lesson_") && e.id==="visit_"+s.id) || /^(world_arrive_.*|magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|climb_.*|business_trouble|evolve_(slime|goblin)|(slime|goblin)_instinct|goddess_bargain|epilogue_.*)$/.test(e.id)
     if (e.chainOnly && !chained.has(e.id) && !engineQueued) problems.push(`event "${e.id}" is chainOnly but no chainEvent references it`)
     if (!e.chainOnly) {
       const candidates = content.races.filter(

@@ -28,7 +28,7 @@ const friend = (o: Partial<Person> = {}) => makePerson({ id: 'p1', name: 'Wren',
 
 describe('meeting people', () => {
   it('is too early at 5 and adds a friend near your age at 6', () => {
-    expect(option(at({ age: 5 }), { type: 'meet' })).toMatchObject({ enabled: false, reason: 'Too young' })
+    expect(option(at({ age: 5 }), { type: 'meet' })).toMatchObject({ enabled: false, reason: 'Too young · from age 6' })
     const r = act(at({ age: 6 }), { type: 'meet' })
     const p = r.state.life.people[0]
     expect(p).toMatchObject({ id: 'p1', role: 'friend', affinity: 30, alive: true })
@@ -64,7 +64,7 @@ describe('romance', () => {
   it('confess needs affinity 50 and is only offered for friends', () => {
     expect(option(at({ people: [friend({ affinity: 49 })] }), { type: 'confess', person: 'p1' })).toMatchObject({ enabled: false, reason: 'Not close enough' })
     expect(option(at({ people: [friend({ role: 'lover' })] }), { type: 'confess', person: 'p1' })).toBeUndefined()
-    expect(option(at({ age: 15, people: [friend()] }), { type: 'confess', person: 'p1' })).toMatchObject({ enabled: false, reason: 'Too young' })
+    expect(option(at({ age: 15, people: [friend()] }), { type: 'confess', person: 'p1' })).toMatchObject({ enabled: false, reason: 'Too young · from age 16' })
   })
   it('a yes makes a lover; a no costs 15 affinity', () => {
     const yes = act(at({ stats: { cha: 100 }, people: [friend()] }, { rngState: d100Where((n) => n > 50 && n < 96) }), { type: 'confess', person: 'p1' })
@@ -114,7 +114,7 @@ describe('starting a family', () => {
   })
   it('respects the fertile window of each partner’s race', () => {
     expect(option(at({ age: 46, people: [spouse] }), { type: 'family' })).toMatchObject({ enabled: false, reason: 'Too old' })
-    expect(option(at({ age: 17, people: [spouse] }), { type: 'family' })).toMatchObject({ enabled: false, reason: 'Too young' })
+    expect(option(at({ age: 17, people: [spouse] }), { type: 'family' })).toMatchObject({ enabled: false, reason: 'Too young · from age 18' })
     expect(option(at({ age: 30, people: [{ ...spouse, raceId: 'human', bornAt: -20 }] }), { type: 'family' })).toMatchObject({ enabled: false, reason: 'Too old' })
   })
 })

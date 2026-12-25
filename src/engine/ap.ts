@@ -10,6 +10,12 @@ export type Routine = keyof typeof routineLabels
 export function baseAP(age:number){
   return age<5 ? 3 : age<13 ? 5 : age<18 ? 7 : age<60 ? 10 : 8
 }
+/** The budget waiting after a tap of this many years, if every year spends what was planned. */
+export function forecast(life:Life,years:number,planned:number){
+  let next=budget(life)
+  for(let i=2;i<=years;i++) next=budget({...life,actionPoints:Math.max(0,next.total-planned)},life.age+i)
+  return next
+}
 export function budget(life:Life,age=life.age+1){
   const base=baseAP(age)
   const stamina=Number(life.health>=90 && life.stats.str>=60)

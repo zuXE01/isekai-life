@@ -106,7 +106,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
       </button>
       {profile && <ProfileScreen game={game} content={content} close={()=>setProfile(false)}/>}
       <LifeLine age={life.age} lifespan={lifespan}/>
-      <div className="vitals"><span><img src={import.meta.env.BASE_URL+'art/icons/stats/health.png'} alt="Health" width="18"/> {life.health}</span><span><img src={import.meta.env.BASE_URL+'art/icons/stats/mana.png'} alt="Mana" width="18"/>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{rich(life.gold+' gold')}</span>
+      <div className="vitals"><span className={life.health<=30?'low':undefined}><img src={import.meta.env.BASE_URL+'art/icons/stats/health.png'} alt="Health" width="18"/> {life.health}{life.health<=30 && ' · low'}</span><span><img src={import.meta.env.BASE_URL+'art/icons/stats/mana.png'} alt="Mana" width="18"/>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{rich(life.gold+' gold')}</span>
         <button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button><button disabled={occupied||busy} onClick={()=>setJournal(true)}>Journal</button></div>
       {journal&&<Journal game={game} content={content} close={()=>setJournal(false)}/>}
       {life.flags.apprentice===true&&<small>Master training · {life.flags.apprentice_years??0}/3 years</small>}
@@ -153,7 +153,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
         </button><button className="big-button secondary routine-open" disabled={busy||occupied} onClick={()=>setRoutine(true)}>
           Routine · <span aria-label={`Action points: ${life.actionPoints} of ${maxAP}`}>{life.actionPoints}/{maxAP} AP</span>
         </button></div>
-        {routine && <RoutineSheet life={life} busy={busy} close={()=>setRoutine(false)} save={entries=>{onAct({type:'routine',entries});setRoutine(false)}}/>}
+        {routine && <RoutineSheet life={life} years={yearsPerTap(life,content)} busy={busy} close={()=>setRoutine(false)} save={entries=>{onAct({type:'routine',entries});setRoutine(false)}}/>}
       </div>
       {training && !event && !diving && (
         <TrainSheet showTrials={showTrials} retrySave={retrySave} results={results} life={life} content={content} options={availableActions(game, content)} onAct={actHere} onClose={() => { setTraining(false); setShowTrials(false) }} busy={busy} />

@@ -27,7 +27,7 @@ describe('entering a dungeon', () => {
   it('needs a guild and the dungeon’s rank', () => {
     expect(option(at({ age: 20 }), enterCave)).toMatchObject({ enabled: false, reason: 'Join a guild first' })
     expect(option(at({ age: 20, guild: member('D') }), { type: 'dive', dungeon: 'deep_vault' })).toMatchObject({ enabled: false, reason: 'Needs rank B' })
-    expect(option(at({ age: 14, guild: member() }), enterCave)).toMatchObject({ enabled: false, reason: 'Too young' })
+    expect(option(at({ age: 14, guild: member() }), enterCave)).toMatchObject({ enabled: false, reason: 'Too young · from age 15' })
   })
   it('starts after the last checkpoint', () => {
     expect(option(at({ ...strong, deepestFloor: { test_cave: 7 } }), enterCave)?.label).toBe('Enter Test Cave (floor 6 · best 7)')

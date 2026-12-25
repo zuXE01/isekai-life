@@ -131,7 +131,10 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
       <h1 data-title>Isekai Life</h1><h2>Bloodlines</h2>
       {numbers.map(n => {
         let value
-        try { value = slots.read(n) } catch { return <p key={n}>Slot {n} could not be read. Save preserved.</p> }
+        try { value = slots.read(n) } catch { return <section key={n}><p>Slot {n} could not be read. Save preserved.</p>
+          <button onClick={() => attempt(() => {
+            if (confirm('Delete slot ' + n + '? It cannot be read now, but a later version of the game might.')) { slots.remove(n); back() }
+          })}>Delete slot {n}</button></section> }
         const data = value
         const locked=n>3+rights.extraSlots
         if(locked && !data) return null
@@ -147,6 +150,10 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
           })}>Delete slot {n}</button>}
         </section>
       })}
+      {slots.lost() && <section><p>An older save could not be opened. It has been kept.</p>
+        <button onClick={() => attempt(() => {
+          if (confirm('Delete the older save that could not be opened?')) { slots.forgetLost(); back() }
+        })}>Delete older save</button></section>}
       <button onClick={() => setPage('endings')}>Endings · {meta.endingsUnlocked.length}/{content.endings.length}</button>
       {selling && <button onClick={()=>setPage('shop')}>Shop</button>}
       <button onClick={() => setPage('settings')}>Settings</button>
@@ -168,7 +175,7 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
           const next = { ...meta, settings: { ...meta.settings, [k]: !meta.settings[k] } }
           slots.setMeta(next); setMeta(next)
         })}/>{k === 'largeText' ? 'Larger text' : 'Reduced motion'}</label>)}
-      <button onClick={() => attempt(() => {
+      <button className="danger" onClick={() => attempt(() => {
         if (confirm('Permanently delete all lives, backups, endings and settings?')) { slots.clearAll(); back() }
       })}>Delete everything</button></>
     if (page === 'endings') return <EndingsScreen content={content} unlocked={meta.endingsUnlocked} crests={meta.crests}/>

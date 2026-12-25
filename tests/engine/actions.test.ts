@@ -62,12 +62,12 @@ describe('availableActions', () => {
   })
   it('age gates', () => {
     const baby = at({ age: 0 })
-    expect(option(baby, { type: 'train_mana' })?.reason).toBe('Too young')
+    expect(option(baby, { type: 'train_mana' })?.reason).toBe('Too young · from age 1')
     expect(option(baby, { type: 'rest' })?.enabled).toBe(true)
-    expect(option(at({ age: 3 }), { type: 'train_stat', stat: 'str' })?.reason).toBe('Too young')
-    expect(option(at({ age: 4 }), { type: 'study', school: 'flame' })?.reason).toBe('Too young')
+    expect(option(at({ age: 3 }), { type: 'train_stat', stat: 'str' })?.reason).toBe('Too young · from age 4')
+    expect(option(at({ age: 4 }), { type: 'study', school: 'flame' })?.reason).toBe('Too young · from age 5')
     expect(option(at({ age: 5 }), { type: 'study', school: 'flame' })?.enabled).toBe(true)
-    expect(option(at({ age: 5, enrollment:'tempest' }), { type: 'study', school: 'tempest' })?.reason).toBe('Too young')
+    expect(option(at({ age: 5, enrollment:'tempest' }), { type: 'study', school: 'tempest' })?.reason).toBe('Too young · from age 6')
   })
   it('level job is disabled at the job top level or character level 100', () => {
     expect(option(at({ age: 20, jobs: [{ jobId: 'mage', level: 15 }], focusJob: 'mage' }), { type: 'level_job' })?.reason).toBe('Max level')

@@ -22,7 +22,19 @@ const account = 'isekai-life/meta'
 const defaults = { endingsUnlocked: [], totalLives: 0, recentEvents: [], settings: { largeText: false, reducedMotion: globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } }
 
 export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'> & {flush?:()=>Promise<void>}) {
-  const meta = () => shared.parse(JSON.parse(db.getItem(account) ?? JSON.stringify(defaults)))
+  const meta = (): z.infer<typeof shared> => {
+    const raw = db.getItem(account)
+    if (raw === null) return shared.parse(defaults)
+    let data: unknown
+    try { data = JSON.parse(raw) } catch { /* Nothing in it can be read. */ }
+    const whole = shared.safeParse(data)
+    if (whole.success) return whole.data
+    // Keep the damaged record, and carry on with the parts that still make sense.
+    if (db.getItem(account + '/backup') === null) db.setItem(account + '/backup', raw)
+    const parts = Object.entries(data && typeof data === 'object' ? data : {}).filter(([k, v]) =>
+      k in shared.shape && shared.shape[k as keyof typeof shared.shape].safeParse(v).success)
+    return shared.parse({ ...defaults, ...Object.fromEntries(parts) })
+  }
   const setMeta = (m: z.infer<typeof shared>) => db.setItem(account, JSON.stringify(shared.parse(m)))
   // Write the marker last so an interrupted import can be retried. Keep the legacy key intact.
   const marker = 'isekai-life/imported'
@@ -42,7 +54,13 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'> &
   function read(n: Slot): Opening | GameState | null {
     const raw = db.getItem(key(n))
     if (raw === null) return null
-    const parsed = opening.safeParse(JSON.parse(raw))
+    const data = JSON.parse(raw)
+    let parsed = opening.safeParse(data)
+    if (!parsed.success && data?.kind === 'origin') {
+      // An opening holds a whole game, which may come from an older version.
+      const game = deserialize(JSON.stringify(data.origin?.game ?? null))
+      parsed = opening.safeParse({ ...data, origin: { ...data.origin, game } })
+    }
     if (parsed.success) return parsed.data
     const game = deserialize(raw)
     if (!game) throw new Error('Unreadable slot ' + n + '. Save preserved.')
@@ -65,10 +83,19 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'> &
     db.removeItem(key(n))
     db.removeItem(key(n) + '/backup')
   }
+  /** A save from before slots existed that could not be opened. It is still in storage. */
+  const lost = () => {
+    const raw = db.getItem('isekai-life/save')
+    return raw !== null && db.getItem(key(1) + '/backup') === raw
+  }
+  const forgetLost = () => {
+    db.removeItem(key(1) + '/backup')
+    db.removeItem('isekai-life/save')
+  }
   function clearAll() {
     numbers.forEach(remove)
-    for (const k of [account,'isekai-life/save','isekai-life/save-backup']) db.removeItem(k)
+    for (const k of [account,account+'/backup','isekai-life/save','isekai-life/save-backup']) db.removeItem(k)
   }
-  return { db, flush:()=>db.flush?.() ?? Promise.resolve(), meta, setMeta, read, write, remove, clearAll,
+  return { db, flush:()=>db.flush?.() ?? Promise.resolve(), meta, setMeta, read, write, remove, clearAll, lost, forgetLost,
     backup: (n: Slot, raw: string) => db.setItem(key(n) + '/backup', raw) }
 }

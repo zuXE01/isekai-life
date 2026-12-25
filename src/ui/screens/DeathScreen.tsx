@@ -10,13 +10,14 @@ import type { Content, GameState } from '../../engine/types'
 interface Props {
   busy?:boolean
   revive?:()=>Promise<void>
+  reviveFailed?:boolean
   game: GameState
   content: Content
   onNewLife: () => void
   onContinueAs: (childId: string) => void
 }
 
-export default function DeathScreen({ busy,revive,game, content, onNewLife, onContinueAs }: Props) {
+export default function DeathScreen({ busy,revive,reviveFailed,game, content, onNewLife, onContinueAs }: Props) {
   const { life, bloodline } = game
   const ending = content.endings.find((e) => e.id === game.endingId)
   const active = roleNames(life,content)
@@ -37,6 +38,7 @@ export default function DeathScreen({ busy,revive,game, content, onNewLife, onCo
       {life.epitaph && <p className="epitaph" aria-label="Epitaph">{life.epitaph}</p>}
       {bloodline.name && <p className="lineage">Generation {bloodline.generation} of the {bloodline.name} line</p>}
       {revive && canRevive(game) && <button className="big-button secondary" disabled={busy} onClick={revive}>Revive once</button>}
+      {reviveFailed && <p role="status">Nothing happened. You can try again.</p>}
       {heirCandidates(game).map((child) => (
         <button disabled={busy} key={child.id} className="big-button secondary" onClick={() => onContinueAs(child.id)}>
           <span aria-hidden="true"><ShieldView scale={2} arms={{field:raceField(child.raceId,content),division:"plain",charges:[]}}/></span>

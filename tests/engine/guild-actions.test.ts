@@ -20,7 +20,7 @@ function stateWhere(pred: (n: number) => boolean): number {
 describe('joining a guild', () => {
   it('is too early at 14', () => {
     const o = option(at({ age: 14 }), { type: 'join_guild', guild: 'adventurers' })
-    expect(o).toMatchObject({ enabled: false, reason: 'Too young' })
+    expect(o).toMatchObject({ enabled: false, reason: 'Too young · from age 15' })
   })
   it('respects guild requirements', () => {
     expect(option(at({ stats: { mag: 10 } }), { type: 'join_guild', guild: 'tower' })).toMatchObject({ enabled: false, reason: 'Requirements not met' })

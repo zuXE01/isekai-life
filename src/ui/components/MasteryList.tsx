@@ -7,7 +7,7 @@ export default function MasteryList({ life, content, onTrial }: { life: Life; co
   const rows = content.schools
     .map((s) => ({ s, m: life.mastery[s.id] ?? {rank:0,progress:0} }))
     .filter((x) => life.magic.knownSchools.includes(x.s.id) && (!onTrial || life.enrollment===x.s.id))
-  if (!rows.length) return onTrial && life.magic.knownSchools.some(id=>(life.mastery[id]?.rank??0)<(content.schools.find(s=>s.id===id)?.maxRank??0))?<button className="big-button" onClick={onTrial}>Choose a school</button>:null
+  if (!rows.length) return onTrial && life.magic.knownSchools.some(id=>(life.mastery[id]?.rank??0)<(content.schools.find(s=>s.id===id)?.maxRank??0))?<div className="schools-summary"><button className="big-button" onClick={onTrial}>Choose a school</button></div>:null
   const ready = rows.filter(({s,m}) => m.rank < s.maxRank && m.progress === 100)
   const list = (
     <ul className="mastery">

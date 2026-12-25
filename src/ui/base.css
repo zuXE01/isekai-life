@@ -414,3 +414,8 @@ dialog.pull { position:fixed; inset:0; z-index:30; padding:0; background:#08060d
 .class-tree li { margin:6px 0; }
 .pull-reel { font:700 1.6rem/1.1 var(--display); }
 .pull-hint { position:absolute; inset:auto 0 max(20px,env(safe-area-inset-bottom)); margin:0; color:#b9b3c8; font:.9rem var(--body); }
+
+/* The Age button stays in reach on short screens and with larger text. */
+.life .footer { position:sticky; bottom:0; z-index:1; background:var(--sable); }
+.life .vitals .low { color:#ff9a9a; font-weight:bold; }
+.library .danger { margin-top:28px; background:var(--gules); border-color:#ff9a9a; }

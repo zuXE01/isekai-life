@@ -72,15 +72,15 @@ describe('monster relationships and heirs', () => {
     expect(married.state.life.people[0].role).toBe('spouse')
     expect(married.state.life.gold).toBe(100)
     const outsider = { ...state, life: { ...state.life, people: [{ ...lover, tribeMember: false }] } }
-    expect(availableActions(outsider, content).find((option) => option.action.type === 'marry')?.reason).toBe('You are not accepted here')
+    expect(availableActions(outsider, content).find((option) => option.action.type === 'marry')?.reason).toMatch(/needs standing 40/)
   })
 
   it('blocks feared monsters from shops and guilds but does not block wild dungeon access', () => {
     const monster = makeLife({ raceId: 'slime', class: undefined, age: 30, standing: -60 })
     const blocked = availableActions(makeState({ life: monster }), content)
-    expect(blocked.find((option) => option.action.type === 'join_guild')?.reason).toBe('People here fear you')
+    expect(blocked.find((option) => option.action.type === 'join_guild')?.reason).toMatch(/^People here fear you/)
     const shopItem = content.items.find((item) => item.shop && item.minRank === undefined)!
-    expect(blocked.find((option) => option.action.type === 'buy' && option.action.item === shopItem.id)?.reason).toBe('People here fear you')
+    expect(blocked.find((option) => option.action.type === 'buy' && option.action.item === shopItem.id)?.reason).toMatch(/^People here fear you/)
     const member = makeLife({ ...monster, guild: { guildId: content.guilds[0].id, rank: 'F', reputation: 0 } })
     expect(availableActions(makeState({ life: member }), content).find((option) => option.action.type === 'dive')?.enabled).toBe(true)
   })

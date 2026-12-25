@@ -27,7 +27,7 @@ import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
-import { CLASS_RANK, effectiveStanding, standingTierValue } from './society'
+import { CLASS_RANK, standingReason, standingTierValue, TRADE_STANDING } from './society'
 import { jobBlockReason, jobCost } from './jobs'
 import { brewPath, brewReason, climbCard, drinkReason, drinkSanityCost, drinkVial, embody, pathOpen, queueLosingControl } from './paths'
 import { adjustGold, adjustManaCost, hasSkill, shake } from './skills'
@@ -146,7 +146,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const boss = bossAhead(life, content)
     const actions: ActionOption[] = boss
       ? [
-          { action: { type: 'boss_fight' }, label: `Fight ${boss.name} (threat ${threatRank(floorDanger(d!, boss.floor, worldDangerMod(life, state.world, content, d!.kingdom)))})`, enabled: true },
+          { action: { type: 'boss_fight' }, label: `Fight ${boss.name} (threat ${threatRank(boss.power)})`, enabled: true },
           { action: { type: 'boss_trick' }, label: boss.trick.label, enabled: true },
           { action: { type: 'dive_retreat' }, label: `Retreat with ${life.dive.loot} gold`, enabled: true },
         ]
@@ -170,7 +170,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const r = blocked ?? (life.actionPoints < cost ? noPoints ?? 'Needs '+cost+' AP' : undefined) ?? reason
     return r === undefined ? { action, label, enabled: true } : { action, label, enabled: false, reason: r }
   }
-  const tooYoung = (min: number) => (life.age < min ? 'Too young' : undefined)
+  const tooYoung = (min: number) => (life.age < min ? `Too young · from age ${min}` : undefined)
 
   const out: ActionOption[] = []
   // The ceremony comes before anything else, story cards included.
@@ -190,7 +190,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   for(const event of eligibleAscensionEvents(life,content)){
     out.push(opt({type:'ascend',event},'Begin '+content.eventsById.get(event)?.title,undefined,true))
   }
-  if (life.magic.awakened) out.push(opt({ type: 'train_mana' }, 'Train Mana', tooYoung(MIN_AGE.train_mana)))
+  if (life.magic.awakened) out.push(opt({ type: 'train_mana' }, 'Train Mana', tooYoung(MIN_AGE.train_mana) ?? (life.manaMax >= 999 ? 'Maximum reached · 999/999' : undefined)))
   for (const stat of Object.keys(STAT_NAMES) as TrainStat[]) {
     out.push(opt({ type: 'train_stat', stat }, `Train ${STAT_NAMES[stat]}`, tooYoung(MIN_AGE.train_stat) ?? (stat==='mag' && !life.magic.awakened?'Awaken mana first':life.stats[stat]>=100?'Maximum reached · 100/100':undefined)))
   }
@@ -294,7 +294,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const cost = owned.arcane ? drinkSanityCost(life, owned.arcane.step) : 0
     out.push(opt({ type: 'drink', uid: owned.uid }, `Drink ${itemOf(owned, content)!.name}${cost ? ` · −${cost} sanity` : ''}`, drinkReason(life, owned.uid, content)))
   }
-  out.push(opt({ type: 'rest' }, 'Rest'))
+  out.push(opt({ type: 'rest' }, 'Rest', life.health >= 100 && life.happiness >= 100 ? 'You are already well rested' : undefined))
 
   const faithUsed = life.flags.faith_year === state.world.year
   const faithReason = faithUsed ? 'Once per year' : undefined
@@ -307,14 +307,14 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const young = tooYoung(MIN_AGE.adventure)
   if (!life.guild) {
     for (const g of content.guilds) {
-      const reason = young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
+      const reason = young ?? standingReason(life, -20) ??
         (meetsRequires(life, g.requires, content) ? undefined : 'Requirements not met')
       out.push(opt({ type: 'join_guild', guild: g.id }, `Join ${g.name}`, reason))
     }
   }
   life.questBoard.forEach((q, i) => {
     const t = content.quests.find((x) => x.id === q.templateId)
-    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}${state.world.flags['war_'+life.kingdom]?' · Border contract +25% gold':''}`, young ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined)))
+    out.push(opt({ type: 'quest', slot: i as 0 | 1 | 2 }, `Quest (${q.rank}): ${t?.title ?? q.templateId}${state.world.flags['war_'+life.kingdom]?' · Border contract +25% gold':''}`, young ?? standingReason(life, -20)))
   })
   if (life.guild && canRequestPromotion(life.guild)) {
     out.push(opt({ type: 'rank_trial' }, `Promotion trial: rank ${nextRank(life.guild.rank)}`, young ??
@@ -364,7 +364,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   for (const item of shopStock(life, content)) {
     const cost = price(life, item, content, state.world)
     out.push(opt({ type: 'buy', item: item.id }, `Buy ${item.name} (${cost} gold)`,
-      tooYoungForShop ?? (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
+      tooYoungForShop ?? standingReason(life, -20) ??
         (life.gold < cost ? 'Not enough gold' : life.inventory.length >= INVENTORY_MAX ? 'Your bags are full' : undefined), true))
   }
   for (const owned of life.inventory) {
@@ -397,7 +397,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const realm = content.kingdoms.find((entry) => entry.id === property.kingdom)
     const reason = tooYoung(18) ??
       (life.kingdom !== property.kingdom ? `In ${realm?.name ?? property.kingdom}: travel there first` : undefined) ??
-      (effectiveStanding(life) < -20 ? 'People here fear you' : undefined) ??
+      standingReason(life, -20) ??
       (property.minClass && (!life.class || CLASS_RANK[life.class] < CLASS_RANK[property.minClass])
         ? `Needs ${property.minClass} class` : undefined) ??
       (life.properties.length >= 5 ? 'You already own five properties' : undefined) ??
@@ -422,7 +422,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   for (const business of content.businesses) {
     const reason = tooYoung(16) ??
-      (effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
+      standingReason(life, TRADE_STANDING) ??
       (life.businesses.length >= 3 ? 'You already own three businesses' : undefined) ??
       (life.gold < business.startCost ? 'Not enough gold' : undefined)
     out.push(opt({ type: 'start_business', business: business.id }, `Open ${business.name} (${business.startCost} gold)`, reason))
@@ -491,7 +491,7 @@ function peopleOptions(
 ): ActionOption[] {
   const out: ActionOption[] = []
   const living = life.people.filter((p) => p.alive)
-  const young = (min: number, ...ages: number[]) => ([life.age, ...ages].some((a) => a < min) ? 'Too young' : undefined)
+  const young = (min: number, ...ages: number[]) => ([life.age, ...ages].some((a) => a < min) ? `Too young · from age ${min}` : undefined)
   const acquaintances = living.filter((p) => SOCIAL.includes(p.role)).length
   const giftCost = hasSkill(life, 'infinite_pantry') ? 0 : GIFT_COST
   out.push(opt({ type: 'meet' }, 'Meet someone', young(6) ?? (acquaintances >= MAX_ACQUAINTANCES ? 'Too many friends to keep up with' : undefined)))
@@ -506,7 +506,7 @@ function peopleOptions(
         ? !p.tribeMember
         : content.races.find((race) => race.id === p.raceId)?.family !== content.races.find((race) => race.id === life.raceId)?.family
       out.push(opt({ type: 'confess', person: p.id }, `Confess to ${p.name}`, young(16, personAge(life, p)) ??
-        (stranger && effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
+        (stranger ? standingReason(life, 40) : undefined) ??
         (p.affinity < 50 ? 'Not close enough' : undefined)))
     }
   }
@@ -517,7 +517,7 @@ function peopleOptions(
       : content.races.find((race) => race.id === p.raceId)?.family !== content.races.find((race) => race.id === life.raceId)?.family
     const tribalMarriage = life.raceId === 'goblin' && p.tribeMember
     const reason = young(18, personAge(life, p)) ??
-      (outsider && !tribalMarriage && effectiveStanding(life) < 40 ? 'You are not accepted here' : undefined) ??
+      (outsider && !tribalMarriage ? standingReason(life, 40) : undefined) ??
       (p.affinity < 70 ? 'Not close enough' : life.gold < WEDDING_COST ? 'Not enough gold' : undefined)
     out.push(opt({ type: 'marry', person: p.id }, `Marry ${p.name} (${WEDDING_COST} gold)`, reason))
   }
@@ -1224,7 +1224,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       logs.push(`You travelled to ${kingdom.name}.`)
       const arrival = content.eventsById.get(`world_arrive_${kingdom.id}`)
       if (arrival && !life.seenEvents.includes(arrival.id) && meetsRequires(life, arrival.requires, content)) {
-        state = { ...state, pending: [arrival.id] }
+        pending = [arrival.id]
       }
       break
     }

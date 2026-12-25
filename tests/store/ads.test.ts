@@ -37,3 +37,20 @@ it('limits rerolls and interruptions',()=>{
   expect(mayInterrupt(3,0,300000,true)).toBe(false)
   expect(mayInterrupt(1,0,300000,false)).toBe(false)
 })
+it('records the finished life when an heir takes over while a revival is on offer',async()=>{
+  const game=newGame(9,content)
+  Object.assign(game.life,{alive:false,deathCause:'quest',age:44})
+  game.life.people=[{...game.life.people[0]!,id:'p90',role:'child',bornAt:20,alive:true}]
+  const saves:string[]=[]
+  const save=memorySaveStore()
+  await save.save(serialize(game))
+  const spy={...save,save:async(raw:string)=>{saves.push(raw);await save.save(raw)}}
+  const store=createGameStore(spy,content,{ads:{...webAds,ready:()=>true,showRewarded:async()=>'failed'}})
+  await store.getState().init()
+  await store.getState().revive()
+  expect(store.getState().reviveFailed).toBe(true)
+  await store.getState().continueAs('p90')
+  const [ended,heir]=saves.slice(-2).map(raw=>deserialize(raw)!)
+  expect(ended!.endingId).toBeTruthy()
+  expect(heir!.bloodline.generation).toBe(2)
+})

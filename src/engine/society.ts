@@ -16,6 +16,17 @@ export function effectiveStanding(life: Life): number {
   return life.evolution.guise ? Math.max(standing, 40) : standing
 }
 
+/** What most people here must think of you before they buy from you. */
+export const TRADE_STANDING = 10
+const signed = (n: number) => String(n).replace('-', '−')
+
+/** Why this kingdom turns you away, or undefined when it does not. */
+export function standingReason(life: Life, need: number): string | undefined {
+  const have = effectiveStanding(life)
+  if (have >= need) return undefined
+  return have < -20 ? `People here fear you · needs standing ${signed(need)}, you have ${signed(have)}` : `Needs standing ${signed(need)} here · you have ${signed(have)}`
+}
+
 export function standingTierValue(life: Life): -2 | 0 | 1 {
   const tier = standingTier(effectiveStanding(life))
   return tier === 'feared' ? -2 : tier === 'accepted' ? 1 : 0

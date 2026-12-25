@@ -1,16 +1,16 @@
 import {useState} from 'react'
-import {budget,routineLabels,type Routine} from '../../engine/ap'
+import {forecast,routineLabels,type Routine} from '../../engine/ap'
 import {AP_COST} from '../../engine/actions'
 import type {Life} from '../../engine/types'
 import {Sheet} from '../kit'
 
 const cost=(key:Routine)=>key==='train_class'?AP_COST.train_class!:1
-export default function RoutineSheet({life,busy,close,save}:{life:Life,busy?:boolean,close:()=>void,save:(entries:Routine[])=>void}){
+export default function RoutineSheet({life,years=1,busy,close,save}:{life:Life,years?:number,busy?:boolean,close:()=>void,save:(entries:Routine[])=>void}){
   const [entries,set]=useState<Routine[]>(life.routine??[])
-  const b=budget(life)
   const planned=entries.reduce((n,k)=>n+cost(k),0)
+  const b=forecast(life,years,planned)
   return <Sheet title="Annual routine" close={close}>
-    <h3>Age {life.age+1} · {b.total} AP if you age now</h3>
+    <h3>Age {life.age+years} · {b.total} AP if you age now</h3>
     <p>{b.base} base + {b.bonus} bonus + {b.carry} carried · 15 maximum</p>
     <details><summary>How AP works</summary>
       <p>Base AP at ages 0, 5, 13, 18 and 60 is 3, 5, 7, 10 and 8. Carry up to 3 unused AP.</p>

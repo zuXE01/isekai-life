@@ -16,6 +16,7 @@ export default function App({ store, content, restart }: { restart?: () => void;
   const act = useStore(store, (s) => s.act)
   const actionInProgress = useStore(store, (s) => s.actionInProgress)
   const pendingRevive = useStore(store,s=>s.revivalPending)
+  const reviveFailed = useStore(store,s=>s.reviveFailed)
   const saveError = useStore(store, (s) => s.saveError)
   const retrySave = useStore(store, (s) => s.retrySave)
 
@@ -29,7 +30,7 @@ export default function App({ store, content, restart }: { restart?: () => void;
         </div>
       )}
       {status === 'dead'
-        ? <DeathScreen busy={actionInProgress||saveError} revive={pendingRevive?()=>store.getState().revive():undefined} game={game} content={content} onNewLife={restart ?? (() => void newLife())} onContinueAs={(id) => void continueAs(id)} />
+        ? <DeathScreen busy={actionInProgress||saveError} revive={pendingRevive?()=>store.getState().revive():undefined} reviveFailed={reviveFailed} game={game} content={content} onNewLife={restart ?? (() => void newLife())} onContinueAs={(id) => void continueAs(id)} />
         : <LifeScreen retrySave={saveError ? retrySave : undefined} game={game} content={content} onAgeUp={() => void ageUp()} onChoose={(eventId, choiceId) => void choose(eventId, choiceId)} onAct={(a) => void act(a)} busy={actionInProgress} />}
     </>
   )

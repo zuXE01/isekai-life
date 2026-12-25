@@ -2,9 +2,9 @@ import { ages, yearsLost } from './ageing'
 import { betrothed, fillNames, livingWithRole, makePerson, withAffinity } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
-import { addItem } from './gear'
+import { addItem, reduceLoss } from './gear'
 import { characterLevel, classId, levelCap, startCeremony, traitsOf, xpNeed } from './vocation'
-import { adjustGold, adjustHealthLoss, hasSkill } from './skills'
+import { adjustGold, hasSkill } from './skills'
 import { addMemory, memoryLog } from './memory'
 import { reactToRise } from './lives'
 import type { Rng } from './rng'
@@ -66,13 +66,7 @@ export function applyEffects(
   }
   if (effects.kar !== undefined) next.stats.kar = clamp(next.stats.kar + effects.kar, -100, 100)
   if (effects.health !== undefined) {
-    let delta = effects.health
-    if (effects.health < 0) {
-      const reduced = adjustHealthLoss(next, -effects.health)
-      const armor = next.inventory.find((item) => item.uid === next.equipped.armor)
-      const armorItem = armor && content.items.find((item) => item.id === armor.itemId)
-      delta = -Math.max(1, reduced - (armorItem?.slot === 'armor' ? armorItem.guard ?? 0 : 0))
-    }
+    const delta = effects.health < 0 ? -reduceLoss(-effects.health, next, content) : effects.health
     next.health = clamp(next.health + delta, 0, 100)
   }
   if (effects.happiness !== undefined) next.happiness = clamp(next.happiness + effects.happiness, 0, 100)

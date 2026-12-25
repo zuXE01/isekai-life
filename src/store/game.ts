@@ -23,6 +23,7 @@ export interface GameStoreState {
   choose(eventIdOrIndex: string | number, choiceId?: string): Promise<void>
   act(action: Action): Promise<void>
   revivalPending:boolean
+  reviveFailed:boolean
   revive():Promise<void>
   acceptDeath():Promise<void>
   retrySave(): Promise<void>
@@ -78,7 +79,7 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
       set({ game: settled, status: settled.life.alive ? 'playing' : 'dead' })
       // A reward may still undo this death. Never merge an unconfirmed ending into shared progress.
       beforeDeath=!next.endingId && canRevive(settled) && (opts.removeAds || ads.ready('revive')) ? next:null
-      set({revivalPending:!!beforeDeath})
+      set({revivalPending:!!beforeDeath,reviveFailed:false})
       await persist(beforeDeath??settled)
     }
     const transition = async (fn: () => Promise<void>) => {
@@ -94,9 +95,13 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
     return {
       status: 'loading',
       revivalPending:false,
+      reviveFailed:false,
       async revive(){
         await transition(async()=>{
-          if(beforeDeath && await reward(ads,'revive',!!opts.removeAds)) await commit(reviveLife(beforeDeath))
+          if(!beforeDeath) return
+          set({reviveFailed:false})
+          if(await reward(ads,'revive',!!opts.removeAds)) await commit(reviveLife(beforeDeath))
+          else set({reviveFailed:true})
         })
       },
       async acceptDeath(){
@@ -241,6 +246,8 @@ export function createGameStore(save: SaveStore, content: Content, opts: GameSto
         } catch {
           return
         }
+        // Write the finished life first, so its ending and arms are kept.
+        if (beforeDeath) await persist(game)
         await commit(next)
       },
     }

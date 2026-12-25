@@ -39,3 +39,34 @@ it('keeps an unreadable legacy save in backup without blocking other slots', () 
   expect(map.get('isekai-life/slot/1/backup')).toBe('{"version":500}')
   expect(map.get('isekai-life/save')).toBe('{"version":500}')
 })
+
+const store = (entries: [string,string][] = []) => {
+  const map = new Map(entries)
+  return { map, db: { getItem: (k:string)=>map.get(k)??null, setItem: (k:string,v:string)=>{map.set(k,v)}, removeItem: (k:string)=>{map.delete(k)} } }
+}
+it('opens with whatever is still readable in a damaged shared record, and keeps the original',()=>{
+  const damaged=JSON.stringify({endingsUnlocked:['wednesday'],totalLives:'lots',recentEvents:[],settings:{largeText:true,reducedMotion:false}})
+  for(const raw of ['{not json',damaged]){
+    const {map,db}=store([['isekai-life/imported','1'],['isekai-life/meta',raw]])
+    const meta=createSlots(db).meta()
+    expect(meta.totalLives).toBe(0)
+    expect(meta.endingsUnlocked).toEqual(raw===damaged?['wednesday']:[])
+    expect(meta.settings.largeText).toBe(raw===damaged)
+    expect(map.get('isekai-life/meta/backup')).toBe(raw)
+  }
+})
+it('brings an opening from an older version along',()=>{
+  const {map,db}=store()
+  const origin=rollOrigin(2,content)
+  const old={kind:'origin',step:'goddess',origin:{...origin,game:{...origin.game,version:8}}}
+  map.set('isekai-life/slot/2',JSON.stringify(old))
+  expect(createSlots(db).read(2)).toMatchObject({kind:'origin',step:'goddess',origin:{game:{version:9}}})
+})
+it('says when an old save could not be read, until it is let go',()=>{
+  const {db}=store([['isekai-life/save','{"version":500}']])
+  const slots=createSlots(db)
+  expect(slots.lost()).toBe(true)
+  slots.forgetLost()
+  expect(slots.lost()).toBe(false)
+  expect(createSlots(store().db).lost()).toBe(false)
+})

@@ -7,6 +7,12 @@ import { resolveChoice } from '../../src/engine/resolve'
 import { couldKill } from '../../src/engine/risk'
 import type { Action } from '../../src/engine/actions'
 import type { Life, Person } from '../../src/engine/types'
+import { forecast } from '../../src/engine/ap'
+import { threatRank } from '../../src/engine/combat'
+import { applyEffects } from '../../src/engine/effects'
+import { newGame } from '../../src/engine/life'
+import { traitsOf } from '../../src/engine/vocation'
+import { tree } from '../../src/content/vocations'
 import { makeLife, makeState } from '../helpers/fixtures'
 
 const content = loadContent()
@@ -103,4 +109,56 @@ describe('selling what you own', () => {
     expect(logs.join(' ')).toContain(`for ${state.life.gold} gold`)
     expect(labelOf(life, 'sell_business')).toContain(`(${state.life.gold} gold)`)
   })
+})
+
+describe('travelling', () => {
+  it('opens the arrival card, and only then', () => {
+    const life = makeLife({ age: 20, gold: 500 })
+    const { state } = performAction(makeState({ life }), content, { type: 'travel', kingdom: 'ashmoor' })
+    expect(state.pending).toEqual(['world_arrive_ashmoor'])
+    expect(offered(makeLife({ age: 2 })).filter((id) => id.startsWith('world_arrive_'))).toEqual([])
+  })
+})
+
+describe('reasons and labels tell the truth', () => {
+  const find = (life: Life, type: Action['type'], state = {}) =>
+    availableActions(makeState({ life, ...state }), content).find((o) => o.action.type === type)
+  it('names the strength a boss really fights with', () => {
+    for (const boss of content.bosses) {
+      const life = makeLife({ age: 30, dive: { dungeonId: boss.dungeon, floor: boss.floor - 1, loot: 0, xp: 0, items: [] } })
+      expect(find(life, 'boss_fight')?.label).toBe(`Fight ${boss.name} (threat ${threatRank(boss.power)})`)
+    }
+  })
+  it('says which age and which standing', () => {
+    expect(find(makeLife({ age: 3 }), 'train_stat')?.reason).toBe('Too young · from age 4')
+    expect(find(makeLife({ age: 30, gold: 9999, standing: 9 }), 'start_business')?.reason).toBe('Needs standing 10 here · you have 9')
+    expect(find(makeLife({ age: 30, gold: 9999, standing: -35 }), 'buy_property')?.reason).toBe('People here fear you · needs standing −20, you have −35')
+  })
+  it('lets wolfkin and catkin run a business in most kingdoms', () => {
+    for (const raceId of ['human', 'wolfkin', 'catkin']) {
+      const { life } = newGame(3, content, undefined, raceId)
+      const open = content.kingdoms.filter(({ id }) =>
+        find({ ...life, age: 30, gold: 9999, kingdom: id }, 'start_business')?.enabled)
+      expect(open.length, raceId).toBeGreaterThanOrEqual(4)
+    }
+  })
+  it('does not sell you nothing', () => {
+    expect(find(makeLife({ age: 30, mana: 999, manaMax: 999 }), 'train_mana')).toMatchObject({ enabled: false, reason: 'Maximum reached · 999/999' })
+    expect(find(makeLife({ age: 30, health: 100, happiness: 100 }), 'rest')).toMatchObject({ enabled: false, reason: 'You are already well rested' })
+    expect(find(makeLife({ age: 30, health: 100, happiness: 99 }), 'rest')?.enabled).toBe(true)
+  })
+})
+
+it('forecasts action points for the age a decade tap lands on', () => {
+  const life = makeLife({ age: 52, actionPoints: 0 })
+  expect(forecast(life, 1, 0)).toMatchObject({ base: 10, carry: 0 })
+  expect(forecast(life, 10, 0)).toMatchObject({ base: 8, carry: 3, total: 11 })
+  expect(forecast(life, 10, 10)).toMatchObject({ base: 8, carry: 0, total: 8 })
+})
+
+it('counts a guard class against injuries on cards', () => {
+  const [guard] = Object.entries(tree).find(([, node]) => node.trait.guard)!
+  const life = makeLife({ age: 30, vocation: { line: [guard] } })
+  expect(traitsOf(life).guard).toBeGreaterThan(0)
+  expect(applyEffects(life, { health: -25 }, content).life.health).toBe(80 - 25 + traitsOf(life).guard!)
 })

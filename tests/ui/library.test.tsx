@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen } from '@testing-library/react'
-import { expect, it } from 'vitest'
+import { expect, it, vi } from 'vitest'
 import Library from '../../src/ui/Library'
 import { createSlots } from '../../src/platform/slots'
 import { loadContent } from '../../src/content'
@@ -29,3 +29,22 @@ it('persists the opening through two reloads and starts the chosen life', async 
   expect(gifts[1]).toBe('Choose ' + content.skills.find(s => s.id === data.life.cheatSkill)?.name)
 })
 
+it('lets you delete a slot that cannot be read', () => {
+  localStorage.clear()
+  localStorage.setItem('isekai-life/slot/2','{broken')
+  const ask=vi.spyOn(window,'confirm').mockReturnValue(true)
+  const view=render(<Library slots={createSlots(localStorage)} content={loadContent()}/>)
+  expect(view.getByText(/Slot 2 could not be read/)).toBeTruthy()
+  fireEvent.click(view.getByRole('button',{name:'Delete slot 2'}))
+  expect(localStorage.getItem('isekai-life/slot/2')).toBeNull()
+  expect(view.queryByText(/could not be read/)).toBeNull()
+  ask.mockRestore()
+  view.unmount()
+})
+it('tells you about an old save it could not open', () => {
+  localStorage.clear()
+  localStorage.setItem('isekai-life/save','{"version":500}')
+  const view=render(<Library slots={createSlots(localStorage)} content={loadContent()}/>)
+  expect(view.getByText(/older save could not be opened/)).toBeTruthy()
+  view.unmount()
+})

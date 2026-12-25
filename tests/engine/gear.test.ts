@@ -85,7 +85,7 @@ describe('gear calculations', () => {
   it('enforces shop age, rank, price, capacity, and soul-forged selling rules', () => {
     const young = makeState({ life: makeLife({ age: 5, gold: 100 }) })
     expect(availableActions(young, content).find((option) => option.action.type === 'buy' && option.action.item === 'iron_sword'))
-      .toMatchObject({ enabled: false, reason: 'Too young' })
+      .toMatchObject({ enabled: false, reason: expect.stringMatching(/^Too young · from age \d+$/) })
     expect(shopStock(makeLife({ guild: { guildId: 'adventurers', rank: 'F', reputation: 0 } }), content).some((item) => item.id === 'ranked_blade')).toBe(false)
     expect(shopStock(makeLife({ guild: { guildId: 'adventurers', rank: 'C', reputation: 0 } }), content).some((item) => item.id === 'ranked_blade')).toBe(true)
     const poor = makeState({ life: makeLife({ age: 20, gold: 19 }) })
