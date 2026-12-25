@@ -9,6 +9,11 @@ export function rescue(life: Life): { life: Life; log: string } | undefined {
       log: 'The goddess turned the deadly blow aside.',
     }
   }
+  return revive(life)
+}
+
+/** The gifts that answer any death from lost health, fight or not. */
+export function revive(life: Life): { life: Life; log: string } | undefined {
   if (hasSkill(life, 'second_wind') && !life.flags.second_wind_used) {
     return {
       life: shake({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } }),

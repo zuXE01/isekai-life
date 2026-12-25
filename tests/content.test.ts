@@ -6,7 +6,8 @@ describe('starter content', () => {
   it('loads and parses', () => {
     const c = loadContent()
     expect(c.races).toHaveLength(7)
-    expect(c.jobs.filter((j) => j.tier === 'base' && j.awakenable)).toHaveLength(12)
+    expect(c.jobs.filter((j) => j.tier === 'base' && j.awakenable && !j.vocation)).toHaveLength(12)
+    expect(c.jobs.filter((j) => j.tier === 'base' && j.vocation)).toHaveLength(5)
     expect(c.skills.filter((s) => s.cheat)).toHaveLength(12)
     expect(c.events.length).toBeGreaterThanOrEqual(155)
     expect(c.endings.length).toBeGreaterThanOrEqual(40)

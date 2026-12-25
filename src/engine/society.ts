@@ -1,4 +1,4 @@
-import type { Life } from './types'
+import type { Content, Life } from './types'
 
 export const CLASS_RANK = { commoner: 0, merchant: 1, noble: 2, royal: 3 } as const
 export type LifeClass = keyof typeof CLASS_RANK
@@ -25,6 +25,11 @@ export function standingReason(life: Life, need: number): string | undefined {
   const have = effectiveStanding(life)
   if (have >= need) return undefined
   return have < -20 ? `People here fear you · needs standing ${signed(need)}, you have ${signed(have)}` : `Needs standing ${signed(need)} here · you have ${signed(have)}`
+}
+
+/** Standing needed to open a business. Beastblood folk start as outsiders everywhere, so being tolerated is enough. */
+export function businessBar(life: Life, content: Content): number {
+  return content.races.find((race) => race.id === life.raceId)?.family === 'beastblood' ? 0 : TRADE_STANDING
 }
 
 export function standingTierValue(life: Life): -2 | 0 | 1 {

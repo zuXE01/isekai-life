@@ -64,7 +64,7 @@ describe('the goddess', () => {
   })
   it('forgets a crowning that the second dawn undid', () => {
     const life = makeLife({ alive: false, deathCause: 'crowning', cheatSkill: 'second_dawn', flags: { ending_the_demon_sovereign: true } })
-    expect(secondDawn(makeState({ life, bloodline: { ...makeState().bloodline, dawnUsed: false } })).life.flags.ending_the_demon_sovereign).toBeFalsy()
+    expect(secondDawn(makeState({ life, bloodline: { ...makeState().bloodline, dawnUsed: false } }), content).life.flags.ending_the_demon_sovereign).toBeFalsy()
   })
 })
 
@@ -82,7 +82,7 @@ describe('endings and epitaphs', () => {
     expect(epitaph(life, content).split(said)).toHaveLength(2)
   })
   it('uses the right article for a new form', () => {
-    expect(evolve(makeLife({ raceId: 'slime', age: 30, raceLevels: 20 }), 'slime_ooze', content).logs).toEqual(['You evolved into an Ooze Warden.'])
+    expect(evolve(makeLife({ raceId: 'slime', age: 30, raceLevels: 20 }), 'slime_ooze', content).logs[0]).toBe('You evolved into an Ooze Warden.')
   })
 })
 

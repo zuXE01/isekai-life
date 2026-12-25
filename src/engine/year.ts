@@ -12,6 +12,7 @@ import { agePeople, driftAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { keepClass, needsMagic, startCeremony } from './vocation'
 import { rollAwakening } from './magic'
+import { revive } from './rescue'
 import { characterLevel, nextForms } from './evolution'
 
 import { adjustHealthLoss, hasSkill, tryEvolve } from './skills'
@@ -197,6 +198,12 @@ export function advanceYear(state: GameState, content: Content): GameState {
     .filter((id) => !chained.includes(id) && !priorityEvents.includes(id) && !story.cards.includes(id))
   let pending = [...basePending, ...story.cards, ...picked]
 
+  // Failing health is answered once a life, so a gift that renews cannot hold off old age forever.
+  const revived = life.health <= 0 && !life.flags.outlived_health ? revive(life) : undefined
+  if (revived) {
+    life = { ...revived.life, flags: { ...revived.life.flags, outlived_health: true } }
+    logs.push(revived.log)
+  }
   const cause = checkDeath(life, content, rng, step)
   if (cause) {
     life = { ...life, alive: false, deathCause: cause }
@@ -212,7 +219,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
       chains: story.state.chains,
       pending,
       rngState: rng.state(),
-    })
+    }, content)
   }
 
   if (pending.length === 0) logs.push('A quiet year passes.')

@@ -1,4 +1,4 @@
-import { jobLevelOf } from './vocation'
+import { jobLevelOf, traitsOf } from './vocation'
 import { rollCheck } from './checks'
 import { clamp } from './effects'
 import { adjustGold, hasSkill } from './skills'
@@ -129,7 +129,7 @@ export function runEconomy(
       if (!business) continue
       const jobLevel = clamp(jobLevelOf(next, business.job), 0, 15)
       const income = Math.floor(
-        business.baseIncome * owned.level * (1 + jobLevel / 30) * rng.int(70, 130) / 100,
+        business.baseIncome * owned.level * (1 + jobLevel / 30) * (1 + (traitsOf(next).trade ?? 0) / 100) * rng.int(70, 130) / 100,
       )
       const adjusted = adjustGold(next, income)
       next.gold += adjusted

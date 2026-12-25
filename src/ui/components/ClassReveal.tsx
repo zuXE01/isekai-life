@@ -25,7 +25,7 @@ export default function ClassReveal({ life, content, busy, onAct }: { life: Life
   }, [life.id, forms, id])
 
   if (!id || !tree[id]) return null
-  const trait = (key: string) => <p className="pull-trait">{describeTrait(tree[key].trait)}</p>
+  const trait = (key: string) => <p className="pull-trait">{tree[key].peaceful ? 'Peaceful class. ' : 'Battle class. '}{describeTrait(tree[key].trait)}</p>
   if (life.vocation!.ceremony) return <Pull key={id} label="Your class" ability={shown(id)} content={content} reel={CLASSES} detail={trait(id)}
     actions={first => <div className="pull-actions">
       <button ref={first} className="plate" disabled={busy} onClick={() => onAct({ type: 'keep_class' })}>Accept for life</button>

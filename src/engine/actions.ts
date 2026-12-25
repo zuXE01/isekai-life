@@ -3,7 +3,7 @@ import { practiceWeapon, weaponStyle } from './weapons'
 import { eligibleAscensionEvents, higherCallings } from './ascension'
 import { focusRole, roles } from './career'
 import { ascensionOf } from '../content/vocations'
-import { classId, evolveClass, keepClass, levelCap, needsMagic, nextClasses, rerollClass, traitsOf } from './vocation'
+import { classId, evolveClass, isPeaceful, keepClass, levelCap, needsMagic, nextClasses, rerollClass, traitsOf, withWage } from './vocation'
 import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
@@ -16,6 +16,7 @@ export { checkpoint } from './stair'
 import { partyBonus } from './people'
 import { observeAction } from './adaptation'
 import { secondDawn } from './dawn'
+import { revive } from './rescue'
 import { rollCheck } from './checks'
 import { combatPower, floorDanger, resolveDuel, resolveFloor, threatRank } from './combat'
 import { deathless } from './ageing'
@@ -24,11 +25,12 @@ import { characterLevel, clamp, gainXp } from './effects'
 import {
   canRequestPromotion, nextRank, promotionDc, questNumbers, rankIndex, rollQuestBoard,
 } from './guild'
+import { dungeonRankReason } from './evolution'
 import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
 import { bossAhead, resolveBossFight, resolveBossTrick } from './boss'
-import { CLASS_RANK, standingReason, standingTierValue, TRADE_STANDING } from './society'
+import { businessBar, CLASS_RANK, standingReason, standingTierValue } from './society'
 import { jobBlockReason, jobCost } from './jobs'
 import { brewPath, brewReason, climbCard, drinkReason, drinkSanityCost, drinkVial, embody, pathOpen, queueLosingControl } from './paths'
 import { adjustGold, adjustManaCost, hasSkill, shake } from './skills'
@@ -235,13 +237,13 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if (characterLevel(life) >= 100) return 'Level budget full'
   }
   const job = content.jobs.find(j => j.id === work)
-  out.push(opt({type:'level_job'}, job ? (active.profession ? 'Work as ' : 'Guild contract · ') + job.name : 'No paid work yet', limit(work)))
+  out.push(opt({type:'level_job'}, job ? (active.profession ? 'Work as ' : isPeaceful(life) ? 'Take a commission · ' : 'Guild contract · ') + job.name : 'No paid work yet', limit(work)))
   const combat = content.jobs.find(j => j.id === active.combat)
   if (combat) out.push(opt({type:'train_class'}, 'Train as ' + combat.name + ' · 2 AP · no wages', limit(combat.id)))
   if (life.jobs.length > 0) {
     // One free declaration at the Calling. Leaving it open defers the decision.
     if (life.flags.class_offer && !life.flags.class_chosen) {
-      for (const c of content.jobs.filter(j => j.kind === 'combat' && j.tier === 'base')) {
+      for (const c of content.jobs.filter(j => j.kind === 'combat' && j.tier === 'base' && !j.vocation)) {
         const known = life.jobs.some(j => j.jobId === c.id)
         if (!known && jobBlockReason({...life,gold:Math.max(life.gold,50)}, c, content)) continue
         out.push(opt({type:'choose_class',job:c.id}, 'Declare ' + c.name + ' · free once', undefined, true))
@@ -351,15 +353,12 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       continue
     }
     const reason = young ??
-      (!life.guild
-        ? 'Join a guild first'
-        : rankIndex(life.guild.rank) < rankIndex(d.minRank)
-          ? `Needs rank ${d.minRank}`
-          : deepest >= d.floors
-            ? 'Already conquered'
-            : life.kingdom !== d.kingdom
-              ? `In ${content.kingdoms.find((kingdom) => kingdom.id === d.kingdom)?.name ?? d.kingdom}: travel there first`
-              : undefined)
+      dungeonRankReason(life, d, content) ??
+      (deepest >= d.floors
+        ? 'Already conquered'
+        : life.kingdom !== d.kingdom
+          ? `In ${content.kingdoms.find((kingdom) => kingdom.id === d.kingdom)?.name ?? d.kingdom}: travel there first`
+          : undefined)
     out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1}${deepest > 0 ? ` · best ${deepest}` : ''})`, reason))
   }
   out.push(...peopleOptions(life, content, opt, blocked))
@@ -425,7 +424,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   }
   for (const business of content.businesses) {
     const reason = tooYoung(16) ??
-      standingReason(life, TRADE_STANDING) ??
+      standingReason(life, businessBar(life, content)) ??
       (life.businesses.length >= 3 ? 'You already own three businesses' : undefined) ??
       (life.gold < business.startCost ? 'Not enough gold' : undefined)
     out.push(opt({ type: 'start_business', business: business.id }, `Open ${business.name} (${business.startCost} gold)`, reason))
@@ -482,7 +481,8 @@ const SOCIAL: Role[] = ['friend', 'rival', 'lover']
 /** The oldest age at which someone of this race starts a family (ageless races: 300). */
 export function fertileMax(raceId: string, content: Content): number {
   const lifespan = content.races.find((r) => r.id === raceId)?.lifespan ?? 75
-  return lifespan === 0 ? 300 : Math.floor(0.6 * lifespan)
+  // Short-lived races still get a fair stretch of adulthood.
+  return lifespan === 0 ? 300 : Math.max(35, Math.floor(0.6 * lifespan))
 }
 
 /** The People menu: meet, talk, gifts, romance, family and party, in display order. */
@@ -932,15 +932,21 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       const base = 40 + Math.floor(effectiveStat(life, job.primary, content) / 2)
       const gain = training ? base * 2 : active.profession ? base : Math.floor(base / 2)
       const level = life.jobs.find(entry => entry.jobId === job.id)!.level
-      const wages = training ? 0 : adjustGold(life, 6 + 2 * level + (hasSkill(life,'divine_merchant')?25:0))
+      const wages = training ? 0 : adjustGold(life, withWage(life, 6 + 2 * level + (hasSkill(life,'divine_merchant')?25:0)))
       life.gold += wages
       const r = level>=levelCap(life,job.id,content) || characterLevel(life)>=100 && !(life.vocation && active.profession===id) ? {life,logs:[],earned:0} : gainXp(life, gain, content)
       const earned = r.earned
-      const activity = training ? 'You trained as a ' : active.profession ? 'You worked as a ' : 'You completed a contract as a '
+      const activity = training ? 'You trained as a ' : active.profession ? 'You worked as a ' : isPeaceful(life) ? 'You finished a commission as a ' : 'You completed a contract as a '
       logs.push(activity + job.name + ' (+' + earned + ' XP' + (training ? '' : ', +' + wages + ' gold') + ').')
       life = r.life
       if (life.vocation) life = focusRole(life,content,classId(life)!)
       logs.push(...r.logs)
+      // Everyday work is practice for a peaceful class.
+      if (!training && active.profession && isPeaceful(life)) {
+        const practice = gainXp(life, Math.floor(gain / 2), content)
+        life = practice.life
+        logs.push(...practice.logs)
+      }
       break
     }
     case 'rest':
@@ -1093,7 +1099,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     case 'talk':
     case 'gift': {
       const rng = rngFromState(rngState)
-      const gain = (action.type === 'talk' ? rng.int(3, 8) : rng.int(8, 15)) * (hasSkill(life, 'kindred_heart') ? 2 : 1)
+      const gain = (action.type === 'talk' ? rng.int(3, 8) : rng.int(8, 15)) * (hasSkill(life, 'kindred_heart') ? 2 : 1) + (traitsOf(life).bond ?? 0)
       if (action.type === 'gift') life.gold -= (hasSkill(life, 'infinite_pantry') ? 0 : GIFT_COST)
       life = updatePerson(life, action.person, (p) => {
         const r = withAffinity(p, gain, action.type === 'gift' ? 'gift' : 'normal')
@@ -1331,14 +1337,11 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     logs.push(...reached.logs)
   }
   const cause = DEATH_CAUSE[action.type]
-  if ((cause === 'quest' || cause === 'duel') && life.health <= 0 &&
-    hasSkill(life, 'second_wind') && !life.flags.second_wind_used) {
-    life = shake({ ...life, health: 10, flags: { ...life.flags, second_wind_used: true } })
-    logs.push('Second Wind pulled you back from death.')
-  }
-  if(cause && life.health<=0 && hasSkill(life,'lesson_luciel') && !life.flags.resurrection_spent){
-    life={...life,health:12,dive:undefined,flags:{...life.flags,resurrection_spent:true}}
-    logs.push('Sacred Resurrection brings you back. The mark on your hand fades.')
+  const revived = cause && life.health <= 0 ? revive(life) : undefined
+  if (revived) {
+    life = revived.life
+    logs.push(revived.log)
+    if (life.dive) life = bankDive(life, content, logs)
   }
   if (cause && life.health <= 0) {
     life.alive = false
@@ -1365,5 +1368,5 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
   }
   life = learnCombination(observeAction(life, content, action),content)
   life.log = [...life.log, ...logs.map((text) => ({ age: life.age, text }))]
-  return { state: secondDawn(queueLosingControl({ ...state, world, life, rngState, pending: dropStale(life, pending, content) })), logs }
+  return { state: secondDawn(queueLosingControl({ ...state, world, life, rngState, pending: dropStale(life, pending, content) }), content), logs }
 }

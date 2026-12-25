@@ -2,6 +2,7 @@ import {masters,routes} from '../content/destiny'
 import {focusRole,roles} from './career'
 import {characterLevel,gainXp} from './effects'
 import {levelCap,traitsOf} from './vocation'
+import {adjustGold} from './skills'
 import type {Life,Content,GameState} from './types'
 
 export function director(l:Life,c:Content){
@@ -47,12 +48,13 @@ export function lessonYear(life:Life,c:Content,years:number){
   }
   const gift=route&&l.skills.some(s=>s.skillId===route.skill)?route.gift:undefined
   if(l.skills.some(s=>s.skillId==='lesson_nerissa'))l={...l,health:Math.min(100,l.health+4*years)}
-  if(gift==='trade'){l={...l,gold:l.gold+40*years};logs.push('Your trade network paid '+40*years+' gold.')}
+  if(gift==='trade'){const pay=adjustGold(l,40*years);l={...l,gold:l.gold+pay};logs.push('Your trade network paid '+pay+' gold.')}
   if(gift==='health')l={...l,health:Math.min(100,l.health+8*years)}
   const own=traitsOf(l)
   const span=c.races.find(r=>r.id===l.raceId)?.lifespan||250
   if(own.heal && l.age<span*0.75)l={...l,health:Math.min(100,l.health+own.heal*years)}
-  if(own.gold){l={...l,gold:l.gold+own.gold*years};logs.push('Your class earned '+own.gold*years+' gold.')}
+  if(own.joy)l={...l,happiness:Math.min(100,l.happiness+own.joy*years)}
+  if(own.gold){const pay=adjustGold(l,own.gold*years);l={...l,gold:l.gold+pay};logs.push('Your class earned '+pay+' gold.')}
   const id=active??(bonus?l.focusJob:undefined)
   const job=c.jobs.find(j=>j.id===id)
   const level=l.jobs.find(j=>j.jobId===id)?.level

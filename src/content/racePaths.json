@@ -4,7 +4,7 @@
     "rebirthLine": "You opened your eyes among the ordinary folk of {kingdom}, a {class} child with an ordinary name and an unordinary memory.",
     "birthFamily": "family",
     "youth": "school",
-    "callings": ["swordsman", "lancer", "archer", "brawler", "mage", "cleric", "scout", "tamer", "merchant", "smith", "farmer", "bard"],
+    "callings": ["swordsman", "lancer", "archer", "brawler", "mage", "cleric", "scout", "tamer", "merchant", "smith", "farmer", "bard", "artisan", "herbalist", "envoy", "performer", "scholar"],
     "stirText": "A breath of possibility moves in you."
   },
   {
@@ -12,7 +12,7 @@
     "rebirthLine": "You woke beneath the long branches of {kingdom}, welcomed into an old elven household as a {class}.",
     "birthFamily": "family",
     "youth": "tutoring",
-    "callings": ["archer", "mage", "cleric", "scout", "tamer", "bard", "farmer"],
+    "callings": ["archer", "mage", "cleric", "scout", "tamer", "bard", "farmer", "herbalist", "performer", "scholar"],
     "stirText": "A thread of wind answers your pulse."
   },
   {
@@ -20,7 +20,7 @@
     "rebirthLine": "Your first breath echoed through a dwarven hold in {kingdom}; you were born a {class} with stone dust in the air.",
     "birthFamily": "family",
     "youth": "apprentice",
-    "callings": ["swordsman", "lancer", "brawler", "mage", "cleric", "merchant", "smith", "farmer"],
+    "callings": ["swordsman", "lancer", "brawler", "mage", "cleric", "merchant", "smith", "farmer", "artisan", "envoy", "scholar"],
     "stirText": "Something deep and steady stirs in you."
   },
   {
@@ -28,7 +28,7 @@
     "rebirthLine": "The scent of pine and rain filled your first breath in {kingdom}; your pack welcomed a {class} child.",
     "birthFamily": "family",
     "youth": "trials",
-    "callings": ["swordsman", "lancer", "brawler", "scout", "tamer", "farmer"],
+    "callings": ["swordsman", "lancer", "brawler", "scout", "tamer", "farmer", "artisan", "herbalist"],
     "stirText": "Your blood runs warm with a new sense."
   },
   {
@@ -36,7 +36,7 @@
     "rebirthLine": "You arrived in {kingdom} beneath a roof full of bells and bright eyes, a {class} among the catkin.",
     "birthFamily": "family",
     "youth": "trials",
-    "callings": ["archer", "brawler", "scout", "tamer", "merchant", "bard", "farmer"],
+    "callings": ["archer", "brawler", "scout", "tamer", "merchant", "bard", "farmer", "herbalist", "envoy", "performer"],
     "stirText": "A quicksilver spark turns in your chest."
   },
   {
@@ -44,7 +44,7 @@
     "rebirthLine": "You gathered yourself from a cool spring in {kingdom}. No cradle, no family—only the world, waiting.",
     "birthFamily": "none",
     "youth": "feeding",
-    "callings": ["mage", "cleric", "brawler", "tamer", "farmer"],
+    "callings": ["mage", "cleric", "brawler", "tamer", "farmer", "herbalist", "performer"],
     "stirText": "A bright ripple runs through your core."
   },
   {
@@ -52,7 +52,7 @@
     "rebirthLine": "You tumbled into the noise of a goblin tribe near {kingdom}; a runt with a place to earn.",
     "birthFamily": "tribe",
     "youth": "raids",
-    "callings": ["brawler", "archer", "scout", "tamer", "merchant", "smith"],
+    "callings": ["brawler", "archer", "scout", "tamer", "merchant", "smith", "artisan", "performer"],
     "stirText": "A fierce little spark catches in your core."
   }
 ]

@@ -1,6 +1,30 @@
 import { characterLevel } from './vocation'
 import { clamp } from './effects'
-import type { Content, Evolution, Life, StatKey } from './types'
+import { rankIndex } from './guild'
+import type { Content, Dungeon, Evolution, Life, Rank, StatKey } from './types'
+
+/** Guilds turn feared folk away, so a monster's own form stands in for a guild rank underground. */
+const FORM_RANK: Rank[] = ['F', 'D', 'B', 'S+']
+const NTH = ['', 'first', 'second', 'third']
+
+const isMonster = (life: Life, content: Content) => content.races.find((race) => race.id === life.raceId)?.family === 'monstrous'
+
+/** The highest dungeon rank this life may enter, or undefined when only a guild could let them in. */
+export function dungeonRank(life: Life, content: Content): Rank | undefined {
+  const form = isMonster(life, content) ? FORM_RANK[life.evolution.stage] : undefined
+  const guild = life.guild?.rank
+  return form && guild ? (rankIndex(form) > rankIndex(guild) ? form : guild) : form ?? guild
+}
+
+export function dungeonRankReason(life: Life, dungeon: Dungeon, content: Content): string | undefined {
+  const rank = dungeonRank(life, content)
+  if (!rank) return 'Join a guild first'
+  if (rankIndex(rank) >= rankIndex(dungeon.minRank)) return undefined
+  const byRank = `Needs rank ${dungeon.minRank}`
+  if (!isMonster(life, content)) return byRank
+  const evolution = `your ${NTH[FORM_RANK.findIndex((form) => rankIndex(form) >= rankIndex(dungeon.minRank))]} evolution`
+  return life.guild ? `${byRank} or ${evolution}` : `Needs ${evolution}`
+}
 
 const STAT_NAME: Record<StatKey, string> = {
   str: 'Strength',
@@ -46,7 +70,7 @@ export function evolve(life: Life, formId: string, content: Content): { life: Li
     raceLevels: life.raceLevels + form.raceLevels,
     stats: { ...life.stats },
     skills: [...life.skills],
-    evolution: { stage: form.stage, form: form.id, guise: Boolean(form.guise) },
+    evolution: { stage: form.stage, form: form.id, guise: Boolean(form.guise) || life.evolution.guise },
     flags: { ...life.flags, evolved: true, soul_shaken: true },
   }
   for (const [stat, amount] of Object.entries(form.statMods)) {
@@ -54,11 +78,19 @@ export function evolve(life: Life, formId: string, content: Content): { life: Li
     if (key === 'kar') next.stats.kar = clamp(next.stats.kar + amount!, -100, 100)
     else next.stats[key] = clamp(next.stats[key] + amount!, 0, 100)
   }
+  const logs = [`You evolved into ${/^[AEIOU]/.test(form.name) ? 'an' : 'a'} ${form.name}.`]
+  if (isMonster(life, content)) {
+    const rank = FORM_RANK[form.stage]
+    logs.push(rank === 'S+' ? 'Every dungeon is open to you now.' : `Dungeons up to rank ${rank} are open to you now.`)
+  }
   if (!next.skills.some((skill) => skill.skillId === form.skill)) {
     const skill = content.skills.find((item) => item.id === form.skill)
-    if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })
+    if (skill) {
+      next.skills.push({ skillId: skill.id, tier: skill.tier })
+      logs.push(`You gained ${skill.name}. ${skill.text}`)
+    }
   }
-  return { life: next, logs: [`You evolved into ${/^[AEIOU]/.test(form.name) ? 'an' : 'a'} ${form.name}.`] }
+  return { life: next, logs }
 }
 
 export function raceName(life: Life, content: Content): string {
@@ -70,6 +102,7 @@ export function raceName(life: Life, content: Content): string {
 export function evolutionChoiceReason(life: Life, formId: string, content: Content): string | undefined {
   const form = content.evolutions.find((item) => item.id === formId)
   if (!form) return 'Unknown form'
+  if (form.stage <= life.evolution.stage) return 'You have grown past this'
   if (form.stage !== life.evolution.stage + 1) return `Needs evolution stage ${form.stage - 1}`
   return formReason(life, form)
 }

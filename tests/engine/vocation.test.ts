@@ -47,7 +47,7 @@ describe('the ceremony at 12', () => {
     const low = roll(5), high = roll(60)
     expect(high.magic).toBeGreaterThan(low.magic * 1.5)
     expect(high.magic).toBeLessThan(0.75)
-    expect(high.kinds).toBe(8)
+    expect(high.kinds).toBe(13)
   })
   it('happens once, at 12, and leaves older lives with their old classes', () => {
     expect(runMilestones(makeLife({ age: 11 }), c, createRng(1)).life.vocation).toBeUndefined()
@@ -96,7 +96,8 @@ describe('evolution', () => {
       const after = evolveClass(before, id, c)
       expect(after.jobs).toEqual([{ jobId: id, level: 12 }])
       expect(after.vocation!.line).toEqual([from, id])
-      expect(combatPower(after, c), id).toBeGreaterThan(combatPower(before, c))
+      expect(combatPower(after, c), id).toBeGreaterThanOrEqual(combatPower(before, c))
+      if (!node.peaceful) expect(combatPower(after, c), id).toBeGreaterThan(combatPower(before, c))
     }
   })
   it('is offered as a free action and cannot be undone', () => {

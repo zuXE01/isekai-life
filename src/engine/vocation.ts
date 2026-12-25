@@ -1,4 +1,4 @@
-import { ascensionOf, CAPS, EVOLVE_AT, FINAL_AT, tree, type Trait } from '../content/vocations'
+import { ascensionOf, CAPS, EVOLVE_AT, FINAL_AT, tree, type Trait, skillTraits } from '../content/vocations'
 import { choiceBlockReason } from './conditions'
 import { effectiveStat } from './gear'
 import type { Rng } from './rng'
@@ -31,14 +31,22 @@ export function xpNeed(life: Life, id: string, level: number): number {
 
 export function traitsOf(life: Life): Trait {
   const total: Trait = {}
-  for (const id of life.vocation?.line ?? []) {
-    for (const [key, n] of Object.entries(tree[id]?.trait ?? {}) as [keyof Trait, number][]) total[key] = (total[key] ?? 0) + n
+  const skills = new Set([life.cheatSkill, ...life.skills.map(s => s.skillId)])
+  const own = [...(life.vocation?.line ?? []).map(id => tree[id]?.trait), ...[...skills].map(id => skillTraits[id])]
+  for (const trait of own) {
+    for (const [key, n] of Object.entries(trait ?? {}) as [keyof Trait, number][]) total[key] = (total[key] ?? 0) + n
   }
   return total
 }
 
-/** Each evolution is a jump in strength, on top of its trait. */
+export const withWage = (life: Life, pay: number) => Math.floor(pay * (1 + (traitsOf(life).wage ?? 0) / 100))
+
+/** Is the class one that lives away from battle? */
+export const isPeaceful = (life: Life) => !!tree[classId(life) ?? '']?.peaceful
+
+/** Each evolution is a jump in strength, on top of its trait. A peaceful class puts half its levels to use in a fight. */
 export function stagePower(life: Life): number {
+  if (isPeaceful(life)) return -Math.floor(jobLevelOf(life, classId(life)!) / 2)
   return [0, 0, 5, 12][life.vocation?.line.length ?? 0] ?? 12
 }
 
@@ -118,6 +126,8 @@ export function evolveClass(life: Life, id: string, content: Content): Life {
   if (!old || !tree[id]?.from.includes(old) || !content.jobs.some(j => j.id === id)) return life
   return {
     ...life,
+    // A soul that changes shape is shaken by it, whether the body or the class changed.
+    flags: { ...life.flags, soul_shaken: true },
     vocation: { ...life.vocation!, line: [...life.vocation!.line, id] },
     jobs: life.jobs.map(j => j.jobId === old ? { ...j, jobId: id } : j),
     focusJob: life.focusJob === old ? id : life.focusJob,
