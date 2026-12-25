@@ -70,6 +70,11 @@ describe('simulateLives', () => {
     expect(report.story.seedsFiredPerLife).toBeGreaterThan(0.5)
     expect(report.story.epitaphUniquePct).toBeGreaterThanOrEqual(80)
   })
+  it('lets a few lives meet a Keeper', () => {
+    // 200 lives are too few for the 8-12% target; keepers.test.ts pins the rate over 10,000.
+    expect(report.story.keeperMetPct).toBeGreaterThan(3)
+    expect(report.story.keeperMetPct).toBeLessThan(18)
+  })
   it('is deterministic for a seed', () => {
     expect(simulateLives(200, 1, content)).toEqual(report)
   }, 120000)

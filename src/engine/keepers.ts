@@ -2,8 +2,8 @@ import { keepers } from '../content/keepers'
 import { createRng } from './rng'
 import type { GameState } from './types'
 
-/** The share of lives that are due a Keeper. Lives that end early bring the real figure down. */
-export const KEEPER_CHANCE = 0.12
+/** The share of lives that are due a Keeper. Few lives end before 40, so nearly all of them get one. */
+export const KEEPER_CHANCE = 0.1
 
 /** The Keeper card due now, if any. Fixed by the life's id, so reloading never changes it. */
 export function keeperVisit({ life, world }: GameState): string | undefined {

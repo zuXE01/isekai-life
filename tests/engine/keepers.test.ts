@@ -98,10 +98,10 @@ it('skips Keepers who are gone or whose item you carry', () => {
   expect(keeperVisit(at(meeting, 40, {}, goneFlags()))).toBeUndefined()
 })
 
-it('chooses about 12% of lives, and every Keeper gets a turn', () => {
+it('chooses about 10% of lives, and every Keeper gets a turn', () => {
   const visits = ids.map((id) => keeperVisit(at(id, 40))).filter((id) => id !== undefined)
   expect(visits.length / ids.length).toBeGreaterThan(KEEPER_CHANCE - 0.01)
   expect(visits.length / ids.length).toBeLessThan(KEEPER_CHANCE + 0.01)
-  expect(KEEPER_CHANCE).toBe(0.12)
+  expect(KEEPER_CHANCE).toBe(0.1)
   expect(new Set(visits).size).toBe(30)
 })

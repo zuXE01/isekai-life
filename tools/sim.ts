@@ -63,6 +63,7 @@ export interface SimReport {
   story: {
     arcFinishedPct: number
     twoArcsPct: number
+    keeperMetPct: number
     seedsFiredPerLife: number
     ambitionsResolvedPerLife: number
     worldEventsPerCentury: number
@@ -577,6 +578,7 @@ export function simulateLives(
   ))
   let finishedArcs = 0
   let twoArcs = 0
+  let keepersMet = 0
   let firedSeeds = 0
   let resolvedAmbitions = 0
   let worldEventStarts = 0
@@ -722,6 +724,7 @@ export function simulateLives(
     options.onFinish?.(finished)
     if (finished.life.arcs.some((arc) => arc.ended && arc.branch.outcome !== 'faded')) finishedArcs++
     if (finished.life.arcs.length >= 2) twoArcs++
+    if (finished.life.flags.keeper_met) keepersMet++
     firedSeeds += lifeSeedsFired
     resolvedAmbitions += finished.life.people.filter((person) => person.ambition?.outcome !== undefined).length
     deedCount += finished.world.deeds.length
@@ -855,6 +858,7 @@ export function simulateLives(
     story: {
       arcFinishedPct: n > 0 ? (finishedArcs / n) * 100 : 0,
       twoArcsPct: n > 0 ? (twoArcs / n) * 100 : 0,
+      keeperMetPct: n > 0 ? (keepersMet / n) * 100 : 0,
       seedsFiredPerLife: n > 0 ? firedSeeds / n : 0,
       ambitionsResolvedPerLife: n > 0 ? resolvedAmbitions / n : 0,
       worldEventsPerCentury: worldYears > 0 ? (worldEventStarts / worldYears) * 100 : 0,
