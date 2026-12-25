@@ -27,7 +27,7 @@
 
 | What | Value | Why |
 |---|---|---|
-| Starts | age 18+, `stair_known`, 3% a year each, at most two storylines at once (today's limit) | Most long lives meet one or two villains |
+| Starts | age 18+, `stair_known`, 2% a year each (measured; 3% met two in three lives), at most two storylines at once (today's limit) | Most long lives meet one or two villains |
 | Fight power | Ashen King 200, Auctioneer 200 (160 after the swap), Tenant 300. Measured: at 230 and 240 almost nobody finished them | Below every Keeper. About 1 life in 50 reaches 260, so fighting is for strong lives and each villain has another way out |
 | Checks | dc 60–75 | An average life fails about half the time and can try again in a later life |
 | Auctioneer's sales | one Keeper every 20 world years while they are known and unbeaten | Slow enough to see coming; each sale makes the news |
