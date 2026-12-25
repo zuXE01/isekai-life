@@ -3,6 +3,7 @@ import Modal from './Modal'
 import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fightPower, nearlyHopeless } from '../../engine/combat'
 import { fillNames } from '../../engine/people'
+import { couldKill } from '../../engine/risk'
 import { checkOdds, hasSkill } from '../../engine/skills'
 import type { Content, GameEvent, GameState, Life } from '../../engine/types'
 
@@ -50,6 +51,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
               {!!binds && !reason && <span className="reason"> · Binds {school?.name} for life</span>}
               {c.check && (hasSkill(life, 'appraisal_eye') || hasSkill(life, 'eye_of_verdicts')) &&
                 <span className="odds seal"> ({Math.round(checkOdds(life, c.check, content) * 100)}%)</span>}
+              {!c.fight && !reason && couldKill(life, c, content) && <span className="reason"> · This could kill you</span>}
               {c.fight && <span className="reason"> · Their power {c.fight.power} · yours {fightPower(life, content)}
                 {nearlyHopeless(life, content, c.fight.power) && ' · You will almost certainly die'}</span>}
               {reason !== null && <span className="reason"><span aria-hidden="true"> 🔒</span> — {reason}</span>}

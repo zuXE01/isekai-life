@@ -82,7 +82,7 @@
     "id": "tavern_keeper",
     "title": "Peaceful Tavern Keeper",
     "text": "You poured, you listened, and the ghost in the cellar never once paid its tab.",
-    "priority": 40,
+    "priority": 33,
     "requires": {
       "flag": [
         "ending_tavern_keeper"
@@ -116,7 +116,7 @@
     "id": "legend_of_the_rival",
     "title": "A Rival Worth Having",
     "text": "You and your rival shaped each other for good. Even the funeral was a competition.",
-    "priority": 38,
+    "priority": 32.5,
     "requires": {
       "flag": [
         "ending_legend_of_the_rival"
@@ -127,7 +127,7 @@
     "id": "beloved_bard",
     "title": "The Beloved Bard",
     "text": "Your last song was still on the lips of the crowd when the candles guttered out.",
-    "priority": 36,
+    "priority": 31,
     "requires": {
       "flag": [
         "ending_beloved_bard"
@@ -400,9 +400,7 @@
     "text": "Your deeds kept your name alive in the world’s telling.",
     "priority": 18,
     "requires": {
-      "worldFlag": [
-        "remembered_deed"
-      ]
+      "ownDeed": "remembered_deed"
     }
   },
   {

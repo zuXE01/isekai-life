@@ -1,7 +1,100 @@
 [
   {"id":"society_knighthood","title":"A Knight's Oath","text":"A local knight offers you a title and a place in the household guard.","ageRange":[16,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"maxClass":"noble","minGuildRank":"B"},"choices":[{"label":"Take the oath","outcomes":[{"chance":1,"effects":{"classShift":1}}]},{"label":"Decline politely","outcomes":[{"chance":1,"effects":{}}]}]},
-  {"id":"society_marriage_up","title":"A Match Above Your Station","text":"A respected family proposes a marriage that would change how the court sees you.","ageRange":[18,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"maxClass":"noble","hasRole":["lover"]},"choices":[{"label":"Accept the match","outcomes":[{"chance":1,"effects":{"classShift":1,"standing":5}}]},{"label":"Let them down gently","outcomes":[{"chance":1,"effects":{}}]}]},
-  {"id":"society_bought_title","title":"A Title for Sale","text":"A minor title can be purchased for two thousand gold, paperwork and a great deal of ink.","ageRange":[18,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"maxClass":"noble"},"choices":[{"label":"Pay 2,000 gold","requires":{"minGold":2000},"outcomes":[{"chance":1,"effects":{"gold":-2000,"classShift":1}}]},{"label":"Keep your money","outcomes":[{"chance":1,"effects":{}}]}]},
+  {
+    "id": "society_marriage_up",
+    "title": "A Match Above Your Station",
+    "text": "It turns out {lover} comes from a very respected family. They would like a wedding, and the court would look at you differently afterwards.",
+    "ageRange": [
+      18,
+      500
+    ],
+    "weight": 0.55,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "maxClass": "merchant",
+      "canWed": true,
+      "hasRole": [
+        "lover"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Marry {lover}",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "classShift": 1,
+              "standing": 5,
+              "marry": true,
+              "happiness": 10
+            },
+            "log": "You married {lover} in front of four hundred people who knew which fork to use."
+          }
+        ]
+      },
+      {
+        "label": "Say you would rather wait",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You said there was no hurry. {lover} agreed. Their aunt did not."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "society_bought_title",
+    "title": "A Title for Sale",
+    "text": "A minor title can be purchased for two thousand gold, paperwork and a great deal of ink.",
+    "ageRange": [
+      18,
+      500
+    ],
+    "weight": 0.55,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "maxClass": "merchant"
+    },
+    "choices": [
+      {
+        "label": "Pay 2,000 gold",
+        "requires": {
+          "minGold": 2000
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -2000,
+              "classShift": 1
+            },
+            "log": "You signed in eleven places. The ink was still wet when somebody bowed to you by mistake, and then on purpose."
+          }
+        ]
+      },
+      {
+        "label": "Keep your money",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You kept your money and your name, which was shorter anyway."
+          }
+        ]
+      }
+    ]
+  },
   {"id":"society_scandal","title":"A Public Scandal","text":"A rumor travels faster than the truth and leaves your family name in the mud.","ageRange":[16,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"merchant"},"choices":[{"label":"Face the crowd","outcomes":[{"chance":1,"effects":{"classShift":-1,"standing":-5}}]},{"label":"Say nothing","outcomes":[{"chance":1,"effects":{}}]}]},
   {"id":"society_debt","title":"The Debt Comes Due","text":"A lender arrives with the old papers and an expression that has practiced this moment.","ageRange":[18,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"merchant"},"choices":[{"label":"Accept the fall","outcomes":[{"chance":1,"effects":{"classShift":-1,"gold":-50}}]},{"label":"Argue for time","outcomes":[{"chance":1,"effects":{"happiness":-5}}]}]},
   {"id":"society_crime","title":"A Crime in the Square","text":"You are blamed for a crime you did not commit, and your word carries less weight than the accusation.","ageRange":[16,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"merchant"},"choices":[{"label":"Stand trial","outcomes":[{"chance":1,"effects":{"classShift":-1,"standing":-10}}]},{"label":"Leave town","outcomes":[{"chance":1,"effects":{"standing":-5}}]}]},

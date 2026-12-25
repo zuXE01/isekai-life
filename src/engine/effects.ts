@@ -1,5 +1,5 @@
 import { ages, yearsLost } from './ageing'
-import { fillNames, livingWithRole, makePerson, withAffinity } from './people'
+import { betrothed, fillNames, livingWithRole, makePerson, withAffinity } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
 import { addItem } from './gear'
@@ -116,6 +116,13 @@ export function applyEffects(
   if (effects.expel) {
     next.guild = undefined
     next.questBoard = []
+  }
+  if (effects.marry) {
+    const partner = betrothed(next)
+    if (partner) {
+      next.people = next.people.map((p) => p === partner ? { ...withAffinity(p, 10).person, role: 'spouse' } : p)
+      next.flags.married = true
+    }
   }
   if (effects.divorce) {
     next.people = next.people.map(p => p.alive && p.role === 'spouse'

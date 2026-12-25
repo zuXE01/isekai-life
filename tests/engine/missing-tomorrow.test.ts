@@ -48,7 +48,7 @@ function play(reload: boolean) {
 
   // Life one hears of the Stair. It takes three lives to reach the bottom.
   let game = grow(rollOrigin(42, content, { endingsUnlocked: [], recentEvents: [], totalLives: 0 }).game)
-  game = { ...game, world: { ...game.world, year: 1, flags: { ...game.world.flags, mystery_chapter_5_first: true, keeper_world_bow_gone: true } } }
+  game = { ...game, world: { ...game.world, year: 1, flags: { ...game.world.flags, mystery_chapter_5_first: true, mystery_clue: true, keeper_world_bow_gone: true } } }
   game = year(game)
   expect(availableActions(game, content).map((o) => o.label)).toContain('Go down the Endless Stair (from floor 1)')
   for (const landing of [30, 60, 100]) {

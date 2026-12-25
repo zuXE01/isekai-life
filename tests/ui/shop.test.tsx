@@ -9,8 +9,8 @@ import { entitlementKey,owned } from '../../src/platform/entitlements'
 import { webPurchases } from '../../src/platform/purchases'
 const content=loadContent()
 afterEach(()=>{cleanup();localStorage.clear()})
-it('does not present working purchase buttons on web',()=>{
-  const view=render(<Library slots={createSlots(localStorage)} content={content}/>)
+it('does not present working purchase buttons while the store is empty',()=>{
+  const view=render(<Library slots={createSlots(localStorage)} content={content} purchases={{...webPurchases}}/>)
   fireEvent.click(view.getByText('Shop'))
   expect(view.getByText('Not available on this device')).toBeTruthy()
   expect(view.getByText('Restore purchases').hasAttribute('disabled')).toBe(true)
@@ -25,4 +25,10 @@ it('keeps the last played life usable and the other extra slot readable after a 
   expect(slots.read(4)).toBeTruthy()
   fireEvent.click(view.getByRole('button',{name:/Slot 6/}))
   await view.findByTestId('age')
+})
+it('has no Shop until something can be bought',()=>{
+  const view=render(<Library slots={createSlots(localStorage)} content={content}/>)
+  expect(view.queryByText('Shop')).toBeNull()
+  fireEvent.click(view.getByText('Settings'))
+  expect(view.queryByText('Shop')).toBeNull()
 })

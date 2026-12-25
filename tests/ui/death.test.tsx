@@ -8,6 +8,7 @@ import type { Person } from '../../src/engine/types'
 import { memorySaveStore, serialize } from '../../src/platform/save'
 import { createGameStore } from '../../src/store/game'
 import App from '../../src/ui/App'
+import DeathScreen from '../../src/ui/screens/DeathScreen'
 
 afterEach(cleanup)
 const content = loadContent()
@@ -41,4 +42,11 @@ describe('Death screen and heirs', () => {
     await deadWith([kid({ id: 'p82', name: 'Corin', role: 'spouse', bornAt: -2 })])
     expect(screen.getByText(/beside Corin,/)).toBeTruthy()
   })
+})
+
+it('does not offer a revival it cannot give', () => {
+  const g = newGame(42, content)
+  const game = finishLife({ ...g, pending: [], life: { ...g.life, age: 30, alive: false, deathCause: 'health' } }, content)
+  render(<DeathScreen game={game} content={content} onNewLife={() => {}} onContinueAs={() => {}} />)
+  expect(screen.queryByRole('button', { name: /Revive/ })).toBeNull()
 })

@@ -117,6 +117,10 @@ export const RequiresSchema = z.object({
   dreamOf: z.string().optional(),
   minMemoryCount: z.number().int().min(0).optional(),
   hasLivingPerson: z.boolean().optional(),
+  /** A grown lover, and nobody married to you yet. */
+  canWed: z.literal(true).optional(),
+  /** A deed with this id, done in this very life. */
+  ownDeed: z.string().optional(),
   mysteryChapter: z.number().int().min(0).optional(),
   minIdeas: z.number().int().min(0).optional(),
   /** At least one free bag slot. */
@@ -156,6 +160,8 @@ export const EffectsSchema = z.object({
   unlockEnding: z.string().optional(),
   addPerson: z.object({ role: z.enum(['friend', 'rival', 'lover']) }).optional(),
   divorce: z.boolean().optional(),
+  /** The closest grown lover becomes the spouse. */
+  marry: z.literal(true).optional(),
   adopt: z.boolean().optional(),
   expel: z.boolean().optional(),
   /** Default to the person named on the card. */

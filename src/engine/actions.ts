@@ -35,7 +35,7 @@ import { price, worldDangerMod } from './world'
 import { bargainPriceOptions, canBargain, changeFavour } from './goddess'
 import { reactToRise } from './lives'
 import {
-  businessOf, businessSaleValue, propertyBuyPrice, propertyOf, propertySaleValue,
+  businessOf, businessSaleGold, propertyBuyPrice, propertyOf, propertySaleGold,
   propertyUpgradeCost, runManage, updateHoldingFlags,
 } from './holdings'
 import {
@@ -370,7 +370,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   for (const owned of life.inventory) {
     const item = itemOf(owned, content)
     if (!item) continue
-    const sale = Math.floor(item.price / 2)
+    const sale = adjustGold(life, Math.floor(item.price / 2))
     const reason = owned.soulName ? 'It would not forgive you' : tooYoungForShop
     out.push(opt({ type: 'sell', uid: owned.uid }, `Sell ${item.name} (${sale} gold)`, reason, true))
   }
@@ -418,7 +418,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       ))
     }
     if (life.home !== owned.uid) out.push(opt({ type: 'move_in', uid: owned.uid }, `Move into ${property.name}`, undefined, true))
-    out.push(opt({ type: 'sell_property', uid: owned.uid }, `Sell ${property.name} (${propertySaleValue(owned, content)} gold)`, undefined, true))
+    out.push(opt({ type: 'sell_property', uid: owned.uid }, `Sell ${property.name} (${propertySaleGold(life, owned, content)} gold)`, undefined, true))
   }
   for (const business of content.businesses) {
     const reason = tooYoung(16) ??
@@ -435,7 +435,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
       `Manage ${business.name} (level ${owned.level})`,
       owned.level >= 5 ? 'Already at level 5' : undefined,
     ))
-    out.push(opt({ type: 'sell_business', uid: owned.uid }, `Sell ${business.name} (${businessSaleValue(owned, content)} gold)`, undefined, true))
+    out.push(opt({ type: 'sell_business', uid: owned.uid }, `Sell ${business.name} (${businessSaleGold(life, owned, content)} gold)`, undefined, true))
   }
   if (life.raceId === 'slime') {
     const budCount = life.people.filter((person) => person.alive && person.bud).length
@@ -982,8 +982,8 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       const check = rollCheck(life, { stat: t.stat, dc: n.dc }, rng, content)
       if (check.fateUsed) life.flags = { ...life.flags, fates_favor_used: true }
       if (check.success) {
-        const reward = Math.round(n.gold * (1 + 0.1 * standingTierValue(life))*(state.world.flags['war_'+life.kingdom]?1.25:1))
-        life.gold += adjustGold(life, reward)
+        const reward = adjustGold(life, Math.round(n.gold * (1 + 0.1 * standingTierValue(life))*(state.world.flags['war_'+life.kingdom]?1.25:1)))
+        life.gold += reward
         life.guild = { ...life.guild!, reputation: life.guild!.reputation + n.rep }
         logs.push(`Quest done: ${t.title} (+${reward} gold, +${n.rep} rep).`)
         const r = gainXp(life, n.xp, content)
@@ -1038,13 +1038,14 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       life.flags={...life.flags,lost_duels:r.won?0:Number(life.flags.lost_duels??0)+1}
       rngState = rng.state()
       if (r.won) {
-        life.gold += adjustGold(life, d.purse)
+        const purse = adjustGold(life, d.purse)
+        life.gold += purse
         const flag = `beat_${d.id}`
         if (!life.flags[flag]) {
           life.flags = { ...life.flags, [flag]: true }
           if (life.guild) life.guild = { ...life.guild, reputation: life.guild.reputation + d.rep }
         }
-        logs.push(`You beat ${d.name} in a duel (+${d.purse} gold).`)
+        logs.push(`You beat ${d.name} in a duel (+${purse} gold).`)
       } else {
         life.health = clamp(life.health - reduceLoss(r.healthLoss, life, content), 0, 100)
         logs.push(`${d.name} beat you in a duel.`)
@@ -1175,8 +1176,8 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       const item = itemOf(owned, content)!
       const equipped = { ...life.equipped }
       for (const slot of ['weapon', 'armor', 'accessory'] as const) if (equipped[slot] === owned.uid) delete equipped[slot]
-      const gold = Math.floor(item.price / 2)
-      life = { ...life, gold: life.gold + adjustGold(life, gold), equipped, inventory: life.inventory.filter((item) => item.uid !== owned.uid) }
+      const gold = adjustGold(life, Math.floor(item.price / 2))
+      life = { ...life, gold: life.gold + gold, equipped, inventory: life.inventory.filter((item) => item.uid !== owned.uid) }
       logs.push(`You sold ${item.name} for ${gold} gold.`)
       break
     }
@@ -1230,7 +1231,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     case 'buy_property': {
       const property = content.properties.find((entry) => entry.id === action.property)!
       const cost = propertyBuyPrice(life, property, content, state.world)
-      const owned = { uid: `h${life.nextHoldingUid}`, propertyId: property.id, level: 0, unpaid: 0 }
+      const owned = { uid: `h${life.nextHoldingUid}`, propertyId: property.id, level: 0, unpaid: 0, paid: cost }
       life = {
         ...life,
         gold: life.gold - cost,
@@ -1264,10 +1265,10 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     case 'sell_property': {
       const owned = life.properties.find((entry) => entry.uid === action.uid)!
       const property = propertyOf(owned, content)!
-      const gold = propertySaleValue(owned, content)
+      const gold = propertySaleGold(life, owned, content)
       life = {
         ...life,
-        gold: life.gold + adjustGold(life, gold),
+        gold: life.gold + gold,
         properties: life.properties.filter((entry) => entry.uid !== owned.uid),
         home: life.home === owned.uid ? undefined : life.home,
       }
@@ -1296,10 +1297,10 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     case 'sell_business': {
       const owned = life.businesses.find((entry) => entry.uid === action.uid)!
       const business = businessOf(owned, content)!
-      const gold = businessSaleValue(owned, content)
+      const gold = businessSaleGold(life, owned, content)
       life = {
         ...life,
-        gold: life.gold + adjustGold(life, gold),
+        gold: life.gold + gold,
         businesses: life.businesses.filter((entry) => entry.uid !== owned.uid),
       }
       logs.push(`You sold ${business.name} for ${gold} gold.`)

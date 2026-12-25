@@ -2,7 +2,8 @@ import { combatPower, floorDanger } from './combat'
 import { reduceLoss } from './gear'
 import { partyBonus } from './people'
 import { hasSkill } from './skills'
-import type { Content, Dungeon, Life } from './types'
+import { applyEffects } from './effects'
+import type { Choice, Content, Dungeon, Life } from './types'
 import { traitsOf } from './vocation'
 
 const ALMOST_CERTAIN = 0.8
@@ -43,4 +44,14 @@ export function diveWarning(life: Life, content: Content, dungeon: Dungeon, floo
     return `${closest.name} will almost certainly die`
   }
   return undefined
+}
+
+/** Whether an ordinary choice can end the life, by itself or through a wound this body cannot take. One that always does says so itself. */
+export function couldKill(life: Life, choice: Choice, content: Content): boolean {
+  const branches = [...(choice.outcomes ?? []), choice.success, choice.failure]
+  if (branches.every((branch) => !branch || branch.effects?.death)) return false
+  return branches.some((branch) => {
+    const { death, health = 0 } = branch?.effects ?? {}
+    return !!death || (health < 0 && applyEffects(life, { health }, content).life.health <= 0)
+  })
 }

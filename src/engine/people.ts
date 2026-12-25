@@ -122,6 +122,11 @@ export function birthFamily(life: Life, content: Content, rng: Rng): Person[] {
   return draft.people
 }
 
+/** The lover a wedding card is about. */
+export function betrothed(life: Life): Person | undefined {
+  return livingWithRole(life, 'spouse').length ? undefined : livingWithRole(life, 'lover').find((p) => personAge(life, p) >= 18)
+}
+
 export function partyBonus(life: Life): number {
   return life.people.filter((p) => p.alive && p.inParty).reduce((n, p) => n + Math.floor(p.power / 4), 0)
 }

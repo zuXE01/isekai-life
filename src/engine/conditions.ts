@@ -1,5 +1,6 @@
 import { jobLevelOf } from './vocation'
 import { rankIndex } from './guild'
+import { betrothed } from './people'
 import { masteryTitle, rankIn } from './training'
 import { CLASS_RANK, effectiveStanding } from './society'
 import { evolutionChoiceReason } from './evolution'
@@ -15,6 +16,9 @@ type Seen = Pick<GameState, 'world'> & Partial<Pick<GameState, 'seeds' | 'bloodl
 
 export function meetsRequires(life: Life, req: Requires | undefined, content: Content, state?: Seen): boolean {
   if (!req) return true
+  if (req.canWed && !betrothed(life)) return false
+  if (req.ownDeed && !state?.world.deeds.some((deed) => deed.id === req.ownDeed && deed.by === life.name &&
+    deed.year >= state.world.year - life.age && (!state.bloodline || deed.generation === state.bloodline.generation))) return false
   if (req.minAge !== undefined && life.age < req.minAge) return false
   if (req.minBossKills && Object.keys(life.flags).filter(k => k.startsWith('boss_') && life.flags[k]).length < req.minBossKills) return false
   if (req.adultChild && !life.people.some(p => p.alive && p.role === 'child' && life.age - p.bornAt >= 18)) return false

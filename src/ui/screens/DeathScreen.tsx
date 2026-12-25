@@ -36,9 +36,7 @@ export default function DeathScreen({ busy,revive,game, content, onNewLife, onCo
       </p>
       {life.epitaph && <p className="epitaph" aria-label="Epitaph">{life.epitaph}</p>}
       {bloodline.name && <p className="lineage">Generation {bloodline.generation} of the {bloodline.name} line</p>}
-      {canRevive(game) && <button className="big-button secondary" disabled={busy||!revive} onClick={revive}>
-        {revive?'Revive once':'Revive · Not available right now'}
-      </button>}
+      {revive && canRevive(game) && <button className="big-button secondary" disabled={busy} onClick={revive}>Revive once</button>}
       {heirCandidates(game).map((child) => (
         <button disabled={busy} key={child.id} className="big-button secondary" onClick={() => onContinueAs(child.id)}>
           <span aria-hidden="true"><ShieldView scale={2} arms={{field:raceField(child.raceId,content),division:"plain",charges:[]}}/></span>

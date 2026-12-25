@@ -48,6 +48,8 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
   content:Content, slots:Slots, ads?:AdService, purchases?:PurchaseService
 }) {
   const [rights,setRights]=useState(()=>cached(slots.db))
+  // The web build has no store behind it, so there is nothing to show.
+  const selling=purchases!==webPurchases
   const [waiting,setWaiting]=useState(false)
   const update=(next:Entitlements)=>{
     slots.db.setItem(entitlementKey,JSON.stringify(next))
@@ -146,12 +148,12 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
         </section>
       })}
       <button onClick={() => setPage('endings')}>Endings · {meta.endingsUnlocked.length}/{content.endings.length}</button>
-      <button onClick={()=>setPage('shop')}>Shop</button>
+      {selling && <button onClick={()=>setPage('shop')}>Shop</button>}
       <button onClick={() => setPage('settings')}>Settings</button>
     </>
     }
     if (page === 'settings') return <><h1>Settings</h1>
-      <button onClick={()=>setPage('shop')}>Shop</button>
+      {selling && <button onClick={()=>setPage('shop')}>Shop</button>}
       {rights.frames.length>0 && <label>Shield frame<select value={meta.settings.frame??''}
         onChange={e=>attempt(()=>{
           const next={...meta,settings:{...meta.settings,frame:e.target.value}}
@@ -186,12 +188,12 @@ export default function Library({ content,slots,ads=webAds,purchases=webPurchase
           <button disabled={waiting} onClick={() => { change({step:'rebirth', chosen:id}); setGift(skill) }}>Choose {skill.name}</button></section>
       })}
       {!origin.rerolls && <button onClick={() => change({origin:rerollOffers(origin,content)})}>Ask for other gifts (1 left)</button>}
-      {origin.rerolls===1 && <button disabled={waiting || (!rights.removeAds&&!ads.ready('reroll'))} onClick={async()=>{
+      {origin.rerolls===1 && (rights.removeAds||ads.ready('reroll')) && <button disabled={waiting} onClick={async()=>{
         setWaiting(true)
         if(await reward(ads,'reroll',rights.removeAds)) change({origin:rerollOffers(origin,content,{extra:true})})
         else setError('Not available right now')
         setWaiting(false)
-      }}>{rights.removeAds?'One extra reroll':ads.ready('reroll')?'Watch an ad to reroll':'Extra reroll · Not available right now'}</button>}</>
+      }}>{rights.removeAds?'One extra reroll':'Watch an ad to reroll'}</button>}</>
     const customize=(patch:Partial<typeof life>)=>change({origin:{...origin,game:{...origin.game,life:{...life,...patch}}}})
     const race=content.races.find(r=>r.id===life.raceId)!
     return <><h1>Reborn as {life.name}</h1>

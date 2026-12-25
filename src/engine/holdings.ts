@@ -21,6 +21,18 @@ export function propertyUpgradeCost(property: Property, level: number): number {
   return Math.floor(property.price * 0.5 * (level + 1))
 }
 
+/** What a sale puts in this life's purse. Never more than was spent, however golden the touch. */
+export function propertySaleGold(life: Life, owned: OwnedProperty, content: Content): number {
+  const property = propertyOf(owned, content)
+  if (!property) return 0
+  const upgrades = Array.from({ length: owned.level }, (_, level) => propertyUpgradeCost(property, level)).reduce((sum, cost) => sum + cost, 0)
+  return Math.min(adjustGold(life, propertySaleValue(owned, content)), (owned.paid ?? Infinity) + upgrades)
+}
+
+export function businessSaleGold(life: Life, owned: OwnedBusiness, content: Content): number {
+  return Math.min(adjustGold(life, businessSaleValue(owned, content)), businessOf(owned, content)?.startCost ?? 0)
+}
+
 export function propertySaleValue(owned: OwnedProperty, content: Content): number {
   const property = propertyOf(owned, content)
   if (!property) return 0
@@ -30,7 +42,8 @@ export function propertySaleValue(owned: OwnedProperty, content: Content): numbe
 
 export function businessSaleValue(owned: OwnedBusiness, content: Content): number {
   const business = businessOf(owned, content)
-  return business ? Math.floor(business.startCost * owned.level * 0.6) : 0
+  // A well run place sells for more, but its worth is in keeping it.
+  return business ? Math.floor(business.startCost * (0.6 + 0.06 * (owned.level - 1))) : 0
 }
 
 export function runManage(
@@ -154,8 +167,8 @@ export function runEconomy(
 }
 
 export function holdingSaleTotal(life: Life, content: Content): number {
-  return life.properties.reduce((sum, property) => sum + propertySaleValue(property, content), 0) +
-    life.businesses.reduce((sum, business) => sum + businessSaleValue(business, content), 0)
+  return life.properties.reduce((sum, property) => sum + propertySaleGold(life, property, content), 0) +
+    life.businesses.reduce((sum, business) => sum + businessSaleGold(life, business, content), 0)
 }
 
 export function liquidateHoldings(state: GameState, content: Content): GameState {
@@ -163,7 +176,7 @@ export function liquidateHoldings(state: GameState, content: Content): GameState
   const amount = holdingSaleTotal(state.life, content)
   let life: Life = {
     ...state.life,
-    gold: state.life.gold + adjustGold(state.life, amount),
+    gold: state.life.gold + amount,
     properties: [],
     businesses: [],
     home: undefined,

@@ -167,6 +167,8 @@ export const LifeSchema = z.object({
     propertyId: z.string().min(1),
     level: z.number().int().min(0).max(3),
     unpaid: z.number().int().min(0).max(2),
+    /** What it was bought for. Homes bought before this was recorded have none. */
+    paid: z.number().optional(),
   })).max(5),
   businesses: z.array(z.object({
     uid: z.string().min(1),

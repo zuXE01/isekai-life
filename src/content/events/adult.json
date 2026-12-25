@@ -604,7 +604,7 @@
   {
     "id": "adult_romance_proposal",
     "title": "A Question at Sunset",
-    "text": "Someone you care about takes your hand and goes pink. It is clear what is coming.",
+    "text": "{lover} takes your hand at sunset and goes pink. It is clear what is coming.",
     "ageRange": [
       20,
       50
@@ -612,11 +612,9 @@
     "weight": 8,
     "once": true,
     "requires": {
-      "flag": [
-        "had_crush"
-      ],
-      "notFlag": [
-        "married"
+      "canWed": true,
+      "hasRole": [
+        "lover"
       ]
     },
     "choices": [
@@ -627,11 +625,9 @@
             "chance": 1,
             "effects": {
               "happiness": 20,
-              "flag": {
-                "married": true
-              }
+              "marry": true
             },
-            "log": "You said yes. There was cake."
+            "log": "You said yes to {lover}. There was cake."
           }
         ]
       },
@@ -643,7 +639,7 @@
             "effects": {
               "happiness": -4
             },
-            "log": "You asked for time. They gave it, with a small smile."
+            "log": "You asked {lover} for time. They gave it, with a small smile."
           }
         ]
       }
