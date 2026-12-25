@@ -1,0 +1,110 @@
+[
+  {
+    "id": "verdant_fever",
+    "name": "The Verdant Fever",
+    "kingdoms": "one",
+    "chance": 0.025,
+    "duration": [
+      2,
+      5
+    ],
+    "priceMod": 1.08,
+    "dangerMod": 1.15,
+    "startNews": "A fever passes through the farms. Healers have run out of quiet rooms.",
+    "endNews": "The fever eases, leaving fields tired but green."
+  },
+  {
+    "id": "roadwardens",
+    "name": "The Roadwardens’ Campaign",
+    "kingdoms": "two",
+    "chance": 0.03,
+    "duration": [
+      3,
+      7
+    ],
+    "priceMod": 1.04,
+    "dangerMod": 0.8,
+    "startNews": "Roadwardens patrol the main roads in pairs and very large hats.",
+    "endNews": "The campaign ends; the hats return to storage."
+  },
+  {
+    "id": "ash_siege",
+    "name": "The Ashmoor Border War",
+    "kingdoms": "one",
+    "chance": 0.018,
+    "duration": [
+      3,
+      8
+    ],
+    "priceMod": 1.12,
+    "dangerMod": 1.25,
+    "startNews": "Ashmoor closes its border after a disputed watchtower changes hands.",
+    "endNews": "The border quiets. Both sides claim the watchtower."
+  },
+  {
+    "id": "salt_trade",
+    "name": "The Saltwind Trade Boom",
+    "kingdoms": "one",
+    "chance": 0.04,
+    "duration": [
+      2,
+      4
+    ],
+    "priceMod": 0.88,
+    "startNews": "Ships arrive heavy with salt and light on patience.",
+    "endNews": "The trade rush ebbs; the docks can hear themselves think."
+  },
+  {
+    "id": "moon_bloom",
+    "name": "The Moonbloom",
+    "kingdoms": "all",
+    "chance": 0.035,
+    "duration": [
+      1,
+      3
+    ],
+    "priceMod": 0.96,
+    "startNews": "Moonbloom flowers open across the kingdoms. Bees behave unusually well.",
+    "endNews": "The petals close, and the bees return to their old opinions."
+  },
+  {
+    "id": "wolf_migration",
+    "name": "The Grey Migration",
+    "kingdoms": "two",
+    "chance": 0.025,
+    "duration": [
+      2,
+      5
+    ],
+    "dangerMod": 0.9,
+    "startNews": "Wolfkin families cross the northern roads in a careful, singing procession.",
+    "endNews": "The Grey Migration reaches its new home."
+  },
+  {
+    "id": "guild_strike",
+    "name": "The Guild Hall Strike",
+    "kingdoms": "one",
+    "chance": 0.02,
+    "duration": [
+      1,
+      4
+    ],
+    "priceMod": 1.05,
+    "dangerMod": 1.08,
+    "startNews": "Guild clerks stop work after discovering the “temporary” forms are permanent.",
+    "endNews": "Guild halls reopen. The forms remain, somehow."
+  },
+  {
+    "id": "long_rain",
+    "name": "The Long Rain",
+    "kingdoms": "all",
+    "chance": 0.04,
+    "duration": [
+      1,
+      3
+    ],
+    "dangerMod": 1.1,
+    "startNews": "A warm rain settles over the world and makes every road a thoughtful stream.",
+    "endNews": "The Long Rain lifts. Everyone checks their boots."
+  }
+]

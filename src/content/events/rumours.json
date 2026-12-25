@@ -1,0 +1,432 @@
+[
+  {
+    "id": "rumour_01",
+    "title": "They Say the Well Sings",
+    "text": "They say the old well sings after rain. The tune is mostly complaints about buckets.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_02",
+    "title": "Rumour at the Guild Desk",
+    "text": "They say the guild has a secret room. It is probably where they keep the forms.",
+    "speaker": "{rival}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "rival"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_03",
+    "title": "The Market Whisper",
+    "text": "They say a merchant is selling luck by the handful. The price is suspiciously exact.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "seed": {
+                "id": "rumour_old_debt",
+                "event": "seed_old_debt_echo",
+                "inYears": [
+                  2,
+                  4
+                ],
+                "carry": "life"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_04",
+    "title": "A Story in the Ferry Queue",
+    "text": "They say the coast wind can carry a person’s name three towns over.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_05",
+    "title": "A Useful Warning",
+    "text": "They say a certain road is safe, which is how you know to ask for details.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_06",
+    "title": "They Say the Well Sings",
+    "text": "They say the old well sings after rain. The tune is mostly complaints about buckets.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_07",
+    "title": "Rumour at the Guild Desk",
+    "text": "They say the guild has a secret room. It is probably where they keep the forms.",
+    "speaker": "{rival}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "rival"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_08",
+    "title": "The Market Whisper",
+    "text": "They say a merchant is selling luck by the handful. The price is suspiciously exact.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_09",
+    "title": "A Story in the Ferry Queue",
+    "text": "They say the coast wind can carry a person’s name three towns over.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_10",
+    "title": "A Useful Warning",
+    "text": "They say a certain road is safe, which is how you know to ask for details.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_11",
+    "title": "They Say the Well Sings",
+    "text": "They say the old well sings after rain. The tune is mostly complaints about buckets.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_12",
+    "title": "Rumour at the Guild Desk",
+    "text": "They say the guild has a secret room. It is probably where they keep the forms.",
+    "speaker": "{rival}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "rival"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_13",
+    "title": "The Market Whisper",
+    "text": "They say a merchant is selling luck by the handful. The price is suspiciously exact.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_14",
+    "title": "A Story in the Ferry Queue",
+    "text": "They say the coast wind can carry a person’s name three towns over.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rumour_15",
+    "title": "A Useful Warning",
+    "text": "They say a certain road is safe, which is how you know to ask for details.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "rumour",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  }
+]

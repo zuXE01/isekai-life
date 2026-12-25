@@ -7,7 +7,7 @@
       60,
       999
     ],
-    "weight": 15,
+    "weight": 4,
     "cooldown": 6,
     "choices": [
       {
@@ -36,6 +36,10 @@
           }
         ]
       }
+    ],
+    "tags": [
+      "debate",
+      "lead"
     ]
   },
   {
@@ -46,7 +50,7 @@
       60,
       999
     ],
-    "weight": 14,
+    "weight": 4,
     "cooldown": 4,
     "choices": [
       {
@@ -85,7 +89,7 @@
       60,
       999
     ],
-    "weight": 12,
+    "weight": 5,
     "cooldown": 5,
     "choices": [
       {
@@ -132,7 +136,7 @@
       60,
       999
     ],
-    "weight": 10,
+    "weight": 6,
     "once": true,
     "requires": {
       "noJob": false
@@ -211,7 +215,7 @@
       60,
       999
     ],
-    "weight": 9,
+    "weight": 4,
     "once": true,
     "requires": {
       "noJob": false
@@ -225,11 +229,10 @@
         },
         "success": {
           "effects": {
-            "unlockEnding": "last_adventure",
             "happiness": 25,
             "xp": 40
           },
-          "log": "You set out at dawn and vanished into legend."
+          "log": "You set out at dawn and came home a month later with a limp and a much better story."
         },
         "failure": {
           "effects": {

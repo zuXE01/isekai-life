@@ -1,0 +1,10 @@
+[
+  { "id": "tavern", "name": "Tavern", "job": "bard", "startCost": 180, "baseIncome": 24, "text": "A welcoming room for meals, music and news." },
+  { "id": "smithy", "name": "Smithy", "job": "smith", "startCost": 260, "baseIncome": 34, "text": "A working forge that turns skill into useful goods." },
+  { "id": "farmstead", "name": "Farmstead", "job": "farmer", "startCost": 110, "baseIncome": 28, "text": "A small holding with patient, dependable yields." },
+  { "id": "trading_house", "name": "Trading House", "job": "merchant", "startCost": 400, "baseIncome": 48, "text": "A counting room that connects distant markets." },
+  { "id": "stables", "name": "Stables", "job": "tamer", "startCost": 220, "baseIncome": 30, "text": "Good care keeps mounts and travellers moving." },
+  { "id": "fencing_hall", "name": "Fencing Hall", "job": "swordsman", "startCost": 300, "baseIncome": 36, "text": "Students pay to learn a steady hand and foot." },
+  { "id": "apothecary", "name": "Apothecary", "job": "cleric", "startCost": 280, "baseIncome": 38, "text": "A careful shop for remedies and common comforts." },
+  { "id": "travelling_troupe", "name": "Travelling Troupe", "job": "bard", "startCost": 85, "baseIncome": 22, "text": "A small company brings songs to markets and inns." }
+]

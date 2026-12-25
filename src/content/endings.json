@@ -81,7 +81,7 @@
   {
     "id": "tavern_keeper",
     "title": "Peaceful Tavern Keeper",
-    "text": "You poured, you listened, and you never once drew a sword in the taproom.",
+    "text": "You poured, you listened, and the ghost in the cellar never once paid its tab.",
     "priority": 40,
     "requires": {
       "flag": [
@@ -92,13 +92,12 @@
   {
     "id": "claimed_by_the_dungeon",
     "title": "Claimed by the Dungeon",
-    "text": "The third floor keeps what it takes. Your boots were found later, neatly set side by side.",
+    "text": "The dungeon keeps what it takes. Your boots were found later, neatly set side by side.",
     "priority": 35,
     "requires": {
       "deathCause": [
         "dungeon_trap",
-        "dungeon",
-        "quest"
+        "dungeon"
       ]
     }
   },
@@ -196,6 +195,275 @@
     "priority": 28,
     "requires": {
       "minBonds": 5
+    }
+  },
+  {
+    "id": "bound_to_the_blade",
+    "title": "Bound to the Blade",
+    "text": "Your soul-forged weapon stayed beside you to the very end.",
+    "priority": 8,
+    "requires": {
+      "flag": [
+        "soul_forged_30"
+      ]
+    }
+  },
+  {
+    "id": "the_dragon_collector",
+    "title": "The Dragon Collector",
+    "text": "Your collection of heroic treasures became a legend of its own.",
+    "priority": 7,
+    "requires": {
+      "flag": [
+        "heroic_hoard"
+      ]
+    }
+  },
+  {
+    "id": "the_slime_who_became_someone",
+    "title": "The Slime Who Became Someone",
+    "text": "You began as a ripple in a spring and left as a name spoken with affection.",
+    "priority": 26,
+    "requires": {
+      "race": [
+        "slime"
+      ],
+      "minStanding": 40,
+      "flag": [
+        "has_name"
+      ]
+    }
+  },
+  {
+    "id": "goblin_highlord",
+    "title": "Goblin Highlord",
+    "text": "The clans gathered beneath your banner, and none mistook a small beginning for a small future.",
+    "priority": 32,
+    "requires": {
+      "race": [
+        "goblin"
+      ],
+      "minTribeRank": 5
+    }
+  },
+  {
+    "id": "from_dirt_to_crown_court",
+    "title": "From Dirt to Crown Court",
+    "text": "You began with little and rose to stand among the highest houses.",
+    "priority": 24,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "flag": [
+        "class_rose"
+      ],
+      "minClass": "noble"
+    }
+  },
+  {
+    "id": "never_touched_magic_never_needed_it",
+    "title": "Never Touched Magic, Never Needed It",
+    "text": "You never awakened the gift, yet your life was full in every way that mattered.",
+    "priority": 22,
+    "requires": {
+      "awakened": false,
+      "minAge": 60,
+      "job": [
+        "swordsman",
+        "lancer",
+        "archer",
+        "brawler",
+        "scout",
+        "tamer",
+        "merchant",
+        "smith",
+        "farmer",
+        "bard"
+      ]
+    }
+  },
+  {
+    "id": "the_hero_who_answered",
+    "title": "The Hero Who Answered",
+    "text": "The Calamity fell, and when the world called, you answered.",
+    "priority": 90,
+    "requires": {
+      "flag": [
+        "ascended_hero"
+      ]
+    }
+  },
+  {
+    "id": "the_demon_sovereign",
+    "title": "The Demon Sovereign",
+    "text": "You took the crown that should have destroyed you, and the world learned to fear your name.",
+    "priority": 95,
+    "requires": {
+      "flag": [
+        "demon_sovereign"
+      ]
+    }
+  },
+  {
+    "id": "the_saint_of_small_mercies",
+    "title": "The Saint of Small Mercies",
+    "text": "The kindness you gave in quiet moments became the miracle people remembered.",
+    "priority": 85,
+    "requires": {
+      "flag": [
+        "saint"
+      ]
+    }
+  },
+  {
+    "id": "the_thing_in_the_bell_tower",
+    "title": "The Thing in the Bell Tower",
+    "text": "The bells rang for a name that no longer belonged to the world.",
+    "priority": 80,
+    "requires": {
+      "deathCause": [
+        "lost_control"
+      ]
+    }
+  },
+  {
+    "id": "a_step_from_godhood",
+    "title": "A Step from Godhood",
+    "text": "You reached the final step. What came next remains beyond every witness.",
+    "priority": 78,
+    "requires": {
+      "onPath": [
+        "chronicler",
+        "masked_one",
+        "gambler",
+        "ember"
+      ],
+      "maxStep": 5
+    }
+  },
+  {
+    "id": "the_peaceful_tavern_keeper",
+    "title": "The Peaceful Tavern Keeper",
+    "text": "You made a home for travellers and friends, and the tavern kept its lamps lit long after you were gone.",
+    "priority": 52,
+    "requires": {
+      "flag": [
+        "tavern_3"
+      ],
+      "deathCause": [
+        "old_age"
+      ]
+    }
+  },
+  {
+    "id": "lord_of_many_roofs",
+    "title": "Lord of Many Roofs",
+    "text": "Across the kingdoms, doors opened in your name and roofs sheltered those who needed them.",
+    "priority": 54,
+    "requires": {
+      "flag": [
+        "many_roofs"
+      ]
+    }
+  },
+  {
+    "id": "the_merchant_prince",
+    "title": "The Merchant Prince",
+    "text": "Two great enterprises reached their height beneath your hand.",
+    "priority": 56,
+    "requires": {
+      "flag": [
+        "merchant_prince"
+      ]
+    }
+  },
+  {
+    "id": "the_one_who_was_remembered",
+    "title": "The One Who Was Remembered",
+    "text": "Your deeds kept your name alive in the world’s telling.",
+    "priority": 18,
+    "requires": {
+      "worldFlag": [
+        "remembered_deed"
+      ]
+    }
+  },
+  {
+    "id": "the_goddess_s_chosen",
+    "title": "The Goddess’s Chosen",
+    "text": "At the last, the goddess remembered every prayer.",
+    "priority": 70,
+    "requires": {
+      "minFavour": 50
+    }
+  },
+  {
+    "id": "the_heretic_who_was_right",
+    "title": "The Heretic Who Was Right",
+    "text": "The second mystery chapter proved that your doubts had teeth.",
+    "priority": 75,
+    "requires": {
+      "maxFavour": -50,
+      "mysteryChapter": 2
+    }
+  },
+  {
+    "id": "the_inventor_from_elsewhere",
+    "title": "The Inventor from Elsewhere",
+    "text": "Three ideas from another world became part of this one.",
+    "priority": 72,
+    "requires": {
+      "minIdeas": 3
+    }
+  },
+  {
+    "id": "crowned_by_a_secret",
+    "title": "Crowned by a Secret",
+    "text": "A hidden birthright changed the shape of the court.",
+    "priority": 90,
+    "requires": {
+      "flag": [
+        "secret_royal_revealed"
+      ],
+      "minClass": "royal"
+    }
+  },
+  {
+    "id": "last_contract",
+    "title": "An Unclaimed Fee",
+    "text": "Your last contract stayed on the guild board. Nobody would take your name off it.",
+    "priority": 75,
+    "requires": {
+      "deathCause": [
+        "quest"
+      ]
+    }
+  },
+  {
+    "id": "last_visit",
+    "title": "Visiting Hours",
+    "text": "The healer asked for quiet. Your friends took turns whispering terrible jokes until morning.",
+    "priority": 35,
+    "requires": {
+      "deathCause": [
+        "illness"
+      ],
+      "hasRole": [
+        "friend"
+      ]
+    }
+  },
+  {
+    "id": "taken_by_the_cough",
+    "title": "The Window Left Open",
+    "text": "The fever broke at dawn. You slipped away with the last of the cool night air.",
+    "priority": 34,
+    "requires": {
+      "deathCause": [
+        "illness"
+      ]
     }
   }
 ]

@@ -20,11 +20,11 @@ describe('applyEffects', () => {
   })
   it('addSkill adds once', () => {
     const once = applyEffects(makeLife(), { addSkill: 's1' }, makeContent({
-      skills: [{ id: 's1', name: 'S', tier: 'extra', text: 't', cheat: false }],
+      skills: [{ id: 's1', name: 'S', tier: 'uncommon', text: 't', cheat: false }],
     }))
-    expect(once.life.skills).toEqual([{ skillId: 's1', tier: 'extra' }])
+    expect(once.life.skills).toEqual([{ skillId: 's1', tier: 'uncommon' }])
     const twice = applyEffects(once.life, { addSkill: 's1' }, makeContent({
-      skills: [{ id: 's1', name: 'S', tier: 'extra', text: 't', cheat: false }],
+      skills: [{ id: 's1', name: 'S', tier: 'uncommon', text: 't', cheat: false }],
     }))
     expect(twice.life.skills).toHaveLength(1)
   })

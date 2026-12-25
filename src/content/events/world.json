@@ -1,0 +1,48 @@
+[
+  { "id": "world_arrive_verdane", "title": "The Green Heart", "text": "The road opens into Verdane's green heartland.", "ageRange": [0, 500], "weight": 4, "once": true, "requires": { "inKingdom": ["verdane"] }, "choices": [
+    { "label": "Join the welcome", "requires": { "standingAtLeast": 1 }, "outcomes": [{ "chance": 1, "effects": { "happiness": 3 }, "log": "The open fields and friendly faces make you smile." }] },
+    { "label": "Take in the fields", "requires": { "standingAtLeast": 0, "standingAtMost": 0 }, "outcomes": [{ "chance": 1, "effects": { "happiness": 2 }, "log": "The open fields make you smile." }] },
+    { "label": "Keep to the roadside", "requires": { "standingAtMost": -2 }, "outcomes": [{ "chance": 1, "effects": { "happiness": -1 }, "log": "You keep your distance from wary locals." }] },
+    { "label": "Take in the countryside", "outcomes": [{ "chance": 1, "effects": {}, "log": "The familiar green roads stretch into the distance." }] }
+  ] },
+  { "id": "world_arrive_ashmoor", "title": "Ashmoor's Forge Road", "text": "Smoke rises above the workshops of Ashmoor.", "ageRange": [0, 500], "weight": 4, "once": true, "requires": { "inKingdom": ["ashmoor"] }, "choices": [
+    { "label": "Trade stories with smiths", "requires": { "standingAtLeast": 1 }, "outcomes": [{ "chance": 1, "effects": { "str": 1 }, "log": "The workers share their best forging advice." }] },
+    { "label": "Listen to the hammers", "requires": { "standingAtLeast": 0, "standingAtMost": 0 }, "outcomes": [{ "chance": 1, "effects": { "str": 1 }, "log": "The rhythm of the forges steadies your hands." }] },
+    { "label": "Pass without stopping", "requires": { "standingAtMost": -2 }, "outcomes": [{ "chance": 1, "effects": {}, "log": "The guarded workshops offer no welcome." }] },
+    { "label": "Watch the forge road", "outcomes": [{ "chance": 1, "effects": {}, "log": "The day's work continues around you." }] }
+  ] },
+  { "id": "world_arrive_highvale", "title": "Highvale's River Gate", "text": "Highvale welcomes you beneath its clear river bridges.", "ageRange": [0, 500], "weight": 4, "once": true, "requires": { "inKingdom": ["highvale"] }, "choices": [
+    { "label": "Walk beside the river", "requires": { "standingAtLeast": 1 }, "outcomes": [{ "chance": 1, "effects": { "happiness": 3 }, "log": "The river carries the road's dust away, and passersby greet you." }] },
+    { "label": "Follow the river path", "requires": { "standingAtLeast": 0, "standingAtMost": 0 }, "outcomes": [{ "chance": 1, "effects": { "happiness": 2 }, "log": "The river carries the road's dust away." }] },
+    { "label": "Avoid the busy bridge", "requires": { "standingAtMost": -2 }, "outcomes": [{ "chance": 1, "effects": { "happiness": -1 }, "log": "You take a quieter path around the bridge." }] },
+    { "label": "Enjoy the view", "outcomes": [{ "chance": 1, "effects": {}, "log": "The river winds through the valley below." }] }
+  ] },
+  { "id": "world_arrive_sunreach", "title": "Sunreach Market", "text": "Bright awnings shade the crowded market streets.", "ageRange": [0, 500], "weight": 4, "once": true, "requires": { "inKingdom": ["sunreach"] }, "choices": [
+    { "label": "Browse the stalls", "requires": { "standingAtLeast": 1 }, "outcomes": [{ "chance": 1, "effects": { "gold": 10 }, "log": "A vendor pays you to help unload a cart." }] },
+    { "label": "Browse quietly", "requires": { "standingAtLeast": 0, "standingAtMost": 0 }, "outcomes": [{ "chance": 1, "effects": { "gold": 8 }, "log": "A vendor pays you to help unload a cart." }] },
+    { "label": "Leave the crowd behind", "requires": { "standingAtMost": -2 }, "outcomes": [{ "chance": 1, "effects": {}, "log": "The market crowd parts without a word." }] },
+    { "label": "Watch the market", "outcomes": [{ "chance": 1, "effects": {}, "log": "Vendors call their wares across the square." }] }
+  ] },
+  { "id": "world_arrive_thornwick", "title": "The Thornwick Track", "text": "The forest road winds beneath the old trees.", "ageRange": [0, 500], "weight": 4, "once": true, "requires": { "inKingdom": ["thornwick"] }, "choices": [
+    { "label": "Follow the woodland path", "requires": { "standingAtLeast": 1 }, "outcomes": [{ "chance": 1, "effects": { "luk": 1, "happiness": 2 }, "log": "You notice a safer path through the wood, and locals wave you onward." }] },
+    { "label": "Take the marked trail", "requires": { "standingAtLeast": 0, "standingAtMost": 0 }, "outcomes": [{ "chance": 1, "effects": { "luk": 1 }, "log": "You notice a safer path through the wood." }] },
+    { "label": "Keep to the road", "requires": { "standingAtMost": -2 }, "outcomes": [{ "chance": 1, "effects": {}, "log": "You avoid the silent forest paths." }] },
+    { "label": "Listen to the forest", "outcomes": [{ "chance": 1, "effects": {}, "log": "Leaves stir in the high branches." }] }
+  ] },
+  { "id": "world_arrive_mistral_coast", "title": "Salt Wind", "text": "The Mistral Coast greets you with gull calls and salt air.", "ageRange": [0, 500], "weight": 4, "once": true, "requires": { "inKingdom": ["mistral_coast"] }, "choices": [
+    { "label": "Watch the ships", "requires": { "standingAtLeast": 1 }, "outcomes": [{ "chance": 1, "effects": { "happiness": 3 }, "log": "The moving sails make the coast feel full of possibility." }] },
+    { "label": "Watch the harbor", "requires": { "standingAtLeast": 0, "standingAtMost": 0 }, "outcomes": [{ "chance": 1, "effects": { "happiness": 2 }, "log": "The moving sails make the coast feel full of possibility." }] },
+    { "label": "Keep to the outer pier", "requires": { "standingAtMost": -2 }, "outcomes": [{ "chance": 1, "effects": { "happiness": -1 }, "log": "You watch the harbor from the quiet outer pier." }] },
+    { "label": "Listen to the gulls", "outcomes": [{ "chance": 1, "effects": {}, "log": "The gulls wheel above the salt wind." }] }
+  ] },
+  { "id": "world_hunted_road", "title": "A Dangerous Road", "text": "People who fear you have gathered at the road ahead.", "ageRange": [12, 500], "weight": 3, "tags": ["hunted"], "requires": { "standingAtMost": -2 }, "choices": [{ "label": "Give them a wide berth", "outcomes": [{ "chance": 1, "effects": { "happiness": -1 }, "log": "You take the longer road." }] }] },
+  { "id": "world_hunted_market", "title": "Whispers in the Market", "text": "The market goes quiet as you approach.", "ageRange": [12, 500], "weight": 2, "tags": ["hunted"], "requires": { "standingAtMost": -2 }, "choices": [{ "label": "Leave without a scene", "outcomes": [{ "chance": 1, "effects": {}, "log": "You leave the market in silence." }] }] },
+  { "id": "home_leaking_roof", "title": "A Leaking Roof", "text": "Rainwater is finding its way through the roof.", "ageRange": [18, 500], "weight": 3, "requires": { "ownsProperty": true }, "choices": [{ "label": "Patch it yourself", "outcomes": [{ "chance": 1, "effects": { "gold": -10 }, "log": "You spend 10 gold on a quick repair." }] }] },
+  { "id": "home_neighbours_feud", "title": "The Neighbours' Feud", "text": "A feud between neighbours threatens to spill into your home.", "ageRange": [18, 500], "weight": 2, "requires": { "ownsProperty": true }, "choices": [{ "label": "Offer a calm word", "outcomes": [{ "chance": 1, "effects": { "cha": 1 }, "log": "A little patience cools the argument." }] }] },
+  { "id": "home_housewarming", "title": "A Housewarming", "text": "Friends gather to celebrate the place you call home.", "ageRange": [18, 500], "weight": 3, "requires": { "ownsProperty": true }, "choices": [{ "label": "Welcome everyone", "outcomes": [{ "chance": 1, "effects": { "happiness": 5 }, "log": "The house fills with warm conversation." }] }] },
+  { "id": "home_small_fire", "title": "A Small Fire", "text": "A cooking fire flares too high, but there is time to act.", "ageRange": [18, 500], "weight": 1, "requires": { "ownsProperty": true }, "choices": [{ "label": "Put it out", "outcomes": [{ "chance": 1, "effects": { "gold": -15 }, "log": "You replace the scorched pan and damaged shelf." }] }] },
+  { "id": "business_busy_market", "title": "A Busy Market Day", "text": "A market crowd brings new customers to your business.", "ageRange": [16, 500], "weight": 3, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Make the most of it", "outcomes": [{ "chance": 1, "effects": { "gold": 20 }, "log": "The day's trade goes well." }] }] },
+  { "id": "business_new_apprentice", "title": "A New Apprentice", "text": "A promising young worker asks to learn your trade.", "ageRange": [16, 500], "weight": 2, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Show them the basics", "outcomes": [{ "chance": 1, "effects": { "cha": 1 }, "log": "Teaching the basics sharpens your own practice." }] }] },
+  { "id": "business_supplier", "title": "A Reliable Supplier", "text": "A supplier offers a fair price for regular orders.", "ageRange": [16, 500], "weight": 2, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Agree to the arrangement", "outcomes": [{ "chance": 1, "effects": { "gold": 12 }, "log": "The arrangement saves your business money." }] }] },
+  { "id": "business_trouble", "title": "A Difficult Season", "text": "A run of delays and repairs has made this season difficult.", "ageRange": [16, 500], "weight": 0, "chainOnly": true, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Keep the doors open", "outcomes": [{ "chance": 1, "effects": { "gold": -25 }, "log": "You cover the unexpected business costs." }] }] }
+]

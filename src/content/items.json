@@ -1,0 +1,493 @@
+[
+  {
+    "id": "iron_short_sword",
+    "name": "Ironleaf Short Sword",
+    "slot": "weapon",
+    "text": "A balanced sword of iron construction.",
+    "price": 25,
+    "shop": true,
+    "minRank": "F",
+    "weaponType": "sword",
+    "material": "iron",
+    "grade": "common",
+    "stat": "str",
+    "power": 4
+  },
+  {
+    "id": "fine_greatsword",
+    "name": "Dawncut Greatsword",
+    "slot": "weapon",
+    "text": "A balanced greatsword of iron construction.",
+    "price": 60,
+    "shop": true,
+    "minRank": "E",
+    "weaponType": "greatsword",
+    "material": "iron",
+    "grade": "fine",
+    "stat": "str",
+    "power": 7
+  },
+  {
+    "id": "steel_dagger",
+    "name": "Greywing Dagger",
+    "slot": "weapon",
+    "text": "A balanced dagger of steel construction.",
+    "price": 75,
+    "shop": true,
+    "minRank": "E",
+    "weaponType": "dagger",
+    "material": "steel",
+    "grade": "common",
+    "stat": "luk",
+    "power": 8
+  },
+  {
+    "id": "silversteel_spear",
+    "name": "Moonline Spear",
+    "slot": "weapon",
+    "text": "A balanced spear of silversteel construction.",
+    "price": 155,
+    "shop": true,
+    "minRank": "D",
+    "weaponType": "spear",
+    "material": "silversteel",
+    "grade": "common",
+    "stat": "str",
+    "power": 12
+  },
+  {
+    "id": "starmetal_axe",
+    "name": "Starwake Axe",
+    "slot": "weapon",
+    "text": "A balanced axe of starmetal construction.",
+    "price": 335,
+    "shop": true,
+    "minRank": "C",
+    "weaponType": "axe",
+    "material": "starmetal",
+    "grade": "common",
+    "stat": "str",
+    "power": 18
+  },
+  {
+    "id": "dragonbone_hammer",
+    "name": "Oldfire Hammer",
+    "slot": "weapon",
+    "text": "A balanced hammer of dragonbone construction.",
+    "price": 685,
+    "shop": true,
+    "minRank": "B",
+    "weaponType": "hammer",
+    "material": "dragonbone",
+    "grade": "common",
+    "stat": "str",
+    "power": 26
+  },
+  {
+    "id": "iron_longbow",
+    "name": "Thornstring Bow",
+    "slot": "weapon",
+    "text": "A balanced bow of iron construction.",
+    "price": 25,
+    "shop": true,
+    "minRank": "F",
+    "weaponType": "bow",
+    "material": "iron",
+    "grade": "common",
+    "stat": "luk",
+    "power": 4
+  },
+  {
+    "id": "steel_crossbow",
+    "name": "Gatewatch Crossbow",
+    "slot": "weapon",
+    "text": "A balanced crossbow of steel construction.",
+    "price": 75,
+    "shop": true,
+    "minRank": "E",
+    "weaponType": "crossbow",
+    "material": "steel",
+    "grade": "common",
+    "stat": "str",
+    "power": 8
+  },
+  {
+    "id": "silversteel_staff",
+    "name": "Mistglass Staff",
+    "slot": "weapon",
+    "text": "A balanced staff of silversteel construction.",
+    "price": 155,
+    "shop": true,
+    "minRank": "D",
+    "weaponType": "staff",
+    "material": "silversteel",
+    "grade": "common",
+    "stat": "mag",
+    "power": 12
+  },
+  {
+    "id": "starmetal_wand",
+    "name": "Comet Wand",
+    "slot": "weapon",
+    "text": "A balanced wand of starmetal construction.",
+    "price": 335,
+    "shop": true,
+    "minRank": "C",
+    "weaponType": "wand",
+    "material": "starmetal",
+    "grade": "common",
+    "stat": "mag",
+    "power": 18
+  },
+  {
+    "id": "dragonbone_grimoire",
+    "name": "Ashen Ledger",
+    "slot": "weapon",
+    "text": "A balanced grimoire of dragonbone construction.",
+    "price": 685,
+    "shop": true,
+    "minRank": "B",
+    "weaponType": "grimoire",
+    "material": "dragonbone",
+    "grade": "common",
+    "stat": "mag",
+    "power": 26
+  },
+  {
+    "id": "aetherite_gauntlets",
+    "name": "Skyforge Gauntlets",
+    "slot": "weapon",
+    "text": "A balanced gauntlets of aetherite construction.",
+    "price": 1305,
+    "shop": true,
+    "minRank": "A",
+    "weaponType": "gauntlets",
+    "material": "aetherite",
+    "grade": "common",
+    "stat": "str",
+    "power": 36
+  },
+  {
+    "id": "iron_scythe",
+    "name": "Reaper?s Orchard Scythe",
+    "slot": "weapon",
+    "text": "A balanced scythe of iron construction.",
+    "price": 25,
+    "shop": true,
+    "minRank": "F",
+    "weaponType": "scythe",
+    "material": "iron",
+    "grade": "common",
+    "stat": "str",
+    "power": 4
+  },
+  {
+    "id": "steel_whip",
+    "name": "Rainlash Whip",
+    "slot": "weapon",
+    "text": "A balanced whip of steel construction.",
+    "price": 75,
+    "shop": true,
+    "minRank": "E",
+    "weaponType": "whip",
+    "material": "steel",
+    "grade": "common",
+    "stat": "luk",
+    "power": 8
+  },
+  {
+    "id": "heroic_starmetal_sword",
+    "name": "Crown of the Far Star",
+    "slot": "weapon",
+    "text": "A balanced sword of starmetal construction.",
+    "price": 910,
+    "shop": true,
+    "minRank": "A",
+    "weaponType": "sword",
+    "material": "starmetal",
+    "grade": "heroic",
+    "stat": "str",
+    "power": 30
+  },
+  {
+    "id": "rare_dragonbone_bow",
+    "name": "Wyrmthread Bow",
+    "slot": "weapon",
+    "text": "A balanced bow of dragonbone construction.",
+    "price": 1100,
+    "shop": true,
+    "minRank": "B",
+    "weaponType": "bow",
+    "material": "dragonbone",
+    "grade": "rare",
+    "stat": "luk",
+    "power": 33
+  },
+  {
+    "id": "heroic_dragonbone_spear",
+    "name": "Sunken Comet Lance",
+    "slot": "weapon",
+    "text": "A balanced spear of dragonbone construction.",
+    "price": 1455,
+    "shop": true,
+    "minRank": "S",
+    "weaponType": "spear",
+    "material": "dragonbone",
+    "grade": "heroic",
+    "stat": "str",
+    "power": 38
+  },
+  {
+    "id": "fine_aetherite_grimoire",
+    "name": "The Blue Meridian",
+    "slot": "weapon",
+    "text": "A balanced grimoire of aetherite construction.",
+    "price": 1530,
+    "shop": true,
+    "minRank": "S",
+    "weaponType": "grimoire",
+    "material": "aetherite",
+    "grade": "fine",
+    "stat": "mag",
+    "power": 39
+  },
+  {
+    "id": "harbor_vest", "name": "Harbor Vest", "slot": "armor",
+    "text": "Oiled sailcloth over a padded lining.", "price": 18, "shop": true, "minRank": "F", "guard": 1
+  },
+  {
+    "id": "dusk_mantle", "name": "Dusk Mantle", "slot": "armor",
+    "text": "Iron scales sewn into dark violet wool.", "price": 65, "shop": true, "minRank": "F", "guard": 3
+  },
+  {
+    "id": "quilted_jack", "name": "Quilted Jack", "slot": "armor",
+    "text": "Layers of linen soften the first blow.", "price": 18, "shop": true, "minRank": "F", "guard": 1
+  },
+  {
+    "id": "reed_cuirass", "name": "Reed Cuirass", "slot": "armor",
+    "text": "River reeds bound with waxed cord.", "price": 18, "shop": true, "minRank": "F", "guard": 1
+  },
+  {
+    "id": "ranger_coat", "name": "Ranger Coat", "slot": "armor",
+    "text": "A green coat reinforced with hide at the shoulders.", "price": 35, "shop": true, "minRank": "F", "guard": 2
+  },
+  {
+    "id": "bronze_brigandine", "name": "Bronze Brigandine", "slot": "armor",
+    "text": "Small bronze plates riveted under a red tunic.", "price": 65, "shop": true, "minRank": "F", "guard": 3
+  },
+  {
+    "id": "travelers_leather",
+    "name": "Wayfarer Leather",
+    "slot": "armor",
+    "text": "Protective armour made for long journeys.",
+    "price": 35,
+    "shop": true,
+    "minRank": "F",
+    "guard": 2
+  },
+  {
+    "id": "ringmail_vest",
+    "name": "Riveted Ringmail",
+    "slot": "armor",
+    "text": "Protective armour made for long journeys.",
+    "price": 90,
+    "shop": true,
+    "minRank": "D",
+    "guard": 4
+  },
+  {
+    "id": "scale_hauberk",
+    "name": "Riverglass Scale Hauberk",
+    "slot": "armor",
+    "text": "Protective armour made for long journeys.",
+    "price": 180,
+    "shop": true,
+    "minRank": "B",
+    "guard": 6
+  },
+  {
+    "id": "sentinel_plate",
+    "name": "Sentinel Plate",
+    "slot": "armor",
+    "text": "Protective armour made for long journeys.",
+    "price": 320,
+    "shop": true,
+    "minRank": "A",
+    "guard": 9
+  },
+  {
+    "id": "violet_pendant", "name": "Violet Pendant", "slot": "accessory",
+    "text": "A crystal cut from the old academy mines.", "price": 48, "shop": true, "minRank": "F", "bonus": { "stat": "mag", "amount": 4 }
+  },
+  {
+    "id": "amber_pin", "name": "Amber Pin", "slot": "accessory",
+    "text": "A tiny golden beetle set in amber.", "price": 45, "shop": true, "minRank": "F", "bonus": { "stat": "luk", "amount": 4 }
+  },
+  {
+    "id": "copper_band", "name": "Copper Band", "slot": "accessory",
+    "text": "A plain ring worn by smiths.", "price": 22, "shop": true, "minRank": "F", "bonus": { "stat": "str", "amount": 2 }
+  },
+  {
+    "id": "dew_pendant", "name": "Dew Pendant", "slot": "accessory",
+    "text": "A drop of morning dew sealed in blue glass.", "price": 25, "shop": true, "minRank": "F", "bonus": { "stat": "mag", "amount": 2 }
+  },
+  {
+    "id": "clover_pin", "name": "Clover Pin", "slot": "accessory",
+    "text": "A four-leaf clover in green enamel.", "price": 25, "shop": true, "minRank": "F", "bonus": { "stat": "luk", "amount": 2 }
+  },
+  {
+    "id": "rose_brooch", "name": "Rose Brooch", "slot": "accessory",
+    "text": "A festival rose set in brass.", "price": 30, "shop": true, "minRank": "F", "bonus": { "stat": "cha", "amount": 3 }
+  },
+  {
+    "id": "garnet_ring", "name": "Garnet Ring", "slot": "accessory",
+    "text": "A heavy ring prized by duelists.", "price": 48, "shop": true, "minRank": "F", "bonus": { "stat": "str", "amount": 4 }
+  },
+  {
+    "id": "captains_pin",
+    "name": "Captain’s Pin",
+    "slot": "accessory",
+    "text": "A small token with a steady magical presence.",
+    "price": 60,
+    "shop": true,
+    "minRank": "E",
+    "bonus": {
+      "stat": "cha",
+      "amount": 5
+    }
+  },
+  {
+    "id": "foxfire_charm",
+    "name": "Foxfire Charm",
+    "slot": "accessory",
+    "text": "A small token with a steady magical presence.",
+    "price": 60,
+    "shop": true,
+    "minRank": "E",
+    "bonus": {
+      "stat": "luk",
+      "amount": 5
+    }
+  },
+  {
+    "id": "deepwell_orb",
+    "name": "Deepwell Orb",
+    "slot": "accessory",
+    "text": "A small token with a steady magical presence.",
+    "price": 140,
+    "shop": true,
+    "minRank": "C",
+    "bonus": {
+      "stat": "mag",
+      "amount": 8
+    }
+  },
+  {
+    "id": "healing_draught",
+    "name": "Healing Draught",
+    "slot": "consumable",
+    "text": "A sweet red tonic that closes minor wounds.",
+    "price": 25,
+    "shop": true,
+    "use": {
+      "health": 30
+    }
+  },
+  {
+    "id": "mana_tonic",
+    "name": "Mana Tonic",
+    "slot": "consumable",
+    "text": "A cool blue tonic that restores magical energy.",
+    "price": 25,
+    "shop": true,
+    "use": {
+      "mana": 10
+    }
+  },
+  {
+    "id": "strong_draught",
+    "name": "Strong Draught",
+    "slot": "consumable",
+    "text": "A bright tonic for severe injuries.",
+    "price": 80,
+    "shop": true,
+    "use": {
+      "health": 60
+    }
+  },
+  {
+    "id": "sweet_cake",
+    "name": "Sweet Cake",
+    "slot": "consumable",
+    "text": "A sugared treat wrapped in paper.",
+    "price": 20,
+    "shop": true,
+    "use": {
+      "happiness": 10
+    }
+  },
+  {
+    "id": "iron_ore",
+    "name": "Iron Ore",
+    "slot": "material",
+    "text": "A useful crafting material.",
+    "price": 10,
+    "shop": false
+  },
+  {
+    "id": "steel_ingot",
+    "name": "Steel Ingot",
+    "slot": "material",
+    "text": "A useful crafting material.",
+    "price": 25,
+    "shop": false
+  },
+  {
+    "id": "silversteel_shard",
+    "name": "Silversteel Shard",
+    "slot": "material",
+    "text": "A useful crafting material.",
+    "price": 45,
+    "shop": false
+  },
+  {
+    "id": "starmetal_fragment",
+    "name": "Starmetal Fragment",
+    "slot": "material",
+    "text": "A useful crafting material.",
+    "price": 80,
+    "shop": false
+  },
+  {
+    "id": "dragonbone_piece",
+    "name": "Dragonbone Piece",
+    "slot": "material",
+    "text": "A useful crafting material.",
+    "price": 120,
+    "shop": false
+  },
+  {
+    "id": "aetherite_crystal",
+    "name": "Aetherite Crystal",
+    "slot": "material",
+    "text": "A useful crafting material.",
+    "price": 180,
+    "shop": false
+  },
+  {
+    "id": "elixir",
+    "name": "Arcane Elixir",
+    "slot": "vial",
+    "text": "A brewed preparation for a hidden Arcane Path.",
+    "price": 1,
+    "shop": false
+  },
+  {
+    "id": "essence",
+    "name": "Path Essence",
+    "slot": "vial",
+    "text": "A parent's Arcane Path, preserved for an heir.",
+    "price": 1,
+    "shop": false
+  }
+]

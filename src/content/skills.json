@@ -5,7 +5,8 @@
     "tier": "unique",
     "text": "You can read the worth, weight and mood of nearly anything you look at.",
     "cheat": true,
-    "rarity": "common"
+    "rarity": "common",
+    "evolvesTo": "eye_of_verdicts"
   },
   {
     "id": "second_wind",
@@ -13,7 +14,8 @@
     "tier": "unique",
     "text": "When you should be down, you get back up. Usually.",
     "cheat": true,
-    "rarity": "common"
+    "rarity": "common",
+    "evolvesTo": "unending_breath"
   },
   {
     "id": "monster_whisperer",
@@ -37,7 +39,8 @@
     "tier": "unique",
     "text": "Spells leave your lips without a sound, and your enemies without a clue.",
     "cheat": true,
-    "rarity": "epic"
+    "rarity": "epic",
+    "magicGift": true
   },
   {
     "id": "golden_touch",
@@ -62,5 +65,159 @@
     "text": "The dice, the weather and the odd coincidence all lean your way.",
     "cheat": true,
     "rarity": "legendary"
-  }
+  },
+  {
+    "id": "elastic_hide",
+    "name": "Elastic Hide",
+    "tier": "uncommon",
+    "text": "Your form absorbs a little more of each blow.",
+    "cheat": false
+  },
+  {
+    "id": "soft_glow",
+    "name": "Soft Glow",
+    "tier": "uncommon",
+    "text": "You can make your surface shine softly.",
+    "cheat": false
+  },
+  {
+    "id": "prism_skin",
+    "name": "Prism Skin",
+    "tier": "unique",
+    "text": "You can scatter your outline into harmless colors.",
+    "cheat": false
+  },
+  {
+    "id": "rooted_form",
+    "name": "Rooted Form",
+    "tier": "uncommon",
+    "text": "You hold your ground when the world tries to move you.",
+    "cheat": false
+  },
+  {
+    "id": "echo_heart",
+    "name": "Echo Heart",
+    "tier": "unique",
+    "text": "A trusted voice steadies your thoughts.",
+    "cheat": false
+  },
+  {
+    "id": "undertow",
+    "name": "Undertow",
+    "tier": "unique",
+    "text": "Your fluid body moves with sudden force.",
+    "cheat": false
+  },
+  {
+    "id": "living_shelter",
+    "name": "Living Shelter",
+    "tier": "unique",
+    "text": "Your body can shelter someone smaller than you.",
+    "cheat": false
+  },
+  {
+    "id": "scrap_guard",
+    "name": "Scrap Guard",
+    "tier": "uncommon",
+    "text": "A patchwork defense turns aside rough blows.",
+    "cheat": false
+  },
+  {
+    "id": "moss_step",
+    "name": "Moss Step",
+    "tier": "uncommon",
+    "text": "You cross soft ground without leaving much trace.",
+    "cheat": false
+  },
+  {
+    "id": "borrowed_face",
+    "name": "Borrowed Face",
+    "tier": "unique",
+    "text": "You can hold a harmless borrowed shape.",
+    "cheat": false
+  },
+  {
+    "id": "hearth_oath",
+    "name": "Hearth Oath",
+    "tier": "unique",
+    "text": "Your promise makes a scattered group into a tribe.",
+    "cheat": false
+  },
+  {
+    "id": "shared_breath",
+    "name": "Shared Breath",
+    "tier": "unique",
+    "text": "A trusted bond lends strength to your people.",
+    "cheat": false
+  },
+  {
+    "id": "clan_banner",
+    "name": "Clan Banner",
+    "tier": "unique",
+    "text": "You unite distant clans under a common cause.",
+    "cheat": false
+  },
+  {
+    "id": "nightpath",
+    "name": "Nightpath",
+    "tier": "unique",
+    "text": "You lead others through danger unseen.",
+    "cheat": false
+  },
+  {
+    "id": "eye_of_verdicts",
+    "name": "Eye of Verdicts",
+    "tier": "sovereign",
+    "text": "You see the odds clearly, and every judgement lands more surely.",
+    "cheat": false
+  },
+  {
+    "id": "unending_breath",
+    "name": "Unending Breath",
+    "tier": "sovereign",
+    "text": "When a decade turns, your Second Wind returns.",
+    "cheat": false
+  },
+  {
+    "id": "ledger_mind",
+    "name": "Ledger Mind",
+    "rarity": "rare",
+    "text": "Gain half again as much progress from study and retain more after a failed trial.",
+    "cheat": true,
+    "tier": "unique"
+  },
+  {
+    "id": "quiet_step",
+    "name": "Quiet Step",
+    "rarity": "rare",
+    "text": "Escape a deadly floor with your loot once per dive.",
+    "cheat": true,
+    "tier": "unique"
+  },
+  {
+    "id": "kindred_heart",
+    "name": "Kindred Heart",
+    "rarity": "epic",
+    "text": "Acquaintances start 20 affinity closer. Talks and gifts count double.",
+    "cheat": true,
+    "tier": "unique"
+  },
+  {
+    "id": "second_dawn",
+    "name": "Second Dawn",
+    "rarity": "legendary",
+    "text": "Once per bloodline, return from death with 30 health.",
+    "cheat": true,
+    "tier": "unique"
+  },
+  {"id":"firestorm","name":"Firestorm","tier":"mythical","cheat":false,"text":"Wind fans your embers. Gain 3 expedition power."},
+  {"id":"lightning_blade","name":"Lightning Blade","tier":"mythical","cheat":false,"text":"A charged edge adds 3 duel power."},
+  {"id":"iron_tide","name":"Iron Tide","tier":"mythical","cheat":false,"text":"Water follows the grooves in stone. Reduce paid spell costs by one, to a minimum of one."},
+  {"id":"sword_saint","name":"Sword Saint","text":"Gain 10 power in duels.","cheat":false,"tier":"divine"},
+  {"id":"archmage","name":"Archmage","text":"Reduce paid spell costs by 3 mana, to a minimum of one.","cheat":false,"tier":"divine"},
+  {"id":"martial_emperor","name":"Martial Emperor","text":"Gain 5 combat power.","cheat":false,"tier":"divine"},
+  {"id":"dragon_sovereign","name":"Dragon Sovereign","text":"Gain 8 combat power.","cheat":false,"tier":"divine"},
+  {"id":"divine_merchant","name":"Divine Merchant","text":"Earn 25 extra gold per paid shift before bonuses.","cheat":false,"tier":"divine"},
+  {"id":"shadow_monarch","name":"Shadow Monarch","text":"Gain 10 expedition power.","cheat":false,"tier":"divine"},
+  {"id":"true_immortal","name":"True Immortal","text":"Age and natural illness no longer claim you. Injuries can still kill you.","cheat":false,"tier":"transcendent"}
 ]

@@ -1,0 +1,278 @@
+[
+  {
+    "id": "illness_fever",
+    "title": "The Cold Stove",
+    "text": "You wake shivering beside a roaring fire. Even the kettle looks worried.",
+    "ageRange": [
+      30,
+      1000
+    ],
+    "weight": 0.12,
+    "once": true,
+    "choices": [
+      {
+        "label": "Stay under the blankets",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "flag": {
+                "hale": true,
+                "frail": false
+              }
+            },
+            "log": "You slowly regained your strength."
+          }
+        ]
+      },
+      {
+        "label": "Finish your rounds",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3,
+              "flag": {
+                "frail": true,
+                "hale": false
+              },
+              "gold": 10
+            },
+            "log": "The weakness lingered through the season."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "illness_healer",
+    "title": "An Honest Healer",
+    "text": "The healer puts away her silver instruments. “When did you last take a day off?”",
+    "ageRange": [
+      30,
+      1000
+    ],
+    "weight": 0.12,
+    "once": true,
+    "choices": [
+      {
+        "label": "Take her advice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "flag": {
+                "hale": true,
+                "frail": false
+              }
+            },
+            "log": "You slowly regained your strength."
+          }
+        ]
+      },
+      {
+        "label": "Ask for a second opinion",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3,
+              "flag": {
+                "frail": true,
+                "hale": false
+              },
+              "gold": 10
+            },
+            "log": "The weakness lingered through the season."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "illness_plague",
+    "title": "The Empty Market",
+    "text": "Three stalls open today. The bell rings for a fourth funeral.",
+    "ageRange": [
+      30,
+      1000
+    ],
+    "weight": 0.12,
+    "once": true,
+    "choices": [
+      {
+        "label": "Leave food at the doors",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "flag": {
+                "hale": true,
+                "frail": false
+              }
+            },
+            "log": "You slowly regained your strength."
+          }
+        ]
+      },
+      {
+        "label": "Help in the sickroom",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3,
+              "flag": {
+                "frail": true,
+                "hale": false
+              },
+              "kar": 4
+            },
+            "log": "The weakness lingered through the season."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "illness_cure",
+    "title": "A Little Miracle",
+    "text": "The spring tastes of copper. A pilgrim beside you stands up without his cane.",
+    "ageRange": [
+      30,
+      1000
+    ],
+    "weight": 0.12,
+    "once": true,
+    "choices": [
+      {
+        "label": "Drink a mouthful",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "flag": {
+                "hale": true,
+                "frail": false
+              }
+            },
+            "log": "You slowly regained your strength."
+          }
+        ]
+      },
+      {
+        "label": "Fill a flask for someone else",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3,
+              "flag": {
+                "frail": true,
+                "hale": false
+              },
+              "kar": 4
+            },
+            "log": "The weakness lingered through the season."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "illness_cough",
+    "title": "A Familiar Rattle",
+    "text": "A laugh turns into a coughing fit. You know that sound from last winter.",
+    "ageRange": [
+      30,
+      1000
+    ],
+    "weight": 0.12,
+    "once": true,
+    "choices": [
+      {
+        "label": "Spend a week indoors",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "flag": {
+                "hale": true,
+                "frail": false
+              }
+            },
+            "log": "You slowly regained your strength."
+          }
+        ]
+      },
+      {
+        "label": "Carry on working",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3,
+              "flag": {
+                "frail": true,
+                "hale": false
+              },
+              "gold": 10
+            },
+            "log": "The weakness lingered through the season."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "illness_broth",
+    "title": "A Knock at Dusk",
+    "text": "A neighbour leaves a bowl of broth and a note. “I want the bowl back.”",
+    "ageRange": [
+      30,
+      1000
+    ],
+    "weight": 0.12,
+    "once": true,
+    "choices": [
+      {
+        "label": "Eat it while it’s hot",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": 5,
+              "flag": {
+                "hale": true,
+                "frail": false
+              }
+            },
+            "log": "You slowly regained your strength."
+          }
+        ]
+      },
+      {
+        "label": "Share it next door",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3,
+              "flag": {
+                "frail": true,
+                "hale": false
+              },
+              "kar": 4
+            },
+            "log": "The weakness lingered through the season."
+          }
+        ]
+      }
+    ]
+  }
+]

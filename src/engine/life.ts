@@ -1,4 +1,5 @@
 import { birthFamily } from './people'
+import { rollSecret } from './secrets'
 import { createRng, type Rng } from './rng'
 import type { Content, FamilyTier, GameState, Life, Meta, Race, StatKey } from './types'
 
@@ -24,7 +25,7 @@ export function rollStats(race: Race, rng: Rng, bonus: Partial<Record<StatKey, n
   return stats
 }
 
-export function newGame(seed: number, content: Content, meta?: Meta): GameState {
+export function newGame(seed: number, content: Content, meta?: Meta, raceId?: string): GameState {
   const m: Meta = meta ?? { endingsUnlocked: [], recentEvents: [], totalLives: 0 }
   const rng = createRng(seed)
 
@@ -35,17 +36,29 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
       .map((s) => ({ item: s, weight: RARITY_WEIGHT[s.rarity ?? 'common'] })),
   )
   if (!cheat) throw new Error('newGame: content has no cheat skills')
-  const race = rng.pickWeighted(content.races.map((r) => ({ item: r, weight: r.weight })))
+  const rolledRace = rng.pickWeighted(content.races.map((r) => ({ item: r, weight: r.weight })))
+  const race=content.races.find(r=>r.id===raceId)??rolledRace
   if (!race) throw new Error('newGame: content has no selectable races')
   const sex: 'm' | 'f' = rng.chance(0.5) ? 'm' : 'f'
   const givenNames = content.names.given[sex]
   const name = givenNames[rng.int(0, givenNames.length - 1)]
-  const kingdom = content.names.kingdoms[rng.int(0, content.names.kingdoms.length - 1)]
-  const familyTier = rng.pickWeighted(TIER_WEIGHT) ?? 'peasant'
+  const kingdomPool = race.family === 'monstrous' && content.kingdoms.length > 0
+    ? content.kingdoms.filter((entry) => entry.standing.monstrous === Math.max(...content.kingdoms.map((kingdom) => kingdom.standing.monstrous)))
+    : content.kingdoms
+  const chosenKingdom = kingdomPool[rng.int(0, kingdomPool.length - 1)]
+  if (!chosenKingdom) throw new Error('newGame: content has no kingdoms')
+  const kingdom = chosenKingdom.id
+  const kingdomName = chosenKingdom.name
+  const path = content.racePaths.find((entry) => entry.raceId === race.id)
+  const raceFamily = race.family
+  const familyStanding: Record<typeof raceFamily, number> = { kin: 40, beastblood: 10, monstrous: -60 }
+  const familyTier = raceFamily === 'monstrous' ? 'peasant' : rng.pickWeighted(TIER_WEIGHT) ?? 'peasant'
+  const className = familyTier === 'peasant' ? 'commoner' : familyTier
 
   const stats = rollStats(race, rng)
 
-  const life: Life = {
+  const innate=race.id==='slime'||race.id==='elf'
+  let life: Life = {
     id: `life-${seed}-${m.totalLives}`,
     name,
     sex,
@@ -53,11 +66,12 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     raceLevels: race.raceLevels,
     age: 0,
     alive: true,
-    origin: { earthDeath: earthDeath.id, kingdom, familyTier },
+    kingdom,
+    origin: { earthDeath: earthDeath.id, kingdom, ...(raceFamily === 'monstrous' ? {} : { class: className }) },
     stats,
     health: 100,
     happiness: 70,
-    gold: TIER_GOLD[familyTier],
+    gold: raceFamily === 'monstrous' ? 0 : TIER_GOLD[familyTier],
     cheatSkill: cheat.id,
     jobs: [],
     xp: 0,
@@ -65,29 +79,57 @@ export function newGame(seed: number, content: Content, meta?: Meta): GameState 
     flags: { [earthDeath.flag]: true },
     cooldowns: {},
     seenEvents: [],
-    log: [{ age: 0, text: `You were reborn as a ${race.name} in ${kingdom}.` }],
+    log: [{
+      age: 0,
+      text: (path?.rebirthLine ?? `You were reborn as a ${race.name} in ${kingdomName}.`)
+        .replace(/\{race\}/g, race.name)
+        .replace(/\{kingdom\}/g, kingdomName)
+        .replace(/\{class\}/g, className),
+    }],
     actionPoints: 3,
-    manaMax: 5 + Math.floor(stats.mag / 10),
-    mana: 5 + Math.floor(stats.mag / 10),
+    manaMax: innate?8:0,
+    mana: innate?8:0,
+    magic: { awakened: innate, knownSchools: innate?[race.id==='elf'?'gale':'tide']:[], awakenRolls: 0 },
+    evolution: { stage: 0, form: null, guise: false },
+    standing: Object.fromEntries(content.kingdoms.map((entry) => [
+      entry.id,
+      Math.max(-100, Math.min(100, familyStanding[raceFamily] + 20 * entry.standing[raceFamily])),
+    ])),
+    ...(raceFamily === 'monstrous' ? {} : { class: className }),
+    ...(race.id === 'goblin' ? { tribeRank: 1 } : {}),
     mastery: {},
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
+    properties: [],
+    businesses: [],
+    nextHoldingUid: 1,
     people: [],
+    memories: [],
+    arcs: [],
+    goddess: { favour: 0, boonUsed: false },
+    earth: { strength: 1, introduced: [] },
   }
 
   life.people = birthFamily(life, content, rng)
+  life = rollSecret(life, content, rng)
   const surnames = content.names.surnames
   const surname = surnames.length > 0 ? surnames[rng.int(0, surnames.length - 1)] : ''
 
   return {
-    version: 4,
+    version: 9,
     seed,
     rngState: rng.state(),
     life,
-    bloodline: { name: surname, generation: 1, inheritedBonus: {}, ancestors: [] },
+    bloodline: { name: surname, generation: 1, inheritedBonus: {}, ancestors: [], mystery: { chapter: 0 } },
     meta: m,
     pending: [],
     chains: [],
+    seeds: [],
+    world: { year: 0, events: [], deeds: [], flags: {}, festivalsSeen: {} },
+    news: [],
   }
 }

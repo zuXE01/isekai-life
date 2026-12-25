@@ -18,7 +18,7 @@ export function nextRank(rank: Rank): Rank {
 }
 
 export function promotionDc(rank: Rank): number {
-  return 15 + 10 * rankIndex(rank)
+  return 15 + 7 * rankIndex(rank)
 }
 
 export function canRequestPromotion(guild: NonNullable<Life['guild']>): boolean {
@@ -31,7 +31,7 @@ export function questNumbers(questRank: Rank, playerRank: Rank) {
   return {
     dc: 10 + 10 * q + (q > rankIndex(playerRank) ? 10 : 0),
     gold: 20 * (q + 1) ** 2,
-    rep: 10 * (q + 1),
+    rep: 10 * (q + 1) + 35 * Math.max(0, q - 2),
     xp: 20 + 10 * q,
     risk: 10 + 5 * q,
   }

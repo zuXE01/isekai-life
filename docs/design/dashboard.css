@@ -1,0 +1,5 @@
+body{background:#08070d}
+#root{display:flex;gap:32px;justify-content:center;flex-wrap:wrap;align-items:flex-start}
+#root>section{background:var(--sable);max-width:100%}
+.sample-label{text-align:center;padding:12px;background:#08070d;height:48px}
+#root .life{height:calc(100% - 48px)}

@@ -1,0 +1,172 @@
+{
+  "seed": 2026,
+  "lives": 500,
+  "invalidSaves": 0,
+  "teacherVisits": 427,
+  "graduates": 251,
+  "distinctTeachers": [
+    "Nerissa",
+    "Ignara",
+    "Terran",
+    "Mira",
+    "Noctis",
+    "Zephyr",
+    "Raiken",
+    "Elowen",
+    "Luciel",
+    "Chrona",
+    "Sylva",
+    "Aldric",
+    "Vesper",
+    "Borin",
+    "Thorne",
+    "Aether",
+    "Kael",
+    "Goran",
+    "Darius",
+    "Reina"
+  ],
+  "worldHistories": 500,
+  "newPaths": 111,
+  "targets": {
+    "stuck": [
+      0,
+      0,
+      0
+    ],
+    "taps": [
+      63,
+      40,
+      90
+    ],
+    "oldAge": [
+      51,
+      35,
+      60
+    ],
+    "otherDeath": [
+      28.8,
+      0,
+      25
+    ],
+    "rankC": [
+      23.325062034739453,
+      8,
+      100
+    ],
+    "rankA": [
+      7.940446650124069,
+      1,
+      100
+    ],
+    "mastery": [
+      77.4,
+      5,
+      100
+    ],
+    "married": [
+      37,
+      25,
+      45
+    ],
+    "heirs": [
+      6.6000000000000005,
+      3,
+      12
+    ],
+    "peakGold": [
+      1169,
+      200,
+      5000
+    ],
+    "endings": [
+      26,
+      25,
+      null
+    ],
+    "unseen": [
+      15,
+      0,
+      3
+    ],
+    "unlisted": [
+      12,
+      0,
+      0
+    ],
+    "frequent": [
+      65.4,
+      0,
+      60
+    ],
+    "advancedJob": [
+      83.2,
+      8,
+      100
+    ],
+    "homeOwner": [
+      70.6,
+      20,
+      100
+    ],
+    "noMagic": [
+      12.448132780082988,
+      15,
+      25
+    ],
+    "completed": [
+      99,
+      60,
+      100
+    ],
+    "twoArcs": [
+      99,
+      30,
+      100
+    ],
+    "classChanges": [
+      23.778501628664493,
+      10,
+      30
+    ],
+    "stage2": [
+      98.48484848484848,
+      30,
+      100
+    ],
+    "stage3": [
+      95.45454545454545,
+      5,
+      100
+    ],
+    "raceYouth": [
+      50.264550264550266,
+      50,
+      100
+    ]
+  },
+  "misses": [
+    "otherDeath",
+    "unseen",
+    "unlisted",
+    "frequent",
+    "noMagic"
+  ],
+  "unseen": [
+    "guild_expulsion",
+    "magic_goddess_whisper",
+    "path_losing_control",
+    "ascend_heros_calling",
+    "ascend_crowning",
+    "secret_royal_blood_fade",
+    "secret_borrowed_name_fade",
+    "epilogue_ghost_2",
+    "earth_myth_1",
+    "earth_myth_2",
+    "earth_myth_3",
+    "earth_myth_4",
+    "secret_hint_royal_blood",
+    "secret_hint_borrowed_name",
+    "secret_hint_quiet_heir"
+  ]
+}

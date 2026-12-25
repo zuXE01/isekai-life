@@ -1,0 +1,536 @@
+[
+  {
+    "id": "slime_first_morsel",
+    "title": "The First Morsel",
+    "text": "A fallen pear rolls into your pool. You discover that hunger is a kind of curiosity.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Taste the pear",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Push half the pear to a hungry mouse",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "It sits beside the pool until sunset."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "slime_adventurer_word",
+    "title": "A Word from the Road",
+    "text": "{youthEcho}An adventurer points at you and says, \"Hello.\" You keep the sound like a bright stone.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Try the word",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "flag": {
+                "first_word": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Shape yourself into a waving hand",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "slime_hunter_hiding",
+    "title": "Boots at the Spring",
+    "text": "Hunters come to the spring with nets. You learn how quiet water can be.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Hide beneath the reeds",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_first_town",
+    "title": "The First Town",
+    "text": "From a ditch beyond the road, you see windows lit one by one across a town.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Remember the lights",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_rain_gathering",
+    "title": "Rain Enough",
+    "text": "Rain fills your hollow until you can stretch farther than yesterday.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Drink the rain",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_moth_friend",
+    "title": "A Moth on Your Surface",
+    "text": "A moth rests on you through a whole afternoon, as if you were a hill.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Stay perfectly still",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_sun_warmth",
+    "title": "Sun-Warmed Stone",
+    "text": "A smooth stone holds the day's warmth. You keep it close until night.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Absorb the warmth",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_stream_song",
+    "title": "The Stream's Song",
+    "text": "Water taps a rhythm against your side, and you answer with a ripple.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Answer the rhythm",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "mag": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_bird_shadow",
+    "title": "A Shadow Passing",
+    "text": "A bird's shadow passes over you, and you wonder where the sky ends.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Reach upward",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_stolen_salt",
+    "title": "The Salted Crumb",
+    "text": "A crumb dropped by a traveler tastes sharp enough to wake every part of you.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the taste",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_small_shelter",
+    "title": "A Hollow for Someone",
+    "text": "A field mouse shelters in the space beneath your edge during a storm.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Make room",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_bud_memory",
+    "title": "A Familiar Ripple",
+    "text": "A memory of being made rises in you: someone small broke away and looked back.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 3,
+    "once": true,
+    "requires": {
+      "race": [
+        "slime"
+      ],
+      "flag": [
+        "bud_memory"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Hold the memory",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 4
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "slime_instinct",
+    "title": "The First Instinct",
+    "text": "Your body remembers how to grow, and a calling takes shape in the quiet of your core.",
+    "ageRange": [
+      0,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Follow the instinct",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "assignCalling": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evolve_slime",
+    "title": "A New Shape",
+    "text": "Your body is ready to change. Each possible form asks something different of you.",
+    "ageRange": [
+      0,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "requires": {
+      "race": [
+        "slime"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Become an Ooze Warden — Your body learns to hold its shape under pressure.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_ooze"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Glimmer Mote — Light gathers in the clear heart of your body.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_mote"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Prismatic Slime — Color and memory split into a living spectrum.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_prism"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Mire Keeper — You learn the patient strength of soil and root.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_mire"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become an Echo Oracle — A trusted soul gives your thoughts somewhere to land.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_oracle"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Tide Sovereign — The water that shaped you now moves at your call.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_tide"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Grove Heart — You become a sheltering place as much as a person.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "slime_grove"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Not yet",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  }
+]

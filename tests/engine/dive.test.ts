@@ -32,10 +32,10 @@ describe('entering a dungeon', () => {
   it('starts after the last checkpoint', () => {
     expect(option(at({ ...strong, deepestFloor: { test_cave: 7 } }), enterCave)?.label).toBe('Enter Test Cave (floor 6 · best 7)')
   })
-  it('spends one action point and resolves the first floor', () => {
+  it('spends three action points and resolves the first floor', () => {
     const r = act(at(strong), enterCave)
-    expect(r.state.life.actionPoints).toBe(2)
-    expect(r.state.life.dive).toEqual({ dungeonId: 'test_cave', floor: 1, loot: 5, xp: 15 })
+    expect(r.state.life.actionPoints).toBe(0)
+    expect(r.state.life.dive).toEqual({ dungeonId: 'test_cave', floor: 1, loot: 5, xp: 15, items: [] })
     expect(r.logs[0]).toBe('Floor 1 cleared (+5 gold).')
   })
   it('rewards a new depth record with reputation', () => {
@@ -46,8 +46,8 @@ describe('entering a dungeon', () => {
 })
 
 describe('during a dive', () => {
-  const diving = at({ ...strong, jobs: [{ jobId: 'swordsman', level: 1 }], focusJob: 'swordsman', actionPoints: 0, dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45 }, deepestFloor: { test_cave: 3 } })
-  it('offers only going deeper or retreating, even with no action points', () => {
+  const diving = at({ ...strong, jobs: [{ jobId: 'swordsman', level: 1 }], focusJob: 'swordsman', actionPoints: 0, dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45, items: [] }, deepestFloor: { test_cave: 3 } })
+  it('offers going deeper or retreating, even with no action points', () => {
     const opts = availableActions(diving, content)
     expect(opts.map((o) => o.action.type)).toEqual(['dive_deeper', 'dive_retreat'])
     expect(opts.every((o) => o.enabled)).toBe(true)
@@ -65,21 +65,22 @@ describe('during a dive', () => {
     expect(r.logs[0]).toBe('You left Test Cave with 30 gold.')
   })
   it('banks on a forced retreat', () => {
-    const s = at({ ...weak, gold: 0, dive: { dungeonId: 'test_cave', floor: 0, loot: 0, xp: 0 } }, { rngState: stateWhere((n) => n >= 20 && n <= 49) })
+    const s = at({ ...weak, gold: 0, dive: { dungeonId: 'test_cave', floor: 0, loot: 0, xp: 0, items: [] } }, { rngState: stateWhere((n) => n >= 20 && n <= 49) })
     const r = act(s, { type: 'dive_deeper' })
     expect(r.logs[0]).toBe('Floor 1: you were driven back.')
     expect(r.state.life.dive).toBeUndefined()
     expect(r.state.life.alive).toBe(true)
   })
-  it('defeats a boss on its first clear', () => {
-    const s = at({ ...strong, dive: { dungeonId: 'test_cave', floor: 4, loot: 0, xp: 0 }, deepestFloor: { test_cave: 4 } }, { rngState: stateWhere((n) => n >= 55) })
-    const r = act(s, { type: 'dive_deeper' })
+  it('pauses at a boss and resolves its scripted fight', () => {
+    const s = at({ ...strong, dive: { dungeonId: 'test_cave', floor: 4, loot: 0, xp: 0, items: [] }, deepestFloor: { test_cave: 4 } }, { rngState: stateWhere((n) => n >= 55) })
+    expect(availableActions(s, content).map((o) => o.action.type)).toEqual(['boss_fight', 'boss_trick', 'dive_retreat'])
+    const r = act(s, { type: 'boss_fight' })
     expect(r.logs).toContain('You defeated Cave Warden on floor 5!')
     expect(r.state.life.flags.boss_test_cave_5).toBe(true)
   })
   it('conquers the last floor', () => {
-    const s = at({ ...strong, dive: { dungeonId: 'test_cave', floor: 9, loot: 0, xp: 0 }, deepestFloor: { test_cave: 9 } })
-    const r = act(s, { type: 'dive_deeper' }, easy)
+    const s = at({ ...strong, dive: { dungeonId: 'test_cave', floor: 9, loot: 0, xp: 0, items: [] }, deepestFloor: { test_cave: 9 } }, { rngState: stateWhere((n) => n > 5) })
+    const r = act(s, { type: 'boss_trick' }, easy)
     expect(r.logs).toContain('You conquered Test Cave!')
     expect(r.state.life.flags).toMatchObject({ conquered_test_cave: true, conquered_any: true })
     expect(r.state.life.dive).toBeUndefined()
@@ -88,8 +89,13 @@ describe('during a dive', () => {
 })
 
 describe('deadly floors', () => {
-  const deep = { dungeonId: 'test_cave', floor: 5, loot: 10, xp: 0 }
+  const deep = { dungeonId: 'test_cave', floor: 5, loot: 10, xp: 0, items: [] }
   const deadly = stateWhere((n) => n < 70)
+  it('Quiet Step turns a deadly result into a banked retreat', () => {
+    const s = at({ ...weak, cheatSkill: 'quiet_step', dive: deep }, { rngState: deadly })
+    const r = act(s, { type: 'dive_deeper' })
+    expect(r.state.life).toMatchObject({ alive: true, dive: undefined, gold: s.life.gold + 10 })
+  })
   it('Second Wind saves one death per life', () => {
     const s = at({ ...weak, skills: [{ skillId: 'second_wind', tier: 'unique' }], dive: deep }, { rngState: deadly })
     const r = act(s, { type: 'dive_deeper' })
@@ -114,3 +120,4 @@ it('is deterministic', () => {
   }
   expect(run()).toEqual(run())
 })
+

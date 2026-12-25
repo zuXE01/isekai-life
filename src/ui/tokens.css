@@ -1,0 +1,22 @@
+@font-face { font-family: Cinzel; font-weight: 700; font-display: swap; src: url('/fonts/cinzel/files/cinzel-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Source Sans 3'; font-weight: 400; font-display: swap; src: url('/fonts/source-sans-3/files/source-sans-3-latin-400-normal.woff2') format('woff2'); }
+:root {
+  --sable:#15121c; --azure:#2747a8; --gules:#b8282f; --vert:#2f7d4a;
+  --purpure:#6b3fa0; --or:#e8b532; --argent:#e9eef2;
+  --display: Cinzel, Georgia, serif;
+  --body: 'Source Sans 3', system-ui, sans-serif;
+  --target:44px;
+  --rule:2px solid var(--or);
+}
+::selection { background:var(--or); color:var(--sable); }
+:focus-visible { outline:3px solid var(--argent); outline-offset:3px; }
+.plate,.tab-row button,.seal { background:var(--or); color:var(--sable); border:0; padding:8px 12px; font:700 1rem var(--display); }
+.plate,.tab-row button { min-height:var(--target); cursor:pointer; }
+.tab-row { display:flex; flex-wrap:wrap; gap:4px; }
+.tab-row [aria-selected=false] { background:var(--azure); color:var(--argent); }
+.ledger { width:100%; font-variant-numeric:tabular-nums; border-collapse:collapse; }
+.ledger th { text-align:left; }
+.ledger td { text-align:right; color:var(--or); }
+.field-fill { accent-color:var(--or); }
+dialog::backdrop { background:#15121ccc; }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important; } }

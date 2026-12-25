@@ -1,0 +1,432 @@
+[
+  {
+    "id": "letter_01",
+    "title": "A Letter Folded Twice",
+    "text": "Dear {friend}, the east gate still squeaks. I have decided this is a feature.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_02",
+    "title": "A Note from the Road",
+    "text": "I saw a cart with three wheels and a great deal of confidence.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "seed": {
+                "id": "promise_return",
+                "event": "seed_promise_return",
+                "inYears": [
+                  3,
+                  6
+                ],
+                "carry": "bloodline"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_03",
+    "title": "The Envelope with Flour",
+    "text": "The bakery says the flour is haunted. The baker says the haunting pays rent.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_04",
+    "title": "A Familiar Hand",
+    "text": "I found your old ribbon. It had been guarding a button.",
+    "speaker": "{lover}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "lover"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_05",
+    "title": "A Postcard from Home",
+    "text": "The weather has changed. The roof has not. We are both coping.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_06",
+    "title": "A Letter Folded Twice",
+    "text": "Dear {friend}, the east gate still squeaks. I have decided this is a feature.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_07",
+    "title": "A Note from the Road",
+    "text": "I saw a cart with three wheels and a great deal of confidence.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_08",
+    "title": "The Envelope with Flour",
+    "text": "The bakery says the flour is haunted. The baker says the haunting pays rent.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_09",
+    "title": "A Familiar Hand",
+    "text": "I found your old ribbon. It had been guarding a button.",
+    "speaker": "{lover}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "lover"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_10",
+    "title": "A Postcard from Home",
+    "text": "The weather has changed. The roof has not. We are both coping.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_11",
+    "title": "A Letter Folded Twice",
+    "text": "Dear {friend}, the east gate still squeaks. I have decided this is a feature.",
+    "speaker": "{friend}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "friend"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_12",
+    "title": "A Note from the Road",
+    "text": "I saw a cart with three wheels and a great deal of confidence.",
+    "speaker": "{sibling}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "sibling"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_13",
+    "title": "The Envelope with Flour",
+    "text": "The bakery says the flour is haunted. The baker says the haunting pays rent.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_14",
+    "title": "A Familiar Hand",
+    "text": "I found your old ribbon. It had been guarding a button.",
+    "speaker": "{lover}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "lover"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "letter_15",
+    "title": "A Postcard from Home",
+    "text": "The weather has changed. The roof has not. We are both coping.",
+    "speaker": "{parent}",
+    "ageRange": [
+      0,
+      1000
+    ],
+    "weight": 0.16,
+    "kind": "letter",
+    "requires": {
+      "hasRole": [
+        "parent"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep the note",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  }
+]

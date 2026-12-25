@@ -1,0 +1,16 @@
+[
+  {"id":"slime_ooze","raceId":"slime","stage":1,"name":"Ooze Warden","text":"Your body learns to hold its shape under pressure.","minLevel":15,"raceLevels":5,"statMods":{"str":4},"skill":"elastic_hide"},
+  {"id":"slime_mote","raceId":"slime","stage":1,"name":"Glimmer Mote","text":"Light gathers in the clear heart of your body.","minLevel":15,"minStats":{"mag":35},"raceLevels":5,"statMods":{"mag":8},"skill":"soft_glow"},
+  {"id":"slime_prism","raceId":"slime","stage":2,"name":"Prismatic Slime","text":"Color and memory split into a living spectrum.","minLevel":25,"raceLevels":10,"statMods":{"mag":10,"cha":3},"skill":"prism_skin","guise":true},
+  {"id":"slime_mire","raceId":"slime","stage":2,"name":"Mire Keeper","text":"You learn the patient strength of soil and root.","minLevel":25,"minStats":{"str":35},"raceLevels":10,"statMods":{"str":8,"luk":3},"skill":"rooted_form"},
+  {"id":"slime_oracle","raceId":"slime","stage":2,"name":"Echo Oracle","text":"A trusted soul gives your thoughts somewhere to land.","minLevel":25,"requiresFlags":["soul_bonded"],"raceLevels":10,"statMods":{"cha":12,"mag":4},"skill":"echo_heart"},
+  {"id":"slime_tide","raceId":"slime","stage":3,"name":"Tide Sovereign","text":"The water that shaped you now moves at your call.","minLevel":40,"raceLevels":15,"statMods":{"mag":12,"luk":6},"skill":"undertow"},
+  {"id":"slime_grove","raceId":"slime","stage":3,"name":"Grove Heart","text":"You become a sheltering place as much as a person.","minLevel":40,"minStats":{"cha":40},"raceLevels":15,"statMods":{"cha":10,"str":8},"skill":"living_shelter","guise":true},
+  {"id":"goblin_scrapper","raceId":"goblin","stage":1,"name":"Scrapguard","text":"You turn discarded things into a stubborn defence.","minLevel":15,"raceLevels":5,"statMods":{"str":5},"skill":"scrap_guard"},
+  {"id":"goblin_shadow","raceId":"goblin","stage":1,"name":"Moss Sneak","text":"You learn how to be where danger is not looking.","minLevel":15,"minStats":{"luk":30},"raceLevels":5,"statMods":{"luk":8},"skill":"moss_step"},
+  {"id":"goblin_veil","raceId":"goblin","stage":2,"name":"Veil Runner","text":"A borrowed shape lets you pass beyond the tribe's old borders.","minLevel":25,"raceLevels":10,"statMods":{"luk":8,"cha":4},"skill":"borrowed_face","guise":true},
+  {"id":"goblin_chieftain","raceId":"goblin","stage":2,"name":"Hearth Chieftain","text":"Others trust you to hold the tribe together.","minLevel":25,"minStats":{"cha":35},"raceLevels":10,"statMods":{"cha":10,"str":4},"skill":"hearth_oath"},
+  {"id":"goblin_heartbound","raceId":"goblin","stage":2,"name":"Heartbound Kin","text":"A chosen bond gives your small people a larger future.","minLevel":25,"requiresFlags":["soul_bonded"],"raceLevels":10,"statMods":{"cha":12,"luk":4},"skill":"shared_breath"},
+  {"id":"goblin_highlord","raceId":"goblin","stage":3,"name":"Highland Crown","text":"The scattered clans answer to a leader who remembers being small.","minLevel":40,"raceLevels":15,"statMods":{"cha":12,"str":8},"skill":"clan_banner"},
+  {"id":"goblin_nightlord","raceId":"goblin","stage":3,"name":"Nightpath Lord","text":"You carry your people safely through the spaces between armies.","minLevel":40,"minStats":{"luk":40},"raceLevels":15,"statMods":{"luk":12,"str":6},"skill":"nightpath"}
+]

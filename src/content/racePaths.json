@@ -1,0 +1,58 @@
+[
+  {
+    "raceId": "human",
+    "rebirthLine": "You opened your eyes among the ordinary folk of {kingdom}, a {class} child with an ordinary name and an unordinary memory.",
+    "birthFamily": "family",
+    "youth": "school",
+    "callings": ["swordsman", "lancer", "archer", "brawler", "mage", "cleric", "scout", "tamer", "merchant", "smith", "farmer", "bard"],
+    "stirText": "A breath of possibility moves in you."
+  },
+  {
+    "raceId": "elf",
+    "rebirthLine": "You woke beneath the long branches of {kingdom}, welcomed into an old elven household as a {class}.",
+    "birthFamily": "family",
+    "youth": "tutoring",
+    "callings": ["archer", "mage", "cleric", "scout", "tamer", "bard", "farmer"],
+    "stirText": "A thread of wind answers your pulse."
+  },
+  {
+    "raceId": "dwarf",
+    "rebirthLine": "Your first breath echoed through a dwarven hold in {kingdom}; you were born a {class} with stone dust in the air.",
+    "birthFamily": "family",
+    "youth": "apprentice",
+    "callings": ["swordsman", "lancer", "brawler", "mage", "cleric", "merchant", "smith", "farmer"],
+    "stirText": "Something deep and steady stirs in you."
+  },
+  {
+    "raceId": "wolfkin",
+    "rebirthLine": "The scent of pine and rain filled your first breath in {kingdom}; your pack welcomed a {class} child.",
+    "birthFamily": "family",
+    "youth": "trials",
+    "callings": ["swordsman", "lancer", "brawler", "scout", "tamer", "farmer"],
+    "stirText": "Your blood runs warm with a new sense."
+  },
+  {
+    "raceId": "catkin",
+    "rebirthLine": "You arrived in {kingdom} beneath a roof full of bells and bright eyes, a {class} among the catkin.",
+    "birthFamily": "family",
+    "youth": "trials",
+    "callings": ["archer", "brawler", "scout", "tamer", "merchant", "bard", "farmer"],
+    "stirText": "A quicksilver spark turns in your chest."
+  },
+  {
+    "raceId": "slime",
+    "rebirthLine": "You gathered yourself from a cool spring in {kingdom}. No cradle, no family—only the world, waiting.",
+    "birthFamily": "none",
+    "youth": "feeding",
+    "callings": ["mage", "tamer", "farmer"],
+    "stirText": "A bright ripple runs through your core."
+  },
+  {
+    "raceId": "goblin",
+    "rebirthLine": "You tumbled into the noise of a goblin tribe near {kingdom}; a runt with a place to earn.",
+    "birthFamily": "tribe",
+    "youth": "raids",
+    "callings": ["brawler", "scout", "tamer", "merchant", "smith"],
+    "stirText": "A fierce little spark catches in your core."
+  }
+]

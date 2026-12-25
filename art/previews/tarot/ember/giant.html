@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<canvas id="c" width="1024" height="1536"></canvas>
+<script id="fs" type="x-shader">#version 300 es
+precision highp float; out vec4 O; uniform int MODE; uniform float SC;
+const vec3 FL=vec3(-.35,.15,.55);
+mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fbm(vec3 p){return .5*ns(p)+.25*ns(p*2.1)+.13*ns(p*4.3)+.07*ns(p*8.7);}
+float smin(float a,float b,float k){float h=max(k-abs(a-b),0.)/k;return min(a,b)-h*h*k*.25;}
+float smax(float a,float b,float k){return -smin(-a,-b,k);}
+float el(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
+float cap(vec3 p,vec3 a,vec3 b,float r1,float r2){vec3 q=p-a,d=b-a;float h=clamp(dot(q,d)/dot(d,d),0.,1.);return length(q-d*h)-mix(r1,r2,h);}
+float tor(vec3 p,float R0,float r){return length(vec2(length(p.xz)-R0,p.y))-r;}
+float bx(vec3 p,vec3 b,float r){vec3 d=abs(p)-b+r;return length(max(d,0.))+min(max(d.x,max(d.y,d.z)),0.)-r;}
+vec2 U(vec2 a,vec2 b){return a.x<b.x?a:b;}
+vec2 map(vec3 p){
+  p.xz=R(-.45)*p.xz; vec3 q=vec3(abs(p.x),p.yz); float n=.09*(fbm(p*2.4)-.45);
+  vec3 h=p-vec3(0,1.75,.95);h.yz=R(.5)*h.yz; float hd=smin(el(h,vec3(.5,.62,.58)),bx(h-vec3(0,-.3,.2),vec3(.36,.36,.36),.1),.15);
+  hd=max(hd,-bx(h-vec3(0,-.02,.6),vec3(.34,.045,.3),.02)); for(int i=0;i<4;i++) hd=max(hd,-bx(h-vec3(-.21+.14*float(i),-.36,.6),vec3(.025,.17,.3),.01));
+  vec3 c=p-vec3(0,.05,.1);c.yz=R(.28)*c.yz; float to=smin(el(c,vec3(1.35,1.45,1.02)),el(p-vec3(0,-1.7,-.15),vec3(.95,1.1,.85)),.4);
+  float hole=el(c-vec3(.05,.02,.95),vec3(.52+.09*sin(c.y*13.),.86,.72)); to=max(to,-hole);
+  for(int i=0;i<3;i++) to=min(to,cap(c,vec3(-.55,.45-.42*float(i),.86-.05*float(i)),vec3(.55,.38-.42*float(i),.88-.05*float(i)),.055,.055));
+  for(int i=0;i<4;i++) to=smax(to,-(abs(c.y-.9+.6*float(i))-.02),.03);
+  float d=min(hd,to);
+  for(int i=0;i<3;i++){vec3 a=q-vec3(1.45+.14*float(i),.85-.42*float(i),.1);a.xy=R(-.4-.2*float(i))*a.xy;d=min(d,max(abs(el(a,vec3(.8,.55,.78)))-.05,-a.y-.1));}
+  // near arm braced on the raised knee, far arm hanging to the ground
+  d=min(d,cap(p,vec3(1.75,.6,.1),vec3(1.9,-1.1,.9),.36,.3)); d=min(d,cap(p,vec3(1.9,-1.1,.9),vec3(1.05,-1.35,2.1),.34,.24)); d=min(d,bx(p-vec3(.95,-1.38,2.2),vec3(.3,.22,.28),.12));
+  d=min(d,cap(p,vec3(-1.75,.6,.1),vec3(-2.05,-1.3,.3),.36,.3)); d=min(d,cap(p,vec3(-2.05,-1.3,.3),vec3(-1.85,-3.1,.7),.32,.24)); d=min(d,bx(p-vec3(-1.85,-3.3,.8),vec3(.3,.32,.26),.12));
+  d=min(d,cap(p,vec3(.6,-2.4,.2),vec3(.95,-1.95,2.1),.55,.42)); d=min(d,cap(p,vec3(.95,-1.95,2.1),vec3(1.,-3.9,2.),.42,.34));
+  d=min(d,cap(p,vec3(-.6,-2.4,.2),vec3(-.8,-3.7,1.),.55,.45));
+  // broken chimneys on the back
+  for(int i=0;i<3;i++){float f=float(i);vec3 k=p-vec3(-1.0+.95*f,1.5,-.95);k.xy=R(.18-.16*f)*k.xy;float hh=1.5-.45*f+.12*sin(atan(k.x,k.z)*5.);float cy=max(abs(length(k.xz)-.23)-.05,abs(k.y)-hh);d=min(d,cy);d=min(d,max(abs(length(k.xz)-.29)-.03,abs(k.y-.5)-.07));}
+  float ground=p.y+3.75+.5*fbm(p*.9); d=smin(d,ground,.25);
+  float m=(hole<.05&&c.z>-.2)?3.:2.; return vec2((d+n)*.8,m);}
+vec3 nor(vec3 p){vec2 e=vec2(.0015,0);float d=map(p).x;return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
+float shd(vec3 o,vec3 l,float m){float t=.04,r=1.;for(int i=0;i<44;i++){float d=map(o+l*t).x;r=min(r,9.*d/t);t+=clamp(d,.02,.3);if(r<.01||t>m)break;}return clamp(r,0.,1.);}
+float ao(vec3 p,vec3 n){float s=0.,w=1.;for(int i=1;i<6;i++){float d=.07*float(i);s+=w*(d-map(p+n*d).x);w*=.75;}return clamp(1.-1.5*s,0.,1.);}
+float crack(vec3 p){float a=abs(ns(p*2.6+1.7*ns(p*1.7))-.5),b=abs(ns(p*5.3+9.)-.5);return max(smoothstep(.045,.0,a),.7*smoothstep(.035,.0,b));}
+void main(){
+  vec2 uv=(gl_FragCoord.xy/SC-vec2(512.,768.))/768.; 
+  vec3 ro=vec3(0.,-2.6,15.),rd=normalize(vec3(uv*5.2+vec2(0.,.12*4.3),-15.)); 
+  float t=11.;vec2 m;bool hit=false;for(int i=0;i<150;i++){m=map(ro+rd*t);if(m.x<.0012*t*.2){hit=true;break;}t+=m.x*.8;if(t>22.)break;}
+  if(!hit){O=vec4(0,0,0,1);return;}
+  vec3 p=ro+rd*t,n=nor(p);
+  if(MODE==1){O=vec4(n*.5+.5,1);return;}
+  if(MODE==2){O=vec4(m.y/5.,(t-11.)/8.,(m.y==3.)?crack(p):0.,1);return;}
+  vec3 L=FL-p;float D=length(L);L/=D;float a=ao(p,n);
+  float fl=max(dot(n,L)*.85+.15,0.)*shd(p+n*.02,L,D-.1)*5.2/(1.+D*D*.95);
+  vec3 K=normalize(vec3(-.55,.75,.62));float key=max(dot(n,K),0.)*shd(p+n*.02,K,6.)*a;
+  float rim=pow(1.-max(dot(n,-rd),0.),2.6)*smoothstep(-.35,.5,abs(n.x)*.8+n.y*.6)*a;
+  O=vec4(fl*mix(a,1.,.4)*.6,key*.8+.12*a,rim,1);}
+</script><script>
+const T0=performance.now(),[MO,SCL]=(location.hash.slice(1)||'0,1').split(',').map(Number);c.width=1024*(SCL||1);c.height=1536*(SCL||1);
+const gl=c.getContext('webgl2',{preserveDrawingBuffer:true});const S=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))document.title='ERR '+gl.getShaderInfoLog(h),document.body.innerText=gl.getShaderInfoLog(h);return h};
+const P=gl.createProgram();gl.attachShader(P,S(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(v*2.-1.,0,1);}'));gl.attachShader(P,S(gl.FRAGMENT_SHADER,fs.textContent.trim()));gl.linkProgram(P);gl.useProgram(P);
+gl.uniform1i(gl.getUniformLocation(P,'MODE'),MO);gl.uniform1f(gl.getUniformLocation(P,'SC'),SCL||1);const T1=performance.now();gl.enable(gl.SCISSOR_TEST);const px=new Uint8Array(4);
+for(let y=0;y<c.height;y+=64)for(let x=0;x<c.width;x+=128){gl.scissor(x,y,128,64);gl.drawArrays(gl.TRIANGLES,0,3);gl.readPixels(x,y,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px)}
+const U=c.toDataURL('image/png');document.body.insertAdjacentHTML('beforeend','<pre id=o hidden>'+U+'</pre>');
+console.log('TIMING compile '+(T1-T0|0)+' draw '+(performance.now()-T1|0)+' link '+gl.getProgramParameter(P,gl.LINK_STATUS)+' '+gl.getError());
+</script>

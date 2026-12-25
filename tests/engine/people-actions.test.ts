@@ -134,7 +134,7 @@ describe('the party', () => {
     expect(left.state.life.actionPoints).toBe(0)
   })
   it('none of these exist during a dive', () => {
-    const s = at({ people: [friend({ inParty: true })], dive: { dungeonId: 'test_cave', floor: 1, loot: 5, xp: 0 } })
+    const s = at({ people: [friend({ inParty: true })], dive: { dungeonId: 'test_cave', floor: 1, loot: 5, xp: 0, items: [] } })
     expect(availableActions(s, content).map((o) => o.action.type)).toEqual(['dive_deeper', 'dive_retreat'])
   })
 })

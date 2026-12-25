@@ -14,7 +14,7 @@ function stateWhere(pred: (n: number) => boolean): number {
   throw new Error('none')
 }
 const diving = (life: Parameters<typeof makeLife>[0], rngState: number): GameState =>
-  makeState({ rngState, life: makeLife({ age: 20, guild, dive: { dungeonId: 'test_cave', floor: 1, loot: 5, xp: 0 }, ...life }) })
+  makeState({ rngState, life: makeLife({ age: 20, guild, dive: { dungeonId: 'test_cave', floor: 1, loot: 5, xp: 0, items: [] }, ...life }) })
 const deeper: Action = { type: 'dive_deeper' }
 
 describe('the party in a dungeon', () => {

@@ -353,7 +353,8 @@
       15,
       100
     ],
-    "weight": 8,
+    "weight": 5,
+    "cooldown": 5,
     "once": false,
     "tags": [
       "guild"
@@ -598,7 +599,8 @@
         "requires": {
           "inGuild": [
             "coinwright_league"
-          ]
+          ],
+          "minGold": 150
         }
       },
       {
@@ -610,6 +612,235 @@
               "happiness": 3
             },
             "log": "Watching rich people panic is its own reward."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_founding",
+    "title": "A Blank Charter",
+    "text": "The guild offers you an empty hall and permission to found a chapter.",
+    "ageRange": [
+      18,
+      1000
+    ],
+    "tags": [
+      "guild"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "minGuildRank": "A"
+    },
+    "choices": [
+      {
+        "label": "Sign the charter",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You opened a guild of your own.",
+            "effects": {
+              "flag": {
+                "founder": true
+              },
+              "reputation": 100
+            }
+          }
+        ]
+      },
+      {
+        "label": "Stay on the road",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "Someone else can keep the minutes.",
+            "effects": {
+              "happiness": 3
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_expulsion",
+    "title": "The Hearing",
+    "text": "The clerk reads your offences until the ink runs out. The council revokes your badge.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "tags": [
+      "guild"
+    ],
+    "weight": 12,
+    "once": true,
+    "requires": {
+      "minGuildRank": "F",
+      "maxStat": {
+        "kar": -35
+      }
+    },
+    "choices": [
+      {
+        "label": "Return it quietly",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You left the guild by the front door.",
+            "effects": {
+              "expel": true,
+              "kar": 5
+            }
+          }
+        ]
+      },
+      {
+        "label": "Demand an appeal",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The appeal was denied.",
+            "effects": {
+              "expel": true,
+              "kar": -2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_rivalry",
+    "title": "Two Banners",
+    "text": "A rival guild arrives with a second contract for the same rescue.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "tags": [
+      "guild"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "minGuildRank": "F"
+    },
+    "choices": [
+      {
+        "label": "Split the fee",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "Everyone came home.",
+            "effects": {
+              "reputation": 20
+            }
+          }
+        ]
+      },
+      {
+        "label": "Race them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "You won by a muddy boot.",
+            "effects": {
+              "gold": 18
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_politics",
+    "title": "A Tied Vote",
+    "text": "The deciding vote on apprentice pay falls to you.",
+    "ageRange": [
+      18,
+      1000
+    ],
+    "tags": [
+      "guild"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "minGuildRank": "E"
+    },
+    "choices": [
+      {
+        "label": "Raise wages",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The apprentices cheered.",
+            "effects": {
+              "kar": 5
+            }
+          }
+        ]
+      },
+      {
+        "label": "Fund better armour",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The armourer took measurements that afternoon.",
+            "effects": {
+              "reputation": 20
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guild_legend",
+    "title": "A Name for the Records",
+    "text": "After two great victories the guild wants a name for your legend.",
+    "ageRange": [
+      18,
+      1000
+    ],
+    "tags": [
+      "guild"
+    ],
+    "weight": 4,
+    "once": true,
+    "requires": {
+      "minGuildRank": "S",
+      "minBossKills": 2
+    },
+    "choices": [
+      {
+        "label": "Use my own",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "Your name went up in gold.",
+            "effects": {
+              "flag": {
+                "legend_named": true
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Honour my party",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The guild carved every name.",
+            "effects": {
+              "flag": {
+                "legend_named": true
+              },
+              "kar": 3
+            }
           }
         ]
       }

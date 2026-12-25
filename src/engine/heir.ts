@@ -1,7 +1,10 @@
+import {baseAP} from './ap'
 import { rollStats } from './life'
 import { personAge } from './people'
 import { rngFromState } from './rng'
 import type { Content, GameState, Life, Person, StatKey } from './types'
+import { inheritEssence } from './paths'
+import { inheritedEarthStrength } from './earth'
 
 const INHERIT_STATS: StatKey[] = ['str', 'mag', 'cha', 'luk']
 const MAX_PER_LIFE = 10
@@ -41,6 +44,7 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     {
       name: parent.name, sex: parent.sex, raceId: parent.raceId, role: 'parent', bornAt: age - parent.age,
       affinity: child.affinity, alive: false, power: 0, inParty: false, diedAt: age,
+      health: 0, traits: [], ambition: null, remembers: [], debt: 0, regard: child.affinity,
     },
   ]
   for (const p of parent.people) {
@@ -54,20 +58,30 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
   const surname = state.bloodline.name
   const cheat = parent.skills.find((s) => s.skillId === parent.cheatSkill)
   const tier = cheat?.tier ?? content.skills.find((s) => s.id === parent.cheatSkill)?.tier ?? 'unique'
-  const manaMax = 5 + Math.floor(stats.mag / 10)
   const first = surname
     ? `You are ${child.name} ${surname}, child of ${parent.name}. The ${surname} line continues.`
     : `You are ${child.name}, child of ${parent.name}. Your family line continues.`
 
-  const life: Life = {
+  const innate=race.id==='elf'||race.id==='slime'
+  let life: Life = {
     id: `life-${state.seed}-${state.meta.totalLives}`,
     name: child.name,
+    appearance:child.appearance,
     sex: child.sex,
     raceId: race.id,
+    ...(race.family === 'monstrous' ? {} : { class: parent.class ?? 'commoner' }),
+    standing: Object.fromEntries(Object.entries(parent.standing).map(([kingdom, value]) => [
+      kingdom,
+      race.family === 'monstrous' ? Math.trunc(value / 2) : value,
+    ])),
+    magic: { awakened: innate, knownSchools: innate?[race.id==='elf'?'gale':'tide']:[], awakenRolls: 0 },
+    evolution: { stage: 0, form: null, guise: false },
+    ...(race.id === 'goblin' ? { tribeRank: parent.raceId === 'goblin' ? parent.tribeRank ?? 1 : 1 } : {}),
     raceLevels: race.raceLevels,
     age,
     alive: true,
-    origin: { earthDeath: '', kingdom: parent.origin.kingdom, familyTier: parent.origin.familyTier },
+    kingdom: parent.kingdom,
+    origin: { earthDeath: '', kingdom: parent.kingdom, ...(race.family === 'monstrous' ? {} : { class: parent.class ?? 'commoner' }) },
     stats,
     health: 100,
     happiness: 70,
@@ -80,18 +94,67 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
     cooldowns: {},
     seenEvents: [],
     log: [{ age, text: first }],
-    actionPoints: 3,
-    manaMax,
-    mana: manaMax,
+    actionPoints: baseAP(age),
+    manaMax: innate?8:0,
+    mana: innate?8:0,
     mastery: {},
     techniques: [],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
+    properties: [],
+    businesses: [],
+    nextHoldingUid: 1,
     people,
+    memories: [...parent.memories]
+      .sort((a, b) => b.weight - a.weight || a.age - b.age)
+      .slice(0, 3)
+      .map((memory, index) => ({ ...memory, id: `${memory.id}_inherited_${state.bloodline.generation + 1}_${index}`, age, weight: 1, inherited: true })),
+    arcs: [],
+    goddess: { favour: Math.trunc(parent.goddess.favour / 2), boonUsed: false },
+    earth: { strength: inheritedEarthStrength(state.bloodline.generation + 1), introduced: parent.earth.introduced },
+  }
+  life.flags = { ...life.flags, ancestor_name: parent.name, parent_name: parent.name }
+  const activeParentArc = parent.arcs.find((arc) => !arc.ended)
+  if (activeParentArc) {
+    const definition = content.arcs.find(arc => arc.id === activeParentArc.id)
+    if (definition && (!definition.trigger.requires.secret || parent.secret?.revealed)) life.flags.parent_arc = definition.title
+  }
+  if (life.earth.strength === 0) life.flags.earth_myth = true
+  const inheritedMemory = life.memories[0]
+  if (inheritedMemory) life.log[0]!.text += ` A story from ${parent.name} lingered: ${inheritedMemory.text}`
+  if (child.bud) {
+    life.flags = { ...life.flags, bud_memory: true }
+    life.log[0].text += ' A memory of budding stayed with you.'
+  }
+  const inherited = parent.inventory.find(
+    (item) => item.uid === parent.equipped.weapon && item.soulName && content.items.some((x) => x.id === item.itemId),
+  )
+  if (inherited) {
+    life.inventory = [{ ...inherited, uid: 'i1' }]
+    life.equipped = { weapon: 'i1' }
+    life.nextItemUid = 2
+    life.log[0].text += ` You carry ${inherited.soulName}.`
+  }
+  if (parent.path) {
+    life = inheritEssence(life, parent.path.pathId, parent.path.step)
+    life.log[0].text += " Your parent's power waits in a vial."
   }
 
+  const hasGhostThread = parent.arcs.some((arc) => !arc.ended) &&
+    content.eventsById.get('epilogue_ghost')?.chainOnly
+  const epilogueKinds = hasGhostThread ? ['will', 'grave', 'ghost'] : ['will', 'grave', 'letter']
+  const chains = epilogueKinds.flatMap((kind, index) => {
+    const base = 'epilogue_' + kind
+    const alternate = content.eventsById.get(base + '_2')
+    const event = alternate?.chainOnly && state.bloodline.generation % 2 === 0 ? alternate : content.eventsById.get(base)
+    return event?.chainOnly ? [{ id: event.id, atAge: age + [1, 3, 5][index]! }] : []
+  })
+
   return {
-    version: 4,
+    version: 9,
     seed: state.seed,
     rngState: rng.state(),
     life,
@@ -99,10 +162,22 @@ export function continueAsHeir(state: GameState, childId: string, content: Conte
       name: surname,
       generation: state.bloodline.generation + 1,
       inheritedBonus,
-      ancestors: [...state.bloodline.ancestors, { name: parent.name, raceId: parent.raceId, age: parent.age, endingId: state.endingId }],
+      ancestors: [...state.bloodline.ancestors, {
+        name: parent.name, raceId: parent.raceId, age: parent.age, endingId: state.endingId,
+        lastBreakthrough: parent.breakthroughs?.at(-1)?.text,
+        ...(parent.epitaph ? { epitaph: parent.epitaph } : {}),
+        memories: parent.memories.filter((memory) => memory.weight >= 2).sort((a, b) => b.weight - a.weight).slice(0, 3).map((memory) => memory.text),
+      }],
+      dawnUsed: state.bloodline.dawnUsed,
+      mystery: state.bloodline.mystery ?? { chapter: 0 },
     },
     meta: state.meta,
-    pending: [],
-    chains: [],
+    // Older buds have already passed the youth deck. Recall their birth at handoff.
+    pending: child.bud && race.id==='slime' && age>=14 && content.eventsById.has('slime_bud_memory')
+      ? ['slime_bud_memory'] : [],
+    chains,
+    seeds: state.seeds.filter((seed) => seed.carry === 'bloodline'),
+    world: state.world,
+    news: state.news.slice(-12),
   }
 }

@@ -12,7 +12,7 @@ import App from '../../src/ui/App'
 afterEach(cleanup)
 const content = loadContent()
 const kid = (over: Partial<Person>): Person => ({
-  id: 'p80', name: 'Tamsel', sex: 'f', raceId: 'human', role: 'child', bornAt: 30, affinity: 60, alive: true, power: 20, inParty: false, ...over,
+  id: 'p80', name: 'Tamsel', sex: 'f', raceId: 'human', role: 'child', bornAt: 30, affinity: 60, alive: true, power: 20, health: 100, inParty: false, traits: [], ambition: null, remembers: [], debt: 0, regard: 60, ...over,
 })
 
 async function deadWith(people: Person[]) {

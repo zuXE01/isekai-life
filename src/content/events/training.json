@@ -12,6 +12,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Push it around",
@@ -19,7 +25,7 @@
           {
             "chance": 1,
             "effects": {
-              "manaMax": 2,
+              "mag": 1,
               "flag": {
                 "mana_hint": true
               }
@@ -55,6 +61,12 @@
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Light it with a spark",
@@ -100,8 +112,16 @@
     "weight": 14,
     "once": true,
     "tags": [
-      "training"
+      "training",
+      "study",
+      "record"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Cast for the examiners",
@@ -185,11 +205,17 @@
       10,
       40
     ],
-    "weight": 8,
+    "weight": 2,
     "cooldown": 10,
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Answer with Gale Rush",
@@ -249,11 +275,17 @@
       10,
       50
     ],
-    "weight": 7,
+    "weight": 2,
     "cooldown": 10,
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Show your Ripple Parry",
@@ -313,11 +345,17 @@
       12,
       45
     ],
-    "weight": 7,
+    "weight": 2,
     "cooldown": 8,
     "tags": [
       "training"
     ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "choices": [
       {
         "label": "Show your Coil Feint",
@@ -376,7 +414,7 @@
       6,
       70
     ],
-    "weight": 8,
+    "weight": 1.2,
     "cooldown": 8,
     "tags": [
       "training"
@@ -435,7 +473,7 @@
       14,
       70
     ],
-    "weight": 6,
+    "weight": 1.2,
     "cooldown": 15,
     "tags": [
       "training"
@@ -550,7 +588,7 @@
       13,
       30
     ],
-    "weight": 8,
+    "weight": 3,
     "cooldown": 10,
     "tags": [
       "training"
@@ -606,7 +644,7 @@
       20,
       90
     ],
-    "weight": 5,
+    "weight": 1.5,
     "cooldown": 20,
     "tags": [
       "training"
@@ -664,7 +702,7 @@
       15,
       60
     ],
-    "weight": 6,
+    "weight": 1.2,
     "cooldown": 10,
     "tags": [
       "training"
@@ -728,7 +766,7 @@
       8,
       120
     ],
-    "weight": 6,
+    "weight": 1.2,
     "cooldown": 6,
     "tags": [
       "training"

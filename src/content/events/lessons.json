@@ -1,0 +1,916 @@
+[
+  {
+    "id": "bench_notes",
+    "title": "Half a bench",
+    "text": "Master Iri draws {lesson} on the board. {classmate} slides over to make room for you. At the bell, a whisper. “Can I borrow your notes? I missed the bit in the middle.”",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "empty_bench"
+    },
+    "choices": [
+      {
+        "label": "Lend the notebook",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I drew a little bird beside the part I was unsure of. {classmate} copied the bird too.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "notes",
+                "value": "share",
+                "advance": "empty_bench"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Stay and teach the missing step",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "We practised until the windows turned black. {classmate} made me explain the third step twice.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "notes",
+                "value": "tutor",
+                "advance": "empty_bench"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Keep your notes to yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I closed the cover. Across the room Iri was copying from a much older book.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "notes",
+                "value": "refuse",
+                "advance": "empty_bench"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Give up the seat · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I kept up my studies alone. The bench went to someone else.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "notes",
+                "value": "leave",
+                "end": "empty_bench",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "bench_memory",
+                "event": "empty_bench_fade",
+                "carry": "life",
+                "inYears": [
+                  10,
+                  10
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bench_trial",
+    "title": "The same mistake",
+    "text": "Iri lays two notebooks on the trial table. Both have the third step backwards. {benchEvidence} “Whose hand should I correct?”",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "empty_bench",
+      "flag": [
+        "bench_trial"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Put your name under the mistake",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I signed the errata sheet. Iri handed me a fresh stick of chalk.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "trial",
+                "value": "own",
+                "advance": "empty_bench"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Ask Iri to trace the original",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "We followed the error back three editions. Iri quietly crossed out the price on the cover.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "trial",
+                "value": "trace",
+                "advance": "empty_bench"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bench_dedication",
+    "title": "The empty bench",
+    "text": "{benchDelivery} An apprentice has fixed the third step. {benchCredit} The apprentice saved half the bench for you.",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "empty_bench"
+    },
+    "choices": [
+      {
+        "label": "Sign beside the apprentice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I signed in the margin. For once the little bird faced the right way.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "dedication",
+                "value": "sign",
+                "end": "empty_bench",
+                "outcome": "sign"
+              },
+              "remember": {
+                "id": "bench_dedication",
+                "text": "I signed in the margin. For once the little bird faced the right way.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Give your classmate the credit",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I wrote “For {classmate}, who made room.” The apprentice moved over for the next pupil.",
+            "effects": {
+              "arc": {
+                "branch": "empty_bench",
+                "key": "dedication",
+                "value": "credit",
+                "end": "empty_bench",
+                "outcome": "credit"
+              },
+              "remember": {
+                "id": "bench_dedication",
+                "text": "I wrote “For {classmate}, who made room.” The apprentice moved over for the next pupil.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "empty_bench_fade",
+    "title": "A seat by the window",
+    "text": "A school desk turns up at market. On its underside someone carved two sets of initials. One is yours.",
+    "chainOnly": true,
+    "weight": 0,
+    "ageRange": [
+      0,
+      2000
+    ],
+    "choices": [
+      {
+        "label": "Trace the letters",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I remembered the sound of a bench scraping sideways to let me in.",
+            "effects": {
+              "happiness": 1,
+              "remember": {
+                "id": "empty_bench_fade",
+                "text": "I remembered the sound of a bench scraping sideways to let me in.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Leave it for another pupil",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "There was room for two more names.",
+            "effects": {
+              "remember": {
+                "id": "empty_bench_fade",
+                "text": "There was room for two more names.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "field_tide",
+    "title": "The flooded cellar",
+    "text": "A brown tide climbs the cellar stairs. The apothecary needs clean water for one last dose for a feverish child. The town records are floating past your boots.",
+    "ageRange": [
+      12,
+      1500
+    ],
+    "tags": [
+      "training"
+    ],
+    "weight": 7,
+    "once": true,
+    "requires": {
+      "knowsSchool": "tide"
+    },
+    "choices": [
+      {
+        "label": "Draw a clean drop with Water Bead",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "One clean drop cleared the powder. The patient swallowed. Downstairs, ink feathered across the water.",
+            "effects": {
+              "seed": {
+                "id": "lesson_tide",
+                "event": "after_tide",
+                "inYears": [
+                  1,
+                  2
+                ],
+                "carry": "life"
+              },
+              "flag": {
+                "used_tide": true
+              }
+            }
+          }
+        ],
+        "manaCost": 3,
+        "requires": {
+          "knowsTechnique": [
+            "tide_water_bead"
+          ]
+        }
+      },
+      {
+        "label": "Carry the records upstairs",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I carried the births and deaths of three villages out in a bread basket. The apothecary ran for the well.",
+            "effects": {
+              "seed": {
+                "id": "lesson_tide",
+                "event": "after_tide",
+                "inYears": [
+                  1,
+                  2
+                ],
+                "carry": "life"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "after_tide",
+    "title": "The blank register",
+    "text": "A clerk asks you to witness a birth. {tideAfter}",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Write back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I wrote down the part nobody else saw.",
+            "effects": {
+              "happiness": 1,
+              "remember": {
+                "id": "after_tide",
+                "text": "I wrote down the part nobody else saw.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Keep the memory",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I folded the memory away for a quieter day.",
+            "effects": {
+              "remember": {
+                "id": "after_tide",
+                "text": "I folded the memory away for a quieter day.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "field_gale",
+    "title": "The ferry bell",
+    "text": "The last plank has washed away. Across the gap, a warning bell hangs silent. A ferryman is rowing straight for the broken pier.",
+    "ageRange": [
+      12,
+      1500
+    ],
+    "tags": [
+      "training"
+    ],
+    "weight": 7,
+    "once": true,
+    "requires": {
+      "knowsSchool": "gale"
+    },
+    "choices": [
+      {
+        "label": "Cross the gap with Breeze Step",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I landed on the far post. The bell rang just as the oar snapped.",
+            "effects": {
+              "seed": {
+                "id": "lesson_gale",
+                "event": "after_gale",
+                "inYears": [
+                  1,
+                  2
+                ],
+                "carry": "life"
+              },
+              "flag": {
+                "used_gale": true
+              }
+            }
+          }
+        ],
+        "manaCost": 3,
+        "requires": {
+          "knowsTechnique": [
+            "gale_breeze_step"
+          ]
+        }
+      },
+      {
+        "label": "Throw a line from shore",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The rope burned my palms. He came ashore clutching one wet boot.",
+            "effects": {
+              "seed": {
+                "id": "lesson_gale",
+                "event": "after_gale",
+                "inYears": [
+                  1,
+                  2
+                ],
+                "carry": "life"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "after_gale",
+    "title": "A length of rope",
+    "text": "The ferryman has rebuilt the pier. {galeAfter}",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Write back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I wrote down the part nobody else saw.",
+            "effects": {
+              "happiness": 1,
+              "remember": {
+                "id": "after_gale",
+                "text": "I wrote down the part nobody else saw.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Keep the memory",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I folded the memory away for a quieter day.",
+            "effects": {
+              "remember": {
+                "id": "after_gale",
+                "text": "I folded the memory away for a quieter day.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "field_stone",
+    "title": "Before the vows",
+    "text": "A crack opens in the wedding arch. A folded awning hangs from a wooden catch. The mason is too far away.",
+    "ageRange": [
+      12,
+      1500
+    ],
+    "tags": [
+      "training"
+    ],
+    "weight": 7,
+    "once": true,
+    "requires": {
+      "knowsSchool": "stone"
+    },
+    "choices": [
+      {
+        "label": "Knock the catch loose with Pebble Shot",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The awning caught a shower of plaster. The couple finished their vows under canvas.",
+            "effects": {
+              "seed": {
+                "id": "lesson_stone",
+                "event": "after_stone",
+                "inYears": [
+                  1,
+                  2
+                ],
+                "carry": "life"
+              },
+              "flag": {
+                "used_stone": true
+              }
+            }
+          }
+        ],
+        "manaCost": 3,
+        "requires": {
+          "knowsTechnique": [
+            "stone_pebble_shot"
+          ]
+        }
+      },
+      {
+        "label": "Stop the ceremony and clear the hall",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I shouted over the vows. The couple married outside in the rain.",
+            "effects": {
+              "seed": {
+                "id": "lesson_stone",
+                "event": "after_stone",
+                "inYears": [
+                  1,
+                  2
+                ],
+                "carry": "life"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "after_stone",
+    "title": "The anniversary",
+    "text": "A small parcel arrives to mark a wedding anniversary. {stoneAfter}",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "choices": [
+      {
+        "label": "Write back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I wrote down the part nobody else saw.",
+            "effects": {
+              "happiness": 1,
+              "remember": {
+                "id": "after_stone",
+                "text": "I wrote down the part nobody else saw.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Keep the memory",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I folded the memory away for a quieter day.",
+            "effects": {
+              "remember": {
+                "id": "after_stone",
+                "text": "I folded the memory away for a quieter day.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "river_notes",
+    "title": "A lesson through the fence",
+    "text": "They will not let you into the academy. On the riverbank, {classmate} has found a place where the fence is thin. Beyond it Master Iri draws {lesson}. “You can see the board. I can hear the words. Shall we trade?”",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "river_lesson"
+    },
+    "choices": [
+      {
+        "label": "Pass your drawing through the reeds",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I marked the gap in the lesson with a little bird. By dusk two birds flew across two slates.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "notes",
+                "value": "share",
+                "advance": "river_lesson"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take turns teaching each other",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "We took turns at the gap until we could do the lesson blindfolded. The third step still felt wrong.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "notes",
+                "value": "tutor",
+                "advance": "river_lesson"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Work it out alone",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I copied the reflection in the water. Even Iri’s writing looked better backwards.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "notes",
+                "value": "refuse",
+                "advance": "river_lesson"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "walk_away",
+        "label": "Find a quieter bank · End this thread",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I left the gap in the fence to the next pupil.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "notes",
+                "value": "leave",
+                "end": "river_lesson",
+                "outcome": "faded"
+              },
+              "seed": {
+                "id": "river_memory",
+                "event": "river_lesson_fade",
+                "carry": "life",
+                "inYears": [
+                  10,
+                  10
+                ]
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "river_trial",
+    "title": "The examination at low tide",
+    "text": "At low tide two slates lie on the sand, each showing the same reversed step. {benchEvidence} Master Iri kneels on your side of the fence. “Show me where we went wrong.”",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "river_lesson",
+      "flag": [
+        "bench_trial"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Draw your mistake in the sand",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I signed my name in wet sand. Iri traced it twice before the water took it.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "trial",
+                "value": "own",
+                "advance": "river_lesson"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Ask to see the original lesson",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "Iri fetched a crumbling slate. For thirty years they had copied a reflection, just like us.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "trial",
+                "value": "trace",
+                "advance": "river_lesson"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "river_dedication",
+    "title": "An open gate",
+    "text": "{benchDelivery} A pupil has drawn the third step correctly. {benchCredit} On the bank, a new gate stands open.",
+    "ageRange": [
+      0,
+      2000
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "tags": [
+      "arc"
+    ],
+    "requires": {
+      "arcActive": "river_lesson"
+    },
+    "choices": [
+      {
+        "label": "Write your name on the gate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I wrote my name where it could be read from either side.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "dedication",
+                "value": "sign",
+                "end": "river_lesson",
+                "outcome": "sign"
+              },
+              "remember": {
+                "id": "river_dedication",
+                "text": "I wrote my name where it could be read from either side.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Name the school for your classmate",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "I wrote “The School of {classmate}” on the gate. The first pupils came barefoot.",
+            "effects": {
+              "arc": {
+                "branch": "river_lesson",
+                "key": "dedication",
+                "value": "credit",
+                "end": "river_lesson",
+                "outcome": "credit"
+              },
+              "remember": {
+                "id": "river_dedication",
+                "text": "I wrote “The School of {classmate}” on the gate. The first pupils came barefoot.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "river_lesson_fade",
+    "title": "The gap in the fence",
+    "text": "A willow has grown through the old gap in the fence. Two slates hang from a low branch, their corners worn smooth.",
+    "chainOnly": true,
+    "weight": 0,
+    "ageRange": [
+      0,
+      2000
+    ],
+    "choices": [
+      {
+        "label": "Leave a stick of chalk",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "Under the willow I left enough chalk for two.",
+            "effects": {
+              "happiness": 1,
+              "remember": {
+                "id": "river_lesson_fade",
+                "text": "Under the willow I left enough chalk for two.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "label": "Listen for the lesson",
+        "outcomes": [
+          {
+            "chance": 1,
+            "log": "The river had learned the third step by heart.",
+            "effects": {
+              "remember": {
+                "id": "river_lesson_fade",
+                "text": "The river had learned the third step by heart.",
+                "tags": [
+                  "school"
+                ],
+                "weight": 2
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

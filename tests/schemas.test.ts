@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema } from '../src/schemas/content'
+import { EffectsSchema, GameEventSchema, ChoiceSchema, RaceSchema, DungeonSchema, GuildSchema, DuelistSchema, QuestTemplateSchema, ItemSchema, BossSchema, PathSchema, KingdomSchema, PropertySchema, BusinessSchema, RequiresSchema, ArcSchema } from '../src/schemas/content'
 import { makeContent, makeLife, makePerson, makeState } from './helpers/fixtures'
 import { GameStateSchema } from '../src/schemas/state'
 import type { GameState, GameEvent } from '../src/engine/types'
@@ -24,18 +24,23 @@ const event: GameEvent = {
 }
 
 const state: GameState = {
-  version: 4,
+  version: 9,
   seed: 42,
   rngState: 123456,
   life: {
     id: 'life_1',
     name: 'Alden',
     sex: 'm',
-    raceId: 'kin',
+    raceId: 'human',
+    class: 'noble',
+    standing: { verdane: 40 },
+    kingdom: 'verdane',
+    magic: { awakened: true, knownSchools: ['flame'], awakenRolls: 2 },
+    evolution: { stage: 0, form: null, guise: false },
     raceLevels: 1,
     age: 0,
     alive: true,
-    origin: { earthDeath: 'bus', kingdom: 'Varnoth', familyTier: 'peasant' },
+    origin: { earthDeath: 'bus', kingdom: 'Varnoth' },
     stats: { str: 10, mag: 10, cha: 10, luk: 10, kar: 0 },
     health: 100,
     happiness: 50,
@@ -55,17 +60,68 @@ const state: GameState = {
     techniques: ['ember_spark'],
     questBoard: [],
     deepestFloor: {},
+    inventory: [],
+    equipped: {},
+    nextItemUid: 1,
+    properties: [],
+    businesses: [],
+    nextHoldingUid: 1,
     people: [],
+    memories: [],
+    arcs: [],
+    goddess: { favour: 0, boonUsed: false },
+    earth: { strength: 1, introduced: [] },
   },
   bloodline: { name: 'Vale', generation: 1, inheritedBonus: {}, ancestors: [] },
   meta: { endingsUnlocked: [], recentEvents: [], totalLives: 0 },
   pending: [],
   chains: [],
+  seeds: [],
+  world: { year: 0, events: [], deeds: [], flags: {}, festivalsSeen: {} },
+  news: [],
 }
 
 describe('schemas', () => {
+  it('bounds kingdom prices, standing modifiers, holdings and kingdom requirements', () => {
+    const kingdom = makeContent().kingdoms[0]
+    expect(KingdomSchema.safeParse(kingdom).success).toBe(true)
+    expect(KingdomSchema.safeParse({ ...kingdom, priceMod: 1.31 }).success).toBe(false)
+    expect(KingdomSchema.safeParse({ ...kingdom, standing: { ...kingdom.standing, kin: 3 } }).success).toBe(false)
+    expect(PropertySchema.safeParse({
+      id: 'room', name: 'Room', kingdom: 'verdane', price: 0, upkeep: 1, happiness: 1,
+      rent: 1, upgrades: ['A', 'B', 'C'], text: '.',
+    }).success).toBe(false)
+    expect(BusinessSchema.safeParse({
+      id: 'shop', name: 'Shop', job: 'merchant', startCost: 0, baseIncome: 1, text: '.',
+    }).success).toBe(false)
+    expect(RequiresSchema.safeParse({ inKingdom: ['verdane'], standingAtMost: -2, ownsProperty: true, minBusinessLevel: 3 }).success).toBe(true)
+    expect(RequiresSchema.safeParse({ standingAtMost: -3 }).success).toBe(false)
+  })
   it('parses a valid event', () => {
     expect(GameEventSchema.parse(event)).toEqual(event)
+  })
+  it('validates complete Arcane Paths and sanity/digestion effects', () => {
+    const path = {
+      id: 'test_path',
+      name: 'Test Path',
+      stat: 'mag',
+      text: 'A test.',
+      steps: [9, 8, 7, 6, 5, 4, 3, 2, 1, 0].map((step) => ({
+        step,
+        title: `Step ${step}`,
+        role: 'Witness',
+        roleTags: ['study', 'record'],
+        ingredients: ['iron_ore'],
+        ...(step === 5 ? { ritual: true } : {}),
+      })),
+    }
+    expect(PathSchema.safeParse(path).success).toBe(true)
+    expect(PathSchema.safeParse({ ...path, steps: path.steps.filter((step) => step.step !== 8) }).success).toBe(false)
+    expect(PathSchema.safeParse({
+      ...path,
+      steps: path.steps.map((step) => step.step === 9 ? { ...step, step: 10 } : step),
+    }).success).toBe(false)
+    expect(EffectsSchema.safeParse({ sanity: -10, digestion: 15 }).success).toBe(true)
   })
   it('rejects a choice with both check and outcomes', () => {
     const bad = { label: 'x', check: { stat: 'str', dc: 1 }, success: { effects: {} }, outcomes: [{ chance: 1, effects: {} }] }
@@ -119,6 +175,55 @@ describe('schemas', () => {
       expect(bad((l) => (l.health = 101))).toBe(false)
       expect(bad((l) => (l.gold = -1))).toBe(false)
       expect(bad((l) => (l.jobs = [{ jobId: 'j', level: 16 }]))).toBe(false)
+      expect(bad((l) => (l.standing.verdane = 101))).toBe(false)
+      expect(bad((l) => (l.evolution.stage = 4))).toBe(false)
+      expect(bad((l) => (l.sanity = 101))).toBe(false)
+    })
+    it('validates story content and story state bounds', () => {
+      expect(ArcSchema.safeParse({
+        id: 'thread', title: 'The Thread', kind: 'shared',
+        trigger: { requires: {}, chance: 0.2 },
+        beats: [{ event: 'thread_1', gap: [1, 3] }],
+      }).success).toBe(true)
+      expect(ArcSchema.safeParse({
+        id: 'thread', title: 'The Thread', kind: 'shared',
+        trigger: { requires: {}, chance: 0.2 }, beats: [],
+      }).success).toBe(false)
+      const base = makeState()
+      expect(GameStateSchema.safeParse({
+        ...base,
+        life: {
+          ...base.life,
+          goddess: { favour: 51, boonUsed: false },
+        },
+      }).success).toBe(false)
+      expect(GameStateSchema.safeParse({
+        ...base,
+        life: {
+          ...base.life,
+          memories: [{ id: 'm', age: 0, text: 'A memory.', tags: [], weight: 1 }],
+          earth: { strength: 0.25, introduced: [] },
+          goddess: { favour: -50, boonUsed: false },
+        },
+      }).success).toBe(true)
+      expect(GameStateSchema.safeParse({
+        ...base,
+        life: {
+          ...base.life,
+          people: [{ ...makePerson(), debt: 0, regard: 101, traits: [], ambition: null, remembers: [] }],
+        },
+      }).success).toBe(false)
+    })
+    it('requires class for humanoids and forbids it for monsters', () => {
+      expect(GameStateSchema.safeParse({ ...state, life: { ...state.life, class: undefined } }).success).toBe(false)
+      expect(GameStateSchema.safeParse({
+        ...state,
+        life: { ...state.life, raceId: 'slime', class: 'commoner', standing: { verdane: -60 }, tribeRank: undefined },
+      }).success).toBe(false)
+      expect(GameStateSchema.safeParse({
+        ...state,
+        life: { ...state.life, raceId: 'goblin', class: undefined, standing: { verdane: -60 }, tribeRank: 1 },
+      }).success).toBe(true)
     })
     it('rejects a level budget over 100', () => {
       expect(bad((l) => {
@@ -137,14 +242,14 @@ describe('schemas', () => {
 
   describe('v2 life fields', () => {
     const withLife = (patch: Partial<GameState['life']>) => ({ ...state, life: { ...state.life, ...patch } })
-    it('parses a v2 state', () => {
+    it('parses a version 9 state', () => {
       expect(GameStateSchema.safeParse(state).success).toBe(true)
     })
     it('rejects mana above manaMax', () => {
       expect(GameStateSchema.safeParse(withLife({ mana: 7 })).success).toBe(false)
     })
-    it('rejects 4 action points', () => {
-      expect(GameStateSchema.safeParse(withLife({ actionPoints: 4 })).success).toBe(false)
+    it('rejects 16 action points', () => {
+      expect(GameStateSchema.safeParse(withLife({ actionPoints: 16 })).success).toBe(false)
     })
     it('rejects mastery rank 8', () => {
       expect(GameStateSchema.safeParse(withLife({ mastery: { flame: { rank: 8, progress: 0 } } })).success).toBe(false)
@@ -172,6 +277,17 @@ describe('Plan 3 schemas', () => {
     const d = { ...c.dungeons[0], bosses: { '11': 'Too Deep' } }
     expect(DungeonSchema.safeParse(d).success).toBe(false)
   })
+  it('validates slot-specific item data and boss floors', () => {
+    const weapon = { id: 'sword', name: 'Iron Sword', slot: 'weapon', text: 'Plain.', price: 26, shop: true, weaponType: 'sword', material: 'iron', grade: 'common', stat: 'str', power: 4 }
+    const armor = { id: 'shirt', name: 'Iron Shirt', slot: 'armor', text: 'Sturdy.', price: 20, shop: true, guard: 3 }
+    const potion = { id: 'draught', name: 'Draught', slot: 'consumable', text: 'Restores health.', price: 20, shop: true, use: { health: 30 } }
+    expect(ItemSchema.safeParse(weapon).success).toBe(true)
+    expect(ItemSchema.safeParse({ ...weapon, weaponType: undefined }).success).toBe(false)
+    expect(ItemSchema.safeParse({ ...armor, guard: undefined }).success).toBe(false)
+    expect(ItemSchema.safeParse({ ...potion, use: { str: 5 } }).success).toBe(false)
+    expect(ItemSchema.safeParse({ ...weapon, minRank: 'Z' }).success).toBe(false)
+    expect(BossSchema.safeParse({ id: 'boss', dungeon: 'test_cave', floor: 0, name: 'Boss', text: 'A foe.', power: 70, gold: 100, trick: { label: 'Outwit it', stat: 'luk', dc: 40 } }).success).toBe(false)
+  })
   it('rejects an unknown guild rank', () => {
     const life = makeLife({ guild: { guildId: 'adventurers', rank: 'Z' as 'F', reputation: 0 } })
     expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(false)
@@ -181,7 +297,7 @@ describe('Plan 3 schemas', () => {
       guild: { guildId: 'adventurers', rank: 'S+', reputation: 10 },
       questBoard: [{ templateId: 'rats', rank: 'F' }],
       deepestFloor: { test_cave: 3 },
-      dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45 },
+      dive: { dungeonId: 'test_cave', floor: 3, loot: 30, xp: 45, items: [] },
     })
     expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(true)
   })

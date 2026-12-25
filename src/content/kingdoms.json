@@ -1,0 +1,206 @@
+[
+  {
+    "id": "verdane",
+    "name": "Verdane",
+    "text": "A green, settled heartland where old roads meet thriving farms.",
+    "travelCost": 25,
+    "priceMod": 1,
+    "standing": {
+      "kin": 0,
+      "beastblood": 0,
+      "monstrous": -1
+    },
+    "festivals": [
+      {
+        "id": "verdane_festival_1",
+        "name": "Verdane Lanternwake",
+        "season": "spring",
+        "cards": [
+          "festival_verdane_1_1",
+          "festival_verdane_1_2",
+          "festival_verdane_1_3"
+        ]
+      },
+      {
+        "id": "verdane_festival_2",
+        "name": "Verdane Harvest Bell",
+        "season": "autumn",
+        "cards": [
+          "festival_verdane_2_1",
+          "festival_verdane_2_2",
+          "festival_verdane_2_3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ashmoor",
+    "name": "Ashmoor",
+    "text": "A volcanic borderland known for its smithies and stern customs.",
+    "travelCost": 45,
+    "priceMod": 1.1,
+    "standing": {
+      "kin": 0,
+      "beastblood": -1,
+      "monstrous": -2
+    },
+    "festivals": [
+      {
+        "id": "ashmoor_festival_1",
+        "name": "Ashmoor Lanternwake",
+        "season": "summer",
+        "cards": [
+          "festival_ashmoor_1_1",
+          "festival_ashmoor_1_2",
+          "festival_ashmoor_1_3"
+        ]
+      },
+      {
+        "id": "ashmoor_festival_2",
+        "name": "Ashmoor Harvest Bell",
+        "season": "winter",
+        "cards": [
+          "festival_ashmoor_2_1",
+          "festival_ashmoor_2_2",
+          "festival_ashmoor_2_3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "highvale",
+    "name": "Highvale",
+    "text": "A high country of clear rivers, old universities and careful laws.",
+    "travelCost": 40,
+    "priceMod": 1.15,
+    "standing": {
+      "kin": 1,
+      "beastblood": 0,
+      "monstrous": -1
+    },
+    "festivals": [
+      {
+        "id": "highvale_festival_1",
+        "name": "Highvale Lanternwake",
+        "season": "autumn",
+        "cards": [
+          "festival_highvale_1_1",
+          "festival_highvale_1_2",
+          "festival_highvale_1_3"
+        ]
+      },
+      {
+        "id": "highvale_festival_2",
+        "name": "Highvale Harvest Bell",
+        "season": "spring",
+        "cards": [
+          "festival_highvale_2_1",
+          "festival_highvale_2_2",
+          "festival_highvale_2_3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sunreach",
+    "name": "Sunreach",
+    "text": "A warm southern coast where markets run late into the evening.",
+    "travelCost": 35,
+    "priceMod": 0.9,
+    "standing": {
+      "kin": 0,
+      "beastblood": 1,
+      "monstrous": 0
+    },
+    "festivals": [
+      {
+        "id": "sunreach_festival_1",
+        "name": "Sunreach Lanternwake",
+        "season": "winter",
+        "cards": [
+          "festival_sunreach_1_1",
+          "festival_sunreach_1_2",
+          "festival_sunreach_1_3"
+        ]
+      },
+      {
+        "id": "sunreach_festival_2",
+        "name": "Sunreach Harvest Bell",
+        "season": "summer",
+        "cards": [
+          "festival_sunreach_2_1",
+          "festival_sunreach_2_2",
+          "festival_sunreach_2_3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "thornwick",
+    "name": "Thornwick",
+    "text": "A wooded realm whose villages share the forest with beastfolk.",
+    "travelCost": 30,
+    "priceMod": 0.95,
+    "standing": {
+      "kin": -1,
+      "beastblood": 1,
+      "monstrous": 1
+    },
+    "festivals": [
+      {
+        "id": "thornwick_festival_1",
+        "name": "Thornwick Lanternwake",
+        "season": "spring",
+        "cards": [
+          "festival_thornwick_1_1",
+          "festival_thornwick_1_2",
+          "festival_thornwick_1_3"
+        ]
+      },
+      {
+        "id": "thornwick_festival_2",
+        "name": "Thornwick Harvest Bell",
+        "season": "autumn",
+        "cards": [
+          "festival_thornwick_2_1",
+          "festival_thornwick_2_2",
+          "festival_thornwick_2_3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mistral_coast",
+    "name": "the Mistral Coast",
+    "text": "A chain of sea towns connected by ferries, libraries and salt wind.",
+    "travelCost": 55,
+    "priceMod": 1.2,
+    "standing": {
+      "kin": 0,
+      "beastblood": -1,
+      "monstrous": 0
+    },
+    "festivals": [
+      {
+        "id": "mistral_coast_festival_1",
+        "name": "the Mistral Coast Lanternwake",
+        "season": "summer",
+        "cards": [
+          "festival_mistral_coast_1_1",
+          "festival_mistral_coast_1_2",
+          "festival_mistral_coast_1_3"
+        ]
+      },
+      {
+        "id": "mistral_coast_festival_2",
+        "name": "the Mistral Coast Harvest Bell",
+        "season": "winter",
+        "cards": [
+          "festival_mistral_coast_2_1",
+          "festival_mistral_coast_2_2",
+          "festival_mistral_coast_2_3"
+        ]
+      }
+    ]
+  }
+]

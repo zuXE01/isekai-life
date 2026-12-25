@@ -2,6 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { advanceYear } from '../../src/engine/year'
 import { makeContent, makeEvent, makeLife, makeState } from '../helpers/fixtures'
 
+it('keeps an ageless Iron Body life within 120 taps even with three rests each decade', () => {
+  let state = makeState({ life: makeLife({ age: 900, raceId: 'slime', health: 100,
+    skills: [{ skillId: 'iron_body', tier: 'unique' }] }) })
+  for (let i = 0; i < 12 && state.life.alive; i++) {
+    state = advanceYear({ ...state, pending: [], life: { ...state.life, health: Math.min(100, state.life.health + 30) } }, content)
+  }
+  expect(state.life.alive).toBe(false)
+})
+
 const content = makeContent({
   races: [
     { id: 'human', name: 'Human', family: 'kin', lifespan: 75, raceLevels: 0, statMods: {}, weight: 1 },
@@ -40,7 +49,7 @@ describe('advanceYear', () => {
     const out = advanceYear(s, one)
     expect(out.life.jobs).toEqual([{ jobId: 'swordsman', level: 1 }])
     expect(out.life.focusJob).toBe('swordsman')
-    expect(out.life.log.some((l) => l.text.includes('your Calling is revealed: Swordsman.'))).toBe(true)
+    expect(out.life.log.some((l) => l.text.includes('Calling is faint, but it is there: Swordsman.'))).toBe(true)
     const again = advanceYear({ ...out, pending: [] }, one)
     expect(again.life.jobs).toHaveLength(1)
   })

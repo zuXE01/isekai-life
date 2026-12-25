@@ -1,0 +1,881 @@
+[
+  {
+    "id": "mossgrave_hollow_5",
+    "dungeon": "mossgrave_hollow",
+    "floor": 5,
+    "name": "the Fungal Matron",
+    "text": "the Fungal Matron guards the path onward, its presence filling the chamber.",
+    "power": 60,
+    "gold": 75,
+    "trick": {
+      "label": "Hold your breath and cut the stalk",
+      "stat": "str",
+      "dc": 41
+    }
+  },
+  {
+    "id": "mossgrave_hollow_10",
+    "dungeon": "mossgrave_hollow",
+    "floor": 10,
+    "name": "Grubking Olm",
+    "text": "Grubking Olm guards the path onward, its presence filling the chamber.",
+    "power": 100,
+    "gold": 150,
+    "trick": {
+      "label": "Turn the furnace draft",
+      "stat": "luk",
+      "dc": 42
+    }
+  },
+  {
+    "id": "mossgrave_hollow_15",
+    "dungeon": "mossgrave_hollow",
+    "floor": 15,
+    "name": "the Hollow Heart",
+    "text": "the Hollow Heart guards the path onward, its presence filling the chamber.",
+    "power": 140,
+    "gold": 225,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Follow the ashfall backward",
+      "stat": "luk",
+      "dc": 43
+    }
+  },
+  {
+    "id": "drowned_archive_5",
+    "dungeon": "drowned_archive",
+    "floor": 5,
+    "name": "the Ink Eel",
+    "text": "the Ink Eel guards the path onward, its presence filling the chamber.",
+    "power": 65,
+    "gold": 225,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 41
+    }
+  },
+  {
+    "id": "drowned_archive_10",
+    "dungeon": "drowned_archive",
+    "floor": 10,
+    "name": "Chief Librarian Vesk",
+    "text": "Chief Librarian Vesk guards the path onward, its presence filling the chamber.",
+    "power": 110,
+    "gold": 450,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 42
+    }
+  },
+  {
+    "id": "drowned_archive_15",
+    "dungeon": "drowned_archive",
+    "floor": 15,
+    "name": "the Wet Index",
+    "text": "the Wet Index guards the path onward, its presence filling the chamber.",
+    "power": 155,
+    "gold": 675,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 43
+    }
+  },
+  {
+    "id": "drowned_archive_20",
+    "dungeon": "drowned_archive",
+    "floor": 20,
+    "name": "a Choir of Pages",
+    "text": "a Choir of Pages guards the path onward, its presence filling the chamber.",
+    "power": 200,
+    "gold": 900,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 44
+    }
+  },
+  {
+    "id": "drowned_archive_25",
+    "dungeon": "drowned_archive",
+    "floor": 25,
+    "name": "the Margin Beast",
+    "text": "the Margin Beast guards the path onward, its presence filling the chamber.",
+    "power": 245,
+    "gold": 1125,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 45
+    }
+  },
+  {
+    "id": "drowned_archive_30",
+    "dungeon": "drowned_archive",
+    "floor": 30,
+    "name": "the Last Reader",
+    "text": "the Last Reader guards the path onward, its presence filling the chamber.",
+    "power": 290,
+    "gold": 1350,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 46
+    }
+  },
+  {
+    "id": "cinderdeep_5",
+    "dungeon": "cinderdeep",
+    "floor": 5,
+    "name": "the Ash Warden",
+    "text": "the Ash Warden guards the path onward, its presence filling the chamber.",
+    "power": 70,
+    "gold": 600,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 41
+    }
+  },
+  {
+    "id": "cinderdeep_10",
+    "dungeon": "cinderdeep",
+    "floor": 10,
+    "name": "Twin Kilns",
+    "text": "Twin Kilns guards the path onward, its presence filling the chamber.",
+    "power": 120,
+    "gold": 1200,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 42
+    }
+  },
+  {
+    "id": "cinderdeep_15",
+    "dungeon": "cinderdeep",
+    "floor": 15,
+    "name": "the Slag Knight",
+    "text": "the Slag Knight guards the path onward, its presence filling the chamber.",
+    "power": 170,
+    "gold": 1800,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 43
+    }
+  },
+  {
+    "id": "cinderdeep_20",
+    "dungeon": "cinderdeep",
+    "floor": 20,
+    "name": "Mother of Embers",
+    "text": "Mother of Embers guards the path onward, its presence filling the chamber.",
+    "power": 220,
+    "gold": 2400,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 44
+    }
+  },
+  {
+    "id": "cinderdeep_25",
+    "dungeon": "cinderdeep",
+    "floor": 25,
+    "name": "the Forgotten Forge",
+    "text": "the Forgotten Forge guards the path onward, its presence filling the chamber.",
+    "power": 270,
+    "gold": 3000,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 45
+    }
+  },
+  {
+    "id": "cinderdeep_30",
+    "dungeon": "cinderdeep",
+    "floor": 30,
+    "name": "the Glass Wyrm",
+    "text": "the Glass Wyrm guards the path onward, its presence filling the chamber.",
+    "power": 320,
+    "gold": 3600,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 46
+    }
+  },
+  {
+    "id": "cinderdeep_35",
+    "dungeon": "cinderdeep",
+    "floor": 35,
+    "name": "Ninefold Bell",
+    "text": "Ninefold Bell guards the path onward, its presence filling the chamber.",
+    "power": 370,
+    "gold": 4200,
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 47
+    }
+  },
+  {
+    "id": "cinderdeep_40",
+    "dungeon": "cinderdeep",
+    "floor": 40,
+    "name": "the Sleeping Crown",
+    "text": "the Sleeping Crown guards the path onward, its presence filling the chamber.",
+    "power": 420,
+    "gold": 4800,
+    "trick": {
+      "label": "Strike where the bell is silent",
+      "stat": "str",
+      "dc": 48
+    }
+  },
+  {
+    "id": "cinderdeep_45",
+    "dungeon": "cinderdeep",
+    "floor": 45,
+    "name": "the Burnt Saint",
+    "text": "the Burnt Saint guards the path onward, its presence filling the chamber.",
+    "power": 470,
+    "gold": 5400,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Read the old catalogue aloud",
+      "stat": "mag",
+      "dc": 49
+    }
+  },
+  {
+    "id": "cinderdeep_50",
+    "dungeon": "cinderdeep",
+    "floor": 50,
+    "name": "the Heart of Cinderdeep",
+    "text": "the Heart of Cinderdeep guards the path onward, its presence filling the chamber.",
+    "power": 520,
+    "gold": 6000,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Offer a measured salute",
+      "stat": "cha",
+      "dc": 50
+    }
+  },
+  {
+    "id": "the_hanging_orchard_5",
+    "dungeon": "the_hanging_orchard",
+    "floor": 5,
+    "name": "Queen Waxwing",
+    "text": "Queen Waxwing blocks the descent through The Hanging Orchard.",
+    "power": 40,
+    "gold": 90,
+    "trick": {
+      "label": "Smoke out the hive",
+      "stat": "str",
+      "dc": 50
+    }
+  },
+  {
+    "id": "the_hanging_orchard_10",
+    "dungeon": "the_hanging_orchard",
+    "floor": 10,
+    "name": "The Pruning Man",
+    "text": "The Pruning Man blocks the descent through The Hanging Orchard.",
+    "power": 60,
+    "gold": 180,
+    "trick": {
+      "label": "Jam the shears",
+      "stat": "mag",
+      "dc": 60
+    }
+  },
+  {
+    "id": "the_hanging_orchard_15",
+    "dungeon": "the_hanging_orchard",
+    "floor": 15,
+    "name": "Thirteen Crows",
+    "text": "Thirteen Crows blocks the descent through The Hanging Orchard.",
+    "power": 80,
+    "gold": 270,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Call the flock home",
+      "stat": "cha",
+      "dc": 70
+    }
+  },
+  {
+    "id": "the_hanging_orchard_20",
+    "dungeon": "the_hanging_orchard",
+    "floor": 20,
+    "name": "Grandfather Pear",
+    "text": "Grandfather Pear blocks the descent through The Hanging Orchard.",
+    "power": 100,
+    "gold": 360,
+    "trick": {
+      "label": "Cut the graft",
+      "stat": "luk",
+      "dc": 80
+    }
+  },
+  {
+    "id": "the_hanging_orchard_25",
+    "dungeon": "the_hanging_orchard",
+    "floor": 25,
+    "name": "Honeyed Horror",
+    "text": "Honeyed Horror blocks the descent through The Hanging Orchard.",
+    "power": 120,
+    "gold": 450,
+    "trick": {
+      "label": "Break the comb",
+      "stat": "str",
+      "dc": 90
+    }
+  },
+  {
+    "id": "the_hanging_orchard_30",
+    "dungeon": "the_hanging_orchard",
+    "floor": 30,
+    "name": "The Root Bride",
+    "text": "The Root Bride blocks the descent through The Hanging Orchard.",
+    "power": 140,
+    "gold": 540,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Return the wedding ring",
+      "stat": "mag",
+      "dc": 100
+    }
+  },
+  {
+    "id": "the_hanging_orchard_35",
+    "dungeon": "the_hanging_orchard",
+    "floor": 35,
+    "name": "The Last Gardener",
+    "text": "The Last Gardener blocks the descent through The Hanging Orchard.",
+    "power": 160,
+    "gold": 630,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Plant the stolen seed",
+      "stat": "cha",
+      "dc": 110
+    }
+  },
+  {
+    "id": "foundry_of_masks_5",
+    "dungeon": "foundry_of_masks",
+    "floor": 5,
+    "name": "Copper Grin",
+    "text": "Copper Grin blocks the descent through Foundry of Masks.",
+    "power": 50,
+    "gold": 120,
+    "trick": {
+      "label": "Wedge the jaw",
+      "stat": "mag",
+      "dc": 50
+    }
+  },
+  {
+    "id": "foundry_of_masks_10",
+    "dungeon": "foundry_of_masks",
+    "floor": 10,
+    "name": "The Pourer",
+    "text": "The Pourer blocks the descent through Foundry of Masks.",
+    "power": 80,
+    "gold": 240,
+    "trick": {
+      "label": "Tip the crucible",
+      "stat": "cha",
+      "dc": 60
+    }
+  },
+  {
+    "id": "foundry_of_masks_15",
+    "dungeon": "foundry_of_masks",
+    "floor": 15,
+    "name": "Blind Riveter",
+    "text": "Blind Riveter blocks the descent through Foundry of Masks.",
+    "power": 110,
+    "gold": 360,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Silence the anvil",
+      "stat": "luk",
+      "dc": 70
+    }
+  },
+  {
+    "id": "foundry_of_masks_20",
+    "dungeon": "foundry_of_masks",
+    "floor": 20,
+    "name": "Iron Widow",
+    "text": "Iron Widow blocks the descent through Foundry of Masks.",
+    "power": 140,
+    "gold": 480,
+    "trick": {
+      "label": "Snip the cables",
+      "stat": "str",
+      "dc": 80
+    }
+  },
+  {
+    "id": "foundry_of_masks_25",
+    "dungeon": "foundry_of_masks",
+    "floor": 25,
+    "name": "Red Foreman",
+    "text": "Red Foreman blocks the descent through Foundry of Masks.",
+    "power": 170,
+    "gold": 600,
+    "trick": {
+      "label": "Ring the shift bell",
+      "stat": "mag",
+      "dc": 90
+    }
+  },
+  {
+    "id": "foundry_of_masks_30",
+    "dungeon": "foundry_of_masks",
+    "floor": 30,
+    "name": "The Skin of Steel",
+    "text": "The Skin of Steel blocks the descent through Foundry of Masks.",
+    "power": 200,
+    "gold": 720,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Cool the seams",
+      "stat": "cha",
+      "dc": 100
+    }
+  },
+  {
+    "id": "foundry_of_masks_35",
+    "dungeon": "foundry_of_masks",
+    "floor": 35,
+    "name": "Faceless Emperor",
+    "text": "Faceless Emperor blocks the descent through Foundry of Masks.",
+    "power": 230,
+    "gold": 840,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Show him a mirror",
+      "stat": "luk",
+      "dc": 110
+    }
+  },
+  {
+    "id": "cloudstep_abbey_5",
+    "dungeon": "cloudstep_abbey",
+    "floor": 5,
+    "name": "Rope Dancer",
+    "text": "Rope Dancer blocks the descent through Cloudstep Abbey.",
+    "power": 45,
+    "gold": 105,
+    "trick": {
+      "label": "Loosen the knot",
+      "stat": "cha",
+      "dc": 50
+    }
+  },
+  {
+    "id": "cloudstep_abbey_10",
+    "dungeon": "cloudstep_abbey",
+    "floor": 10,
+    "name": "Ice Abbot",
+    "text": "Ice Abbot blocks the descent through Cloudstep Abbey.",
+    "power": 70,
+    "gold": 210,
+    "trick": {
+      "label": "Thaw the altar",
+      "stat": "luk",
+      "dc": 60
+    }
+  },
+  {
+    "id": "cloudstep_abbey_15",
+    "dungeon": "cloudstep_abbey",
+    "floor": 15,
+    "name": "Blue Talon",
+    "text": "Blue Talon blocks the descent through Cloudstep Abbey.",
+    "power": 95,
+    "gold": 315,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Cover the nest",
+      "stat": "str",
+      "dc": 70
+    }
+  },
+  {
+    "id": "cloudstep_abbey_20",
+    "dungeon": "cloudstep_abbey",
+    "floor": 20,
+    "name": "The Silent Brother",
+    "text": "The Silent Brother blocks the descent through Cloudstep Abbey.",
+    "power": 120,
+    "gold": 420,
+    "trick": {
+      "label": "Answer in signs",
+      "stat": "mag",
+      "dc": 80
+    }
+  },
+  {
+    "id": "cloudstep_abbey_25",
+    "dungeon": "cloudstep_abbey",
+    "floor": 25,
+    "name": "Mist Shepherd",
+    "text": "Mist Shepherd blocks the descent through Cloudstep Abbey.",
+    "power": 145,
+    "gold": 525,
+    "trick": {
+      "label": "Scatter the flock",
+      "stat": "cha",
+      "dc": 90
+    }
+  },
+  {
+    "id": "cloudstep_abbey_30",
+    "dungeon": "cloudstep_abbey",
+    "floor": 30,
+    "name": "Bell Ringer Noll",
+    "text": "Bell Ringer Noll blocks the descent through Cloudstep Abbey.",
+    "power": 170,
+    "gold": 630,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Steal the clapper",
+      "stat": "luk",
+      "dc": 100
+    }
+  },
+  {
+    "id": "cloudstep_abbey_35",
+    "dungeon": "cloudstep_abbey",
+    "floor": 35,
+    "name": "Saint of Falling Stars",
+    "text": "Saint of Falling Stars blocks the descent through Cloudstep Abbey.",
+    "power": 195,
+    "gold": 735,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Recite the lost verse",
+      "stat": "str",
+      "dc": 110
+    }
+  },
+  {
+    "id": "vault_of_sundials_5",
+    "dungeon": "vault_of_sundials",
+    "floor": 5,
+    "name": "Dust Collector",
+    "text": "Dust Collector blocks the descent through Vault of Sundials.",
+    "power": 45,
+    "gold": 105,
+    "trick": {
+      "label": "Open the vents",
+      "stat": "luk",
+      "dc": 50
+    }
+  },
+  {
+    "id": "vault_of_sundials_10",
+    "dungeon": "vault_of_sundials",
+    "floor": 10,
+    "name": "The Gilt Jackal",
+    "text": "The Gilt Jackal blocks the descent through Vault of Sundials.",
+    "power": 70,
+    "gold": 210,
+    "trick": {
+      "label": "Offer a false coin",
+      "stat": "str",
+      "dc": 60
+    }
+  },
+  {
+    "id": "vault_of_sundials_15",
+    "dungeon": "vault_of_sundials",
+    "floor": 15,
+    "name": "Saffron Seer",
+    "text": "Saffron Seer blocks the descent through Vault of Sundials.",
+    "power": 95,
+    "gold": 315,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Change the incense",
+      "stat": "mag",
+      "dc": 70
+    }
+  },
+  {
+    "id": "vault_of_sundials_20",
+    "dungeon": "vault_of_sundials",
+    "floor": 20,
+    "name": "Sandglass Knight",
+    "text": "Sandglass Knight blocks the descent through Vault of Sundials.",
+    "power": 120,
+    "gold": 420,
+    "trick": {
+      "label": "Invert the hourglass",
+      "stat": "cha",
+      "dc": 80
+    }
+  },
+  {
+    "id": "vault_of_sundials_25",
+    "dungeon": "vault_of_sundials",
+    "floor": 25,
+    "name": "The Thirteenth Hour",
+    "text": "The Thirteenth Hour blocks the descent through Vault of Sundials.",
+    "power": 145,
+    "gold": 525,
+    "trick": {
+      "label": "Move the dial",
+      "stat": "luk",
+      "dc": 90
+    }
+  },
+  {
+    "id": "vault_of_sundials_30",
+    "dungeon": "vault_of_sundials",
+    "floor": 30,
+    "name": "Vizier of Salt",
+    "text": "Vizier of Salt blocks the descent through Vault of Sundials.",
+    "power": 170,
+    "gold": 630,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Flood the dais",
+      "stat": "str",
+      "dc": 100
+    }
+  },
+  {
+    "id": "vault_of_sundials_35",
+    "dungeon": "vault_of_sundials",
+    "floor": 35,
+    "name": "Queen Meridian",
+    "text": "Queen Meridian blocks the descent through Vault of Sundials.",
+    "power": 195,
+    "gold": 735,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Eclipse the sunstone",
+      "stat": "mag",
+      "dc": 110
+    }
+  },
+  {
+    "id": "the_sinking_court_5",
+    "dungeon": "the_sinking_court",
+    "floor": 5,
+    "name": "Mud Bailiff",
+    "text": "Mud Bailiff blocks the descent through The Sinking Court.",
+    "power": 40,
+    "gold": 90,
+    "trick": {
+      "label": "Forge a summons",
+      "stat": "str",
+      "dc": 50
+    }
+  },
+  {
+    "id": "the_sinking_court_10",
+    "dungeon": "the_sinking_court",
+    "floor": 10,
+    "name": "The Leech Clerk",
+    "text": "The Leech Clerk blocks the descent through The Sinking Court.",
+    "power": 60,
+    "gold": 180,
+    "trick": {
+      "label": "Spill the red ink",
+      "stat": "mag",
+      "dc": 60
+    }
+  },
+  {
+    "id": "the_sinking_court_15",
+    "dungeon": "the_sinking_court",
+    "floor": 15,
+    "name": "Widow Nettles",
+    "text": "Widow Nettles blocks the descent through The Sinking Court.",
+    "power": 80,
+    "gold": 270,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Cut the veil",
+      "stat": "cha",
+      "dc": 70
+    }
+  },
+  {
+    "id": "the_sinking_court_20",
+    "dungeon": "the_sinking_court",
+    "floor": 20,
+    "name": "Marsh Advocate",
+    "text": "Marsh Advocate blocks the descent through The Sinking Court.",
+    "power": 100,
+    "gold": 360,
+    "trick": {
+      "label": "Invoke the old law",
+      "stat": "luk",
+      "dc": 80
+    }
+  },
+  {
+    "id": "the_sinking_court_25",
+    "dungeon": "the_sinking_court",
+    "floor": 25,
+    "name": "Juror Nine",
+    "text": "Juror Nine blocks the descent through The Sinking Court.",
+    "power": 120,
+    "gold": 450,
+    "trick": {
+      "label": "Expose the bribe",
+      "stat": "str",
+      "dc": 90
+    }
+  },
+  {
+    "id": "the_sinking_court_30",
+    "dungeon": "the_sinking_court",
+    "floor": 30,
+    "name": "The Reed Judge",
+    "text": "The Reed Judge blocks the descent through The Sinking Court.",
+    "power": 140,
+    "gold": 540,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Snap the gavel",
+      "stat": "mag",
+      "dc": 100
+    }
+  },
+  {
+    "id": "the_sinking_court_35",
+    "dungeon": "the_sinking_court",
+    "floor": 35,
+    "name": "The Unburied Verdict",
+    "text": "The Unburied Verdict blocks the descent through The Sinking Court.",
+    "power": 160,
+    "gold": 630,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Read the pardon",
+      "stat": "cha",
+      "dc": 110
+    }
+  },
+  {
+    "id": "whalebone_harbor_5",
+    "dungeon": "whalebone_harbor",
+    "floor": 5,
+    "name": "Hookhand Nell",
+    "text": "Hookhand Nell blocks the descent through Whalebone Harbor.",
+    "power": 50,
+    "gold": 120,
+    "trick": {
+      "label": "Sever the line",
+      "stat": "mag",
+      "dc": 50
+    }
+  },
+  {
+    "id": "whalebone_harbor_10",
+    "dungeon": "whalebone_harbor",
+    "floor": 10,
+    "name": "The Barnacle Choir",
+    "text": "The Barnacle Choir blocks the descent through Whalebone Harbor.",
+    "power": 80,
+    "gold": 240,
+    "trick": {
+      "label": "Sing a counterpoint",
+      "stat": "cha",
+      "dc": 60
+    }
+  },
+  {
+    "id": "whalebone_harbor_15",
+    "dungeon": "whalebone_harbor",
+    "floor": 15,
+    "name": "Old Keel",
+    "text": "Old Keel blocks the descent through Whalebone Harbor.",
+    "power": 110,
+    "gold": 360,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Pull the keel pin",
+      "stat": "luk",
+      "dc": 70
+    }
+  },
+  {
+    "id": "whalebone_harbor_20",
+    "dungeon": "whalebone_harbor",
+    "floor": 20,
+    "name": "The Pearl Diver",
+    "text": "The Pearl Diver blocks the descent through Whalebone Harbor.",
+    "power": 140,
+    "gold": 480,
+    "trick": {
+      "label": "Hide the air bell",
+      "stat": "str",
+      "dc": 80
+    }
+  },
+  {
+    "id": "whalebone_harbor_25",
+    "dungeon": "whalebone_harbor",
+    "floor": 25,
+    "name": "Captain Brine",
+    "text": "Captain Brine blocks the descent through Whalebone Harbor.",
+    "power": 170,
+    "gold": 600,
+    "trick": {
+      "label": "Raise a rival flag",
+      "stat": "mag",
+      "dc": 90
+    }
+  },
+  {
+    "id": "whalebone_harbor_30",
+    "dungeon": "whalebone_harbor",
+    "floor": 30,
+    "name": "Six Black Sails",
+    "text": "Six Black Sails blocks the descent through Whalebone Harbor.",
+    "power": 200,
+    "gold": 720,
+    "item": "heroic_dragonbone_spear",
+    "trick": {
+      "label": "Reverse the wind",
+      "stat": "cha",
+      "dc": 100
+    }
+  },
+  {
+    "id": "whalebone_harbor_35",
+    "dungeon": "whalebone_harbor",
+    "floor": 35,
+    "name": "The Harbor Maw",
+    "text": "The Harbor Maw blocks the descent through Whalebone Harbor.",
+    "power": 230,
+    "gold": 840,
+    "item": "heroic_starmetal_sword",
+    "trick": {
+      "label": "Drop the anchor",
+      "stat": "luk",
+      "dc": 110
+    }
+  }
+]

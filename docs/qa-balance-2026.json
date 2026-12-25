@@ -1,0 +1,296 @@
+{
+  "seed": 2026,
+  "checked": 10000,
+  "invalid": 0,
+  "inn": 2815,
+  "targets": {
+    "stuck": [
+      0,
+      0,
+      0
+    ],
+    "taps": [
+      59,
+      40,
+      90
+    ],
+    "oldAge": [
+      47.11,
+      35,
+      60
+    ],
+    "otherDeath": [
+      23.87,
+      0,
+      25
+    ],
+    "rankC": [
+      8.275245755138515,
+      8,
+      100
+    ],
+    "rankA": [
+      0.9115281501340482,
+      1,
+      100
+    ],
+    "mastery": [
+      53.11,
+      5,
+      100
+    ],
+    "married": [
+      31.94,
+      25,
+      45
+    ],
+    "heirs": [
+      4.26,
+      3,
+      12
+    ],
+    "peakGold": [
+      1205.5,
+      200,
+      5000
+    ],
+    "endings": [
+      28,
+      25,
+      null
+    ],
+    "unseen": [
+      3,
+      0,
+      3
+    ],
+    "unlisted": [
+      0,
+      0,
+      0
+    ],
+    "frequent": [
+      58.9,
+      0,
+      60
+    ],
+    "advancedJob": [
+      44.519999999999996,
+      8,
+      100
+    ],
+    "homeOwner": [
+      81.06,
+      20,
+      100
+    ],
+    "noMagic": [
+      17.092399873856827,
+      15,
+      25
+    ],
+    "completed": [
+      98.32,
+      60,
+      100
+    ],
+    "twoArcs": [
+      99.17,
+      30,
+      100
+    ],
+    "classChanges": [
+      27.222408587722242,
+      10,
+      30
+    ],
+    "stage2": [
+      97.68137621540764,
+      30,
+      100
+    ],
+    "stage3": [
+      90.12715033657443,
+      5,
+      100
+    ],
+    "raceYouth": [
+      58.24102545104286,
+      50,
+      100
+    ]
+  },
+  "failures": [
+    "rankA"
+  ],
+  "unseen": [
+    "path_losing_control",
+    "ascend_heros_calling",
+    "ascend_crowning"
+  ],
+  "evolution": {
+    "skill/1": {
+      "eligible": 9877,
+      "bound": 9748,
+      "firstAgeTotal": 117075,
+      "study": 90443,
+      "field": 4980,
+      "stage1": 9637,
+      "stage2": 9269,
+      "studyAwards": 18192,
+      "fieldAwards": 714,
+      "changed": 95,
+      "ready": 1,
+      "sources": {
+        "appraisal_eye": 1606,
+        "quiet_step": 963,
+        "kindred_heart": 477,
+        "second_wind": 1647,
+        "silent_casting": 471,
+        "infinite_pantry": 964,
+        "golden_touch": 453,
+        "fates_favor": 163,
+        "iron_body": 964,
+        "ledger_mind": 996,
+        "monster_whisperer": 909,
+        "second_dawn": 135
+      }
+    },
+    "magic/1": {
+      "eligible": 6103,
+      "bound": 5186,
+      "firstAgeTotal": 201365,
+      "study": 9790,
+      "field": 15465,
+      "stage1": 2614,
+      "stage2": 1350,
+      "studyAwards": 1580,
+      "fieldAwards": 2384,
+      "changed": 4,
+      "ready": 0,
+      "sources": {
+        "radiance": 624,
+        "gale": 1492,
+        "tide": 834,
+        "flame": 1037,
+        "stone": 790,
+        "umbral": 409
+      }
+    },
+    "sword/1": {
+      "eligible": 1718,
+      "bound": 533,
+      "firstAgeTotal": 19029,
+      "study": 309,
+      "field": 506,
+      "stage1": 41,
+      "stage2": 3,
+      "studyAwards": 43,
+      "fieldAwards": 1,
+      "changed": 0,
+      "ready": 0,
+      "sources": {
+        "blade": 533
+      }
+    },
+    "martial/1": {
+      "eligible": 3715,
+      "bound": 2358,
+      "firstAgeTotal": 131183,
+      "study": 211,
+      "field": 8736,
+      "stage1": 794,
+      "stage2": 457,
+      "studyAwards": 11,
+      "fieldAwards": 1240,
+      "changed": 0,
+      "ready": 1,
+      "sources": {
+        "tempest_school": 854,
+        "still_water_school": 723,
+        "serpent_school": 781
+      }
+    },
+    "magic/10": {
+      "eligible": 1303,
+      "bound": 584,
+      "firstAgeTotal": 93013,
+      "study": 57,
+      "field": 2393,
+      "stage1": 220,
+      "stage2": 166,
+      "studyAwards": 3,
+      "fieldAwards": 383,
+      "changed": 0,
+      "ready": 1,
+      "sources": {
+        "gale": 161,
+        "stone": 80,
+        "umbral": 33,
+        "radiance": 35,
+        "flame": 120,
+        "tide": 155
+      }
+    },
+    "martial/10": {
+      "eligible": 328,
+      "bound": 105,
+      "firstAgeTotal": 42620,
+      "study": 1,
+      "field": 460,
+      "stage1": 44,
+      "stage2": 27,
+      "studyAwards": 0,
+      "fieldAwards": 71,
+      "changed": 0,
+      "ready": 0,
+      "sources": {
+        "tempest_school": 51,
+        "serpent_school": 22,
+        "still_water_school": 32
+      }
+    },
+    "sword/10": {
+      "eligible": 291,
+      "bound": 54,
+      "firstAgeTotal": 6323,
+      "study": 57,
+      "field": 42,
+      "stage1": 7,
+      "stage2": 0,
+      "studyAwards": 6,
+      "fieldAwards": 1,
+      "changed": 0,
+      "ready": 0,
+      "sources": {
+        "blade": 54
+      }
+    },
+    "skill/10": {
+      "eligible": 123,
+      "bound": 116,
+      "firstAgeTotal": 31443,
+      "study": 889,
+      "field": 120,
+      "stage1": 108,
+      "stage2": 86,
+      "studyAwards": 168,
+      "fieldAwards": 26,
+      "changed": 9,
+      "ready": 0,
+      "sources": {
+        "quiet_step": 8,
+        "second_wind": 24,
+        "appraisal_eye": 15,
+        "golden_touch": 6,
+        "monster_whisperer": 9,
+        "infinite_pantry": 14,
+        "ledger_mind": 12,
+        "iron_body": 11,
+        "silent_casting": 10,
+        "second_dawn": 3,
+        "kindred_heart": 4
+      }
+    }
+  }
+}

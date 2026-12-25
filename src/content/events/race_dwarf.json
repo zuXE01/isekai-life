@@ -1,0 +1,274 @@
+[
+  {
+    "id": "dwarf_apprentice_bench",
+    "title": "The Apprentice Bench",
+    "text": "A craftsperson leaves a place for you at the workbench, beside a box of blunt tools.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Measure twice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Make a handle for the smallest apprentice",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "You sand the grip until it fits two tiny hands."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "dwarf_hold_map",
+    "title": "The Hold's Old Map",
+    "text": "{youthEcho}A map of the underground hold has more notes than roads.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Learn the routes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Mark a safe route for visitors",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "dwarf_first_hammer",
+    "title": "A Hammer of Your Own",
+    "text": "The handle fits your palm better than you expected.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Practice the swing",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "dwarf_stone_echo",
+    "title": "The Stone Echo",
+    "text": "You tap a wall and hear a hollow answer from somewhere deeper.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Tap out a reply",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "dwarf_market_scale",
+    "title": "The Honest Scale",
+    "text": "At the hold market, you learn that a good scale settles more arguments than a loud voice.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Check the weights",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "dwarf_cave_crystals",
+    "title": "Cave Crystals",
+    "text": "A cluster of crystals shines where the lantern light cannot reach.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Study the colors",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "dwarf_stonebread",
+    "title": "Stonebread Recipe",
+    "text": "A family recipe calls for patience, warm coals and more patience.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep stirring",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2,
+              "cha": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "dwarf_tunnel_race",
+    "title": "The Tunnel Race",
+    "text": "Your cousins challenge you to race to the old bronze door and back.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "dwarf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take the short passage",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  }
+]

@@ -6,6 +6,9 @@ import { defineConfig } from 'vite'
 // `// @vitest-environment jsdom` docblock at the top of the file.
 export default defineConfig({
   plugins: [react()],
+  server: {
+    allowedHosts: ['.trycloudflare.com'],
+  },
   test: {
     environment: 'node',
     include: ['tests/**/*.test.{ts,tsx}'],

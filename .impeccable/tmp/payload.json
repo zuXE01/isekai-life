@@ -1,0 +1,70 @@
+{
+  "title": "Pick a look for Isekai Life",
+  "question": "Your life grows on screen. Pick the world it grows in, take an alternate, or ask for three more.",
+  "options": [
+    {
+      "id": "assigned", "kind": "assigned", "label": "Living coat of arms", "kicker": "THE ROLL",
+      "lineage": "medieval heraldry and rolls of arms, drawn in pixels",
+      "thesis": "Your life grows as a pixel coat of arms that gains a new emblem at every milestone.",
+      "palette": ["#15121c", "#2747a8", "#b8282f", "#2f7d4a", "#e8b532", "#e9eef2", "#6b3fa0"],
+      "materials": ["pixel heraldry", "solid tincture fields", "metal-on-colour contrast"],
+      "viewport": "The dashboard's centre is your shield: its divisions and charges show your Calling, schools, guild rank and marriages; a gold Age +1 plate sits under your thumb.",
+      "risk": "If the shield stays small or static it becomes decoration; it must change visibly with every milestone.",
+      "raised": [
+        {"from": "challenger-quotes", "raise": "Every tab and menu carries its plain name in words; no icon-only navigation."},
+        {"from": "challenger-forge", "raise": "Stats sit in a fixed ledger with tabular numbers, so a change reads at a glance."},
+        {"from": "challenger-riso", "raise": "Each screen uses one field colour, one charge colour and one metal: the heraldic rule of tincture doubles as the contrast rule."},
+        {"from": "challenger-steprow", "raise": "One unbroken life line runs across the dashboard from birth to expected death, with a marker for now."},
+        {"from": "challenger-leather", "raise": "Progress (study, XP, construction) fills in as the material itself, a field being painted, not a generic bar."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html", "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick", "kind": "pick", "label": "Guild card", "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the adventurers' guild registration plate of isekai stories",
+      "thesis": "Your life is a metal guild card whose rank and stats get stamped in as you grow.",
+      "palette": ["#262a2e", "#c9cdd1", "#5d646b", "#7a2318", "#f2e4c9"],
+      "materials": ["stamped steel", "rivets", "embossed rank letter"],
+      "viewport": "A riveted plate fills the top: name, race, age, stamped rank letter and stats; the chronicle runs below; a red Age +1 bar at the bottom.",
+      "risk": "Familiar: the status window and guild card are the most common isekai UI trope, so it is where most runs in this genre land."
+      , "html": ".impeccable/mocks/decision/pick.html", "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-titlecard", "kind": "challenger", "catalogId": "pop-culture-shelf-saturday-title-card",
+      "label": "Anime episode cards", "verdict": "competitive",
+      "lineage": "cartoon and anime episode title cards",
+      "thesis": "Every year opens like an anime episode title card, with the event as the episode.",
+      "palette": ["#2bb6e0", "#ffd23f", "#111111", "#ffffff", "#e0402a"],
+      "materials": ["thick black outlines", "starburst rays", "cel-paint primaries"],
+      "viewport": "A starburst behind a tilted outlined card titled with the year's event; choices as outlined plates with hard shadows.",
+      "case": "Anime players know this instantly and event cards gain drama, but the slow growth of a life on the dashboard has no home in it.",
+      "risk": "Loud on every screen; quiet screens like settings and family fight the energy.",
+      "html": ".impeccable/mocks/decision/challenger-titlecard.html", "htmlFrame": "390x844",
+      "hero": "https://impeccable.style/worlds/cards/pop-culture-shelf-saturday-title-card-hero.webp"
+    },
+    {"id": "challenger-forge", "kind": "challenger", "catalogId": "metal-forging-patina-blacksmith-scale-shower", "label": "Forged blade", "verdict": "declined",
+     "lineage": "blacksmith forging", "thesis": "Each year is a hammer blow lengthening a blade.", "palette": ["#141210", "#6b6f73", "#d9541e", "#f6d28b"], "materials": ["hot iron", "scale"],
+     "viewport": "One blow per row.", "case": "Clear one-step-per-year rhythm, but players don't see their life as a bar of iron.", "risk": "Grim and samey.", "kept": "Numbers registered in a fixed grid with tabular figures."},
+    {"id": "challenger-quotes", "kind": "challenger", "catalogId": "textiles-weave-drape-fashion-industrial-quote-grammar", "label": "Streetwear tags", "verdict": "declined",
+     "lineage": "industrial streetwear", "thesis": "Quoted labels and hazard stripes.", "palette": ["#ffffff", "#111111", "#ff6a13"], "materials": ["cotton", "nylon"],
+     "viewport": "Quoted labels.", "case": "Nothing to do with a fantasy life.", "risk": "Off-world.", "kept": "Wayfinding by plain words: every place named literally."},
+    {"id": "challenger-riso", "kind": "challenger", "catalogId": "risograph-web-system", "label": "Riso print", "verdict": "declined",
+     "lineage": "risograph zines", "thesis": "Two spot inks out of register.", "palette": ["#f3ece0", "#ff48b0", "#0078bf"], "materials": ["spot ink", "grain"],
+     "viewport": "Ink layers.", "case": "Indie-zine mood, not a fantasy world.", "risk": "Off-world.", "kept": "A strict small ink count per screen."},
+    {"id": "challenger-steprow", "kind": "challenger", "catalogId": "signals-instruments-drum-machine-step-row", "label": "Step sequencer", "verdict": "declined",
+     "lineage": "drum machines", "thesis": "Years as lit step keys.", "palette": ["#2a2a2a", "#e03a2f", "#f39c12", "#ffffff"], "materials": ["keys", "LEDs"],
+     "viewport": "Step row.", "case": "The timeline is apt, the machine isn't.", "risk": "Off-world.", "kept": "One unbroken line with a light marking now."},
+    {"id": "challenger-leather", "kind": "challenger", "catalogId": "digital-design-canon-skeuomorph-leather-studio", "label": "Leather shelf", "verdict": "declined",
+     "lineage": "skeuomorphic apps", "thesis": "Stitched leather and linen.", "palette": ["#8a5a33", "#d9d2c3", "#5b3a22"], "materials": ["leather", "linen"],
+     "viewport": "Shelves.", "case": "Cosy desk-app mood, not a world of dungeons.", "risk": "Dated.", "kept": "Progress shown as the material itself filling in."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {"kind": "canon", "label": "The usual",
+    "thesis": "A classic pixel RPG menu: blue windows with white borders, stat lists and a big button.",
+    "palette": ["#000000", "#2a3fd0", "#0b1660", "#ffffff"], "materials": ["JRPG window boxes", "monospace text"],
+    "viewport": "Stacked blue windows: name and HP, stats, log, Age +1.", "risk": "Indistinguishable from every retro RPG by design.",
+    "html": ".impeccable/mocks/decision/canon.html", "htmlFrame": "390x844"},
+  "steer": true
+}

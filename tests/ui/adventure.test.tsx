@@ -13,7 +13,7 @@ const content = loadContent()
 
 async function start(patch: Partial<Life> = {}, save: SaveStore = memorySaveStore()) {
   const g = newGame(42, content)
-  const game: GameState = { ...g, pending: [], life: { ...g.life, ...patch } }
+  const game: GameState = { ...g, pending: [], life: { ...g.life, kingdom: 'verdane', ...patch } }
   await save.save(serialize(game))
   const store = createGameStore(save, content, { seedSource: () => 42 })
   await store.getState().init()
@@ -37,7 +37,7 @@ describe('Adventure sheet', () => {
     const board = within(screen.getByRole('dialog', { name: 'Adventure' })).getAllByRole('button', { name: /^Quest \(/ })
     expect(board).toHaveLength(3)
     fireEvent.click(board[0])
-    await waitFor(() => expect(screen.getByLabelText('Action points: 1 of 3')).toBeTruthy())
+    await waitFor(() => expect(screen.getByLabelText('Action points: 0 of 10')).toBeTruthy())
   })
   it('opens the dive panel, blocks Age +1 and closes on retreat', async () => {
     await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 } })
@@ -46,12 +46,13 @@ describe('Adventure sheet', () => {
     const panel = await screen.findByRole('dialog', { name: 'Mossgrave Hollow' })
     expect(within(panel).getByText('Floor 1')).toBeTruthy()
     expect((screen.getByRole('button', { name: 'Age +1' }) as HTMLButtonElement).disabled).toBe(true)
-    fireEvent.click(within(panel).getByRole('button', { name: /^Retreat with 5 gold/ }))
+    expect(within(panel).getByRole('status').textContent).toContain('Encounter: Reed Cat.')
+    fireEvent.click(within(panel).getByRole('button', { name: /^Retreat with 7 gold/ }))
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Mossgrave Hollow' })).toBeNull())
     expect((screen.getByRole('button', { name: 'Age +1' }) as HTMLButtonElement).disabled).toBe(false)
   })
   it('shows the dive panel again after a reload', async () => {
-    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 3, loot: 30, xp: 0 } })
+    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 }, dive: { dungeonId: 'mossgrave_hollow', floor: 3, loot: 30, xp: 0, items: [] } })
     const panel = screen.getByRole('dialog', { name: 'Mossgrave Hollow' })
     expect(within(panel).getByText('Floor 3')).toBeTruthy()
     expect(within(panel).getByRole('button', { name: /^Go deeper \(floor 4, threat E\)/ })).toBeTruthy()

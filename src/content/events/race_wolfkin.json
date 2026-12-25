@@ -1,0 +1,275 @@
+[
+  {
+    "id": "wolfkin_scent_trail",
+    "title": "The Scent Trail",
+    "text": "A trail of crushed mint leads your trial group through the pines.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Follow the breeze",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Wait for the last pup",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "You both reach camp long after the stew is gone."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "wolfkin_pack_song",
+    "title": "The Pack Song",
+    "text": "{youthEcho}A familiar chorus rises around the fire; you find the harmony without thinking.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Sing with them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Give the youngest pup the first verse",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "wolfkin_snow_run",
+    "title": "The Snow Run",
+    "text": "Fresh snow turns the old trail into a challenge set by laughing cousins.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Race to the ridge",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "wolfkin_rain_watch",
+    "title": "Rain on the Ridge",
+    "text": "You keep watch while the others shelter under a leaning pine.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Stay alert",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1,
+              "str": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "wolfkin_first_hunt",
+    "title": "The First Hunt",
+    "text": "The elders ask you to track a hare without frightening it.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Move downwind",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "wolfkin_shared_meal",
+    "title": "A Shared Meal",
+    "text": "Everyone brings a little; nobody leaves hungry.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Offer your best piece",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "wolfkin_moon_howl",
+    "title": "The Moon's Answer",
+    "text": "Your voice joins the night call, and something answers from the far ridge.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Listen for the reply",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "wolfkin_boundary_mark",
+    "title": "Boundary Marks",
+    "text": "You learn the old signs that tell the pack where its safe paths end.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Memorize each mark",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  }
+]

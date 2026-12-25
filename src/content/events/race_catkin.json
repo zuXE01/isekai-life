@@ -1,0 +1,275 @@
+[
+  {
+    "id": "catkin_rooftop_test",
+    "title": "The Rooftop Test",
+    "text": "A trial leader points toward the far roof and asks whether you trust your feet.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take the narrow tiles",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Climb down to help a frightened kitten",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "You miss the finish. The kitten follows you home."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "catkin_bell_game",
+    "title": "The Bell Game",
+    "text": "{youthEcho}You try to cross a room without waking the little bells hung above the door.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Step between them",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Teach the kitten to cross with you",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "catkin_market_chase",
+    "title": "A Market Chase",
+    "text": "A runaway basket rolls between the stalls while everyone shouts advice.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Cut across the square",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "catkin_sunbeam",
+    "title": "The Best Sunbeam",
+    "text": "A warm square of light moves from wall to wall, and you follow it like a promise.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Rest in the light",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "catkin_tutor_scroll",
+    "title": "A Tutor's Scroll",
+    "text": "A tutor unrolls a scroll full of riddles and tiny painted moons.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Solve the moon riddle",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "catkin_fence_walk",
+    "title": "The Fence Walk",
+    "text": "Your friends dare you to walk the long fence without putting a paw on the ground.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep your balance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "catkin_story_trade",
+    "title": "A Story for a Sweet",
+    "text": "A traveling trader offers a candied plum for a story worth remembering.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Tell a good one",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "catkin_night_lantern",
+    "title": "Lantern Moths",
+    "text": "At dusk, tiny moths gather around the lanterns and make the alleys feel enchanted.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Watch them dance",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  }
+]

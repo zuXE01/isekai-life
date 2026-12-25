@@ -1,0 +1,532 @@
+[
+  {
+    "id": "goblin_first_raid",
+    "title": "The First Raid",
+    "text": "The tribe's raid is on a goose coop. The geese seem better organized than the guards.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Carry the sacks",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "tribeRank": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "Warn the keeper before the flock escapes",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1,
+              "flag": {
+                "youth_echo": true
+              }
+            },
+            "log": "She hands you a warm egg and swears to forget your face."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "goblin_chief_temper",
+    "title": "The Chief's Temper",
+    "text": "{youthEcho}The chief's voice shakes soot from the roof. You learn when to speak and when to wait.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Keep your head",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "Take the blame for your friend",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1,
+              "cha": 1
+            },
+            "log": "You make room for someone else."
+          }
+        ]
+      }
+    ],
+    "cooldown": 3
+  },
+  {
+    "id": "goblin_human_trade",
+    "title": "A Trade with a Human",
+    "text": "A human peddler swaps a bent spoon for three polished stones and a serious handshake.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Make the offer",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "standing": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_rope_bridge",
+    "title": "The Rope Bridge",
+    "text": "A narrow bridge crosses a ravine. Everyone pretends not to be nervous.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Cross first",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_scrap_toy",
+    "title": "A Scrap Toy",
+    "text": "You make a whistle from a bent pipe, and it sounds almost like a bird.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Teach it to a friend",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "happiness": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_watchfire",
+    "title": "The Watchfire",
+    "text": "You keep watch while the older raiders sleep. A fox watches you back.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Stay awake",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_mud_race",
+    "title": "The Mud Race",
+    "text": "The tribe's children race through a muddy gully; the finish line keeps moving.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take the steep bank",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 2
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_old_spear",
+    "title": "The Old Spear",
+    "text": "A chipped spear is set aside for you, with a warning not to poke the stew pot.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Practice carefully",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "luk": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_berry_map",
+    "title": "A Map of Berries",
+    "text": "A cousin draws the safest route to a patch of berries, including one very large puddle.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Memorize the way",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1,
+              "mag": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_challenge_song",
+    "title": "The Challenge Song",
+    "text": "A rival challenges you to a song duel and forgets the words halfway through.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Finish the verse",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2,
+              "tribeRank": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_shared_stew",
+    "title": "The Last Bowl",
+    "text": "There is one bowl left and more hungry cousins than spoons.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Share it around",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3,
+              "standing": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_tribe_story",
+    "title": "The Tribe Remembers",
+    "text": "An elder tells how the tribe crossed the mountains and found this valley.",
+    "ageRange": [
+      1,
+      14
+    ],
+    "weight": 60,
+    "once": false,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Remember the names",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1,
+              "tribeRank": 1
+            }
+          }
+        ]
+      }
+    ],
+    "cooldown": 4
+  },
+  {
+    "id": "goblin_instinct",
+    "title": "The First Instinct",
+    "text": "You feel where your strength is needed, and a calling steps forward.",
+    "ageRange": [
+      0,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Follow the instinct",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "assignCalling": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "evolve_goblin",
+    "title": "A New Shape",
+    "text": "Your body is ready to change. Each possible form asks something different of you.",
+    "ageRange": [
+      0,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "requires": {
+      "race": [
+        "goblin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Become a Scrapguard — You turn discarded things into a stubborn defence.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_scrapper"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Moss Sneak — You learn how to be where danger is not looking.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_shadow"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Veil Runner — A borrowed shape lets you pass beyond the tribe's old borders.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_veil"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Hearth Chieftain — Others trust you to hold the tribe together.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_chieftain"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become Heartbound Kin — A chosen bond gives your small people a larger future.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_heartbound"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Highland Crown — The scattered clans answer to a leader who remembers being small.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_highlord"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Become a Nightpath Lord — You carry your people safely through the spaces between armies.",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "evolve": "goblin_nightlord"
+            }
+          }
+        ]
+      },
+      {
+        "label": "Not yet",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {}
+          }
+        ]
+      }
+    ]
+  }
+]
