@@ -51,7 +51,7 @@
       999
     ],
     "weight": 4,
-    "cooldown": 4,
+    "cooldown": 8,
     "choices": [
       {
         "label": "Tell the dungeon story",
@@ -77,9 +77,15 @@
             },
             "log": "The kids vanished with your sweets."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 3
+        }
       }
-    ]
+    ],
+    "requires": {
+      "adultChild": true
+    }
   },
   {
     "id": "elder_old_wound",
@@ -163,7 +169,8 @@
             "chance": 1,
             "effects": {
               "happiness": -3
-            }
+            },
+            "log": "They bowed and went away. You found yourself listening for the knock all week."
           }
         ]
       }
@@ -250,7 +257,8 @@
             "chance": 1,
             "effects": {
               "happiness": 2
-            }
+            },
+            "log": "You hung it over the fire. It hummed for a while, and then it settled."
           }
         ]
       }
@@ -297,7 +305,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 60
   },
   {
     "id": "elder_elf_long_view",
@@ -340,6 +349,7 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 60
   }
 ]

@@ -1,7 +1,7 @@
 [
   {
     "id": "dilemma_01",
-    "title": "The Cost of a Choice",
+    "title": "The Toll Book",
     "text": "A bridge toll keeper has lost the ledger and found your name in the mud.",
     "ageRange": [
       12,
@@ -13,7 +13,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Pay for every name in it",
         "outcomes": [
           {
             "chance": 1,
@@ -23,14 +23,15 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} had plans for that money."
               }
-            }
+            },
+            "log": "You paid for a wedding party and eleven goats. The keeper said you were very honest, for somebody with goats."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Say it isn't your name",
         "outcomes": [
           {
             "chance": 1,
@@ -38,7 +39,8 @@
               "gold": -5,
               "health": -3,
               "standing": -3
-            }
+            },
+            "log": "It was quite clearly your name. The argument went on in the rain, and he kept your change."
           }
         ]
       }
@@ -46,7 +48,7 @@
   },
   {
     "id": "dilemma_02",
-    "title": "A Poorly Timed Question",
+    "title": "One Beam, Two Roofs",
     "text": "Two families ask you to choose which roof gets the last timber.",
     "ageRange": [
       12,
@@ -58,26 +60,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Give up the beam from your own shed",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "Both roofs are sound now. You keep your tools in a bucket."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Tell them to sort it out themselves",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "They sorted it out with the beam. You were standing between them."
           }
         ]
       }
@@ -85,7 +89,7 @@
   },
   {
     "id": "dilemma_03",
-    "title": "Two Needs, One Answer",
+    "title": "The Mule Stays",
     "text": "A caravan can be saved, but someone must stay with the stubborn mule.",
     "ageRange": [
       12,
@@ -97,26 +101,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Stay with the mule",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "The caravan reached town by dark. You and the mule reached an understanding at about four in the morning."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Leave the mule to it",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "The mule disagreed with your decision and followed it up with a kick. The caravan sent you a bill."
           }
         ]
       }
@@ -124,7 +130,7 @@
   },
   {
     "id": "dilemma_04",
-    "title": "The Cost of a Choice",
+    "title": "One Dose",
     "text": "A healer offers one dose for two patients and refuses to choose.",
     "ageRange": [
       12,
@@ -136,26 +142,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Sit up with whoever goes without",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You sat up three nights with cold cloths and bad songs. They both lived. You caught it too, but only a little."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Refuse to choose",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "The healer said that not choosing was also choosing, and charged you for the advice. You walked home without a coat."
           }
         ]
       }
@@ -163,7 +171,7 @@
   },
   {
     "id": "dilemma_05",
-    "title": "A Poorly Timed Question",
+    "title": "A Public Announcement",
     "text": "Your friend’s mistake is about to become a public announcement.",
     "ageRange": [
       12,
@@ -175,7 +183,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Say it was you",
         "outcomes": [
           {
             "chance": 1,
@@ -185,21 +193,23 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} heard you take the blame, and believed it."
               }
-            }
+            },
+            "log": "The whole square heard it. Your friend couldn't look at you, which was at least accurate."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Let it be read out",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "It was read out twice, because of the wind. Somebody threw a turnip, and they weren't aiming at your friend."
           }
         ]
       }
@@ -207,7 +217,7 @@
   },
   {
     "id": "dilemma_06",
-    "title": "Two Needs, One Answer",
+    "title": "Definitely Not a Confession",
     "text": "A guild clerk asks you to sign a form that is definitely not a confession.",
     "ageRange": [
       12,
@@ -219,19 +229,20 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Sign it",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "It was a confession. You have been fined for something involving a heron, and you've stopped asking."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Refuse to sign",
         "outcomes": [
           {
             "chance": 1,
@@ -239,7 +250,8 @@
               "gold": -5,
               "health": -3,
               "standing": -3
-            }
+            },
+            "log": "The clerk made a note in the margin. They showed you out by the stairs, quite fast."
           }
         ]
       }
@@ -247,7 +259,7 @@
   },
   {
     "id": "dilemma_07",
-    "title": "The Cost of a Choice",
+    "title": "The Field of Bells",
     "text": "A stranger offers a shortcut through a field full of warning bells.",
     "ageRange": [
       12,
@@ -259,26 +271,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Take the long way round",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "It took until dark and you lost a heel. Far behind you, a great many bells began to ring."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Take the shortcut anyway",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You rang every bell but one. The farmer's dog found you by ear."
           }
         ]
       }
@@ -286,7 +300,7 @@
   },
   {
     "id": "dilemma_08",
-    "title": "A Poorly Timed Question",
+    "title": "The Only Boat",
     "text": "A flood divides the road and the village argues over the only boat.",
     "ageRange": [
       12,
@@ -298,26 +312,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Row it yourself, back and forth",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You rowed until everyone was over. Your hands were no good for a week, and nobody could agree on who should thank you."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Leave them to argue",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "The boat drifted off while they argued. You waded, and the river kept your purse strings and some of your purse."
           }
         ]
       }
@@ -325,7 +341,7 @@
   },
   {
     "id": "dilemma_09",
-    "title": "Two Needs, One Answer",
+    "title": "A Tactical Alliance",
     "text": "A rival needs help, but insists on calling it a tactical alliance.",
     "ageRange": [
       12,
@@ -337,7 +353,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Help, and call it that",
         "outcomes": [
           {
             "chance": 1,
@@ -347,21 +363,23 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} does not trust your new ally."
               }
-            }
+            },
+            "log": "You held the flank. There was no flank. You were moving a wardrobe, and you've sworn never to mention it."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Decline the alliance",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "They declared you neutral. Neutral parties, it turns out, have to pay for the wardrobe."
           }
         ]
       }
@@ -369,7 +387,7 @@
   },
   {
     "id": "dilemma_10",
-    "title": "The Cost of a Choice",
+    "title": "Wrong Scales",
     "text": "A merchant’s scales are wrong by exactly the amount you owe.",
     "ageRange": [
       12,
@@ -381,26 +399,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Tell the merchant",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "He thanked you, mended the scales, and weighed your debt again. It had gone up."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Say nothing",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "He found out. He was very calm about it, and so was his cousin, who was larger."
           }
         ]
       }
@@ -408,7 +428,7 @@
   },
   {
     "id": "dilemma_11",
-    "title": "A Poorly Timed Question",
+    "title": "A Very Small Dragon",
     "text": "A child has taken a dragon-shaped pastry from a very small dragon.",
     "ageRange": [
       12,
@@ -420,19 +440,20 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Apologise to the dragon yourself",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "It accepted your apology, two more pastries and one eyebrow."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Tell the child to give it back",
         "outcomes": [
           {
             "chance": 1,
@@ -440,7 +461,8 @@
               "gold": -5,
               "health": -3,
               "standing": -3
-            }
+            },
+            "log": "There was nothing left to give back. The dragon turned to the nearest adult, and so did the town."
           }
         ]
       }
@@ -448,7 +470,7 @@
   },
   {
     "id": "dilemma_12",
-    "title": "Two Needs, One Answer",
+    "title": "Someone Else's Secret",
     "text": "A guard asks you to keep a secret that belongs to someone else.",
     "ageRange": [
       12,
@@ -460,26 +482,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Keep it",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You kept it all winter. It was heavier than it looked, and you've stopped sleeping on that side."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Tell the guard you won't",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "He had already told you by then. He has asked for your word, and a small deposit."
           }
         ]
       }
@@ -487,7 +511,7 @@
   },
   {
     "id": "dilemma_13",
-    "title": "The Cost of a Choice",
+    "title": "One Dry Bed",
     "text": "A storm is coming and the inn has one dry bed left.",
     "ageRange": [
       12,
@@ -499,7 +523,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Take the floor",
         "outcomes": [
           {
             "chance": 1,
@@ -509,21 +533,23 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} waited up for you all night."
               }
-            }
+            },
+            "log": "You took the floor. So did the rain. In the morning, somebody dry told you how well they had slept."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Take the bed",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You had the bed until two, when the roof found out. The landlord charges extra for wet sheets."
           }
         ]
       }
@@ -531,7 +557,7 @@
   },
   {
     "id": "dilemma_14",
-    "title": "A Poorly Timed Question",
+    "title": "The Wrong Name",
     "text": "A debt collector has mistaken your name for your neighbor’s name.",
     "ageRange": [
       12,
@@ -543,26 +569,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Pay something toward it",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "Your neighbour never knew. The collector says he'll be back for the rest, and he says it to you."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Point at the right door",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "The collector thanked you, then took something from both houses, to be fair."
           }
         ]
       }
@@ -570,7 +598,7 @@
   },
   {
     "id": "dilemma_15",
-    "title": "Two Needs, One Answer",
+    "title": "The Spirit's Fence",
     "text": "A local spirit wants an apology from the person who broke its fence.",
     "ageRange": [
       12,
@@ -582,26 +610,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Apologise as if you did it",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You knelt in the wet grass and said sorry to a fence. The spirit corrected your grammar."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Tell it to ask somebody else",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "It has asked your boots, your gate and your milk. None of them had any excuse."
           }
         ]
       }
@@ -609,7 +639,7 @@
   },
   {
     "id": "dilemma_16",
-    "title": "The Cost of a Choice",
+    "title": "The Last Lantern",
     "text": "A festival committee asks who should lose the final lantern.",
     "ageRange": [
       12,
@@ -621,19 +651,20 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Give up your own",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You walked home in the dark and found each step with your shins."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Tell them to draw lots",
         "outcomes": [
           {
             "chance": 1,
@@ -641,7 +672,8 @@
               "gold": -5,
               "health": -3,
               "standing": -3
-            }
+            },
+            "log": "They drew lots, and yours was short. The committee thinks you suggested it on purpose."
           }
         ]
       }
@@ -649,7 +681,7 @@
   },
   {
     "id": "dilemma_17",
-    "title": "A Poorly Timed Question",
+    "title": "No Questions",
     "text": "A job offer pays well and requires you to stop asking questions.",
     "ageRange": [
       12,
@@ -661,7 +693,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Take the job and don't ask",
         "outcomes": [
           {
             "chance": 1,
@@ -671,21 +703,23 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} asked what was in the box, and you would not say."
               }
-            }
+            },
+            "log": "You carried a box from one door to another, all day. It hummed. You still wake up humming it."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Ask one question",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You asked what was in the box. That was the end of the job, and of your deposit, and you left by a window."
           }
         ]
       }
@@ -693,7 +727,7 @@
   },
   {
     "id": "dilemma_18",
-    "title": "Two Needs, One Answer",
+    "title": "Bad Timing",
     "text": "A friend asks for the truth, but the truth has poor timing.",
     "ageRange": [
       12,
@@ -705,26 +739,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Tell them the truth",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You told them. It was raining and it was their birthday. They thanked you a week later, in a short letter."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Change the subject",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You talked about the weather so hard that you both got caught in it."
           }
         ]
       }
@@ -732,7 +768,7 @@
   },
   {
     "id": "dilemma_19",
-    "title": "The Cost of a Choice",
+    "title": "Still Warm",
     "text": "A lost heirloom appears in your bag, still warm from being stolen.",
     "ageRange": [
       12,
@@ -744,26 +780,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Take it back yourself",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "The owners were delighted. They were also armed, and a bit quick off the mark."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Drop it in the river",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "It floated. It floated past the watch house, and somebody there remembered your bag."
           }
         ]
       }
@@ -771,7 +809,7 @@
   },
   {
     "id": "dilemma_20",
-    "title": "A Poorly Timed Question",
+    "title": "One Loaf",
     "text": "A shopkeeper has one loaf, two customers and a persuasive cat.",
     "ageRange": [
       12,
@@ -783,26 +821,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Go without",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "The loaf went to the other customer, and most of it then went to the cat. You had an onion."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Insist you were first",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You were first. You got the loaf, and the cat got your hand."
           }
         ]
       }
@@ -810,7 +850,7 @@
   },
   {
     "id": "dilemma_21",
-    "title": "Two Needs, One Answer",
+    "title": "Before the Rain",
     "text": "The guild wants a culprit before the rain washes away the tracks.",
     "ageRange": [
       12,
@@ -822,7 +862,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Stand in the rain and guard the tracks",
         "outcomes": [
           {
             "chance": 1,
@@ -832,14 +872,15 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} sat at home while the supper went cold."
               }
-            }
+            },
+            "log": "You held your coat over a footprint for two hours. It was the clerk's. He had been looking for his hat."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Tell them you saw nothing",
         "outcomes": [
           {
             "chance": 1,
@@ -847,7 +888,8 @@
               "gold": -5,
               "health": -3,
               "standing": -3
-            }
+            },
+            "log": "\"That's what they'd say,\" said the guild. It was a long afternoon, and you paid for the ink."
           }
         ]
       }
@@ -855,7 +897,7 @@
   },
   {
     "id": "dilemma_22",
-    "title": "The Cost of a Choice",
+    "title": "The Neighbour's Boat",
     "text": "A neighbor’s boat is tied to a post you need for your own crossing.",
     "ageRange": [
       12,
@@ -867,26 +909,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Swim across with the rope",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You moored it properly on the far side. Your neighbour thinks it did that by itself."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Untie it",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "It went a long way for a small boat. So did you, trying to catch it."
           }
         ]
       }
@@ -894,7 +938,7 @@
   },
   {
     "id": "dilemma_23",
-    "title": "A Poorly Timed Question",
+    "title": "Medicine for the Pass",
     "text": "A healer asks you to carry medicine through a guarded pass.",
     "ageRange": [
       12,
@@ -906,26 +950,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Carry it over at night",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You crossed on your stomach, with the bottles in your teeth. They were expecting somebody taller."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Say it's too dangerous",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "The healer went alone. You followed to make sure, and fell off the part that wasn't dangerous."
           }
         ]
       }
@@ -933,7 +979,7 @@
   },
   {
     "id": "dilemma_24",
-    "title": "Two Needs, One Answer",
+    "title": "A Promise",
     "text": "Your ally wants a promise you cannot safely keep.",
     "ageRange": [
       12,
@@ -945,26 +991,28 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Promise anyway",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": -5,
               "health": -2
-            }
+            },
+            "log": "You promised. You've been doing sums about it ever since, mostly at night."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Say you can't",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You said it kindly. They took it badly, and took your good knife as well."
           }
         ]
       }
@@ -972,7 +1020,7 @@
   },
   {
     "id": "dilemma_25",
-    "title": "The Cost of a Choice",
+    "title": "Tonight",
     "text": "A town can be warned tonight, or its stores can be saved tonight.",
     "ageRange": [
       12,
@@ -984,7 +1032,7 @@
     ],
     "choices": [
       {
-        "label": "Take the burden yourself",
+        "label": "Warn the town",
         "outcomes": [
           {
             "chance": 1,
@@ -994,21 +1042,23 @@
               "harm": {
                 "who": "top",
                 "affinity": -8,
-                "text": "{name} will remember this."
+                "text": "{name} lost their winter grain in the stores."
               }
-            }
+            },
+            "log": "Everyone got out. In the morning they stood in front of the empty stores, and somebody asked you what they were supposed to eat."
           }
         ]
       },
       {
-        "label": "Refuse, and accept the fallout",
+        "label": "Save the stores",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "gold": -5,
               "health": -3
-            }
+            },
+            "log": "You saved the grain and singed your sleeves. The town woke up on its own, only later, and with less furniture."
           }
         ]
       }

@@ -17,7 +17,8 @@
             "chance": 1,
             "effects": {
               "awaken": true
-            }
+            },
+            "log": "You followed it inward and it was waiting for you. The world has had an extra colour in it ever since."
           }
         ]
       }
@@ -41,7 +42,8 @@
             "chance": 1,
             "effects": {
               "awaken": true
-            }
+            },
+            "log": "You reached, and something reached back. You're still here, and you aren't the same."
           }
         ]
       }
@@ -65,7 +67,8 @@
             "chance": 1,
             "effects": {
               "awaken": true
-            }
+            },
+            "log": "It tasted of rain and copper. You could hear the stones for a week."
           }
         ]
       }
@@ -96,7 +99,8 @@
             "chance": 1,
             "effects": {
               "awaken": true
-            }
+            },
+            "log": "The elder took their hand away. The warmth stayed where it was."
           }
         ]
       }
@@ -120,7 +124,8 @@
             "chance": 1,
             "effects": {
               "awaken": true
-            }
+            },
+            "log": "\"There,\" she said. \"I was wondering when you'd notice.\" Your fingertips have been glowing since breakfast."
           }
         ]
       }
@@ -144,7 +149,8 @@
             "chance": 1,
             "effects": {
               "awaken": true
-            }
+            },
+            "log": "You let it through, and it left the door open behind it. Mana, it turns out, had been there the whole time."
           }
         ]
       }
@@ -171,7 +177,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "flame"
-            }
+            },
+            "log": "You lit your first candle without a match. Your sleeve is fine. Your eyebrows are mostly fine."
           }
         ]
       }
@@ -198,7 +205,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "flame"
-            }
+            },
+            "log": "You read it by the window until the candle leaned over to look. You know Flame now."
           }
         ]
       }
@@ -225,7 +233,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "tide"
-            }
+            },
+            "log": "You stood in the river until you could say where it was going. You know Tide now, and you have wet boots."
           }
         ]
       }
@@ -252,7 +261,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "tide"
-            }
+            },
+            "log": "You traced the marks with one finger, and the puddles followed. You know Tide now."
           }
         ]
       }
@@ -279,7 +289,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "gale"
-            }
+            },
+            "log": "You sat still so long that the wind forgot you were there and spoke freely. You know Gale now."
           }
         ]
       }
@@ -306,7 +317,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "gale"
-            }
+            },
+            "log": "The feather lifted off the page by itself. You know Gale now, and you owe the library an apology."
           }
         ]
       }
@@ -333,7 +345,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "stone"
-            }
+            },
+            "log": "You laid your hand on the rock and felt every hammer that had ever hit it. You know Stone now."
           }
         ]
       }
@@ -360,7 +373,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "stone"
-            }
+            },
+            "log": "It took all day to read four words. They were worth it. You know Stone now."
           }
         ]
       }
@@ -387,7 +401,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "radiance"
-            }
+            },
+            "log": "You made a light no bigger than a pea. Somebody in the sickroom stopped crying. You know Radiance now."
           }
         ]
       }
@@ -414,7 +429,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "radiance"
-            }
+            },
+            "log": "You wiped off the dust and the lesson was still lit. You know Radiance now."
           }
         ]
       }
@@ -441,7 +457,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "umbral"
-            }
+            },
+            "log": "Your guide couldn't find you for an hour, and was delighted. You know Umbral now."
           }
         ]
       }
@@ -468,7 +485,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "umbral"
-            }
+            },
+            "log": "You read by no light at all, and missed nothing. You know Umbral now."
           }
         ]
       }
@@ -500,7 +518,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "flame"
-            }
+            },
+            "log": "You took the warm door. The other two shut politely. You know Flame now."
           }
         ]
       },
@@ -511,7 +530,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "tide"
-            }
+            },
+            "log": "You took the door with the puddle. The other two shut politely. You know Tide now."
           }
         ]
       },
@@ -522,7 +542,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "gale"
-            }
+            },
+            "log": "You took the door that was already moving. The other two shut politely. You know Gale now."
           }
         ]
       }
@@ -554,7 +575,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "stone"
-            }
+            },
+            "log": "You chose the heaviest book. It chose you back. You know Stone now."
           }
         ]
       },
@@ -565,7 +587,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "radiance"
-            }
+            },
+            "log": "You chose the seat by the window, and brought your own light to it. You know Radiance now."
           }
         ]
       },
@@ -576,7 +599,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "umbral"
-            }
+            },
+            "log": "You chose the seat at the back. The teacher marked you absent twice. You know Umbral now."
           }
         ]
       }
@@ -601,7 +625,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "tempest_school"
-            }
+            },
+            "log": "You were on the ground before you saw it, and again, and then one day you weren't. You know the Tempest form."
           }
         ]
       }
@@ -626,7 +651,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "still_water_school"
-            }
+            },
+            "log": "You waited. It was the hardest thing you've ever been taught. You know the Still Water form."
           }
         ]
       }
@@ -651,7 +677,8 @@
             "chance": 1,
             "effects": {
               "learnSchool": "serpent_school"
-            }
+            },
+            "log": "The old fighter tapped your ribs from an angle that doesn't exist. Now you can find it too. You know the Serpent form."
           }
         ]
       }

@@ -1537,7 +1537,10 @@
             },
             "log": "You slept for two days and paid a neighbour to keep the noise down."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 10
+        }
       },
       {
         "label": "Follow the list (−15 sanity)",

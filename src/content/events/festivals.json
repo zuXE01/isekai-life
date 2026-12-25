@@ -1,8 +1,8 @@
 [
   {
     "id": "festival_verdane_1_1",
-    "title": "Verdane Lanternwake: The First Light",
-    "text": "Verdane Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The First Light",
+    "text": "The oldest farmer in Verdane lights one lamp from last year's stub. Everyone lights theirs from the next person along, and nobody is allowed to talk until it reaches the river.",
     "ageRange": [
       0,
       1000
@@ -17,13 +17,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Carry the flame",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You carried it forty careful steps and passed it on. By the time it got to the river, the whole valley was glowing and three people had sneezed."
           }
         ]
       }
@@ -31,8 +32,8 @@
   },
   {
     "id": "festival_verdane_1_2",
-    "title": "Verdane Lanternwake: A Friendly Contest",
-    "text": "Verdane Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Pie Table",
+    "text": "Verdane settles its arguments with pie. There are eleven on the table, two judges, and one entrant who has brought a lawyer.",
     "ageRange": [
       0,
       1000
@@ -47,7 +48,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Enter a pie",
         "outcomes": [
           {
             "chance": 1,
@@ -55,13 +56,14 @@
               "happiness": 5,
               "remember": {
                 "id": "verdane_festival_1_contest",
-                "text": "You joined Verdane Lanternwake.",
+                "text": "the pie that came fourth",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You came fourth. The judges wrote \"brave\" on your card and underlined it."
           }
         ]
       }
@@ -69,8 +71,8 @@
   },
   {
     "id": "festival_verdane_1_3",
-    "title": "Verdane Lanternwake: The Last Plate",
-    "text": "Verdane Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Last Plate",
+    "text": "The lamps are burning low and there is one plate left. Somebody across the bench is looking at it the same way you are.",
     "ageRange": [
       0,
       1000
@@ -85,13 +87,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Split it down the middle",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You got the half with the crust. You both agreed it was the better half, and one of you was lying."
           }
         ]
       }
@@ -99,8 +102,8 @@
   },
   {
     "id": "festival_verdane_2_1",
-    "title": "Verdane Harvest Bell: The First Light",
-    "text": "Verdane Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The First Ring",
+    "text": "Nobody in Verdane may eat the new bread until the bell has rung. The bell is late. The bread is still warm.",
     "ageRange": [
       0,
       1000
@@ -115,13 +118,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Go and ring it yourself",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "The bell ringer had overslept. You rang it badly and at great length, and the whole square cheered."
           }
         ]
       }
@@ -129,8 +133,8 @@
   },
   {
     "id": "festival_verdane_2_2",
-    "title": "Verdane Harvest Bell: A Friendly Contest",
-    "text": "Verdane Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Sack Race",
+    "text": "The sacks still have a little barley in them. The reigning champion is seventy-one and has brought her own sack.",
     "ageRange": [
       0,
       1000
@@ -145,7 +149,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Race her",
         "outcomes": [
           {
             "chance": 1,
@@ -153,13 +157,14 @@
               "happiness": 5,
               "remember": {
                 "id": "verdane_festival_2_contest",
-                "text": "You joined Verdane Harvest Bell.",
+                "text": "losing a sack race to a woman of seventy-one",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "She beat you by a full length and stopped to help you up on her way back."
           }
         ]
       }
@@ -167,8 +172,8 @@
   },
   {
     "id": "festival_verdane_2_3",
-    "title": "Verdane Harvest Bell: The Last Plate",
-    "text": "Verdane Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Gleaners",
+    "text": "When the carts are gone, the last rows are left standing for whoever needs them. There are more people in the field this year than last.",
     "ageRange": [
       0,
       1000
@@ -183,13 +188,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Carry baskets until dark",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You filled other people's baskets until you couldn't see your hands. Someone put an apple in your pocket and wouldn't say who."
           }
         ]
       }
@@ -197,8 +203,8 @@
   },
   {
     "id": "festival_ashmoor_1_1",
-    "title": "Ashmoor Lanternwake: The First Light",
-    "text": "Ashmoor Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: Forge Fires",
+    "text": "Ashmoor does not use lanterns. Every forge throws its doors open at midnight, and the street turns orange from one end to the other.",
     "ageRange": [
       0,
       1000
@@ -213,13 +219,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Walk the whole street",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You walked it twice, slowly. Your eyebrows are a little shorter, but it was worth it."
           }
         ]
       }
@@ -227,8 +234,8 @@
   },
   {
     "id": "festival_ashmoor_1_2",
-    "title": "Ashmoor Lanternwake: A Friendly Contest",
-    "text": "Ashmoor Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: One Nail",
+    "text": "The contest is to make one perfect nail. The smiths have been known to weep over it.",
     "ageRange": [
       0,
       1000
@@ -243,7 +250,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Make a nail",
         "outcomes": [
           {
             "chance": 1,
@@ -251,13 +258,14 @@
               "happiness": 5,
               "remember": {
                 "id": "ashmoor_festival_1_contest",
-                "text": "You joined Ashmoor Lanternwake.",
+                "text": "the nail in the jar marked PROMISING",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "Yours bent in the test. The old master kept it anyway, in the jar marked PROMISING."
           }
         ]
       }
@@ -265,8 +273,8 @@
   },
   {
     "id": "festival_ashmoor_1_3",
-    "title": "Ashmoor Lanternwake: The Last Plate",
-    "text": "Ashmoor Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: Soot Supper",
+    "text": "Ashmoor eats its festival supper with unwashed hands, so that nobody can tell the master from the apprentice.",
     "ageRange": [
       0,
       1000
@@ -281,13 +289,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Sit down anywhere",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You sat between a guild lord and a boy who sweeps chimneys. You still don't know which was which."
           }
         ]
       }
@@ -295,8 +304,8 @@
   },
   {
     "id": "festival_ashmoor_2_1",
-    "title": "Ashmoor Harvest Bell: The First Light",
-    "text": "Ashmoor Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Cold Anvil",
+    "text": "Nothing grows in Ashmoor in winter, so they ring an anvil instead of a bell, once for every tool that was mended this year.",
     "ageRange": [
       0,
       1000
@@ -311,13 +320,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Count the strokes",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You lost count at three hundred. The smith didn't, and wouldn't be hurried."
           }
         ]
       }
@@ -325,8 +335,8 @@
   },
   {
     "id": "festival_ashmoor_2_2",
-    "title": "Ashmoor Harvest Bell: A Friendly Contest",
-    "text": "Ashmoor Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Coal Carry",
+    "text": "Two buckets, one hill, no gloves. The prize is a pair of gloves.",
     "ageRange": [
       0,
       1000
@@ -341,7 +351,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Pick up the buckets",
         "outcomes": [
           {
             "chance": 1,
@@ -349,13 +359,14 @@
               "happiness": 5,
               "remember": {
                 "id": "ashmoor_festival_2_contest",
-                "text": "You joined Ashmoor Harvest Bell.",
+                "text": "one borrowed glove in Ashmoor",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You reached the top with most of the coal. The gloves went to someone else, who lent you one."
           }
         ]
       }
@@ -363,8 +374,8 @@
   },
   {
     "id": "festival_ashmoor_2_3",
-    "title": "Ashmoor Harvest Bell: The Last Plate",
-    "text": "Ashmoor Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Warm Step",
+    "text": "On the coldest night, each forge leaves its back step free for anyone with nowhere to go. One step is still empty, and so is the kettle beside it.",
     "ageRange": [
       0,
       1000
@@ -379,13 +390,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Fill the kettle and wait",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "Two strangers and a dog came by before morning. The dog had the best seat."
           }
         ]
       }
@@ -393,8 +405,8 @@
   },
   {
     "id": "festival_highvale_1_1",
-    "title": "Highvale Lanternwake: The First Light",
-    "text": "Highvale Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: Lamps on the Water",
+    "text": "Highvale sends its lanterns down the river, one for each question nobody answered this year. The scholars have sent forty.",
     "ageRange": [
       0,
       1000
@@ -409,13 +421,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Send one of your own",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You folded your question small and let it go. It passed under the third bridge still burning."
           }
         ]
       }
@@ -423,8 +436,8 @@
   },
   {
     "id": "festival_highvale_1_2",
-    "title": "Highvale Lanternwake: A Friendly Contest",
-    "text": "Highvale Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Riddle Bridge",
+    "text": "A student is blocking the bridge and won't move until somebody beats their riddle. There is a queue. It has been there since noon.",
     "ageRange": [
       0,
       1000
@@ -439,7 +452,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Try the riddle",
         "outcomes": [
           {
             "chance": 1,
@@ -447,13 +460,14 @@
               "happiness": 5,
               "remember": {
                 "id": "highvale_festival_1_contest",
-                "text": "You joined Highvale Lanternwake.",
+                "text": "the riddle on the bridge",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The answer was \"a queue\". The student went pink and let everyone across."
           }
         ]
       }
@@ -461,8 +475,8 @@
   },
   {
     "id": "festival_highvale_1_3",
-    "title": "Highvale Lanternwake: The Last Plate",
-    "text": "Highvale Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Last Stall",
+    "text": "The bookseller is packing up. There is one book left, with no cover and no ending, and she can't bring herself to throw it out.",
     "ageRange": [
       0,
       1000
@@ -477,13 +491,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Take it home",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You read it that night. You made up an ending, and it was a kind one."
           }
         ]
       }
@@ -491,8 +506,8 @@
   },
   {
     "id": "festival_highvale_2_1",
-    "title": "Highvale Harvest Bell: The First Light",
-    "text": "Highvale Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The First Page",
+    "text": "In spring Highvale rings a bell for the first page of every new book. This year there are so many that the ringer has asked for a chair.",
     "ageRange": [
       0,
       1000
@@ -507,13 +522,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Fetch a chair",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You fetched the chair and stayed to turn pages. The ringer let you do the last one."
           }
         ]
       }
@@ -521,8 +537,8 @@
   },
   {
     "id": "festival_highvale_2_2",
-    "title": "Highvale Harvest Bell: A Friendly Contest",
-    "text": "Highvale Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Debate",
+    "text": "Tonight's motion is \"Soup is a drink\". Tempers are already high.",
     "ageRange": [
       0,
       1000
@@ -537,7 +553,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Speak against it",
         "outcomes": [
           {
             "chance": 1,
@@ -545,13 +561,14 @@
               "happiness": 5,
               "remember": {
                 "id": "highvale_festival_2_contest",
-                "text": "You joined Highvale Harvest Bell.",
+                "text": "the soup debate",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You spoke well. You lost by one vote, and it was cast by somebody holding soup."
           }
         ]
       }
@@ -559,8 +576,8 @@
   },
   {
     "id": "festival_highvale_2_3",
-    "title": "Highvale Harvest Bell: The Last Plate",
-    "text": "Highvale Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Open Library",
+    "text": "For one night the locked shelves are open and nobody asks for your name. The lamps are nearly out of oil.",
     "ageRange": [
       0,
       1000
@@ -575,13 +592,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Read until they go out",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You got to the good part just as the light went. The librarian told you the rest from memory, in the dark."
           }
         ]
       }
@@ -589,8 +607,8 @@
   },
   {
     "id": "festival_sunreach_1_1",
-    "title": "Sunreach Lanternwake: The First Light",
-    "text": "Sunreach Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: Mirror Night",
+    "text": "Sunreach hangs mirrors instead of lamps and lets the moon do the work. The whole market is silver and nobody can find the exit.",
     "ageRange": [
       0,
       1000
@@ -605,13 +623,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Get lost on purpose",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You met yourself eleven times. You looked well in most of them."
           }
         ]
       }
@@ -619,8 +638,8 @@
   },
   {
     "id": "festival_sunreach_1_2",
-    "title": "Sunreach Lanternwake: A Friendly Contest",
-    "text": "Sunreach Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Haggle",
+    "text": "Two merchants are haggling over an empty box, for sport, and the crowd is keeping score. They have asked for a challenger.",
     "ageRange": [
       0,
       1000
@@ -635,7 +654,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Make them an offer",
         "outcomes": [
           {
             "chance": 1,
@@ -643,13 +662,14 @@
               "happiness": 5,
               "remember": {
                 "id": "sunreach_festival_1_contest",
-                "text": "You joined Sunreach Lanternwake.",
+                "text": "winning an empty box in Sunreach",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You ended up owning the box and owing nothing. The crowd stamped its feet. You still have the box."
           }
         ]
       }
@@ -657,8 +677,8 @@
   },
   {
     "id": "festival_sunreach_1_3",
-    "title": "Sunreach Lanternwake: The Last Plate",
-    "text": "Sunreach Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Long Table",
+    "text": "The table runs the length of the bazaar and everybody has brought too much. An old camel driver sits at the far end with nobody next to him.",
     "ageRange": [
       0,
       1000
@@ -673,13 +693,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Carry your bowl down there",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "He told you about a well that moves. You believed him by the second bowl."
           }
         ]
       }
@@ -687,8 +708,8 @@
   },
   {
     "id": "festival_sunreach_2_1",
-    "title": "Sunreach Harvest Bell: The First Light",
-    "text": "Sunreach Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: Water Day",
+    "text": "At midsummer Sunreach rings the bell and opens every cistern for an hour. Grown merchants are running about in their good clothes.",
     "ageRange": [
       0,
       1000
@@ -703,13 +724,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Jump in",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You were soaked to the skin by a woman who sells silk. She apologised, and then did it again."
           }
         ]
       }
@@ -717,8 +739,8 @@
   },
   {
     "id": "festival_sunreach_2_2",
-    "title": "Sunreach Harvest Bell: A Friendly Contest",
-    "text": "Sunreach Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Camel Race",
+    "text": "There are nine camels, and eight of them want to run. You have been given the other one.",
     "ageRange": [
       0,
       1000
@@ -733,7 +755,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Get on",
         "outcomes": [
           {
             "chance": 1,
@@ -741,13 +763,14 @@
               "happiness": 5,
               "remember": {
                 "id": "sunreach_festival_2_contest",
-                "text": "You joined Sunreach Harvest Bell.",
+                "text": "the camel that would not run",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You finished the next morning. The camel was given a ribbon for its independence."
           }
         ]
       }
@@ -755,8 +778,8 @@
   },
   {
     "id": "festival_sunreach_2_3",
-    "title": "Sunreach Harvest Bell: The Last Plate",
-    "text": "Sunreach Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Shade Seller",
+    "text": "A small boy is selling places in the shadow of an awning. He has sold every one but his own.",
     "ageRange": [
       0,
       1000
@@ -771,13 +794,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Buy him a melon",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "He sat in the sun and ate all of it. Then he moved over and gave you half his shadow, free."
           }
         ]
       }
@@ -785,8 +809,8 @@
   },
   {
     "id": "festival_thornwick_1_1",
-    "title": "Thornwick Lanternwake: The First Light",
-    "text": "Thornwick Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Quiet Lamps",
+    "text": "In Thornwick the lamps are hung at the edge of the wood, facing outward. It's so that whatever lives there can find its way to supper.",
     "ageRange": [
       0,
       1000
@@ -801,13 +825,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Hang one low down",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "Something small had carried it off by morning. It left you a very good stick."
           }
         ]
       }
@@ -815,8 +840,8 @@
   },
   {
     "id": "festival_thornwick_1_2",
-    "title": "Thornwick Lanternwake: A Friendly Contest",
-    "text": "Thornwick Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Howl",
+    "text": "The howling contest is open to all. The judges are sitting behind a curtain, and one of them has a tail.",
     "ageRange": [
       0,
       1000
@@ -831,7 +856,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Howl",
         "outcomes": [
           {
             "chance": 1,
@@ -839,13 +864,14 @@
               "happiness": 5,
               "remember": {
                 "id": "thornwick_festival_1_contest",
-                "text": "You joined Thornwick Lanternwake.",
+                "text": "coming second to a baby in a howling contest",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You came second to a baby. Nobody argued with the result."
           }
         ]
       }
@@ -853,8 +879,8 @@
   },
   {
     "id": "festival_thornwick_1_3",
-    "title": "Thornwick Lanternwake: The Last Plate",
-    "text": "Thornwick Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Empty Chair",
+    "text": "There is always one chair too many at a Thornwick feast. It isn't a mistake. Tonight someone in a very large hood is standing beside it, unsure.",
     "ageRange": [
       0,
       1000
@@ -869,13 +895,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Pull the chair out for them",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "They had excellent manners and too many teeth. They asked for the recipe."
           }
         ]
       }
@@ -883,8 +910,8 @@
   },
   {
     "id": "festival_thornwick_2_1",
-    "title": "Thornwick Harvest Bell: The First Light",
-    "text": "Thornwick Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Mushroom Walk",
+    "text": "Before anyone in Thornwick rings the bell, the eldest walks the woods and asks the mushrooms if it's time. She'd like some company this year.",
     "ageRange": [
       0,
       1000
@@ -899,13 +926,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Walk with her",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "The mushrooms said yes. You didn't hear it yourself, but you did see them all lean."
           }
         ]
       }
@@ -913,8 +941,8 @@
   },
   {
     "id": "festival_thornwick_2_2",
-    "title": "Thornwick Harvest Bell: A Friendly Contest",
-    "text": "Thornwick Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Scarecrow Court",
+    "text": "Every farm has brought its scarecrow to be judged. One of them blinks.",
     "ageRange": [
       0,
       1000
@@ -929,7 +957,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Vote for that one",
         "outcomes": [
           {
             "chance": 1,
@@ -937,13 +965,14 @@
               "happiness": 5,
               "remember": {
                 "id": "thornwick_festival_2_contest",
-                "text": "You joined Thornwick Harvest Bell.",
+                "text": "shaking hands with a scarecrow",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "It won. It shook your hand with real feeling, and a good deal of straw."
           }
         ]
       }
@@ -951,8 +980,8 @@
   },
   {
     "id": "festival_thornwick_2_3",
-    "title": "Thornwick Harvest Bell: The Last Plate",
-    "text": "Thornwick Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Forest's Share",
+    "text": "A tenth of the harvest is left on a stump for the wood. The basket is heavy, the path is dark, and everyone is looking at their shoes.",
     "ageRange": [
       0,
       1000
@@ -967,13 +996,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Take the basket",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You set it down and didn't look back, as you'd been told. Something behind you said thank you, quite clearly."
           }
         ]
       }
@@ -981,8 +1011,8 @@
   },
   {
     "id": "festival_mistral_coast_1_1",
-    "title": "the Mistral Coast Lanternwake: The First Light",
-    "text": "the Mistral Coast Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Boat Lamps",
+    "text": "On the Mistral Coast each boat hangs a lamp for everyone who has ever sailed on her. Some of the smallest boats are the brightest.",
     "ageRange": [
       0,
       1000
@@ -997,13 +1027,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Hang a lamp for a stranger",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "They gave you a name to hang it under. You said it aloud, and the harbour said it back."
           }
         ]
       }
@@ -1011,8 +1042,8 @@
   },
   {
     "id": "festival_mistral_coast_1_2",
-    "title": "the Mistral Coast Lanternwake: A Friendly Contest",
-    "text": "the Mistral Coast Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Knot Tables",
+    "text": "The rope is wet, the light is bad, and the sailors are tying knots behind their backs to show off.",
     "ageRange": [
       0,
       1000
@@ -1027,7 +1058,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Tie one",
         "outcomes": [
           {
             "chance": 1,
@@ -1035,13 +1066,14 @@
               "happiness": 5,
               "remember": {
                 "id": "mistral_coast_festival_1_contest",
-                "text": "You joined the Mistral Coast Lanternwake.",
+                "text": "the knot they named after you",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You tied something new by accident. They've named it after you. It's holding a gate shut."
           }
         ]
       }
@@ -1049,8 +1081,8 @@
   },
   {
     "id": "festival_mistral_coast_1_3",
-    "title": "the Mistral Coast Lanternwake: The Last Plate",
-    "text": "the Mistral Coast Lanternwake fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Lanternwake: The Last Oyster",
+    "text": "There is one oyster left on the tray, and a gull has been watching it for an hour with great patience.",
     "ageRange": [
       0,
       1000
@@ -1065,13 +1097,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Give it to the gull",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "The gull took it and gave you a look of deep respect. It has followed you about ever since."
           }
         ]
       }
@@ -1079,8 +1112,8 @@
   },
   {
     "id": "festival_mistral_coast_2_1",
-    "title": "the Mistral Coast Harvest Bell: The First Light",
-    "text": "the Mistral Coast Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Storm Watch",
+    "text": "The winter bell rings when the last boat is home. Tonight there is one still out, and nobody has gone indoors.",
     "ageRange": [
       0,
       1000
@@ -1095,13 +1128,14 @@
     },
     "choices": [
       {
-        "label": "Join the procession",
+        "label": "Stand on the wall with them",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "She came in after midnight with a broken mast and a full hold. The bell went on until dawn."
           }
         ]
       }
@@ -1109,8 +1143,8 @@
   },
   {
     "id": "festival_mistral_coast_2_2",
-    "title": "the Mistral Coast Harvest Bell: A Friendly Contest",
-    "text": "the Mistral Coast Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Cold Swim",
+    "text": "It's a short swim, everyone says. They're all still wearing their coats.",
     "ageRange": [
       0,
       1000
@@ -1125,7 +1159,7 @@
     },
     "choices": [
       {
-        "label": "Enter the contest",
+        "label": "Go in",
         "outcomes": [
           {
             "chance": 1,
@@ -1133,13 +1167,14 @@
               "happiness": 5,
               "remember": {
                 "id": "mistral_coast_festival_2_contest",
-                "text": "You joined the Mistral Coast Harvest Bell.",
+                "text": "the short swim",
                 "tags": [
                   "festival"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You couldn't speak for some time. When you could, you told everybody how lovely it was."
           }
         ]
       }
@@ -1147,8 +1182,8 @@
   },
   {
     "id": "festival_mistral_coast_2_3",
-    "title": "the Mistral Coast Harvest Bell: The Last Plate",
-    "text": "the Mistral Coast Harvest Bell fills the street with warm lamps, patient musicians and one extremely competitive pie table.",
+    "title": "Harvest Bell: The Pilot's Supper",
+    "text": "The harbour pilot has cooked for sixty, as she does each year. The weather is dreadful and only nine have come.",
     "ageRange": [
       0,
       1000
@@ -1163,13 +1198,14 @@
     },
     "choices": [
       {
-        "label": "Share the last plate",
+        "label": "Eat for seven people",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "happiness": 5
-            }
+            },
+            "log": "You did your best. She filled your bag with fish, and your coat, and one of your boots."
           }
         ]
       }

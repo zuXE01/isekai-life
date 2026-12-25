@@ -18,7 +18,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You left a coin. The flame bowed very slightly and went back to work."
           }
         ]
       },
@@ -27,7 +28,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You went on. It was still burning when you came home."
           }
         ]
       }
@@ -52,7 +54,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You left some bread under the dry roof, and the rain played on for a while."
           }
         ]
       },
@@ -61,7 +64,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You had things to do. You hummed the rain all afternoon without noticing."
           }
         ]
       }
@@ -86,7 +90,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You left a flower at the gate. The traveler said she likes those."
           }
         ]
       },
@@ -95,7 +100,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You said no. The traveler thanked you as if you'd said yes."
           }
         ]
       }
@@ -120,7 +126,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You put the coin back, and one of your own beside it. The shrine looked pleased with the arithmetic."
           }
         ]
       },
@@ -129,7 +136,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You left it there. It was in your pocket that evening."
           }
         ]
       }
@@ -154,7 +162,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You left a fork. It was the only thing missing."
           }
         ]
       },
@@ -163,7 +172,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You walked on, smelling faintly of cinnamon and other people's futures."
           }
         ]
       }
@@ -188,7 +198,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You lit a candle, just in case. She seems to think that's a perfectly good reason."
           }
         ]
       },
@@ -197,7 +208,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You said goodbye politely, in case she was there."
           }
         ]
       }
@@ -224,7 +236,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You left a small umbrella. It rained on everyone but you."
           }
         ]
       },
@@ -233,7 +246,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You looked up at the clouds and, with some effort, did not ask."
           }
         ]
       }
@@ -258,7 +272,8 @@
             "effects": {
               "favour": 1,
               "happiness": 2
-            }
+            },
+            "log": "You left the cup on the shrine, with one sip in it. In the morning it was empty."
           }
         ]
       },
@@ -267,7 +282,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You drank the sip. It was very good tea."
           }
         ]
       }
@@ -296,7 +312,8 @@
             "effects": {
               "awaken": true,
               "yearsLost": 10
-            }
+            },
+            "log": "She counted out ten years like coins and shut the drawer. Your hands lit up. You feel older in the knees."
           }
         ]
       },
@@ -313,7 +330,8 @@
             "effects": {
               "awaken": true,
               "forget": "oldest"
-            }
+            },
+            "log": "She lifted it out so gently that you didn't feel it go. Your hands lit up. You can't think what you gave her."
           }
         ]
       },
@@ -334,7 +352,8 @@
                 "affinity": -40,
                 "text": "{name} paid for a miracle they never asked for."
               }
-            }
+            },
+            "log": "\"Oh, not from you,\" she said, writing down another name. Your hands lit up. Somewhere, somebody you love sat down very suddenly."
           }
         ]
       },
@@ -346,7 +365,8 @@
             "effects": {
               "health": 100,
               "yearsLost": 10
-            }
+            },
+            "log": "The pain went out like a lamp. So did ten years. You both agreed it was a fair price, though only one of you had read it."
           }
         ]
       },
@@ -361,7 +381,8 @@
             "effects": {
               "health": 100,
               "forget": "oldest"
-            }
+            },
+            "log": "You're well again. There is a neat, clean gap where something used to be, and you keep walking up to the edge of it."
           }
         ]
       },
@@ -375,7 +396,8 @@
                 "goddess_fight": true
               },
               "yearsLost": 10
-            }
+            },
+            "log": "\"Next time, then,\" she said, and tore off ten years along the dotted line. The next deadly fight is already won."
           }
         ]
       },
@@ -392,7 +414,8 @@
                 "goddess_fight": true
               },
               "forget": "oldest"
-            }
+            },
+            "log": "She took the memory and gave you a receipt. It says you have already won. It doesn't say what you paid."
           }
         ]
       },
@@ -413,7 +436,8 @@
                 "affinity": -40,
                 "text": "{name} paid for a miracle they never asked for."
               }
-            }
+            },
+            "log": "\"You'll win,\" she said. \"They'll know why.\" The next deadly fight is yours. Somebody has stopped writing to you."
           }
         ]
       }
@@ -439,7 +463,8 @@
             "chance": 1,
             "effects": {
               "happiness": 1
-            }
+            },
+            "log": "You shut the door quietly behind you. Nothing struck you down, so you had lunch."
           }
         ]
       }

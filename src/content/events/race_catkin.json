@@ -22,7 +22,8 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "You crossed without looking down. You looked down afterwards, and had to be fetched."
           }
         ]
       },
@@ -68,7 +69,8 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "Not one of them rang. Then you bowed, and all of them did."
           }
         ]
       },
@@ -97,7 +99,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -112,12 +114,12 @@
             "effects": {
               "str": 1,
               "luk": 1
-            }
+            },
+            "log": "You caught it by the fountain. It was full of buns, and you were allowed to keep the bruised one."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "catkin_sunbeam",
@@ -128,7 +130,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -142,12 +144,12 @@
             "chance": 1,
             "effects": {
               "happiness": 3
-            }
+            },
+            "log": "You followed it all the way round the room. You woke up in the dark, with a blanket on."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "catkin_tutor_scroll",
@@ -158,7 +160,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -173,12 +175,12 @@
             "effects": {
               "mag": 1,
               "luk": 1
-            }
+            },
+            "log": "The answer was \"the moon\". It is always the moon. The tutor looked betrayed."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "catkin_fence_walk",
@@ -189,7 +191,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -204,12 +206,12 @@
             "effects": {
               "str": 1,
               "luk": 1
-            }
+            },
+            "log": "You made it to the end, turned round to boast, and learned something about ditches."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "catkin_story_trade",
@@ -220,7 +222,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -234,12 +236,12 @@
             "chance": 1,
             "effects": {
               "cha": 2
-            }
+            },
+            "log": "You told the one about the fish. The trader gave you two plums and wrote it down."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "catkin_night_lantern",
@@ -250,7 +252,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -265,11 +267,11 @@
             "effects": {
               "mag": 1,
               "happiness": 2
-            }
+            },
+            "log": "One of them landed on your ear. You didn't move until bedtime."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   }
 ]

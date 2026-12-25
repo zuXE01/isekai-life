@@ -1,5 +1,47 @@
 [
-  {"id":"society_knighthood","title":"A Knight's Oath","text":"A local knight offers you a title and a place in the household guard.","ageRange":[16,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"maxClass":"noble","minGuildRank":"B"},"choices":[{"label":"Take the oath","outcomes":[{"chance":1,"effects":{"classShift":1}}]},{"label":"Decline politely","outcomes":[{"chance":1,"effects":{}}]}]},
+  {
+    "id": "society_knighthood",
+    "title": "A Knight's Oath",
+    "text": "A local knight offers you a title and a place in the household guard.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0.55,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "maxClass": "noble",
+      "minGuildRank": "B"
+    },
+    "choices": [
+      {
+        "label": "Take the oath",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "classShift": 1
+            },
+            "log": "The sword touched both your shoulders. People you've known for years have started calling you by your full name."
+          }
+        ]
+      },
+      {
+        "label": "Decline politely",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "The knight took it well. The household guard sent you a ham anyway."
+          }
+        ]
+      }
+    ]
+  },
   {
     "id": "society_marriage_up",
     "title": "A Match Above Your Station",
@@ -95,13 +137,308 @@
       }
     ]
   },
-  {"id":"society_scandal","title":"A Public Scandal","text":"A rumor travels faster than the truth and leaves your family name in the mud.","ageRange":[16,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"merchant"},"choices":[{"label":"Face the crowd","outcomes":[{"chance":1,"effects":{"classShift":-1,"standing":-5}}]},{"label":"Say nothing","outcomes":[{"chance":1,"effects":{}}]}]},
-  {"id":"society_debt","title":"The Debt Comes Due","text":"A lender arrives with the old papers and an expression that has practiced this moment.","ageRange":[18,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"merchant"},"choices":[{"label":"Accept the fall","outcomes":[{"chance":1,"effects":{"classShift":-1,"gold":-50}}]},{"label":"Argue for time","outcomes":[{"chance":1,"effects":{"happiness":-5}}]}]},
-  {"id":"society_crime","title":"A Crime in the Square","text":"You are blamed for a crime you did not commit, and your word carries less weight than the accusation.","ageRange":[16,500],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"merchant"},"choices":[{"label":"Stand trial","outcomes":[{"chance":1,"effects":{"classShift":-1,"standing":-10}}]},{"label":"Leave town","outcomes":[{"chance":1,"effects":{"standing":-5}}]}]},
+  {
+    "id": "society_scandal",
+    "title": "A Public Scandal",
+    "text": "A rumor travels faster than the truth and leaves your family name in the mud.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0.55,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "minClass": "merchant"
+    },
+    "choices": [
+      {
+        "label": "Face the crowd",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "classShift": -1,
+              "standing": -5
+            },
+            "log": "You stood there and let them say it. By evening your name was worth less, but nobody had anything left to shout."
+          }
+        ]
+      },
+      {
+        "label": "Say nothing",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {},
+            "log": "You said nothing, and it ran out of breath without you. It took most of a year."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "society_debt",
+    "title": "The Debt Comes Due",
+    "text": "A lender arrives with the old papers and an expression that has practiced this moment.",
+    "ageRange": [
+      18,
+      500
+    ],
+    "weight": 0.55,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "minClass": "merchant"
+    },
+    "choices": [
+      {
+        "label": "Accept the fall",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "classShift": -1,
+              "gold": -50
+            },
+            "log": "They took the good chairs, then the good name. The house echoes now."
+          }
+        ]
+      },
+      {
+        "label": "Argue for time",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -5
+            },
+            "log": "He gave you time. He also gave you a very long look at his watch."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "society_crime",
+    "title": "A Crime in the Square",
+    "text": "You are blamed for a crime you did not commit, and your word carries less weight than the accusation.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0.55,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ],
+      "minClass": "merchant"
+    },
+    "choices": [
+      {
+        "label": "Stand trial",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "classShift": -1,
+              "standing": -10
+            },
+            "log": "They found you guilty in an afternoon. The real thief sent flowers."
+          }
+        ]
+      },
+      {
+        "label": "Leave town",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "standing": -5
+            },
+            "log": "You left by the back road before the bell. They've decided that proves it."
+          }
+        ]
+      }
+    ]
+  },
   {"id":"society_academy_trial","title":"The Scholarship Trial","text":"An academy offers a scholarship to the candidate who can solve its practical trial.","ageRange":[10,22],"weight":0.55,"once":true,"requires":{"raceFamily":["kin","beastblood"],"minClass":"commoner"},"choices":[{"label":"Attempt the trial","check":{"stat":"mag","dc":35},"success":{"effects":{"classShift":1,"mag":2},"log":"The academy opens its doors to you."},"failure":{"effects":{"happiness":-2},"log":"The examiners ask you to try again another year."}}]},
-  {"id":"society_court_class","title":"The Court's Measure","text":"At court, each guest is seated according to the family and class written beside their name.","ageRange":[16,500],"weight":2,"once":true,"requires":{"raceFamily":["kin","beastblood"]},"choices":[{"label":"Take your assigned place","outcomes":[{"chance":1,"effects":{"standing":2}}]},{"label":"Make your own place","outcomes":[{"chance":1,"effects":{"cha":2}}]}]},
-  {"id":"society_monster_acceptance","title":"A Door Left Open","text":"A village keeper sees your restraint and opens the gate instead of reaching for a bell.","ageRange":[16,500],"weight":2,"once":true,"requires":{"raceFamily":["monstrous"],"maxStanding":39},"choices":[{"label":"Approach peacefully","outcomes":[{"chance":1,"effects":{"standing":20,"flag":{"accepted_once":true}}}]},{"label":"Stay beyond the wall","outcomes":[{"chance":1,"effects":{"happiness":1}}]}]},
-  {"id":"society_guise_unmask","title":"The Borrowed Shape Slips","text":"A child's clear gaze catches the edge of the guise you have been wearing.","ageRange":[16,500],"weight":2,"once":true,"requires":{"raceFamily":["monstrous"],"flag":["evolved"],"minStanding":40},"choices":[{"label":"Let the truth show","outcomes":[{"chance":1,"effects":{"unmask":true}}]},{"label":"Hold the shape","outcomes":[{"chance":1,"effects":{"happiness":-2}}]}]},
+  {
+    "id": "society_court_class",
+    "title": "The Court's Measure",
+    "text": "At court, each guest is seated according to the family and class written beside their name.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Take your assigned place",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "standing": 2
+            },
+            "log": "You sat where the card said. The soup was cold down there, and the company was better."
+          }
+        ]
+      },
+      {
+        "label": "Make your own place",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 2
+            },
+            "log": "You moved your card. Nobody dared ask who had done it, so you must be important."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "society_monster_acceptance",
+    "title": "A Door Left Open",
+    "text": "A village keeper sees your restraint and opens the gate instead of reaching for a bell.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "monstrous"
+      ],
+      "maxStanding": 39
+    },
+    "choices": [
+      {
+        "label": "Approach peacefully",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "standing": 20,
+              "flag": {
+                "accepted_once": true
+              }
+            },
+            "log": "The gate stayed open behind you. A child offered you half a biscuit, and the whole street breathed out."
+          }
+        ]
+      },
+      {
+        "label": "Stay beyond the wall",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 1
+            },
+            "log": "You raised a hand and stayed where you were. The keeper left the gate open all night, just in case."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "society_guise_unmask",
+    "title": "The Borrowed Shape Slips",
+    "text": "A child's clear gaze catches the edge of the guise you have been wearing.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "monstrous"
+      ],
+      "flag": [
+        "evolved"
+      ],
+      "minStanding": 40
+    },
+    "choices": [
+      {
+        "label": "Let the truth show",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "unmask": true
+            },
+            "log": "You let it go. The child said, \"Oh, that's better,\" and went on with the game."
+          }
+        ]
+      },
+      {
+        "label": "Hold the shape",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            },
+            "log": "You smiled with the borrowed face. The child didn't smile back."
+          }
+        ]
+      }
+    ]
+  },
   {"id":"society_tribe_challenge","title":"A Challenge at the Fire","text":"A challenger asks the tribe to choose who should carry the next watch.","ageRange":[10,500],"weight":2,"once":true,"requires":{"race":["goblin"],"minTribeRank":0},"choices":[{"label":"Take the challenge","check":{"stat":"str","dc":35},"success":{"effects":{"tribeRank":1,"standing":2},"log":"The tribe recognizes your strength."},"failure":{"effects":{"happiness":-2},"log":"You will have another chance."}}]},
-  {"id":"society_monster_name","title":"A Name Given Freely","text":"Someone you helped gives you a name without asking for anything in return.","ageRange":[16,500],"weight":2,"once":true,"requires":{"raceFamily":["monstrous"],"minStanding":0},"choices":[{"label":"Keep the name","outcomes":[{"chance":1,"effects":{"flag":{"has_name":true},"standing":5}}]}]}
+  {
+    "id": "society_monster_name",
+    "title": "A Name Given Freely",
+    "text": "Someone you helped gives you a name without asking for anything in return.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 2,
+    "once": true,
+    "requires": {
+      "raceFamily": [
+        "monstrous"
+      ],
+      "minStanding": 0
+    },
+    "choices": [
+      {
+        "label": "Keep the name",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "flag": {
+                "has_name": true
+              },
+              "standing": 5
+            },
+            "log": "You said it over to yourself all the way home. It still fitted when you got there."
+          }
+        ]
+      }
+    ]
+  }
 ]

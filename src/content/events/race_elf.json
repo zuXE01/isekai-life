@@ -22,7 +22,8 @@
             "chance": 1,
             "effects": {
               "mag": 2
-            }
+            },
+            "log": "You learned your letters from leaves. Your spelling changes a little in the autumn."
           }
         ]
       },
@@ -68,7 +69,8 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "It led you round the glade and back to where you began. You think it was laughing."
           }
         ]
       },
@@ -97,7 +99,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -112,12 +114,12 @@
             "effects": {
               "mag": 1,
               "happiness": 2
-            }
+            },
+            "log": "You waited. Something far off in the trees sang the next line."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "elf_bowstring",
@@ -128,7 +130,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -142,12 +144,12 @@
             "chance": 1,
             "effects": {
               "str": 2
-            }
+            },
+            "log": "The arrow went three steps and stopped. The bow, at least, now respects you."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "elf_moon_pool",
@@ -158,7 +160,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -172,12 +174,12 @@
             "chance": 1,
             "effects": {
               "mag": 2
-            }
+            },
+            "log": "You drew a line between two stars, and the water kept it there until morning."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "elf_bark_letters",
@@ -188,7 +190,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -203,12 +205,12 @@
             "effects": {
               "cha": 1,
               "mag": 1
-            }
+            },
+            "log": "It said who had planted it. It had taken two hundred rings to finish the sentence."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "elf_forest_path",
@@ -219,7 +221,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -233,12 +235,12 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "You came to a clearing with one warm stone in it. The path was ferns again when you turned round."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "elf_first_blossom",
@@ -249,7 +251,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -264,11 +266,11 @@
             "effects": {
               "happiness": 3,
               "mag": 1
-            }
+            },
+            "log": "It opened while you were blinking. You've decided that you saw it."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   }
 ]

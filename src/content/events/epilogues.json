@@ -30,7 +30,8 @@
                 ],
                 "weight": 2
               }
-            }
+            },
+            "log": "You unfolded it once, and learned it, and folded it back along the same lines."
           }
         ]
       }
@@ -67,7 +68,8 @@
                 ],
                 "weight": 2
               }
-            }
+            },
+            "log": "You found the coat that matched the green one. It was still hanging by the door."
           }
         ]
       }
@@ -104,7 +106,8 @@
                 ],
                 "weight": 2
               }
-            }
+            },
+            "log": "You said it aloud, so it had been said there. Then you put the note in your coat."
           }
         ]
       }
@@ -141,7 +144,8 @@
                 ],
                 "weight": 2
               }
-            }
+            },
+            "log": "You never found out who brought the flowers. They come every year."
           }
         ]
       }
@@ -178,7 +182,8 @@
                 ],
                 "weight": 2
               }
-            }
+            },
+            "log": "You read it standing up, and then again sitting down. You know what the unfinished thing is now."
           }
         ]
       }
@@ -215,7 +220,8 @@
                 ],
                 "weight": 2
               }
-            }
+            },
+            "log": "You wear the coat now. You leave the letter where it was."
           }
         ]
       }
@@ -255,7 +261,8 @@
               "arc": {
                 "start": "the_restless_parent"
               }
-            }
+            },
+            "log": "You said you'd see to it. The knocking stopped, like somebody taking their hand off a door."
           }
         ]
       }
@@ -295,7 +302,8 @@
               "arc": {
                 "start": "the_restless_parent"
               }
-            }
+            },
+            "log": "You read it out, and the lamp steadied. There's a fingerprint on the inside of the glass."
           }
         ]
       }

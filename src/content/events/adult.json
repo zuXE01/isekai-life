@@ -13,7 +13,7 @@
         "guild_member"
       ]
     },
-    "cooldown": 1,
+    "cooldown": 5,
     "choices": [
       {
         "label": "Take the growling one",
@@ -59,7 +59,8 @@
             "effects": {
               "gold": 8,
               "xp": 5
-            }
+            },
+            "log": "There were nine rats and one very small king. You accepted his surrender."
           }
         ]
       }
@@ -182,7 +183,8 @@
             "effects": {
               "gold": 20,
               "xp": 6
-            }
+            },
+            "log": "You took the small, dull, certain money. He looked almost proud of you."
           }
         ]
       }
@@ -239,7 +241,8 @@
             "effects": {
               "gold": 25,
               "xp": 5
-            }
+            },
+            "log": "The knight swung it twice and said it had plenty of edge. You said nothing."
           }
         ]
       }
@@ -298,7 +301,8 @@
               "str": 1,
               "health": -4,
               "xp": 10
-            }
+            },
+            "log": "You brought it all in alone. Your back has asked not to be spoken to until spring."
           }
         ]
       }
@@ -357,7 +361,8 @@
               "gold": 20,
               "xp": 8,
               "happiness": 3
-            }
+            },
+            "log": "They sang the chorus louder than you did, and twice after you'd stopped."
           }
         ]
       }
@@ -474,7 +479,8 @@
             "effects": {
               "xp": 6,
               "happiness": -1
-            }
+            },
+            "log": "You went the long way. Behind you, a bored bandit sneezed."
           }
         ]
       }
@@ -533,7 +539,8 @@
             "effects": {
               "xp": 6,
               "gold": 10
-            }
+            },
+            "log": "The guild sent two handlers and a large bucket of fish. The mother let them through."
           }
         ]
       }
@@ -595,9 +602,13 @@
             "effects": {
               "gold": -10,
               "happiness": 2
-            }
+            },
+            "log": "Your fighter slipped on some cheese. You shouted yourself hoarse, and it was worth the money."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 10
+        }
       }
     ]
   },
@@ -699,7 +710,13 @@
           "log": "They took the chicken and kept banging."
         }
       }
-    ]
+    ],
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    }
   },
   {
     "id": "adult_tax_collector",
@@ -720,9 +737,13 @@
             "effects": {
               "gold": -15,
               "kar": 2
-            }
+            },
+            "log": "He counted it twice, thanked you, and ate one of your apples."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 15
+        }
       },
       {
         "label": "Argue the numbers",
@@ -744,6 +765,19 @@
           },
           "log": "You found a mistake in your own math."
         }
+      },
+      {
+        "label": "Admit that you are broke",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -3,
+              "standing": -2
+            },
+            "log": "He looked round the room, wrote \"furniture: none\", and said he'd be back."
+          }
+        ]
       }
     ],
     "tags": [
@@ -840,7 +874,8 @@
             "chance": 1,
             "effects": {
               "happiness": -2
-            }
+            },
+            "log": "You watched them march out singing. You counted them, so that somebody would know the number."
           }
         ]
       }
@@ -859,7 +894,9 @@
     "choices": [
       {
         "label": "Buy it (100 gold)",
-            "requires": {"minGold":100},
+        "requires": {
+          "minGold": 100
+        },
         "outcomes": [
           {
             "chance": 1,
@@ -882,7 +919,8 @@
             "chance": 1,
             "effects": {
               "happiness": -1
-            }
+            },
+            "log": "You walked past. The ghost waved from an upstairs window, and you've felt bad about it since."
           }
         ]
       }
@@ -923,7 +961,8 @@
             "chance": 1,
             "effects": {
               "happiness": -2
-            }
+            },
+            "log": "They went off in good spirits, still all talking. One of them has left you a pebble."
           }
         ]
       }
@@ -977,7 +1016,8 @@
             "effects": {
               "kar": 2,
               "happiness": 3
-            }
+            },
+            "log": "You ate well and talked about the road. In the morning the traveller was humming something new."
           }
         ]
       }
@@ -1020,7 +1060,8 @@
             "chance": 1,
             "effects": {
               "happiness": -3
-            }
+            },
+            "log": "They drank both cups. When you looked back from the door, they were still talking to the empty seat."
           }
         ]
       }

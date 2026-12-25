@@ -17,11 +17,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You went to listen. It's true about the buckets."
           }
         ]
       }
@@ -45,11 +46,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You found it. It is where they keep the forms. There are so many forms."
           }
         ]
       }
@@ -73,7 +75,7 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
@@ -87,7 +89,8 @@
                 ],
                 "carry": "life"
               }
-            }
+            },
+            "log": "You kept a handful in a jar. Nothing has happened yet, but it's happening quite suspiciously."
           }
         ]
       }
@@ -111,11 +114,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You whispered something at the harbour. Two days later, a stranger in the next town asked if you were feeling better."
           }
         ]
       }
@@ -139,11 +143,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You asked for details. There was one detail. It had teeth."
           }
         ]
       }
@@ -151,8 +156,8 @@
   },
   {
     "id": "rumour_06",
-    "title": "They Say the Well Sings",
-    "text": "They say the old well sings after rain. The tune is mostly complaints about buckets.",
+    "title": "A Whisper About the Mayor",
+    "text": "They say the mayor has been three badgers in a coat since spring. The roads have never been better.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -167,11 +172,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You watched the mayor cross the square. You're not saying it's true, but he did stop to dig."
           }
         ]
       }
@@ -179,8 +185,8 @@
   },
   {
     "id": "rumour_07",
-    "title": "Rumour at the Guild Desk",
-    "text": "They say the guild has a secret room. It is probably where they keep the forms.",
+    "title": "Somebody Has Been Talking",
+    "text": "They say {rival} has been practising your walk. Not to mock it. They would just like to know how it's done.",
     "speaker": "{rival}",
     "ageRange": [
       0,
@@ -195,11 +201,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You changed your walk for a week. Then you saw them copying that."
           }
         ]
       }
@@ -207,8 +214,8 @@
   },
   {
     "id": "rumour_08",
-    "title": "The Market Whisper",
-    "text": "They say a merchant is selling luck by the handful. The price is suspiciously exact.",
+    "title": "Told at the Washing Line",
+    "text": "They say the tailor's twins are the same person, and very quick on the stairs.",
     "speaker": "{sibling}",
     "ageRange": [
       0,
@@ -223,11 +230,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You bought two shirts, one from each. You could hear breathing from behind the curtain."
           }
         ]
       }
@@ -235,8 +243,8 @@
   },
   {
     "id": "rumour_09",
-    "title": "A Story in the Ferry Queue",
-    "text": "They say the coast wind can carry a person’s name three towns over.",
+    "title": "Heard Under a Bridge",
+    "text": "They say the bridge troll retired, and the toll is now collected by a goat with much firmer views.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -251,11 +259,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You paid the goat. It counted it."
           }
         ]
       }
@@ -263,8 +272,8 @@
   },
   {
     "id": "rumour_10",
-    "title": "A Useful Warning",
-    "text": "They say a certain road is safe, which is how you know to ask for details.",
+    "title": "The Kitchen Version",
+    "text": "They say the king's cook quit over a pudding. {parent} knows the pudding, and is on the side of the cook.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -275,15 +284,20 @@
     "requires": {
       "hasRole": [
         "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
       ]
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You were made to taste the pudding. You're on the side of the cook."
           }
         ]
       }
@@ -291,8 +305,8 @@
   },
   {
     "id": "rumour_11",
-    "title": "They Say the Well Sings",
-    "text": "They say the old well sings after rain. The tune is mostly complaints about buckets.",
+    "title": "A Thing the Ferryman Said",
+    "text": "They say there's a fish in the lake as old as the lake, and that it remembers who fell in.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -307,11 +321,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You leaned over to look. Something down there knew your name, or else it burped."
           }
         ]
       }
@@ -319,8 +334,8 @@
   },
   {
     "id": "rumour_12",
-    "title": "Rumour at the Guild Desk",
-    "text": "They say the guild has a secret room. It is probably where they keep the forms.",
+    "title": "The Truth About {rival}",
+    "text": "They say {rival} cries at puppet shows. Four people told you, and all four looked pleased about it.",
     "speaker": "{rival}",
     "ageRange": [
       0,
@@ -335,11 +350,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You went to a puppet show to check. You both had something in your eye."
           }
         ]
       }
@@ -347,8 +363,8 @@
   },
   {
     "id": "rumour_13",
-    "title": "The Market Whisper",
-    "text": "They say a merchant is selling luck by the handful. The price is suspiciously exact.",
+    "title": "What the Peddler Swore",
+    "text": "They say there's a town where nobody has ever been late. They all just agree on a different time.",
     "speaker": "{sibling}",
     "ageRange": [
       0,
@@ -363,11 +379,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You asked how to get there. The peddler said you should have left already."
           }
         ]
       }
@@ -375,8 +392,8 @@
   },
   {
     "id": "rumour_14",
-    "title": "A Story in the Ferry Queue",
-    "text": "They say the coast wind can carry a person’s name three towns over.",
+    "title": "A Rumour Going the Wrong Way",
+    "text": "They say you're a very good dancer. You started this one yourself, years ago, and it has finally come back.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -391,11 +408,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "It has grown since you let it go. You are now also a duke."
           }
         ]
       }
@@ -403,8 +421,8 @@
   },
   {
     "id": "rumour_15",
-    "title": "A Useful Warning",
-    "text": "They say a certain road is safe, which is how you know to ask for details.",
+    "title": "Advice Disguised as Gossip",
+    "text": "They say, says {parent}, looking at the ceiling, that some people never wear a warm enough coat.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -415,15 +433,20 @@
     "requires": {
       "hasRole": [
         "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
       ]
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Listen",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You wore the coat. They say you looked very sensible."
           }
         ]
       }

@@ -22,7 +22,8 @@
             "chance": 1,
             "effects": {
               "str": 2
-            }
+            },
+            "log": "You measured twice and cut once, and it was still too short. They kept it anyway."
           }
         ]
       },
@@ -68,7 +69,8 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "You know four ways to the kitchen now, and one that nobody has used since the notes were written."
           }
         ]
       },
@@ -97,7 +99,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -111,12 +113,12 @@
             "chance": 1,
             "effects": {
               "str": 2
-            }
+            },
+            "log": "You hit the nail nine times and your thumb once. That's thought to be a very good start."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "dwarf_stone_echo",
@@ -127,7 +129,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -142,12 +144,12 @@
             "effects": {
               "mag": 1,
               "luk": 1
-            }
+            },
+            "log": "You tapped three times. It tapped four. You were called in to supper before you could ask."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "dwarf_market_scale",
@@ -158,7 +160,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -172,12 +174,12 @@
             "chance": 1,
             "effects": {
               "cha": 2
-            }
+            },
+            "log": "You found a weight that was light by a hair. The merchant went the colour of beetroot."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "dwarf_cave_crystals",
@@ -188,7 +190,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -202,12 +204,12 @@
             "chance": 1,
             "effects": {
               "mag": 2
-            }
+            },
+            "log": "There was a blue in there that you've never found a name for. You go back to check on it."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "dwarf_stonebread",
@@ -218,7 +220,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -233,12 +235,12 @@
             "effects": {
               "happiness": 2,
               "cha": 1
-            }
+            },
+            "log": "You stirred until your arm gave out, then used the other one. It broke only two teeth, neither of them yours."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "dwarf_tunnel_race",
@@ -249,7 +251,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "dwarf"
@@ -264,11 +266,11 @@
             "effects": {
               "str": 1,
               "luk": 1
-            }
+            },
+            "log": "The short passage was very short. You came out second, and covered in bats."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   }
 ]

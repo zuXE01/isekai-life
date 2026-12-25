@@ -82,7 +82,8 @@
             "chance": 1,
             "effects": {
               "happiness": 2
-            }
+            },
+            "log": "You left it alone. It hummed you to sleep that night, quite in tune."
           }
         ]
       }
@@ -468,7 +469,7 @@
           {
             "chance": 1,
             "effects": {
-              "gold": -3
+              "happiness": 1
             },
             "log": "You paid full price. The vendor smiled a little too wide."
           }
@@ -517,7 +518,8 @@
             "chance": 1,
             "effects": {
               "happiness": -1
-            }
+            },
+            "log": "You told everyone it was a firefly. The cat knows better."
           }
         ]
       }

@@ -17,11 +17,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You wrote back that yours sticks. It's the most sensible conversation you've had all year."
           }
         ]
       }
@@ -45,7 +46,7 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
@@ -59,7 +60,8 @@
                 ],
                 "carry": "bloodline"
               }
-            }
+            },
+            "log": "You kept it. You think about that cart more than you would admit."
           }
         ]
       }
@@ -83,11 +85,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "A little flour fell out when you folded it. It drifted upward."
           }
         ]
       }
@@ -111,11 +114,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You have the ribbon, and now, somehow, the button."
           }
         ]
       }
@@ -139,11 +143,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You know that roof. You fixed that roof. You put the letter somewhere dry."
           }
         ]
       }
@@ -151,8 +156,8 @@
   },
   {
     "id": "letter_06",
-    "title": "A Letter Folded Twice",
-    "text": "Dear {friend}, the east gate still squeaks. I have decided this is a feature.",
+    "title": "News of the Goose",
+    "text": "You remember the goose, {friend} writes. It has been made a deputy. We are all being very careful.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -167,11 +172,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You read it out at supper. Nobody was surprised about the goose."
           }
         ]
       }
@@ -179,8 +185,8 @@
   },
   {
     "id": "letter_07",
-    "title": "A Note from the Road",
-    "text": "I saw a cart with three wheels and a great deal of confidence.",
+    "title": "Written on a Map",
+    "text": "I am here, says the letter, with an arrow. The arrow points at the sea. {sibling} never could draw a coast.",
     "speaker": "{sibling}",
     "ageRange": [
       0,
@@ -195,11 +201,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You turned it round. It still pointed at the sea, but a different one."
           }
         ]
       }
@@ -207,8 +214,8 @@
   },
   {
     "id": "letter_08",
-    "title": "The Envelope with Flour",
-    "text": "The bakery says the flour is haunted. The baker says the haunting pays rent.",
+    "title": "One Page, Both Sides",
+    "text": "Your bed is made up, {parent} writes. It is always made up. I only mention it because I was dusting.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -219,15 +226,20 @@
     "requires": {
       "hasRole": [
         "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
       ]
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You read it twice. The part about dusting took up most of a page."
           }
         ]
       }
@@ -235,8 +247,8 @@
   },
   {
     "id": "letter_09",
-    "title": "A Familiar Hand",
-    "text": "I found your old ribbon. It had been guarding a button.",
+    "title": "Pressed Between Pages",
+    "text": "There is a leaf inside and no letter at all. It is from the tree where you and {lover} hid from the rain.",
     "speaker": "{lover}",
     "ageRange": [
       0,
@@ -251,11 +263,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You put it in the book you're reading. You haven't turned the page since."
           }
         ]
       }
@@ -263,8 +276,8 @@
   },
   {
     "id": "letter_10",
-    "title": "A Postcard from Home",
-    "text": "The weather has changed. The roof has not. We are both coping.",
+    "title": "The Good Kettle",
+    "text": "The good kettle has died, {parent} writes. We held a small service. Your aunt spoke too long.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -275,15 +288,20 @@
     "requires": {
       "hasRole": [
         "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
       ]
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You raised a cup to it. It had been a very good kettle."
           }
         ]
       }
@@ -291,8 +309,8 @@
   },
   {
     "id": "letter_11",
-    "title": "A Letter Folded Twice",
-    "text": "Dear {friend}, the east gate still squeaks. I have decided this is a feature.",
+    "title": "A Bet, Settled",
+    "text": "You owe me one hat, {friend} writes. I have now met a man who has eaten a whole wheel of cheese. I enclose his signature.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -307,11 +325,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You sent a hat. It was not a good hat. Honour was satisfied."
           }
         ]
       }
@@ -319,8 +338,8 @@
   },
   {
     "id": "letter_12",
-    "title": "A Note from the Road",
-    "text": "I saw a cart with three wheels and a great deal of confidence.",
+    "title": "From an Inn with No Name",
+    "text": "They have me sharing with a tuba, {sibling} writes. We take turns. Please don't tell anyone at home how happy I am.",
     "speaker": "{sibling}",
     "ageRange": [
       0,
@@ -335,11 +354,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You told nobody. You did look up the price of a tuba."
           }
         ]
       }
@@ -347,8 +367,8 @@
   },
   {
     "id": "letter_13",
-    "title": "The Envelope with Flour",
-    "text": "The bakery says the flour is haunted. The baker says the haunting pays rent.",
+    "title": "Instructions for Soup",
+    "text": "Three onions, {parent} writes, and then a great many words about how you are not eating properly.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -359,15 +379,20 @@
     "requires": {
       "hasRole": [
         "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
       ]
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You made the soup. It tasted of being nine years old."
           }
         ]
       }
@@ -375,8 +400,8 @@
   },
   {
     "id": "letter_14",
-    "title": "A Familiar Hand",
-    "text": "I found your old ribbon. It had been guarding a button.",
+    "title": "Four Words",
+    "text": "It says \"I saw the heron.\" {lover} knows you will understand, and you do.",
     "speaker": "{lover}",
     "ageRange": [
       0,
@@ -391,11 +416,12 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You wrote back three words. The heron would have approved."
           }
         ]
       }
@@ -403,8 +429,8 @@
   },
   {
     "id": "letter_15",
-    "title": "A Postcard from Home",
-    "text": "The weather has changed. The roof has not. We are both coping.",
+    "title": "The Garden Report",
+    "text": "The beans are up, {parent} writes. The beans are always up. There is a gap in the row about your size.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -415,15 +441,20 @@
     "requires": {
       "hasRole": [
         "parent"
+      ],
+      "raceFamily": [
+        "kin",
+        "beastblood"
       ]
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the letter",
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You went and stood in it for an afternoon the next time you were home."
           }
         ]
       }

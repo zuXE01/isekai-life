@@ -209,6 +209,21 @@
             },
             "log": "He told you three more rumours. All of them were about his ex."
           }
+        ],
+        "requires": {
+          "minGold": 2
+        }
+      },
+      {
+        "label": "Help him home",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 2
+            },
+            "log": "He showed you the door on the way. It was his own front door. He had seen it before."
+          }
         ]
       }
     ]
@@ -379,7 +394,10 @@
             },
             "log": "The clerk stamped your card with real enthusiasm."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 20
+        }
       },
       {
         "label": "Explain why not",

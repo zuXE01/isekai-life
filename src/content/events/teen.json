@@ -206,7 +206,8 @@
             "chance": 1,
             "effects": {
               "happiness": 2
-            }
+            },
+            "log": "You counted the stairs, went home, and slept very well."
           }
         ]
       }
@@ -264,7 +265,8 @@
             "chance": 1,
             "effects": {
               "kar": 1
-            }
+            },
+            "log": "You went home. The cold stayed in your sleeves until supper."
           }
         ]
       }
@@ -311,7 +313,8 @@
             "chance": 1,
             "effects": {
               "happiness": 2
-            }
+            },
+            "log": "You walked into a stall of onions while admiring. It was a good sort of day all the same."
           }
         ]
       }
@@ -400,7 +403,7 @@
               "health": 5,
               "happiness": 4
             },
-            "log": "You ate the pantry. Mother was mildly proud."
+            "log": "You ate the pantry. The pantry has asked for time to recover."
           }
         ]
       }
@@ -415,7 +418,12 @@
       16
     ],
     "weight": 8,
-    "requires": { "raceFamily": ["kin", "beastblood"] },
+    "requires": {
+      "raceFamily": [
+        "kin",
+        "beastblood"
+      ]
+    },
     "cooldown": 4,
     "choices": [
       {
@@ -446,7 +454,8 @@
             "effects": {
               "happiness": 5,
               "health": 1
-            }
+            },
+            "log": "You learned nothing at all, and there were ginger ones."
           }
         ]
       }
@@ -501,7 +510,8 @@
             "chance": 1,
             "effects": {
               "happiness": 2
-            }
+            },
+            "log": "The sergeant nodded and went on drilling the hedge."
           }
         ]
       }
@@ -621,7 +631,8 @@
             "effects": {
               "xp": 4,
               "luk": 1
-            }
+            },
+            "log": "You watched the winner's feet, not the arrow. That turned out to be the lesson."
           }
         ]
       }
@@ -679,7 +690,8 @@
             "chance": 1,
             "effects": {
               "happiness": -1
-            }
+            },
+            "log": "It waited until dark, sighed like an old man, and went off to try next door."
           }
         ]
       }

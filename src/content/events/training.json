@@ -451,7 +451,10 @@
             },
             "log": "The healer came. The fever broke two days later."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 10
+        }
       },
       {
         "label": "Keep your distance",
@@ -680,7 +683,10 @@
             },
             "log": "The bridge held long enough for a proper repair."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 20
+        }
       },
       {
         "label": "Not your problem",

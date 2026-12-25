@@ -17,7 +17,7 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
@@ -30,7 +30,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You tried the recipe. The pot has a point."
           }
         ]
       }
@@ -54,7 +55,7 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
@@ -67,7 +68,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You showed it to the night watch. They remember the moth. They call it \"sir\"."
           }
         ]
       }
@@ -91,7 +93,7 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
@@ -104,7 +106,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You kept the page, and gave the boots a moment of silence."
           }
         ]
       }
@@ -128,7 +131,7 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
@@ -141,7 +144,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "It hangs by the door now. Every visitor is asked to count the legs."
           }
         ]
       }
@@ -149,8 +153,8 @@
   },
   {
     "id": "diary_05",
-    "title": "From a Traveling Cook’s Diary",
-    "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+    "title": "A Shopping List with Regrets",
+    "text": "Eggs. Flour. Do not talk to the fishmonger. Talked to the fishmonger. Two fish. No eggs.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -165,20 +169,21 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "remember": {
                 "id": "diary_5",
-                "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+                "text": "a shopping list with two fish on it",
                 "tags": [
                   "diary"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You laughed until you had to sit down. You still have no eggs either."
           }
         ]
       }
@@ -186,8 +191,8 @@
   },
   {
     "id": "diary_06",
-    "title": "A Guard’s Private Page",
-    "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+    "title": "A Page About You",
+    "text": "The little one asked where the sun goes. I said to bed. They asked who tucks it in. I have been thinking about it all day.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -202,20 +207,21 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "remember": {
                 "id": "diary_6",
-                "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+                "text": "the question about who tucks in the sun",
                 "tags": [
                   "diary"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You don't remember asking. You still don't know the answer."
           }
         ]
       }
@@ -223,8 +229,8 @@
   },
   {
     "id": "diary_07",
-    "title": "A Healer’s Margin",
-    "text": "Patient recovered. Patient’s boots did not. This is not a medical note.",
+    "title": "The List of Winners",
+    "text": "A record of every race down the hill since we were small. My name is on it once. It has been underlined nine times.",
     "speaker": "{sibling}",
     "ageRange": [
       0,
@@ -239,20 +245,21 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "remember": {
                 "id": "diary_7",
-                "text": "Patient recovered. Patient’s boots did not. This is not a medical note.",
+                "text": "one race down the hill, underlined nine times",
                 "tags": [
                   "diary"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You let them win that one. You've decided never to say so."
           }
         ]
       }
@@ -260,8 +267,8 @@
   },
   {
     "id": "diary_08",
-    "title": "A Child’s Drawing",
-    "text": "Today I drew a dragon. It has six legs because the page was already crowded.",
+    "title": "Rules of the Den",
+    "text": "No grown-ups. No bears unless they ask. The password is a secret, so nobody knows it, not even us.",
     "speaker": "{child}",
     "ageRange": [
       0,
@@ -276,20 +283,21 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "remember": {
                 "id": "diary_8",
-                "text": "Today I drew a dragon. It has six legs because the page was already crowded.",
+                "text": "the den whose password nobody knew",
                 "tags": [
                   "diary"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You knocked and said you'd forgotten the password. They let you in, because that was the password."
           }
         ]
       }
@@ -297,8 +305,8 @@
   },
   {
     "id": "diary_09",
-    "title": "From a Traveling Cook’s Diary",
-    "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+    "title": "A Friend's Bad Poem",
+    "text": "O moon, you are round. O moon, so is a cheese. I have been awake too long.",
     "speaker": "{friend}",
     "ageRange": [
       0,
@@ -313,20 +321,21 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "remember": {
                 "id": "diary_9",
-                "text": "I invented a pot that does not burn soup. The pot disputes my account.",
+                "text": "a poem about the moon and a cheese",
                 "tags": [
                   "diary"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You learned it by heart. You recite it at weddings, to keep your friend humble."
           }
         ]
       }
@@ -334,8 +343,8 @@
   },
   {
     "id": "diary_10",
-    "title": "A Guard’s Private Page",
-    "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+    "title": "Household Accounts",
+    "text": "Candles, four. Boots, one pair, small. Sold: my good ring. Told them it was at the jeweller's.",
     "speaker": "{parent}",
     "ageRange": [
       0,
@@ -350,20 +359,21 @@
     },
     "choices": [
       {
-        "label": "Keep the note",
+        "label": "Keep the page",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
               "remember": {
                 "id": "diary_10",
-                "text": "Night watch was quiet. A moth challenged my authority. The moth won.",
+                "text": "a pair of small boots, and a ring that was never at the jeweller's",
                 "tags": [
                   "diary"
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You remember those boots. You sat down with the page for a long time."
           }
         ]
       }

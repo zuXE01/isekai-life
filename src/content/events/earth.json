@@ -2,7 +2,7 @@
   {
     "id": "earth_idea_soap_1",
     "title": "A Thought from Earth: Soap",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You try to explain that the grease and the ash, which are both dirty, make something clean. It does not go well.",
     "ageRange": [
       8,
       1000
@@ -24,7 +24,8 @@
               "flag": {
                 "idea_soap_step_1": true
               }
-            }
+            },
+            "log": "You drew it. You used arrows. An old woman nodded slowly, and asked if you'd eaten."
           }
         ]
       },
@@ -38,7 +39,8 @@
                 "idea_soap_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You boiled it in the good pot. It ate through the good pot."
           }
         ]
       }
@@ -47,7 +49,7 @@
   {
     "id": "earth_idea_soap_2",
     "title": "A Thought from Earth: Soap",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "The second batch is solid, more or less. It smells like a goat that has been in a fire.",
     "ageRange": [
       8,
       1000
@@ -69,7 +71,8 @@
               "flag": {
                 "idea_soap_step_2": true
               }
-            }
+            },
+            "log": "You showed the baker how to use it. He washed one hand, and stared at the other one for a long time."
           }
         ]
       },
@@ -83,7 +86,8 @@
                 "idea_soap_step_2": true
               },
               "health": -1
-            }
+            },
+            "log": "You washed your face with it. You have a much cleaner face and slightly less of it."
           }
         ]
       }
@@ -92,7 +96,7 @@
   {
     "id": "earth_idea_soap_3",
     "title": "A Thought from Earth: Soap",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "There's a queue at your door. Someone has added lavender, and it's better than anything you remember.",
     "ageRange": [
       8,
       1000
@@ -128,7 +132,8 @@
                   "introduced_soap"
                 ]
               }
-            }
+            },
+            "log": "You taught the whole street. The healer says there's less fever about, and wants to know what you did."
           }
         ]
       },
@@ -156,7 +161,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You made two hundred bars and blistered both hands. The river ran white, and nobody minded but the fish."
           }
         ]
       }
@@ -165,7 +171,7 @@
   {
     "id": "earth_idea_paper_1",
     "title": "A Thought from Earth: Paper",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You need something flat, light and cheap. So far you have a bucket of wet rags and a crowd.",
     "ageRange": [
       8,
       1000
@@ -187,7 +193,8 @@
               "flag": {
                 "idea_paper_step_1": true
               }
-            }
+            },
+            "log": "You explained it to a scribe. He held on to his parchment with both hands."
           }
         ]
       },
@@ -201,7 +208,8 @@
                 "idea_paper_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You pressed the rags under a door. You have made a very thin carpet."
           }
         ]
       }
@@ -210,7 +218,7 @@
   {
     "id": "earth_idea_paper_2",
     "title": "A Thought from Earth: Paper",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "This sheet holds together until you write on it. The ink goes straight through, and so does the pen.",
     "ageRange": [
       8,
       1000
@@ -232,7 +240,8 @@
               "flag": {
                 "idea_paper_step_2": true
               }
-            }
+            },
+            "log": "You asked the cheesemakers about pressing things. They'd been waiting all their lives for somebody to ask."
           }
         ]
       },
@@ -246,7 +255,8 @@
                 "idea_paper_step_2": true
               },
               "health": -1
-            }
+            },
+            "log": "You beat the pulp for two days. The sheet is good. Your shoulders aren't."
           }
         ]
       }
@@ -255,7 +265,7 @@
   {
     "id": "earth_idea_paper_3",
     "title": "A Thought from Earth: Paper",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "A page. It's white if you're kind about it. A child is folding one into a bird, which nobody taught her.",
     "ageRange": [
       8,
       1000
@@ -291,7 +301,8 @@
                   "introduced_paper"
                 ]
               }
-            }
+            },
+            "log": "You gave away the method and the first hundred sheets. By spring, people had started keeping diaries."
           }
         ]
       },
@@ -319,7 +330,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You made the last of them by candlelight and went to sleep on the pile. You woke up with somebody's recipe on your cheek."
           }
         ]
       }
@@ -328,7 +340,7 @@
   {
     "id": "earth_idea_printing_1",
     "title": "A Thought from Earth: The Printing Press",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You've carved a letter A backwards. You're explaining to a monk why that's a good thing.",
     "ageRange": [
       8,
       1000
@@ -350,7 +362,8 @@
               "flag": {
                 "idea_printing_step_1": true
               }
-            }
+            },
+            "log": "He saw it on the third try. He went pale, and asked how many you could make."
           }
         ]
       },
@@ -364,7 +377,8 @@
                 "idea_printing_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You inked it with your thumb. It is now a very fine A, and it's on everything you own."
           }
         ]
       }
@@ -373,7 +387,7 @@
   {
     "id": "earth_idea_printing_2",
     "title": "A Thought from Earth: The Printing Press",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You have a whole alphabet, apart from the letter Q, which rolled down a drain.",
     "ageRange": [
       8,
       1000
@@ -395,7 +409,8 @@
               "flag": {
                 "idea_printing_step_2": true
               }
-            }
+            },
+            "log": "You taught two apprentices to set a line. Their first word was rude, and perfectly spaced."
           }
         ]
       },
@@ -409,7 +424,8 @@
                 "idea_printing_step_2": true
               },
               "health": -1
-            }
+            },
+            "log": "You built the press out of a wine press. The first page was purple, and rather cheerful."
           }
         ]
       }
@@ -418,7 +434,7 @@
   {
     "id": "earth_idea_printing_3",
     "title": "A Thought from Earth: The Printing Press",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "The first book is ready. There are forty copies, and every one has the same mistake on page nine.",
     "ageRange": [
       8,
       1000
@@ -454,7 +470,8 @@
                   "introduced_printing"
                 ]
               }
-            }
+            },
+            "log": "You read it aloud in the square and handed them out. The next morning, somebody was arguing with page nine."
           }
         ]
       },
@@ -482,7 +499,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You pulled the lever forty times and can't lift your arm. There's a girl on the steps, reading, who couldn't last year."
           }
         ]
       }
@@ -491,7 +509,7 @@
   {
     "id": "earth_idea_compass_1",
     "title": "A Thought from Earth: A Reliable Compass",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You've got a needle, a cork and a bowl of water. A sailor is looking at them with pity.",
     "ageRange": [
       8,
       1000
@@ -513,7 +531,8 @@
               "flag": {
                 "idea_compass_step_1": true
               }
-            }
+            },
+            "log": "You told him it always knows where north is. He said that so did he, and pointed south."
           }
         ]
       },
@@ -527,7 +546,8 @@
                 "idea_compass_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You rubbed the needle on a lodestone all night. In the morning it turned by itself, and you yelled."
           }
         ]
       }
@@ -536,7 +556,7 @@
   {
     "id": "earth_idea_compass_2",
     "title": "A Thought from Earth: A Reliable Compass",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "It works on the table. It also points at the anchor, the stove and the captain's teeth.",
     "ageRange": [
       8,
       1000
@@ -558,7 +578,8 @@
               "flag": {
                 "idea_compass_step_2": true
               }
-            }
+            },
+            "log": "You worked out what was pulling it, one thing at a time. The captain has agreed to stand further back."
           }
         ]
       },
@@ -572,7 +593,8 @@
                 "idea_compass_step_2": true
               },
               "health": -1
-            }
+            },
+            "log": "You took it out in a rowing boat. You know exactly which way you were facing when you sank."
           }
         ]
       }
@@ -581,7 +603,7 @@
   {
     "id": "earth_idea_compass_3",
     "title": "A Thought from Earth: A Reliable Compass",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "A ship is leaving in fog, on purpose, for the first time. Your brass box is by the wheel.",
     "ageRange": [
       8,
       1000
@@ -617,7 +639,8 @@
                   "introduced_compass"
                 ]
               }
-            }
+            },
+            "log": "You showed the mate how to read it and got off. They were home in nine days, and annoyed at how dull it had been."
           }
         ]
       },
@@ -645,7 +668,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You sailed with them and were sick to the north, the east and the west. You came home, which was the point."
           }
         ]
       }
@@ -654,7 +678,7 @@
   {
     "id": "earth_idea_crop_rotation_1",
     "title": "A Thought from Earth: Crop Rotation",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You're telling a farmer to plant nothing in a perfectly good field. She's telling you about her cousin, who also had ideas.",
     "ageRange": [
       8,
       1000
@@ -676,7 +700,8 @@
               "flag": {
                 "idea_crop_rotation_step_1": true
               }
-            }
+            },
+            "log": "You asked her to try it on the worst corner. She said the worst corner was the one you were standing on."
           }
         ]
       },
@@ -690,7 +715,8 @@
                 "idea_crop_rotation_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You rented a strip and dug it yourself. The neighbours came to watch you grow clover."
           }
         ]
       }
@@ -699,7 +725,7 @@
   {
     "id": "earth_idea_crop_rotation_2",
     "title": "A Thought from Earth: Crop Rotation",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "The clover field has been wheat this year. It's a hand taller than anyone else's, and people keep leaning on the gate.",
     "ageRange": [
       8,
       1000
@@ -735,7 +761,8 @@
                   "introduced_crop_rotation"
                 ]
               }
-            }
+            },
+            "log": "You explained it all winter, field by field. In spring, half the valley planted beans and pretended it had been their idea."
           }
         ]
       },
@@ -763,7 +790,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You cut it yourself, and your back will never be the same. It fed eleven families."
           }
         ]
       }
@@ -772,7 +800,7 @@
   {
     "id": "earth_idea_semaphore_1",
     "title": "A Thought from Earth: Semaphore",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You're standing on a hill, waving two flags. On the other hill, a boy is waving back, because he's friendly.",
     "ageRange": [
       8,
       1000
@@ -794,7 +822,8 @@
               "flag": {
                 "idea_semaphore_step_1": true
               }
-            }
+            },
+            "log": "You drew him a chart. He has learned \"yes\", \"no\" and \"lunch\"."
           }
         ]
       },
@@ -808,7 +837,8 @@
                 "idea_semaphore_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You practised until your arms shook. Three towns away, they've started praying about it."
           }
         ]
       }
@@ -817,7 +847,7 @@
   {
     "id": "earth_idea_semaphore_2",
     "title": "A Thought from Earth: Semaphore",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "There are flags on six hills now. This morning, the news of a flood got to the valley before the water did.",
     "ageRange": [
       8,
       1000
@@ -853,7 +883,8 @@
                   "introduced_semaphore"
                 ]
               }
-            }
+            },
+            "log": "You trained the six families yourself. They mostly use it to gossip, and the gossip is very fast."
           }
         ]
       },
@@ -881,7 +912,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You ran the last hill on your own in the storm. Everybody was on high ground by noon."
           }
         ]
       }
@@ -890,7 +922,7 @@
   {
     "id": "earth_idea_preservation_1",
     "title": "A Thought from Earth: Food Preservation",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You've put soup in a jar and boiled the jar. The cook would like to know what the jar did wrong.",
     "ageRange": [
       8,
       1000
@@ -912,7 +944,8 @@
               "flag": {
                 "idea_preservation_step_1": true
               }
-            }
+            },
+            "log": "You told her to open it in a month. She has put it on a high shelf and is keeping an eye on it."
           }
         ]
       },
@@ -926,7 +959,8 @@
                 "idea_preservation_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You opened one early to check. You were in bed for three days, but you know what you did wrong."
           }
         ]
       }
@@ -935,7 +969,7 @@
   {
     "id": "earth_idea_preservation_2",
     "title": "A Thought from Earth: Food Preservation",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "It's midwinter, and you've opened a jar of peaches in front of the whole village.",
     "ageRange": [
       8,
       1000
@@ -971,7 +1005,8 @@
                   "introduced_preservation"
                 ]
               }
-            }
+            },
+            "log": "You passed it round and told them how. One old man held his slice up to the light before he ate it."
           }
         ]
       },
@@ -999,7 +1034,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You sealed three hundred jars and burned most of your fingers. Nobody went hungry before the thaw."
           }
         ]
       }
@@ -1008,7 +1044,7 @@
   {
     "id": "earth_idea_irrigation_1",
     "title": "A Thought from Earth: Irrigation",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "All you need is a ditch, slightly downhill. Everyone has a different idea of which way downhill is.",
     "ageRange": [
       8,
       1000
@@ -1030,7 +1066,8 @@
               "flag": {
                 "idea_irrigation_step_1": true
               }
-            }
+            },
+            "log": "You settled it with a marble. It rolled into the priest's garden, and he's being very good about it."
           }
         ]
       },
@@ -1044,7 +1081,8 @@
                 "idea_irrigation_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You dug the first stretch yourself. The water went the wrong way, but it went."
           }
         ]
       }
@@ -1053,7 +1091,7 @@
   {
     "id": "earth_idea_irrigation_2",
     "title": "A Thought from Earth: Irrigation",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "They're about to open the gate. It hasn't rained for ten weeks, and nobody is talking.",
     "ageRange": [
       8,
       1000
@@ -1089,7 +1127,8 @@
                   "introduced_irrigation"
                 ]
               }
-            }
+            },
+            "log": "You let the oldest farmer pull the lever. The water came down the channel like something that had been asked nicely."
           }
         ]
       },
@@ -1117,7 +1156,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You were in the ditch clearing the last stone when it came. You're told that you cheered the whole way down."
           }
         ]
       }
@@ -1126,7 +1166,7 @@
   {
     "id": "earth_idea_lens_1",
     "title": "A Thought from Earth: A Reading Lens",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You've ground a piece of glass until it's round. So far it has set fire to your notes.",
     "ageRange": [
       8,
       1000
@@ -1148,7 +1188,8 @@
               "flag": {
                 "idea_lens_step_1": true
               }
-            }
+            },
+            "log": "You explained to the glassblower about curves. He said he'd been throwing those ones away for years."
           }
         ]
       },
@@ -1162,7 +1203,8 @@
                 "idea_lens_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You ground it by hand for a month. You can see your thumbprint very clearly. There isn't much of it left."
           }
         ]
       }
@@ -1171,7 +1213,7 @@
   {
     "id": "earth_idea_lens_2",
     "title": "A Thought from Earth: A Reading Lens",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "The old seamstress is holding it over her work. She hasn't said anything for a while.",
     "ageRange": [
       8,
       1000
@@ -1207,7 +1249,8 @@
                   "introduced_lens"
                 ]
               }
-            }
+            },
+            "log": "You showed her how far away to hold it. She threaded a needle by herself, for the first time in eleven years."
           }
         ]
       },
@@ -1235,7 +1278,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You made her a pair with a wire to go over her ears, and burned yourself twice. She says that you're younger than she thought."
           }
         ]
       }
@@ -1244,7 +1288,7 @@
   {
     "id": "earth_idea_windmill_1",
     "title": "A Thought from Earth: The Windmill",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "You've built one the size of a chair. It turns beautifully, and it's chasing a hen.",
     "ageRange": [
       8,
       1000
@@ -1266,7 +1310,8 @@
               "flag": {
                 "idea_windmill_step_1": true
               }
-            }
+            },
+            "log": "You explained the gears to the miller with cheese and forks. He ate the big gear, but he understood."
           }
         ]
       },
@@ -1280,7 +1325,8 @@
                 "idea_windmill_step_1": true
               },
               "health": -1
-            }
+            },
+            "log": "You held on to a sail to see how strong it was. It's quite strong. You could see the sea."
           }
         ]
       }
@@ -1289,7 +1335,7 @@
   {
     "id": "earth_idea_windmill_2",
     "title": "A Thought from Earth: The Windmill",
-    "text": "You sketch a familiar idea in the margin of a local ledger. Here, even the simplest invention needs explaining.",
+    "text": "The full-sized one is finished. Everyone has brought a sack of grain and is waiting for some wind.",
     "ageRange": [
       8,
       1000
@@ -1325,7 +1371,8 @@
                   "introduced_windmill"
                 ]
               }
-            }
+            },
+            "log": "You told them to be patient, and it came at dusk. They milled all night and nobody went home."
           }
         ]
       },
@@ -1353,7 +1400,8 @@
                 ]
               },
               "health": -1
-            }
+            },
+            "log": "You climbed up and freed the last sail yourself. It nearly took you with it, and the bread was wonderful."
           }
         ]
       }
@@ -1387,7 +1435,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You think of soap, and say nothing. It's strange to hear your old bathroom turned into a legend."
           }
         ]
       }
@@ -1421,7 +1470,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You remember the smell of the ink. You are the only person in the room who does."
           }
         ]
       }
@@ -1455,7 +1505,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "The child drew it in the dirt for you. The needle was pointing the right way."
           }
         ]
       }
@@ -1489,7 +1540,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You know how the argument ended. You kept it to yourself, and had some of the bread."
           }
         ]
       }
@@ -1530,7 +1582,8 @@
                   "promise_kept"
                 ]
               }
-            }
+            },
+            "log": "You did your half. It was an old promise, and it weighed almost nothing once you'd put it down."
           }
         ]
       },
@@ -1541,7 +1594,8 @@
             "chance": 1,
             "effects": {
               "happiness": -2
-            }
+            },
+            "log": "You let it lie. The messenger waited on the step a little longer than was needed."
           }
         ]
       }
@@ -1566,9 +1620,13 @@
             "chance": 1,
             "effects": {
               "gold": -10
-            }
+            },
+            "log": "They wrote you a receipt in the same convincing hand. It was already dated."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 10
+        }
       },
       {
         "label": "Ask who signed",
@@ -1584,7 +1642,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "They looked at the signature, then at you, then at the signature. They left, quite quickly, to check something."
           }
         ]
       }

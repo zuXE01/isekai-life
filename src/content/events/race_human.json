@@ -25,7 +25,8 @@
               "flag": {
                 "marketwise": true
               }
-            }
+            },
+            "log": "You came home with everything on the list, and an opinion about the price of eggs."
           }
         ]
       },
@@ -71,7 +72,8 @@
             "chance": 1,
             "effects": {
               "mag": 2
-            }
+            },
+            "log": "You got a seat by the window. You learned a good deal, some of it from the teacher."
           }
         ]
       },
@@ -100,7 +102,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -114,12 +116,12 @@
             "chance": 1,
             "effects": {
               "str": 2
-            }
+            },
+            "log": "You went first. The third plank said a word you're not supposed to know."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "human_old_story",
@@ -130,7 +132,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -144,12 +146,12 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "You drew it that night from memory. The road ran off the edge of the slate."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "human_courtyard_game",
@@ -160,7 +162,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -174,12 +176,12 @@
             "chance": 1,
             "effects": {
               "cha": 2
-            }
+            },
+            "log": "Everybody agreed to your rule, which was how you lost by it."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "human_first_trade",
@@ -190,7 +192,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -205,12 +207,12 @@
             "effects": {
               "luk": 1,
               "happiness": 3
-            }
+            },
+            "log": "The top spins for almost a minute. The neighbor's hen looks lovely in the ribbon."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "human_roof_watch",
@@ -221,7 +223,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -235,12 +237,12 @@
             "chance": 1,
             "effects": {
               "happiness": 3
-            }
+            },
+            "log": "You stayed until the last window lit up. It was yours."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "human_helper_day",
@@ -251,7 +253,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "human"
@@ -266,11 +268,11 @@
             "effects": {
               "str": 1,
               "cha": 1
-            }
+            },
+            "log": "The last basket went in with the first drop of rain. Somebody ruffled your hair."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   }
 ]

@@ -27,7 +27,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You woke up with your hand out, as if to turn a page."
           }
         ]
       }
@@ -61,7 +62,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You nearly had the name. It went when you opened your eyes, and left the light on."
           }
         ]
       }
@@ -69,8 +71,8 @@
   },
   {
     "id": "dream_03",
-    "title": "A Voice in the Rain",
-    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "title": "The Other Swordsman",
+    "text": "You are fighting someone in the rain. They know every move before you make it, because they've been practising yours.",
     "ageRange": [
       0,
       1000
@@ -95,7 +97,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You woke up with your fists shut. Somewhere, you think, somebody else did too."
           }
         ]
       }
@@ -103,8 +106,8 @@
   },
   {
     "id": "dream_04",
-    "title": "A Door in the Dark",
-    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "title": "The Half-Shaken Hand",
+    "text": "Someone you've never met is holding out a hand. You know it's rude to leave it there. It has been out for forty years.",
     "ageRange": [
       0,
       1000
@@ -129,7 +132,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You woke up holding your own hand, quite firmly."
           }
         ]
       }
@@ -137,8 +141,8 @@
   },
   {
     "id": "dream_05",
-    "title": "The Familiar Lantern",
-    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "title": "A Race with No End",
+    "text": "You are running and somebody is running beside you. Neither of you is winning. Neither of you wants to stop.",
     "ageRange": [
       0,
       1000
@@ -163,7 +167,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "Your legs ached all morning. You were smiling about it, too."
           }
         ]
       }
@@ -171,8 +176,8 @@
   },
   {
     "id": "dream_06",
-    "title": "A Voice in the Rain",
-    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "title": "A Letter Not Yet Sent",
+    "text": "In the dream a letter arrives from someone you have not met yet. It begins with \"As I promised\".",
     "ageRange": [
       0,
       1000
@@ -197,7 +202,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You looked by the door in the morning. There was nothing there yet."
           }
         ]
       }
@@ -205,8 +211,8 @@
   },
   {
     "id": "dream_07",
-    "title": "A Door in the Dark",
-    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "title": "Two Chairs",
+    "text": "There is a table with two chairs and one cup. Someone sits down opposite and pushes the cup across to you.",
     "ageRange": [
       0,
       1000
@@ -231,7 +237,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You couldn't see the face. You remember thinking they looked tired, and that you must as well."
           }
         ]
       }
@@ -239,8 +246,8 @@
   },
   {
     "id": "dream_08",
-    "title": "The Familiar Lantern",
-    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "title": "The Knot in the String",
+    "text": "Your grandmother's grandmother is tying a knot in a piece of string, so as not to forget. The other end is tied to you.",
     "ageRange": [
       0,
       1000
@@ -265,7 +272,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You woke up with a mark round your finger. It was gone by noon."
           }
         ]
       }
@@ -273,8 +281,8 @@
   },
   {
     "id": "dream_09",
-    "title": "A Voice in the Rain",
-    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "title": "The Mirror That Blinks",
+    "text": "Your reflection blinks first. It looks annoyed. It says, \"You could have written, you know.\"",
     "ageRange": [
       0,
       1000
@@ -299,7 +307,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You were polite to every mirror for a week."
           }
         ]
       }
@@ -307,8 +316,8 @@
   },
   {
     "id": "dream_10",
-    "title": "A Door in the Dark",
-    "text": "You dream of a road that ends one turn before the map. Something waits just beyond the ink.",
+    "title": "A Seed in a Pocket",
+    "text": "You find a seed in a coat that isn't yours. A voice says to keep it warm, because it is nearly time.",
     "ageRange": [
       0,
       1000
@@ -333,7 +342,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You checked all your pockets. There was only lint, but you kept the lint, to be safe."
           }
         ]
       }
@@ -341,8 +351,8 @@
   },
   {
     "id": "dream_11",
-    "title": "The Familiar Lantern",
-    "text": "A lantern hangs beneath the hill. Its light looks almost like a name.",
+    "title": "Applause",
+    "text": "You win. Everybody is cheering. The one person you wanted to see it has already gone home.",
     "ageRange": [
       0,
       1000
@@ -367,7 +377,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You woke up with the noise still in your ears and an odd feeling in your chest."
           }
         ]
       }
@@ -375,8 +386,8 @@
   },
   {
     "id": "dream_12",
-    "title": "A Voice in the Rain",
-    "text": "In the dream, a letter arrives from someone you have not met yet.",
+    "title": "A Gate Left Open",
+    "text": "Somebody is keeping a gate open with one foot, in the wind, in the dark. They have clearly been doing it for a long time.",
     "ageRange": [
       0,
       1000
@@ -401,7 +412,8 @@
                 ],
                 "weight": 1
               }
-            }
+            },
+            "log": "You woke up cold all down one side. You left your own gate on the latch that night."
           }
         ]
       }

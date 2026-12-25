@@ -299,7 +299,10 @@
             },
             "log": "{friend} cried a little and promised to pay you back."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 50
+        }
       },
       {
         "label": "Help them disappear for a while",
@@ -606,7 +609,10 @@
             },
             "log": "You made the long walk every week. {parent} always had tea ready."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 20
+        }
       },
       {
         "label": "Send coin instead",
@@ -622,7 +628,10 @@
             },
             "log": "The coin arrived. A letter came back, short and proud."
           }
-        ]
+        ],
+        "requires": {
+          "minGold": 50
+        }
       },
       {
         "label": "Keep your distance",

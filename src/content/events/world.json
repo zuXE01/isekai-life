@@ -37,12 +37,139 @@
   ] },
   { "id": "world_hunted_road", "title": "A Dangerous Road", "text": "People who fear you have gathered at the road ahead.", "ageRange": [12, 500], "weight": 3, "tags": ["hunted"], "requires": { "standingAtMost": -2 }, "choices": [{ "label": "Give them a wide berth", "outcomes": [{ "chance": 1, "effects": { "happiness": -1 }, "log": "You take the longer road." }] }] },
   { "id": "world_hunted_market", "title": "Whispers in the Market", "text": "The market goes quiet as you approach.", "ageRange": [12, 500], "weight": 2, "tags": ["hunted"], "requires": { "standingAtMost": -2 }, "choices": [{ "label": "Leave without a scene", "outcomes": [{ "chance": 1, "effects": {}, "log": "You leave the market in silence." }] }] },
-  { "id": "home_leaking_roof", "title": "A Leaking Roof", "text": "Rainwater is finding its way through the roof.", "ageRange": [18, 500], "weight": 3, "requires": { "ownsProperty": true }, "choices": [{ "label": "Patch it yourself", "outcomes": [{ "chance": 1, "effects": { "gold": -10 }, "log": "You spend 10 gold on a quick repair." }] }] },
+  {
+    "id": "home_leaking_roof",
+    "title": "A Leaking Roof",
+    "text": "Rainwater is finding its way through the roof.",
+    "ageRange": [
+      18,
+      500
+    ],
+    "weight": 3,
+    "requires": {
+      "ownsProperty": true
+    },
+    "choices": [
+      {
+        "label": "Patch it (10 gold)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -10
+            },
+            "log": "You spend 10 gold on a quick repair."
+          }
+        ],
+        "requires": {
+          "minGold": 10
+        }
+      },
+      {
+        "label": "Put a bucket under it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": -2
+            },
+            "log": "It took four buckets. You have learned to sleep in time with them."
+          }
+        ]
+      }
+    ],
+    "cooldown": 6
+  },
   { "id": "home_neighbours_feud", "title": "The Neighbours' Feud", "text": "A feud between neighbours threatens to spill into your home.", "ageRange": [18, 500], "weight": 2, "requires": { "ownsProperty": true }, "choices": [{ "label": "Offer a calm word", "outcomes": [{ "chance": 1, "effects": { "cha": 1 }, "log": "A little patience cools the argument." }] }] },
   { "id": "home_housewarming", "title": "A Housewarming", "text": "Friends gather to celebrate the place you call home.", "ageRange": [18, 500], "weight": 3, "requires": { "ownsProperty": true }, "choices": [{ "label": "Welcome everyone", "outcomes": [{ "chance": 1, "effects": { "happiness": 5 }, "log": "The house fills with warm conversation." }] }] },
-  { "id": "home_small_fire", "title": "A Small Fire", "text": "A cooking fire flares too high, but there is time to act.", "ageRange": [18, 500], "weight": 1, "requires": { "ownsProperty": true }, "choices": [{ "label": "Put it out", "outcomes": [{ "chance": 1, "effects": { "gold": -15 }, "log": "You replace the scorched pan and damaged shelf." }] }] },
+  {
+    "id": "home_small_fire",
+    "title": "A Small Fire",
+    "text": "A cooking fire flares too high, but there is time to act.",
+    "ageRange": [
+      18,
+      500
+    ],
+    "weight": 1,
+    "requires": {
+      "ownsProperty": true
+    },
+    "choices": [
+      {
+        "label": "Put it out and mend the damage (15 gold)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -15
+            },
+            "log": "You replace the scorched pan and damaged shelf."
+          }
+        ],
+        "requires": {
+          "minGold": 15
+        }
+      },
+      {
+        "label": "Beat it out with your coat",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -3
+            },
+            "log": "The fire is out. So, more or less, is the coat."
+          }
+        ]
+      }
+    ],
+    "cooldown": 10
+  },
   { "id": "business_busy_market", "title": "A Busy Market Day", "text": "A market crowd brings new customers to your business.", "ageRange": [16, 500], "weight": 3, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Make the most of it", "outcomes": [{ "chance": 1, "effects": { "gold": 20 }, "log": "The day's trade goes well." }] }] },
   { "id": "business_new_apprentice", "title": "A New Apprentice", "text": "A promising young worker asks to learn your trade.", "ageRange": [16, 500], "weight": 2, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Show them the basics", "outcomes": [{ "chance": 1, "effects": { "cha": 1 }, "log": "Teaching the basics sharpens your own practice." }] }] },
   { "id": "business_supplier", "title": "A Reliable Supplier", "text": "A supplier offers a fair price for regular orders.", "ageRange": [16, 500], "weight": 2, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Agree to the arrangement", "outcomes": [{ "chance": 1, "effects": { "gold": 12 }, "log": "The arrangement saves your business money." }] }] },
-  { "id": "business_trouble", "title": "A Difficult Season", "text": "A run of delays and repairs has made this season difficult.", "ageRange": [16, 500], "weight": 0, "chainOnly": true, "requires": { "minBusinessLevel": 1 }, "choices": [{ "label": "Keep the doors open", "outcomes": [{ "chance": 1, "effects": { "gold": -25 }, "log": "You cover the unexpected business costs." }] }] }
+  {
+    "id": "business_trouble",
+    "title": "A Difficult Season",
+    "text": "A run of delays and repairs has made this season difficult.",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 0,
+    "chainOnly": true,
+    "requires": {
+      "minBusinessLevel": 1
+    },
+    "choices": [
+      {
+        "label": "Pay to keep the doors open (25 gold)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -25
+            },
+            "log": "You cover the unexpected business costs."
+          }
+        ],
+        "requires": {
+          "minGold": 25
+        }
+      },
+      {
+        "label": "Work through it yourself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "health": -4,
+              "happiness": -2
+            },
+            "log": "You did the work of three people, badly, and the doors stayed open."
+          }
+        ]
+      }
+    ]
+  }
 ]

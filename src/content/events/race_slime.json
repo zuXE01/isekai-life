@@ -23,7 +23,8 @@
             "effects": {
               "str": 1,
               "happiness": 2
-            }
+            },
+            "log": "It was sweet, and then it was you. You've been thinking about pears ever since."
           }
         ]
       },
@@ -72,7 +73,8 @@
               "flag": {
                 "first_word": true
               }
-            }
+            },
+            "log": "\"Hhhlo,\" you said. The adventurer dropped a very nice sandwich."
           }
         ]
       },
@@ -101,7 +103,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -115,12 +117,12 @@
             "chance": 1,
             "effects": {
               "luk": 2
-            }
+            },
+            "log": "You were as flat as a puddle and twice as quiet. One of them drank from you."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_first_town",
@@ -131,7 +133,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -146,12 +148,12 @@
             "effects": {
               "mag": 1,
               "happiness": 2
-            }
+            },
+            "log": "You counted the windows until they went out one by one. Somebody in there was singing."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_rain_gathering",
@@ -162,7 +164,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -176,12 +178,12 @@
             "chance": 1,
             "effects": {
               "str": 2
-            }
+            },
+            "log": "You reached both banks at once, and wobbled there, feeling enormous."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_moth_friend",
@@ -192,7 +194,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -207,12 +209,12 @@
             "effects": {
               "luk": 1,
               "happiness": 2
-            }
+            },
+            "log": "It left at dusk. There was a little dust on you afterwards, and you kept it as long as you could."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_sun_warmth",
@@ -223,7 +225,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -238,12 +240,12 @@
             "effects": {
               "mag": 1,
               "happiness": 2
-            }
+            },
+            "log": "You held on to it until midnight. You glowed a bit. The frogs moved closer."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_stream_song",
@@ -254,7 +256,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -269,12 +271,12 @@
             "effects": {
               "cha": 1,
               "mag": 1
-            }
+            },
+            "log": "You rippled back, twice, and it changed the tune for you."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_bird_shadow",
@@ -285,7 +287,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -300,12 +302,12 @@
             "effects": {
               "str": 1,
               "luk": 1
-            }
+            },
+            "log": "You stretched as tall as a reed and fell over. The sky was still there."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_stolen_salt",
@@ -316,7 +318,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -330,12 +332,12 @@
             "chance": 1,
             "effects": {
               "mag": 2
-            }
+            },
+            "log": "You didn't know there were tastes like that. You wonder what else they have."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_small_shelter",
@@ -346,7 +348,7 @@
       14
     ],
     "weight": 60,
-    "once": false,
+    "once": true,
     "requires": {
       "race": [
         "slime"
@@ -360,12 +362,12 @@
             "chance": 1,
             "effects": {
               "cha": 2
-            }
+            },
+            "log": "It slept through all the thunder. You didn't, because you were being a roof."
           }
         ]
       }
-    ],
-    "cooldown": 4
+    ]
   },
   {
     "id": "slime_bud_memory",
@@ -393,7 +395,8 @@
             "chance": 1,
             "effects": {
               "happiness": 4
-            }
+            },
+            "log": "You looked back too, in case somebody was still looking."
           }
         ]
       }
@@ -423,7 +426,8 @@
             "chance": 1,
             "effects": {
               "assignCalling": true
-            }
+            },
+            "log": "You followed it down to the middle of yourself. When you came up again, you knew what you were for."
           }
         ]
       }
@@ -452,7 +456,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_ooze"
-            }
+            },
+            "log": "You held a shape until it held you. You are an Ooze Warden now."
           }
         ]
       },
@@ -463,7 +468,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_mote"
-            }
+            },
+            "log": "The light came in and didn't leave. You are a Glimmer Mote now."
           }
         ]
       },
@@ -474,7 +480,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_prism"
-            }
+            },
+            "log": "You came apart into every colour, and back together with all of them. You are a Prismatic Slime now."
           }
         ]
       },
@@ -485,7 +492,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_mire"
-            }
+            },
+            "log": "You sank in and took root. Something has already started to grow on you. You are a Mire Keeper now."
           }
         ]
       },
@@ -496,7 +504,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_oracle"
-            }
+            },
+            "log": "You thought something, and heard it said aloud in a friend's voice. You are an Echo Oracle now."
           }
         ]
       },
@@ -507,7 +516,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_tide"
-            }
+            },
+            "log": "You lifted, and the whole pool came with you. You are a Tide Sovereign now."
           }
         ]
       },
@@ -518,7 +528,8 @@
             "chance": 1,
             "effects": {
               "evolve": "slime_grove"
-            }
+            },
+            "log": "Birds had moved in by evening. You are a Grove Heart now."
           }
         ]
       },
@@ -527,7 +538,8 @@
         "outcomes": [
           {
             "chance": 1,
-            "effects": {}
+            "effects": {},
+            "log": "You stayed as you are for a while longer. It's a perfectly good shape."
           }
         ]
       }
