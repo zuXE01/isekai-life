@@ -302,3 +302,16 @@ describe('Plan 3 schemas', () => {
     expect(GameStateSchema.safeParse({ ...state, life }).success).toBe(true)
   })
 })
+
+describe('fight choices', () => {
+  const effects = { effects: {} }
+  it('accepts a fight with its two results', () => {
+    expect(ChoiceSchema.safeParse({ label: 'Fight', fight: { power: 600 }, success: effects, failure: effects }).success).toBe(true)
+  })
+  it('rejects a fight mixed with a check or outcomes, or missing a result', () => {
+    const fight = { label: 'Fight', fight: { power: 600 }, success: effects, failure: effects }
+    expect(ChoiceSchema.safeParse({ ...fight, check: { stat: 'str', dc: 10 } }).success).toBe(false)
+    expect(ChoiceSchema.safeParse({ ...fight, outcomes: [{ chance: 1, effects: {} }] }).success).toBe(false)
+    expect(ChoiceSchema.safeParse({ label: 'Fight', fight: { power: 600 }, success: effects }).success).toBe(false)
+  })
+})

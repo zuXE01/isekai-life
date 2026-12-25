@@ -4,6 +4,7 @@ import { CLASS_RANK, effectiveStanding } from './society'
 import { evolutionChoiceReason } from './evolution'
 import { adjustManaCost } from './skills'
 import { pathOpen } from './paths'
+import { INVENTORY_MAX } from './gear'
 import { seasonOf, tierCode } from './world'
 import type { Choice, Content, GameState, Life, Requires, StatKey } from './types'
 
@@ -111,6 +112,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.hasLivingPerson !== undefined && life.people.some((person) => person.alive) !== req.hasLivingPerson) return false
   if (req.mysteryChapter !== undefined && (state?.bloodline.mystery?.chapter ?? 0) !== req.mysteryChapter) return false
   if (req.minIdeas !== undefined && life.earth.introduced.length < req.minIdeas) return false
+  if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return false
   return true
 }
 
@@ -126,6 +128,7 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
     if (reason) return reason
   }
   if (!req) return null
+  if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return 'Needs a free bag slot'
   if (req.minMana !== undefined && life.mana < req.minMana) return `Needs ${req.minMana} mana`
   if (req.minMastery) {
     for (const [id, rank] of Object.entries(req.minMastery)) {

@@ -114,6 +114,8 @@ export const RequiresSchema = z.object({
   hasLivingPerson: z.boolean().optional(),
   mysteryChapter: z.number().int().min(0).optional(),
   minIdeas: z.number().int().min(0).optional(),
+  /** At least one free bag slot. */
+  inventorySpace: z.boolean().optional(),
 })
 export type Requires = z.infer<typeof RequiresSchema>
 
@@ -132,6 +134,7 @@ export const EffectsSchema = z.object({
   reputation: z.number().optional(),
   flag: z.record(z.string(), z.union([z.boolean(), z.number()])).optional(),
   addSkill: z.string().optional(),
+  gainItem: z.string().optional(),
   chainEvent: z.object({ id: z.string(), inYears: z.number() }).optional(),
   death: z.object({ cause: z.string() }).optional(),
   unlockEnding: z.string().optional(),
@@ -200,16 +203,20 @@ export const ChoiceSchema = z
     requires: RequiresSchema.optional(),
     manaCost: nonNegative.optional(),
     check: CheckSchema.optional(),
+    /** A fight to the finish against this power, scored like a boss. */
+    fight: z.object({ power: z.number() }).optional(),
     success: ResultSchema.optional(),
     failure: ResultSchema.optional(),
     outcomes: z.array(OutcomeSchema).optional(),
   })
   .refine(
     (c) =>
-      c.check !== undefined
+      c.fight !== undefined
+        ? c.check === undefined && c.outcomes === undefined && c.success !== undefined && c.failure !== undefined
+        : c.check !== undefined
         ? c.outcomes === undefined
         : c.outcomes !== undefined && c.success === undefined && c.failure === undefined,
-    { message: 'a choice needs exactly one of check (with success/failure) or outcomes' },
+    { message: 'a choice needs exactly one of check or fight (with success/failure) or outcomes' },
   )
 export type Choice = z.infer<typeof ChoiceSchema>
 

@@ -103,6 +103,12 @@ export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, flo
   return { kind: 'deadly' }
 }
 
+/** A fight on an event card uses the same thresholds as a boss. */
+export function resolveCardFight(life: Life, content: Content, power: number, rng: Rng): 'win' | 'driven' | 'deadly' {
+  const score = rng.d100() + combatPower(life, content, 'duel') + partyBonus(life) - power
+  return score >= 50 ? 'win' : score >= 20 ? 'driven' : 'deadly'
+}
+
 export function resolveDuel(life: Life, content: Content, duelist: Duelist, rng: Rng): { won: boolean; healthLoss: number } {
   const mine = rng.d100() + combatPower(life, content, 'duel') + styleEdge(bestMartialSchool(life, content), duelist.school, content)
   const theirs = rng.d100() + duelist.power

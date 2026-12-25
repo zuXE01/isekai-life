@@ -1,6 +1,7 @@
 import { fillNames, livingWithRole, makePerson, withAffinity } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
+import { addItem } from './gear'
 import { chooseMonsterCalling } from './callings'
 import { adjustGold, adjustHealthLoss, hasSkill } from './skills'
 import { addMemory, memoryLog } from './memory'
@@ -90,6 +91,14 @@ export function applyEffects(
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)
     if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })
+  }
+  if (effects.gainItem) {
+    const item = content.items.find((entry) => entry.id === effects.gainItem)
+    const gained = item && addItem(next, item.id, content)
+    if (item && gained?.added) {
+      next = gained.life
+      logs.push(`You received ${item.name}.`)
+    }
   }
   if (effects.expel) {
     next.guild = undefined

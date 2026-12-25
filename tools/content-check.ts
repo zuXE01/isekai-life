@@ -300,6 +300,9 @@ export function checkContent(content: Content): string[] {
         problems.push(`event "${eventId}": chainEvent targets missing event "${effects.chainEvent.id}"`)
       }
     }
+    if (effects.gainItem && !itemIds.has(effects.gainItem)) {
+      problems.push(`event "${eventId}": gainItem "${effects.gainItem}" does not exist`)
+    }
     if (effects.addSkill && !skillIds.has(effects.addSkill)) {
       problems.push(`event "${eventId}": addSkill references missing skill "${effects.addSkill}"`)
     }

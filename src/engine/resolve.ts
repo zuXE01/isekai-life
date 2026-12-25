@@ -3,6 +3,7 @@ import { learnCombination } from './resonance'
 import { observeTechnique } from './adaptation'
 import { secondDawn } from './dawn'
 import { rollCheck } from './checks'
+import { resolveCardFight } from './combat'
 import { choiceBlockReason } from './conditions'
 import { applyEffects } from './effects'
 import { fillNames, withAffinity } from './people'
@@ -31,8 +32,13 @@ export function resolveChoice(
   let effects: Effects | undefined
   let branchLog: string | undefined
   let fateUsed = false
+  const fight = choice.fight && resolveCardFight(state.life, content, choice.fight.power, rng)
 
-  if (choice.check) {
+  if (fight) {
+    const branch = fight === 'win' ? choice.success : choice.failure
+    effects = branch?.effects
+    branchLog = branch?.log
+  } else if (choice.check) {
     const check = rollCheck(state.life, choice.check, rng, content)
     fateUsed = Boolean(check.fateUsed)
     const branch = check.success ? choice.success : choice.failure
@@ -96,6 +102,13 @@ export function resolveChoice(
         flags: { ...nextState.world.flags, ...Object.fromEntries(deed.flags.map((flag) => [flag, true])) },
       }
     }
+  }
+
+  if (fight === 'driven') life.health = Math.min(life.health, 10)
+  if (fight === 'deadly') {
+    life.health = 0
+    life.alive = false
+    life.deathCause = 'duel'
   }
 
   if (life.alive && life.health <= 0) {

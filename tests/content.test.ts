@@ -53,6 +53,12 @@ describe('starter content', () => {
     const problems = checkContent(bad)
     expect(problems.some((p) => p.includes('broken_event') && p.includes('ghost'))).toBe(true)
   })
+  it('reports a card that gives an item that does not exist', () => {
+    const c = loadContent()
+    const ev = { ...c.events[0]!, id: 'broken_gift', choices: [{ label: 'Take', outcomes: [{ chance: 1, effects: { gainItem: 'ghost_blade' } }] }] }
+    expect(checkContent({ ...c, events: [...c.events, ev] })).toContain('event "broken_gift": gainItem "ghost_blade" does not exist')
+  })
+
   it('checks property kingdom and business job references', () => {
     const c = loadContent()
     const problems = checkContent({
