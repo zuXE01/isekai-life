@@ -41,7 +41,7 @@ describe('the Endless Stair', () => {
     const rng = { d100: () => 100, int: (a: number) => a } as unknown as Rng
     const clear = (floor: number) => resolveFloor(makeLife(mighty), content, stair, floor, rng)
     expect(clear(80)).toEqual(clear(5))
-    expect(clear(5)).toMatchObject({ kind: 'clear', gold: 5, xp: 75 })
+    expect(clear(5)).toMatchObject({ kind: 'clear', gold: 20, xp: 75 })
   })
   it('stays hidden until someone has heard of it', () => {
     expect(option(at())).toBeUndefined()
@@ -106,7 +106,7 @@ describe('landings', () => {
   it('pays for each floor once in a life, and never in guild fame', () => {
     const guild = { guildId: 'lantern_guild', rank: 'F' as const, reputation: 0 }
     const first = deeper(diving(30, {}, { ...mighty, guild })).state.life
-    expect(first.dive).toMatchObject({ floor: 31, loot: 5, xp: 75 })
+    expect(first.dive).toMatchObject({ floor: 31, loot: 20, xp: 75 })
     expect(first.guild?.reputation).toBe(0)
     for (let i = 1; i <= 60; i++) {
       const friend = makePerson({ id: 'p1', role: 'friend', inParty: true, power: 20, affinity: 50 })

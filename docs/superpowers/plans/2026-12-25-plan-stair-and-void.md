@@ -30,7 +30,7 @@
 | Danger on floor f | `25 + 1.6 × f`, rounded | Measured: a life with party power 210 gets from floor 90 to 100 49% of the time. About 1 life in 20 reaches 210 |
 | Lives needed to reach floor 100 | about 10, or 29 for the unluckiest tenth | Estimated from the peak power of 1,600 simulated lives. The design forbids "only after a hundred lives" |
 | Landings | every 10 floors, no upper limit | Design |
-| Gold and XP | as other dungeons, but computed from `min(floor, 5)`; 1 gold per floor; each floor pays once in a life; no guild reputation | Measured: 6 gold up to floor 50 doubled the typical peak gold. The review found repeat climbs paid far more XP than anything else |
+| Gold and XP | as other dungeons, but computed from `min(floor, 5)`; 4 gold per floor; each floor pays once in a life; no guild reputation | Measured: 6 gold up to floor 50 doubled the typical peak gold. The review found repeat climbs paid far more XP than anything else |
 | Ways in | from the deepest landing, or from the top | Measured: with only the landing, weak later lives died at once and median age fell by 4 to 5 years |
 | Entry | age 16+, no guild needed, from any kingdom, 3 AP | My call: the Stair is under everywhere, and guild ranks would hide the story |
 | Void visit | 2 AP, once a year | My call |
@@ -82,7 +82,7 @@ expect(clear(80).gold).toBe(clear(5).gold)
 ```
 
 - [ ] **Step 2: Run** `npx vitest run tests/engine/stair.test.ts`. Expected: FAIL, no `endless_stair`.
-- [ ] **Step 3: Implement.** Record: name "The Endless Stair", `kingdom: 'beneath'`, `floors: 9999`, `bosses: {}`, `dangerPerFloor: 1.6`, `baseDanger: 25`, `goldPerFloor: 1`, `rewardFloor: 5`, `minRank: 'F'`. Text: "Down past the cellar, past the foundations, past where the ground stops. Someone has swept it." `worldDangerMod` returns 1 for `beneath`. The dive option skips the guild, rank, kingdom and "Already conquered" checks for the Stair. `content-check` accepts the `beneath` kingdom for this id only.
+- [ ] **Step 3: Implement.** Record: name "The Endless Stair", `kingdom: 'beneath'`, `floors: 9999`, `bosses: {}`, `dangerPerFloor: 1.6`, `baseDanger: 25`, `goldPerFloor: 4`, `rewardFloor: 5`, `minRank: 'F'`. Text: "Down past the cellar, past the foundations, past where the ground stops. Someone has swept it." `worldDangerMod` returns 1 for `beneath`. The dive option skips the guild, rank, kingdom and "Already conquered" checks for the Stair. `content-check` accepts the `beneath` kingdom for this id only.
 - [ ] **Step 4: Run** the test file and the other dungeon tests. Expected: PASS.
 - [ ] **Step 5: Commit** "Add the Endless Stair".
 
