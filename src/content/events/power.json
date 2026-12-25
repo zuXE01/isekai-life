@@ -1043,7 +1043,7 @@
   {
     "id": "power_church_hunters_bell_tower",
     "title": "The Church Takes Notice",
-    "text": "A robed examiner recognizes the signs of a forbidden Path.",
+    "text": "An examiner in a grey robe asks to see your notebooks. They have already read the one you burned.",
     "ageRange": [
       16,
       1000
@@ -1053,15 +1053,63 @@
     "choices": [
       {
         "label": "Slip away unseen",
+        "check": {
+          "stat": "luk",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 6
+            }
+          },
+          "log": "You left by the kitchen. They will write down that you ran."
+        },
+        "failure": {
+          "effects": {
+            "health": -12,
+            "sanity": -15,
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 3
+            }
+          },
+          "log": "They caught your sleeve, then your arm. You got away with less than you came with."
+        }
+      },
+      {
+        "label": "Let them examine you (−20 sanity)",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
-              "flag": {
-                "church_hunter_bell_tower": true
-              }
+              "sanity": -20,
+              "favour": 5
             },
-            "log": "You escaped, but the church will remember you."
+            "log": "They asked the same question for nine hours. In the end they stamped your papers."
+          }
+        ]
+      },
+      {
+        "label": "Pay for a kinder report",
+        "requires": {
+          "minGold": 100
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -100,
+              "kar": -2
+            },
+            "log": "The report calls you a harmless eccentric. It cost extra for “harmless”."
           }
         ]
       }
@@ -1079,7 +1127,7 @@
   {
     "id": "power_church_hunters_red_hunters",
     "title": "The Church Takes Notice",
-    "text": "A robed examiner recognizes the signs of a forbidden Path.",
+    "text": "An examiner in a red robe greets you by a name you have only used once.",
     "ageRange": [
       16,
       1000
@@ -1089,15 +1137,63 @@
     "choices": [
       {
         "label": "Slip away unseen",
+        "check": {
+          "stat": "luk",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 6
+            }
+          },
+          "log": "You left by the kitchen. They will write down that you ran."
+        },
+        "failure": {
+          "effects": {
+            "health": -12,
+            "sanity": -15,
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 3
+            }
+          },
+          "log": "They caught your sleeve, then your arm. You got away with less than you came with."
+        }
+      },
+      {
+        "label": "Let them examine you (−20 sanity)",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
-              "flag": {
-                "church_hunter_red_hunters": true
-              }
+              "sanity": -20,
+              "favour": 5
             },
-            "log": "You escaped, but the church will remember you."
+            "log": "They asked the same question for nine hours. In the end they stamped your papers."
+          }
+        ]
+      },
+      {
+        "label": "Pay for a kinder report",
+        "requires": {
+          "minGold": 100
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -100,
+              "kar": -2
+            },
+            "log": "The report calls you a harmless eccentric. It cost extra for “harmless”."
           }
         ]
       }
@@ -1115,7 +1211,7 @@
   {
     "id": "power_church_hunters_quiet_inquest",
     "title": "The Church Takes Notice",
-    "text": "A robed examiner recognizes the signs of a forbidden Path.",
+    "text": "An examiner holds a candle near your hand. The flame leans toward you.",
     "ageRange": [
       16,
       1000
@@ -1125,15 +1221,63 @@
     "choices": [
       {
         "label": "Slip away unseen",
+        "check": {
+          "stat": "luk",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 6
+            }
+          },
+          "log": "You left by the kitchen. They will write down that you ran."
+        },
+        "failure": {
+          "effects": {
+            "health": -12,
+            "sanity": -15,
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 3
+            }
+          },
+          "log": "They caught your sleeve, then your arm. You got away with less than you came with."
+        }
+      },
+      {
+        "label": "Let them examine you (−20 sanity)",
         "outcomes": [
           {
             "chance": 1,
             "effects": {
-              "flag": {
-                "church_hunter_quiet_inquest": true
-              }
+              "sanity": -20,
+              "favour": 5
             },
-            "log": "You escaped, but the church will remember you."
+            "log": "They asked the same question for nine hours. In the end they stamped your papers."
+          }
+        ]
+      },
+      {
+        "label": "Pay for a kinder report",
+        "requires": {
+          "minGold": 100
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -100,
+              "kar": -2
+            },
+            "log": "The report calls you a harmless eccentric. It cost extra for “harmless”."
           }
         ]
       }
@@ -1146,6 +1290,323 @@
     "tags": [
       "deceive",
       "travel"
+    ]
+  },
+  {
+    "id": "power_church_hunters_open_ledger",
+    "title": "The Church Takes Notice",
+    "text": "An examiner sits at your table and opens a ledger. Your name is at the top of a clean page.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "once": true,
+    "choices": [
+      {
+        "label": "Slip away unseen",
+        "check": {
+          "stat": "luk",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 6
+            }
+          },
+          "log": "You left by the kitchen. They will write down that you ran."
+        },
+        "failure": {
+          "effects": {
+            "health": -12,
+            "sanity": -15,
+            "flag": {
+              "church_hunted": true
+            },
+            "chainEvent": {
+              "id": "power_church_return",
+              "inYears": 3
+            }
+          },
+          "log": "They caught your sleeve, then your arm. You got away with less than you came with."
+        }
+      },
+      {
+        "label": "Let them examine you (−20 sanity)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": -20,
+              "favour": 5
+            },
+            "log": "They asked the same question for nine hours. In the end they stamped your papers."
+          }
+        ]
+      },
+      {
+        "label": "Pay for a kinder report",
+        "requires": {
+          "minGold": 100
+        },
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "gold": -100,
+              "kar": -2
+            },
+            "log": "The report calls you a harmless eccentric. It cost extra for “harmless”."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "onPath": [
+        "gambler",
+        "blade_sovereign",
+        "eternal_arcana",
+        "golden_dominion",
+        "abyss",
+        "divine_grace",
+        "wild_sovereign",
+        "endless_evolution",
+        "sky_piercer",
+        "falling_stars",
+        "living_forge",
+        "silent_choir",
+        "deep_roots"
+      ]
+    },
+    "tags": [
+      "deceive",
+      "travel"
+    ]
+  },
+  {
+    "id": "power_church_return",
+    "title": "The Same Robe, Years Later",
+    "text": "The examiner is older now and has brought two friends. “You ran,” they say. “I had to fill in so many forms.”",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 0,
+    "once": true,
+    "chainOnly": true,
+    "tags": [
+      "debate",
+      "travel"
+    ],
+    "choices": [
+      {
+        "label": "Stand your ground",
+        "check": {
+          "stat": "str",
+          "dc": 55
+        },
+        "success": {
+          "effects": {
+            "happiness": 8,
+            "flag": {
+              "church_settled": true
+            }
+          },
+          "log": "It was short. The examiner thanked you for not breaking the other wrist."
+        },
+        "failure": {
+          "effects": {
+            "health": -20,
+            "sanity": -15
+          },
+          "log": "Two friends turned out to be enough."
+        }
+      },
+      {
+        "label": "Go with them and answer (−25 sanity)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": -25,
+              "favour": 8,
+              "flag": {
+                "church_settled": true
+              }
+            },
+            "log": "You answered everything. Some of the answers surprised you."
+          }
+        ]
+      },
+      {
+        "label": "Help with the forms",
+        "check": {
+          "stat": "cha",
+          "dc": 50
+        },
+        "success": {
+          "effects": {
+            "happiness": 5,
+            "flag": {
+              "church_settled": true
+            }
+          },
+          "log": "By the third form you were both laughing. The case was closed for tidiness."
+        },
+        "failure": {
+          "effects": {
+            "gold": -60,
+            "sanity": -10
+          },
+          "log": "You filled in the wrong form. The fine was printed on it."
+        }
+      }
+    ]
+  },
+  {
+    "id": "power_frayed_mirror",
+    "title": "A Late Reflection",
+    "text": "Your reflection blinks a moment after you do. It looks sorry about it.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Cover the mirrors for a while",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": 15,
+              "happiness": -4
+            },
+            "log": "You shaved by touch for a month. The nicks healed, and so did you."
+          }
+        ]
+      },
+      {
+        "label": "Ask what it knows (−15 sanity)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": -15,
+              "mag": 3
+            },
+            "log": "It told you. You wish it had blinked on time instead."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "maxStep": 9,
+      "maxSanity": 55
+    },
+    "tags": [
+      "listen",
+      "study"
+    ]
+  },
+  {
+    "id": "power_frayed_handwriting",
+    "title": "Notes in Your Own Hand",
+    "text": "There is a list on the table in your handwriting. You do not remember writing it. The last line says “good luck”.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Burn it and rest",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": 15,
+              "gold": -10
+            },
+            "log": "You slept for two days and paid a neighbour to keep the noise down."
+          }
+        ]
+      },
+      {
+        "label": "Follow the list (−15 sanity)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": -15,
+              "gold": 80
+            },
+            "log": "The list led to a loose brick and somebody else’s savings. You hope it was somebody else."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "maxStep": 9,
+      "maxSanity": 55
+    },
+    "tags": [
+      "record",
+      "deceive"
+    ]
+  },
+  {
+    "id": "power_frayed_name",
+    "title": "The Wrong Signature",
+    "text": "You sign for a parcel. The clerk looks at the name, then at you, and says nothing.",
+    "ageRange": [
+      16,
+      1000
+    ],
+    "weight": 8,
+    "cooldown": 5,
+    "choices": [
+      {
+        "label": "Spend time with people who know you",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": 15,
+              "health": -2
+            },
+            "log": "They told old stories until yours sounded right again. There was a lot of wine."
+          }
+        ]
+      },
+      {
+        "label": "Practise the new signature (−15 sanity)",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "sanity": -15,
+              "digestion": 25
+            },
+            "log": "By the end of the page it looked better than the old one."
+          }
+        ]
+      }
+    ],
+    "requires": {
+      "maxStep": 9,
+      "maxSanity": 55
+    },
+    "tags": [
+      "perform",
+      "teach"
     ]
   },
   {

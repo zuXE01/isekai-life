@@ -17,8 +17,11 @@ export const RARE_BY_DESIGN = new Set([
   'ascend_heros_calling', // Hero plus Calamity kill and 70 karma.
   'ascend_crowning', // All three dungeon cores and -70 karma.
 ])
+// The simulated player settles before Step 4. paths.test.ts plays every one of these cards.
+const climbs = /^climb_/
 const milestones = new Set(['magic_mana_stirs','goblin_instinct','slime_instinct','evolve_slime','evolve_goblin'])
 export function targets(r: SimReport): Targets {
+  const unseen = r.neverSeen.filter(id => !climbs.test(id))
   const pct = (n: number) => 100*n/r.lives.count
   const ranks = Object.entries(r.guild.rankCounts)
   const above = (names: string[]) => pct(ranks.reduce((sum,[id,n]) => sum+(names.includes(id)?n:0),0))*100/(r.guild.joinedPct || 1)
@@ -34,8 +37,8 @@ export function targets(r: SimReport): Targets {
     heirs:[r.people.heirPct,3,12],
     peakGold:[r.economy.medianPeakGold,200,5000],
     endings:[Object.keys(r.endings).filter(id=>id!=='none').length,25,Infinity],
-    unseen:[r.neverSeen.length,0,3],
-    unlisted:[r.neverSeen.filter(id=>!RARE_BY_DESIGN.has(id)).length,0,0],
+    unseen:[unseen.length,0,3],
+    unlisted:[unseen.filter(id=>!RARE_BY_DESIGN.has(id)).length,0,0],
     frequent:[pct(Math.max(0,...Object.entries(r.eventLives).filter(([id])=>!milestones.has(id)).map(([,n])=>n))),0,60],
     advancedJob:[r.deep.advancedJobPct,8,100],
     homeOwner:[r.economy.homeOwnerPct,20,100],

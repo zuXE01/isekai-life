@@ -4,7 +4,7 @@
     "dungeon": "mossgrave_hollow",
     "floor": 5,
     "name": "the Fungal Matron",
-    "text": "the Fungal Matron guards the path onward, its presence filling the chamber.",
+    "text": "She fills the cave wall to wall, and every breath she lets out is spores. All of her grows from one pale stalk.",
     "power": 60,
     "gold": 75,
     "trick": {
@@ -18,11 +18,11 @@
     "dungeon": "mossgrave_hollow",
     "floor": 10,
     "name": "Grubking Olm",
-    "text": "Grubking Olm guards the path onward, its presence filling the chamber.",
+    "text": "He sits on a throne of stolen spoons. One of them is holding up all the others, and he has forgotten which.",
     "power": 100,
     "gold": 150,
     "trick": {
-      "label": "Turn the furnace draft",
+      "label": "Pull out the right spoon",
       "stat": "luk",
       "dc": 42
     }
@@ -32,12 +32,12 @@
     "dungeon": "mossgrave_hollow",
     "floor": 15,
     "name": "the Hollow Heart",
-    "text": "the Hollow Heart guards the path onward, its presence filling the chamber.",
+    "text": "It beats once a minute, and the whole cave flinches. There is nothing inside it. It would like you to check.",
     "power": 140,
     "gold": 225,
     "item": "heroic_starmetal_sword",
     "trick": {
-      "label": "Follow the ashfall backward",
+      "label": "Slip past between beats",
       "stat": "luk",
       "dc": 43
     }
@@ -47,11 +47,11 @@
     "dungeon": "drowned_archive",
     "floor": 5,
     "name": "the Ink Eel",
-    "text": "the Ink Eel guards the path onward, its presence filling the chamber.",
+    "text": "It writes its name in the water, then waits for you to be impressed. It was a court scribe’s pen once, and it misses manners.",
     "power": 65,
     "gold": 225,
     "trick": {
-      "label": "Offer a measured salute",
+      "label": "Praise its handwriting",
       "stat": "cha",
       "dc": 41
     }
@@ -61,11 +61,11 @@
     "dungeon": "drowned_archive",
     "floor": 10,
     "name": "Chief Librarian Vesk",
-    "text": "Chief Librarian Vesk guards the path onward, its presence filling the chamber.",
+    "text": "He drowned at his desk and finished his shift. The tallest bookcase in the library leans over him on one swollen wedge.",
     "power": 110,
     "gold": 450,
     "trick": {
-      "label": "Strike where the bell is silent",
+      "label": "Topple the bookcase",
       "stat": "str",
       "dc": 42
     }
@@ -75,12 +75,12 @@
     "dungeon": "drowned_archive",
     "floor": 15,
     "name": "the Wet Index",
-    "text": "the Wet Index guards the path onward, its presence filling the chamber.",
+    "text": "Every book in the library is listed on its skin. The ink has run, and it no longer knows where anything goes.",
     "power": 155,
     "gold": 675,
     "item": "heroic_dragonbone_spear",
     "trick": {
-      "label": "Read the old catalogue aloud",
+      "label": "Dry the ink with a spell",
       "stat": "mag",
       "dc": 43
     }
@@ -90,11 +90,11 @@
     "dungeon": "drowned_archive",
     "floor": 20,
     "name": "a Choir of Pages",
-    "text": "a Choir of Pages guards the path onward, its presence filling the chamber.",
+    "text": "Four hundred loose pages sing in four hundred voices. They stop between verses to see if anyone is clapping.",
     "power": 200,
     "gold": 900,
     "trick": {
-      "label": "Offer a measured salute",
+      "label": "Start the applause",
       "stat": "cha",
       "dc": 44
     }
@@ -104,11 +104,11 @@
     "dungeon": "drowned_archive",
     "floor": 25,
     "name": "the Margin Beast",
-    "text": "the Margin Beast guards the path onward, its presence filling the chamber.",
+    "text": "It lives in the white space and eats whatever is written near it. It has only climbed halfway out of its book.",
     "power": 245,
     "gold": 1125,
     "trick": {
-      "label": "Strike where the bell is silent",
+      "label": "Slam the book shut",
       "stat": "str",
       "dc": 45
     }
@@ -118,12 +118,12 @@
     "dungeon": "drowned_archive",
     "floor": 30,
     "name": "the Last Reader",
-    "text": "the Last Reader guards the path onward, its presence filling the chamber.",
+    "text": "She has read everything here twice. She looks up at you the way a starving man looks at bread.",
     "power": 290,
     "gold": 1350,
     "item": "heroic_dragonbone_spear",
     "trick": {
-      "label": "Read the old catalogue aloud",
+      "label": "Write her a new ending",
       "stat": "mag",
       "dc": 46
     }
@@ -133,11 +133,11 @@
     "dungeon": "cinderdeep",
     "floor": 5,
     "name": "the Ash Warden",
-    "text": "the Ash Warden guards the path onward, its presence filling the chamber.",
+    "text": "He has guarded this gate since before there was a fire behind it. Nobody has said good morning to him in all that time.",
     "power": 70,
     "gold": 600,
     "trick": {
-      "label": "Offer a measured salute",
+      "label": "Say good morning",
       "stat": "cha",
       "dc": 41
     }
@@ -147,11 +147,11 @@
     "dungeon": "cinderdeep",
     "floor": 10,
     "name": "Twin Kilns",
-    "text": "Twin Kilns guards the path onward, its presence filling the chamber.",
+    "text": "One breathes in while the other breathes out. They share a single chimney, and they have never once agreed about it.",
     "power": 120,
     "gold": 1200,
     "trick": {
-      "label": "Strike where the bell is silent",
+      "label": "Block the flue",
       "stat": "str",
       "dc": 42
     }
@@ -161,12 +161,12 @@
     "dungeon": "cinderdeep",
     "floor": 15,
     "name": "the Slag Knight",
-    "text": "the Slag Knight guards the path onward, its presence filling the chamber.",
+    "text": "The mountain poured him by mistake and he put himself in charge. The orders on his breastplate are in a language he cannot read.",
     "power": 170,
     "gold": 1800,
     "item": "heroic_starmetal_sword",
     "trick": {
-      "label": "Read the old catalogue aloud",
+      "label": "Read him his orders",
       "stat": "mag",
       "dc": 43
     }
@@ -176,11 +176,11 @@
     "dungeon": "cinderdeep",
     "floor": 20,
     "name": "Mother of Embers",
-    "text": "Mother of Embers guards the path onward, its presence filling the chamber.",
+    "text": "Every spark in the mountain is her child, and she knows them all by name. She asks if you wiped your feet.",
     "power": 220,
     "gold": 2400,
     "trick": {
-      "label": "Offer a measured salute",
+      "label": "Say sorry and wipe your feet",
       "stat": "cha",
       "dc": 44
     }
@@ -190,11 +190,11 @@
     "dungeon": "cinderdeep",
     "floor": 25,
     "name": "the Forgotten Forge",
-    "text": "the Forgotten Forge guards the path onward, its presence filling the chamber.",
+    "text": "The hammers are still working. Nobody told them the smiths went home. One old belt drives them all, and it is fraying.",
     "power": 270,
     "gold": 3000,
     "trick": {
-      "label": "Strike where the bell is silent",
+      "label": "Snap the drive belt",
       "stat": "str",
       "dc": 45
     }
@@ -204,12 +204,12 @@
     "dungeon": "cinderdeep",
     "floor": 30,
     "name": "the Glass Wyrm",
-    "text": "the Glass Wyrm guards the path onward, its presence filling the chamber.",
+    "text": "You can see straight through it to the bones of its last visitor. It hums as it moves, and the high notes make it wince.",
     "power": 320,
     "gold": 3600,
     "item": "heroic_starmetal_sword",
     "trick": {
-      "label": "Read the old catalogue aloud",
+      "label": "Find the note that cracks it",
       "stat": "mag",
       "dc": 46
     }
@@ -219,11 +219,11 @@
     "dungeon": "cinderdeep",
     "floor": 35,
     "name": "Ninefold Bell",
-    "text": "Ninefold Bell guards the path onward, its presence filling the chamber.",
+    "text": "It rings for the dead, and it has started on your name. It needs nine strokes to finish, and it hates to lose count.",
     "power": 370,
     "gold": 4200,
     "trick": {
-      "label": "Offer a measured salute",
+      "label": "Talk over the count",
       "stat": "cha",
       "dc": 47
     }
@@ -233,11 +233,11 @@
     "dungeon": "cinderdeep",
     "floor": 40,
     "name": "the Sleeping Crown",
-    "text": "the Sleeping Crown guards the path onward, its presence filling the chamber.",
+    "text": "A crown lies on a stone pillow, snoring. Something large sleeps underneath. Every snore loosens a little more of the roof.",
     "power": 420,
     "gold": 4800,
     "trick": {
-      "label": "Strike where the bell is silent",
+      "label": "Bring down the ceiling",
       "stat": "str",
       "dc": 48
     }
@@ -247,12 +247,12 @@
     "dungeon": "cinderdeep",
     "floor": 45,
     "name": "the Burnt Saint",
-    "text": "the Burnt Saint guards the path onward, its presence filling the chamber.",
+    "text": "They burned the saint three times and the saint forgave them twice. The prayer on the robe stops where the fire reached it.",
     "power": 470,
     "gold": 5400,
     "item": "heroic_starmetal_sword",
     "trick": {
-      "label": "Read the old catalogue aloud",
+      "label": "Finish the prayer",
       "stat": "mag",
       "dc": 49
     }
@@ -262,12 +262,12 @@
     "dungeon": "cinderdeep",
     "floor": 50,
     "name": "the Heart of Cinderdeep",
-    "text": "the Heart of Cinderdeep guards the path onward, its presence filling the chamber.",
+    "text": "The mountain has a pulse, and here it is. It has watched you come down fifty floors. It would like to know who you are.",
     "power": 520,
     "gold": 6000,
     "item": "heroic_dragonbone_spear",
     "trick": {
-      "label": "Offer a measured salute",
+      "label": "Tell it your name",
       "stat": "cha",
       "dc": 50
     }
@@ -277,7 +277,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 5,
     "name": "Queen Waxwing",
-    "text": "Queen Waxwing blocks the descent through The Hanging Orchard.",
+    "text": "She wears a gown of ten thousand bees and none of them are sitting still. The hive behind her throne is dry as paper.",
     "power": 40,
     "gold": 90,
     "trick": {
@@ -291,7 +291,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 10,
     "name": "The Pruning Man",
-    "text": "The Pruning Man blocks the descent through The Hanging Orchard.",
+    "text": "He takes a little off the top of everything. His shears have not been oiled in years, and neither has he.",
     "power": 60,
     "gold": 180,
     "trick": {
@@ -305,7 +305,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 15,
     "name": "Thirteen Crows",
-    "text": "Thirteen Crows blocks the descent through The Hanging Orchard.",
+    "text": "You count twelve. The thirteenth is behind you, wearing a child’s mitten. They have been lost for a long time.",
     "power": 80,
     "gold": 270,
     "item": "heroic_dragonbone_spear",
@@ -320,7 +320,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 20,
     "name": "Grandfather Pear",
-    "text": "Grandfather Pear blocks the descent through The Hanging Orchard.",
+    "text": "He tells the same story to everyone who climbs him. Half of him is a different tree, and that half never laughs.",
     "power": 100,
     "gold": 360,
     "trick": {
@@ -334,7 +334,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 25,
     "name": "Honeyed Horror",
-    "text": "Honeyed Horror blocks the descent through The Hanging Orchard.",
+    "text": "Something fell into the honey long ago and got used to it. The comb is all that holds it up.",
     "power": 120,
     "gold": 450,
     "trick": {
@@ -348,7 +348,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 30,
     "name": "The Root Bride",
-    "text": "The Root Bride blocks the descent through The Hanging Orchard.",
+    "text": "She has waited at the altar so long that she grew into it. Her ring finger is bare, and it is pointing at you.",
     "power": 140,
     "gold": 540,
     "item": "heroic_starmetal_sword",
@@ -363,7 +363,7 @@
     "dungeon": "the_hanging_orchard",
     "floor": 35,
     "name": "The Last Gardener",
-    "text": "The Last Gardener blocks the descent through The Hanging Orchard.",
+    "text": "He has buried every child this orchard forgot, and planted a tree for each. One hole is still empty. He looks at your pockets.",
     "power": 160,
     "gold": 630,
     "item": "heroic_dragonbone_spear",
@@ -378,7 +378,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 5,
     "name": "Copper Grin",
-    "text": "Copper Grin blocks the descent through Foundry of Masks.",
+    "text": "It was built to smile at visitors, and nobody built the part that stops. The jaw opens a little wider each time.",
     "power": 50,
     "gold": 120,
     "trick": {
@@ -392,7 +392,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 10,
     "name": "The Pourer",
-    "text": "The Pourer blocks the descent through Foundry of Masks.",
+    "text": "He pours a new face every hour and holds it up against yours. The crucible is full, and he is standing on one leg.",
     "power": 80,
     "gold": 240,
     "trick": {
@@ -406,7 +406,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 15,
     "name": "Blind Riveter",
-    "text": "Blind Riveter blocks the descent through Foundry of Masks.",
+    "text": "She finds her rivets by the ring of the anvil. She has just turned her head toward your heartbeat.",
     "power": 110,
     "gold": 360,
     "item": "heroic_starmetal_sword",
@@ -421,7 +421,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 20,
     "name": "Iron Widow",
-    "text": "Iron Widow blocks the descent through Foundry of Masks.",
+    "text": "She hangs from the ceiling on eight cables, mending a husband. He has been mended so often that he is mostly her.",
     "power": 140,
     "gold": 480,
     "trick": {
@@ -435,7 +435,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 25,
     "name": "Red Foreman",
-    "text": "Red Foreman blocks the descent through Foundry of Masks.",
+    "text": "He has not ended the shift in sixty years, because the bell never rang. He docks you an hour for arriving late.",
     "power": 170,
     "gold": 600,
     "trick": {
@@ -449,7 +449,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 30,
     "name": "The Skin of Steel",
-    "text": "The Skin of Steel blocks the descent through Foundry of Masks.",
+    "text": "It is a suit of armor with nobody in it. The seams glow red, and it is looking for someone about your size.",
     "power": 200,
     "gold": 720,
     "item": "heroic_dragonbone_spear",
@@ -464,7 +464,7 @@
     "dungeon": "foundry_of_masks",
     "floor": 35,
     "name": "Faceless Emperor",
-    "text": "Faceless Emperor blocks the descent through Foundry of Masks.",
+    "text": "He has ten thousand masks and wears a new one for every guest. He has never been told what is under them.",
     "power": 230,
     "gold": 840,
     "item": "heroic_starmetal_sword",
@@ -479,7 +479,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 5,
     "name": "Rope Dancer",
-    "text": "Rope Dancer blocks the descent through Cloudstep Abbey.",
+    "text": "She crosses the gorge on one rope and never looks down. She is looking at you now, and at the knot by your foot.",
     "power": 45,
     "gold": 105,
     "trick": {
@@ -493,7 +493,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 10,
     "name": "Ice Abbot",
-    "text": "Ice Abbot blocks the descent through Cloudstep Abbey.",
+    "text": "He has not moved since the first snow, and the altar froze to his hands. His breath still smells of incense.",
     "power": 70,
     "gold": 210,
     "trick": {
@@ -507,7 +507,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 15,
     "name": "Blue Talon",
-    "text": "Blue Talon blocks the descent through Cloudstep Abbey.",
+    "text": "The wind comes first, then the shadow, then the claws. She keeps glancing back at three blue eggs.",
     "power": 95,
     "gold": 315,
     "item": "heroic_dragonbone_spear",
@@ -522,7 +522,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 20,
     "name": "The Silent Brother",
-    "text": "The Silent Brother blocks the descent through Cloudstep Abbey.",
+    "text": "He took a vow of silence, and he means it for you as well. His hands move slowly, as if he is asking something.",
     "power": 120,
     "gold": 420,
     "trick": {
@@ -536,7 +536,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 25,
     "name": "Mist Shepherd",
-    "text": "Mist Shepherd blocks the descent through Cloudstep Abbey.",
+    "text": "His sheep are made of fog and there are always more of them. Each one that passes takes some of the path with it.",
     "power": 145,
     "gold": 525,
     "trick": {
@@ -550,7 +550,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 30,
     "name": "Bell Ringer Noll",
-    "text": "Bell Ringer Noll blocks the descent through Cloudstep Abbey.",
+    "text": "He rings once for every pilgrim who falls. He has already spat on his hands and taken hold of the rope.",
     "power": 170,
     "gold": 630,
     "item": "heroic_starmetal_sword",
@@ -565,7 +565,7 @@
     "dungeon": "cloudstep_abbey",
     "floor": 35,
     "name": "Saint of Falling Stars",
-    "text": "Saint of Falling Stars blocks the descent through Cloudstep Abbey.",
+    "text": "A star drops each time the saint forgets a line of the prayer. There are a great many holes in the floor.",
     "power": 195,
     "gold": 735,
     "item": "heroic_dragonbone_spear",
@@ -580,7 +580,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 5,
     "name": "Dust Collector",
-    "text": "Dust Collector blocks the descent through Vault of Sundials.",
+    "text": "It has collected the dust of nine kings and labelled every jar. There is an empty jar with today’s date on it.",
     "power": 45,
     "gold": 105,
     "trick": {
@@ -594,7 +594,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 10,
     "name": "The Gilt Jackal",
-    "text": "The Gilt Jackal blocks the descent through Vault of Sundials.",
+    "text": "He weighs every visitor against a coin and has never lost a bet. His teeth are gold. So is his judgment.",
     "power": 70,
     "gold": 210,
     "trick": {
@@ -608,7 +608,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 15,
     "name": "Saffron Seer",
-    "text": "Saffron Seer blocks the descent through Vault of Sundials.",
+    "text": "She breathes the smoke and describes your death in some detail. She frowns. The smoke has shifted, and so have you.",
     "power": 95,
     "gold": 315,
     "item": "heroic_starmetal_sword",
@@ -623,7 +623,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 20,
     "name": "Sandglass Knight",
-    "text": "Sandglass Knight blocks the descent through Vault of Sundials.",
+    "text": "Sand runs from his helmet to his boots. When the last grain lands he stops, turns over and starts again angry.",
     "power": 120,
     "gold": 420,
     "trick": {
@@ -637,7 +637,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 25,
     "name": "The Thirteenth Hour",
-    "text": "The Thirteenth Hour blocks the descent through Vault of Sundials.",
+    "text": "The clocks strike twelve and then keep going. The extra hour climbs out of the dial, and it has nowhere to be.",
     "power": 145,
     "gold": 525,
     "trick": {
@@ -651,7 +651,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 30,
     "name": "Vizier of Salt",
-    "text": "Vizier of Salt blocks the descent through Vault of Sundials.",
+    "text": "He dried up an entire river so that nobody could cross it to complain. He keeps his robes well clear of your waterskin.",
     "power": 170,
     "gold": 630,
     "item": "heroic_dragonbone_spear",
@@ -666,7 +666,7 @@
     "dungeon": "vault_of_sundials",
     "floor": 35,
     "name": "Queen Meridian",
-    "text": "Queen Meridian blocks the descent through Vault of Sundials.",
+    "text": "It is always noon where she is standing, and nobody in her court has slept. The great stone above her never blinks.",
     "power": 195,
     "gold": 735,
     "item": "heroic_starmetal_sword",
@@ -681,7 +681,7 @@
     "dungeon": "the_sinking_court",
     "floor": 5,
     "name": "Mud Bailiff",
-    "text": "Mud Bailiff blocks the descent through The Sinking Court.",
+    "text": "He rises out of the bog with a list of names. Yours is not on it, so he starts looking for a pen.",
     "power": 40,
     "gold": 90,
     "trick": {
@@ -695,7 +695,7 @@
     "dungeon": "the_sinking_court",
     "floor": 10,
     "name": "The Leech Clerk",
-    "text": "The Leech Clerk blocks the descent through The Sinking Court.",
+    "text": "He has a claim form for every drop of blood you own. He writes in red and runs out often.",
     "power": 60,
     "gold": 180,
     "trick": {
@@ -709,7 +709,7 @@
     "dungeon": "the_sinking_court",
     "floor": 15,
     "name": "Widow Nettles",
-    "text": "Widow Nettles blocks the descent through The Sinking Court.",
+    "text": "She has buried eleven husbands and one of them was guilty. Something under her veil is counting along.",
     "power": 80,
     "gold": 270,
     "item": "heroic_dragonbone_spear",
@@ -724,7 +724,7 @@
     "dungeon": "the_sinking_court",
     "floor": 20,
     "name": "Marsh Advocate",
-    "text": "Marsh Advocate blocks the descent through The Sinking Court.",
+    "text": "He has defended the swamp in court for three hundred years, and it has never paid him. He objects to your boots.",
     "power": 100,
     "gold": 360,
     "trick": {
@@ -738,7 +738,7 @@
     "dungeon": "the_sinking_court",
     "floor": 25,
     "name": "Juror Nine",
-    "text": "Juror Nine blocks the descent through The Sinking Court.",
+    "text": "Eight jurors are skeletons. The ninth is plump, and his pockets clink when he votes.",
     "power": 120,
     "gold": 450,
     "trick": {
@@ -752,7 +752,7 @@
     "dungeon": "the_sinking_court",
     "floor": 30,
     "name": "The Reed Judge",
-    "text": "The Reed Judge blocks the descent through The Sinking Court.",
+    "text": "The sentence comes before the trial here, to save time. He lifts a gavel made from the last person to appeal.",
     "power": 140,
     "gold": 540,
     "item": "heroic_starmetal_sword",
@@ -767,7 +767,7 @@
     "dungeon": "the_sinking_court",
     "floor": 35,
     "name": "The Unburied Verdict",
-    "text": "The Unburied Verdict blocks the descent through The Sinking Court.",
+    "text": "They hanged an innocent man and the verdict could not lie down. It has been walking the court ever since, asking to be corrected.",
     "power": 160,
     "gold": 630,
     "item": "heroic_dragonbone_spear",
@@ -782,7 +782,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 5,
     "name": "Hookhand Nell",
-    "text": "Hookhand Nell blocks the descent through Whalebone Harbor.",
+    "text": "She lost the hand to a fish and has been fishing for it since. Her line is already around your ankle.",
     "power": 50,
     "gold": 120,
     "trick": {
@@ -796,7 +796,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 10,
     "name": "The Barnacle Choir",
-    "text": "The Barnacle Choir blocks the descent through Whalebone Harbor.",
+    "text": "They cling to the pilings and sing in one flat, endless note. Your knees have started to agree with it.",
     "power": 80,
     "gold": 240,
     "trick": {
@@ -810,7 +810,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 15,
     "name": "Old Keel",
-    "text": "Old Keel blocks the descent through Whalebone Harbor.",
+    "text": "The ship sank and the keel walked home without it. It creaks when it turns, and one old pin does most of the work.",
     "power": 110,
     "gold": 360,
     "item": "heroic_starmetal_sword",
@@ -825,7 +825,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 20,
     "name": "The Pearl Diver",
-    "text": "The Pearl Diver blocks the descent through Whalebone Harbor.",
+    "text": "She has held her breath for forty years. The pearls in her basket all have pupils.",
     "power": 140,
     "gold": 480,
     "trick": {
@@ -839,7 +839,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 25,
     "name": "Captain Brine",
-    "text": "Captain Brine blocks the descent through Whalebone Harbor.",
+    "text": "He went down with his ship, then came back up to complain about the crew. He has never let a rival’s flag sail past.",
     "power": 170,
     "gold": 600,
     "trick": {
@@ -853,7 +853,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 30,
     "name": "Six Black Sails",
-    "text": "Six Black Sails blocks the descent through Whalebone Harbor.",
+    "text": "They are always on the horizon, and the horizon is getting closer. Nobody is aboard. Only the wind is steering.",
     "power": 200,
     "gold": 720,
     "item": "heroic_dragonbone_spear",
@@ -868,7 +868,7 @@
     "dungeon": "whalebone_harbor",
     "floor": 35,
     "name": "The Harbor Maw",
-    "text": "The Harbor Maw blocks the descent through Whalebone Harbor.",
+    "text": "What you took for the harbor closes behind you. The tide is going out, and it is going down a throat.",
     "power": 230,
     "gold": 840,
     "item": "heroic_starmetal_sword",

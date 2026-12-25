@@ -107,6 +107,10 @@ describe('Powers and progression',()=>{
       const uid=g.life.inventory.find(i=>i.arcane?.step===step)!.uid
       act({type:'drink',uid})
       expect(g.life.path?.step).toBe(step)
+      if(step<5){
+        expect(g.pending).toEqual(['climb_'+id+'_'+step])
+        g=resolveChoice(g,c,1).state
+      }
       for(let i=0;i<10;i++)act({type:'embody'})
       g=deserialize(serialize(g))!
     }

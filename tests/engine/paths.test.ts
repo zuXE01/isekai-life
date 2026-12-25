@@ -195,3 +195,90 @@ describe('One pathway per life', () => {
     expect(pathsInTrain(drunk)).toEqual(['gambler'])
   })
 })
+
+describe('The climb past Step 5', () => {
+  const vial = (pathId: string, step: number, itemId = 'elixir') => ({ uid: 'v1', itemId, years: 0, arcane: { pathId, step } })
+  const at = (pathId: string, step: number, extra: object = {}) => makeState({
+    life: makeLife({ age: 40, path: { pathId, step, digestion: 100 }, sanity: 100, ...extra }),
+  })
+
+  it.each(content.paths.map((path) => path.id))('gives %s its own names and roles, and a story for every late step', (id) => {
+    const path = content.paths.find((entry) => entry.id === id)!
+    const others = content.paths.filter((entry) => entry.id !== id).flatMap((entry) => entry.steps.map((step) => step.title))
+    expect(new Set(path.steps.map((step) => step.title)).size).toBe(10)
+    expect(path.steps.filter((step) => others.includes(step.title) || step.title.includes(path.name + ' ·'))).toEqual([])
+    expect(new Set(path.steps.map((step) => step.role)).size).toBeGreaterThan(1)
+    for (const step of [4, 3, 2, 1, 0]) {
+      const drunk = performAction(at(id, step + 1, { inventory: [vial(id, step)] }), content, { type: 'drink', uid: 'v1' }).state
+      expect(drunk.pending).toContain(`climb_${id}_${step}`)
+      const card = content.eventsById.get(`climb_${id}_${step}`)!
+      expect(card.title).toBe(path.steps.find((entry) => entry.step === step)!.title)
+      expect(card.choices.length).toBeGreaterThan(1)
+    }
+  })
+
+  it('matches class roles to the class', () => {
+    const tags = (id: string) => content.paths.find((path) => path.id === id)!.steps.flatMap((step) => step.roleTags)
+    expect(tags('living_forge')).toContain('craft')
+    expect(tags('silent_choir')).toContain('perform')
+    expect(tags('divine_grace')).toContain('aid')
+    expect(tags('abyss')).toContain('deceive')
+    expect(tags('divine_grace')).not.toContain('gamble')
+  })
+
+  it('charges sanity for the late steps and says so on the button', () => {
+    const state = at('ember', 5, { inventory: [vial('ember', 4)] })
+    expect(availableActions(state, content).find((option) => option.action.type === 'drink')?.label).toContain('−20 sanity')
+    expect(performAction(state, content, { type: 'drink', uid: 'v1' }).state.life.sanity).toBe(80)
+  })
+
+  it('keeps the godhood endings for Steps 1 and 0, on every pathway', () => {
+    for (const { id } of content.paths) {
+      const ending = (step: number) => pickEnding({ ...at(id, step).life, deathCause: 'old_age' }, content).id
+      expect(ending(5)).not.toBe('a_step_from_godhood')
+      expect(ending(1)).toBe('a_step_from_godhood')
+      expect(ending(0)).toBe('the_last_step')
+    }
+  })
+
+  it('starts an heir no higher than Step 6, at 16 or later, even from an older save', () => {
+    const child = makePerson({ id: 'child', role: 'child', bornAt: 60 })
+    const parent = makeLife({ alive: false, age: 70, path: { pathId: 'ember', step: 0, digestion: 100 }, people: [child] })
+    const heir = continueAsHeir(makeState({ life: parent, endingId: 'ordinary_life' }), child.id, content)
+    expect(heir.life.inventory[0]!.arcane).toEqual({ pathId: 'ember', step: 6 })
+    const old = (age: number) => makeState({ life: makeLife({ age, inventory: [vial('ember', 0, 'essence')] }) })
+    expect(() => performAction(old(10), content, { type: 'drink', uid: 'v1' })).toThrow('Needs age 16')
+    expect(performAction(old(16), content, { type: 'drink', uid: 'v1' }).state.life.path?.step).toBe(6)
+  })
+})
+
+describe('Sanity and the church', () => {
+  const ids = (state: ReturnType<typeof makeState>, prefix: string) =>
+    eligibleEvents(state, content).map((event) => event.id).filter((id) => id.startsWith(prefix))
+  const on = (pathId: string, extra: object = {}) => makeState({
+    life: makeLife({ age: 30, path: { pathId, step: 7, digestion: 0 }, sanity: 100, ...extra }),
+  })
+
+  it('brings strange days only when sanity runs low, with a way to recover', () => {
+    expect(ids(on('ember'), 'power_frayed_')).toEqual([])
+    const cards = ids(on('ember', { sanity: 50 }), 'power_frayed_')
+    expect(cards).toHaveLength(3)
+    for (const id of cards) {
+      const state = { ...on('ember', { sanity: 50 }), pending: [id] }
+      expect(resolveChoice(state, content, 0).state.life.sanity).toBeGreaterThan(50)
+      expect(resolveChoice(state, content, 1).state.life.sanity).toBeLessThan(50)
+    }
+  })
+
+  it('sends church hunters after every pathway, and they come back', () => {
+    for (const { id } of content.paths) expect(ids(on(id), 'power_church_hunters_')).toHaveLength(1)
+    const [card] = ids(on('silent_choir'), 'power_church_hunters_')
+    const state = { ...on('silent_choir'), pending: [card!] }
+    const fled = resolveChoice(state, content, 0).state
+    expect(fled.chains.map((chain) => chain.id)).toContain('power_church_return')
+    const examined = resolveChoice(state, content, 1).state
+    expect(examined.chains).toEqual([])
+    expect(examined.life.sanity).toBe(80)
+    expect(content.eventsById.get('power_church_return')!.choices.length).toBeGreaterThan(1)
+  })
+})

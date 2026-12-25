@@ -331,16 +331,19 @@
   {
     "id": "a_step_from_godhood",
     "title": "A Step from Godhood",
-    "text": "You reached the final step. What came next remains beyond every witness.",
+    "text": "One step remained. You stood at the edge of it for a long time, and the world held its breath with you.",
     "priority": 78,
     "requires": {
-      "onPath": [
-        "chronicler",
-        "masked_one",
-        "gambler",
-        "ember"
-      ],
-      "maxStep": 5
+      "maxStep": 1
+    }
+  },
+  {
+    "id": "the_last_step",
+    "title": "The Last Step",
+    "text": "You climbed until there was nothing left to climb. People still leave an empty chair for you, in case gods get tired.",
+    "priority": 93,
+    "requires": {
+      "maxStep": 0
     }
   },
   {
