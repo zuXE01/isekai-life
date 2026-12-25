@@ -20,6 +20,7 @@ import duelists from './duelists.json'
 import items from './items.json'
 import { regalia } from './regalia'
 import { arsenal } from './arsenal'
+import { keeperEvents } from './keepers'
 import bosses from './bosses.json'
 import racePaths from './racePaths.json'
 import evolutions from './evolutions.json'
@@ -110,6 +111,7 @@ export function loadContent(): Content {
     ...parse('events/goddess.json', z.array(GameEventSchema), goddessEvents),
     ...parse('events/earth.json', z.array(GameEventSchema), earthEvents),
     ...parse('events/secrets.json', z.array(GameEventSchema), secretEvents),
+    ...parse('keepers.ts', z.array(GameEventSchema), keeperEvents),
   ]
   const events = parsedEvents.map((event) => ({
     ...event,

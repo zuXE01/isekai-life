@@ -45,7 +45,7 @@ export const regalia: Item[] = (['armor','accessory'] as const).flatMap(slot =>
       return {
         id: slot + '_' + name.toLowerCase().replaceAll(' ', '_'), name, slot, gearRank,
         text: relic ? 'World-class ' + slot + '.' : forms[slot][i % 5],
-        shop: true, minRank: tier < 7 ? gearRank as Item['minRank'] : 'S+',
+        shop: !relic, minRank: tier < 7 ? gearRank as Item['minRank'] : 'S+',
         price: relic ? 7500 + 250 * i : [30,75,155,335,685,1305,1900,2650,3450,4400][tier] + i * (tier + 1),
         ...(armor && { guard: relic ? 12 : tier + 1 }),
         bonus: { stat: stats[primary], amount },

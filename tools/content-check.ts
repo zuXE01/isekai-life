@@ -408,7 +408,7 @@ export function checkContent(content: Content): string[] {
   }
 
   for (const e of content.events) {
-    const engineQueued = content.skills.some(s=>s.id.startsWith("lesson_") && e.id==="visit_"+s.id) || /^(magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|business_trouble|evolve_(slime|goblin)|(slime|goblin)_instinct|goddess_bargain|epilogue_.*)$/.test(e.id)
+    const engineQueued = e.tags?.includes('keeper') || content.skills.some(s=>s.id.startsWith("lesson_") && e.id==="visit_"+s.id) || /^(magic_mana_stirs|magic_near_death|magic_spring|magic_goddess_whisper|magic_cheat_flare|path_losing_control|business_trouble|evolve_(slime|goblin)|(slime|goblin)_instinct|goddess_bargain|epilogue_.*)$/.test(e.id)
     if (e.chainOnly && !chained.has(e.id) && !engineQueued) problems.push(`event "${e.id}" is chainOnly but no chainEvent references it`)
     if (!e.chainOnly) {
       const candidates = content.races.filter(
@@ -427,8 +427,8 @@ export function checkContent(content: Content): string[] {
       problems.push(`event "${e.id}": needs at least one always-open choice (no requires, no manaCost)`)
     }
     for (const c of e.choices) {
-      if (c.check === undefined && (c.outcomes === undefined || c.outcomes.length === 0)) {
-        problems.push(`event "${e.id}": choice "${c.label}" has neither a check nor outcomes`)
+      if (c.check === undefined && c.fight === undefined && (c.outcomes === undefined || c.outcomes.length === 0)) {
+        problems.push(`event "${e.id}": choice "${c.label}" has neither a check, a fight nor outcomes`)
       }
     }
   }

@@ -30,12 +30,13 @@ it('ships a separate 16px icon for each new item', () => {
   expect(new Set(icons).size).toBe(520)
 })
 
-it('gates world gear at S+ and stacks guard, primary and secondary bonuses', () => {
-  const world = (rank: 'S' | 'S+') => eligibleStock(makeLife({
-    guild: { guildId:'lantern_guild', rank, reputation:100 },
-  }), content).filter(item => item.gearRank === 'World')
-  expect(world('S')).toHaveLength(0)
-  const items = world('S+')
+it('keeps world gear out of the shop and stacks guard, primary and secondary bonuses', () => {
+  const stock = eligibleStock(makeLife({
+    guild: { guildId:'lantern_guild', rank:'S+', reputation:100 },
+  }), content)
+  expect(stock.filter(item => item.gearRank === 'SSS+')).toHaveLength(50)
+  expect(stock.filter(item => item.gearRank === 'World')).toEqual([])
+  const items = regalia.filter(item => item.gearRank === 'World')
   expect(items).toHaveLength(20)
   const life = makeLife({
     stats: {str:10,mag:10},

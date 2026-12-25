@@ -26,12 +26,11 @@ it('supplies a distinct 16px icon for every weapon including legacy gear', () =>
   expect(new Set(images).size).toBe(weapons.length)
 })
 
-it('unlocks all weapons at S+ and applies each scaling percentage in combat', () => {
+it('unlocks every weapon but the World ones at S+ and applies each scaling percentage in combat', () => {
   const guild = { guildId: 'adventurers', rank: 'S+' as const, reputation: 100 }
   const stock = eligibleStock(makeLife({ guild }), content)
-  expect(eligibleStock(makeLife({ guild: { ...guild, rank: 'S' } }), content).some(i => i.weaponRank === 'World')).toBe(false)
   for (const item of arsenal) {
-    expect(stock.some(i => i.id === item.id)).toBe(true)
+    expect(stock.some(i => i.id === item.id)).toBe(item.weaponRank !== 'World')
     const life = makeLife({
       stats: { str: 100, luk: 100, mag: 100 },
       inventory: [{ uid: 'i1', itemId: item.id, years: 0 }],

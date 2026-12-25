@@ -58,7 +58,7 @@ export const arsenal: Item[] = tiers.flatMap(([weaponRank, material, titles], ti
 relics.forEach(([name, weaponType, stat], i) => {
   arsenal.push({
     id: 'world_' + weaponType, name, slot: 'weapon', weaponType,
-    text: `One of the ten world-class weapons.`, shop: true, minRank: 'S+',
+    text: `One of the ten world-class weapons.`, shop: false, minRank: 'S+',
     weaponRank: 'World', material: 'aetherite', grade: 'heroic',
     stat, power: 78, scaling: 18 + i, price: 7500 + 250 * i,
   })
