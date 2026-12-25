@@ -70,3 +70,13 @@ it('says when an old save could not be read, until it is let go',()=>{
   expect(slots.lost()).toBe(false)
   expect(createSlots(store().db).lost()).toBe(false)
 })
+it('keeps telling you about an old save after slot 1 is deleted', () => {
+  const { db } = store()
+  db.setItem('isekai-life/save', '{"version":500}')
+  const slots = createSlots(db)
+  slots.remove(1)
+  expect(slots.lost()).toBe(true)
+  slots.clearAll()
+  expect(slots.lost()).toBe(false)
+  expect(db.getItem('isekai-life/slot/1/backup')).toBeNull()
+})

@@ -81,7 +81,8 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'> &
   }
   function remove(n: Slot) {
     db.removeItem(key(n))
-    db.removeItem(key(n) + '/backup')
+    // Slot 1's backup may be the old save the title screen still offers to delete.
+    if (n !== 1 || !lost()) db.removeItem(key(n) + '/backup')
   }
   /** A save from before slots existed that could not be opened. It is still in storage. */
   const lost = () => {
@@ -93,6 +94,7 @@ export function createSlots(db: Pick<Storage,'getItem'|'setItem'|'removeItem'> &
     db.removeItem('isekai-life/save')
   }
   function clearAll() {
+    forgetLost()
     numbers.forEach(remove)
     for (const k of [account,account+'/backup','isekai-life/save','isekai-life/save-backup']) db.removeItem(k)
   }

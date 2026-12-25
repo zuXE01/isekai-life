@@ -1,4 +1,4 @@
-import { makePerson } from './people'
+import { makePerson, writeBack } from './people'
 import { activeArcs, fadeArc, startArcs } from './arcs'
 import { meetsRequires } from './conditions'
 import { eligibleSeed, seedExpired } from './seeds'
@@ -24,6 +24,10 @@ export function storyStep(state: GameState, content: Content, rng: Rng, limit = 
   // Once the lost day is back, the lantern and the villains have nothing left to want.
   if (next.world.flags.tomorrow_came) {
     for (const { id } of activeArcs(next)) {
+      if (id === 'unsigner') {
+        const { life, logs } = writeBack(next.life)
+        next = { ...next, life: { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] } }
+      }
       const kind = content.arcs.find((arc) => arc.id === id)?.kind
       if (kind === 'villain' || kind === 'mystery') next = fadeArc(next, id)
     }

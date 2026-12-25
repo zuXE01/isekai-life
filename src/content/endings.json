@@ -177,6 +177,17 @@
     }
   },
   {
+    "id": "further_down_the_road",
+    "title": "Further Down the Road",
+    "text": "Nobody saw you leave. Now and then a traveller mentions somebody ahead of them on the road, in no hurry at all, who waved.",
+    "priority": 27,
+    "requires": {
+      "deathCause": [
+        "departed"
+      ]
+    }
+  },
+  {
     "id": "footnote_to_a_legend",
     "title": "A Footnote to a Legend",
     "text": "You stood in front of somebody out of a story and told them no. The story went on. It mentions you, though, and gets your name right.",

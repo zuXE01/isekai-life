@@ -1,5 +1,5 @@
 import { ages, yearsLost } from './ageing'
-import { betrothed, fillNames, livingWithRole, makePerson, withAffinity } from './people'
+import { betrothed, fillNames, livingWithRole, makePerson, withAffinity, writeBack } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
 import { addItem, reduceLoss } from './gear'
@@ -90,10 +90,10 @@ export function applyEffects(
     const target = livingWithRole(next, 'friend')[0] ?? livingWithRole(next, 'sibling')[0]
     if (target) next = { ...next, unwritten: target, people: next.people.filter((p) => p !== target) }
   }
-  if (effects.rewrite && next.unwritten) {
-    const { unwritten, ...rest } = next
-    next = { ...rest, people: [...next.people, { ...unwritten, inParty: false, affinity: clamp(unwritten.affinity + 20, -100, 100) }] }
-    logs.push(`${unwritten.name} is at the door, asking why you look like that.`)
+  if (effects.rewrite) {
+    const back = writeBack(next)
+    next = back.life
+    logs.push(...back.logs)
   }
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)

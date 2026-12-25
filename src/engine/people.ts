@@ -39,6 +39,17 @@ function pickName(life: Life, content: Content, rng: Rng, sex: 'm' | 'f'): strin
 /** A new person in this life's frame. The id is the next free `p<n>`. */
 import { face,inheritedFace } from './appearance'
 
+/** Put whoever was unwritten back where they were. */
+export function writeBack(life: Life): { life: Life; logs: string[] } {
+  if (!life.unwritten) return { life, logs: [] }
+  const { unwritten, ...rest } = life
+  const affinity = Math.min(100, unwritten.affinity + 20)
+  return {
+    life: { ...rest, people: [...rest.people, { ...unwritten, inParty: false, affinity }] },
+    logs: [`${unwritten.name} is at the door, asking why you look like that.`],
+  }
+}
+
 export function makePerson(
   life: Life,
   content: Content,

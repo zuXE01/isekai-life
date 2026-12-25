@@ -31,14 +31,9 @@ The notable characters and enemies in Isekai Life, taken from `src/content` and 
 | The glassblower | Started the glass rain by trying to bottle her mother's singing | Glass Rain |
 | The demon lord | A missing adventurer who returns with an army. Raises dungeon danger by 25% until the last stand. Has no name | World history |
 | Pudding | The slime you can name as a child | Childhood card |
+| Wendell Oake, the One True Hero | Walked down centuries ago and has held the door shut since. Tired and glad of company | The Void, at the end of the road |
 
 Parents, siblings, friends, rivals, lovers, spouses and children are also characters, but each life makes new ones, so they have no fixed names.
-
-### Planned
-
-| Character | Who they are |
-|---|---|
-| The One True Hero | Walked down centuries ago and has held the door shut since. Tired and glad of company |
 
 ## Masters (in the game)
 
@@ -265,11 +260,10 @@ Each guards one world-class item. You can talk, bargain, fight or walk away.
 
 | Group | Count | Status |
 |---|---|---|
-| Story characters | 21 | In the game |
+| Story characters | 22 | In the game |
 | Masters | 20 | In the game |
 | Duelists | 9 | In the game |
 | Dungeon bosses | 61 | In the game |
 | World bosses | 15 | In the game |
 | Mythical creatures | 30 | In the game |
 | Keepers | 30 | In the game |
-| The Hero | 1 | Planned |

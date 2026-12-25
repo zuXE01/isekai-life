@@ -219,3 +219,32 @@ describe('people and places', () => {
     for (const { festivals } of content.kingdoms) for (const { name } of festivals ?? []) expect(name).toMatch(/^[A-Z]/)
   })
 })
+
+describe('what the last review found', () => {
+  it('gives back whoever was crossed out when the Hero goes home', () => {
+    const friend = makePerson({ id: 'p1', name: 'Odalys', role: 'friend' })
+    const arcs = [{ id: 'unsigner', beat: 1, nextAt: 34, branch: {} }]
+    const life = makeLife({ age: 31, health: 100, arcs, people: [], unwritten: friend })
+    const after = (ended: boolean) => storyStep(makeState({ life: { ...life, arcs: arcs.map((a) => ({ ...a, ended })) }, world: world({ tomorrow_came: true }), pending: [] }), content, createRng(2)).state.life
+    const home = after(false)
+    expect(home.unwritten).toBeUndefined()
+    expect(home.people.map((p) => p.name)).toContain('Odalys')
+    expect(home.log.at(-1)!.text).toContain('Odalys is at the door')
+    // Someone given up for good stays gone.
+    expect(after(true).unwritten?.name).toBe('Odalys')
+  })
+  it('sends a letter and no ghost from a parent who is not dead', () => {
+    const child = makePerson({ id: 'p1', role: 'child', bornAt: 10 })
+    const arcs = [{ id: 'cult', beat: 0, nextAt: 50, branch: {} }]
+    const kinds = (deathCause: string) => continueAsHeir({ ...makeState({ life: makeLife({ age: 40, alive: false, deathCause, people: [child], arcs }) }), endingId: 'ordinary_life' }, 'p1', content).chains.map((c) => c.id).join()
+    expect(kinds('old_age')).toContain('ghost')
+    for (const cause of ['the_door', 'departed']) {
+      expect(kinds(cause)).not.toContain('ghost')
+      expect(kinds(cause)).toContain('letter')
+    }
+  })
+  it('has an ending for walking away', () => {
+    const life = makeLife({ alive: false, deathCause: 'departed' })
+    expect(pickEnding(life, content, makeState({ life })).id).toBe('further_down_the_road')
+  })
+})
