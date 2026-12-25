@@ -114,7 +114,7 @@ describe('landings', () => {
   })
   it('never wakes magic, or its extra floors would leave few people without any', () => {
     const springs = (id: string, floor: number) => Array.from({ length: 400 }, (_, i) => performAction(
-      { ...at(known, { ...mighty, dive: { dungeonId: id, floor, loot: 0, xp: 0, items: [] } }), rngState: i * 7919 + 1 }, content, { type: 'dive_deeper' })
+      { ...at(known, { ...mighty, magic: { awakened: false, knownSchools: [], awakenRolls: 0 }, dive: { dungeonId: id, floor, loot: 0, xp: 0, items: [] } }), rngState: i * 7919 + 1 }, content, { type: 'dive_deeper' })
       .state.pending.includes('magic_spring')).filter(Boolean).length
     expect(springs('mossgrave_hollow', 1)).toBeGreaterThan(0)
     expect(springs(STAIR, 1)).toBe(0)
