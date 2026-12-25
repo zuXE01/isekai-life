@@ -10,6 +10,7 @@ import { fillNames, makePerson as rollPerson, partyBonus } from '../../src/engin
 import { resolveChoice } from '../../src/engine/resolve'
 import { createRng } from '../../src/engine/rng'
 import type { GameState, Life, Person } from '../../src/engine/types'
+import { advanceWorld } from '../../src/engine/world'
 import { GameStateSchema } from '../../src/schemas/state'
 import { makeContent, makeEvent, makeLife, makePerson, makeState } from '../helpers/fixtures'
 
@@ -130,5 +131,159 @@ describe('small card rules', () => {
   it('can add a line that depends on an earlier choice', () => {
     const life = makeLife({ arcs: [{ id: 'a', beat: 1, nextAt: 0, branch: { way: 'kind' } }] })
     expect(fillNames('Hello.{if:a.way=kind| Again.}{if:a.way=rude| Oh.}', life)).toBe('Hello. Again.')
+  })
+})
+
+const arcIds = ['ashen_king', 'unsigner', 'auctioneer']
+const arc = (id: string) => content.arcs.find((a) => a.id === id)!
+/** A strong life part way through a villain's story. */
+const inStory = (id: string, beat: number, branch: Record<string, string> = {}, life: Partial<Life> = {}, flags: Record<string, boolean> = {}) => makeState({
+  life: makeLife({ age: 40, health: 100, gold: 3000, vocation: undefined, raceLevels: 900, stats: { str: 100, mag: 100, cha: 100, luk: 100, kar: 0 },
+    people: [friend70], arcs: [{ id, beat: beat - 1, nextAt: 40, branch }], ...life }),
+  world: world(flags), pending: [`${id}_${beat}`],
+})
+/** Take a choice by its label, retrying the dice until the wanted branch comes up. */
+function take(state: GameState, label: string, good = true): GameState {
+  const event = content.eventsById.get(state.pending[0]!)!
+  const index = event.choices.findIndex((c) => c.label.startsWith(label))
+  const choice = event.choices[index]
+  if (!choice) throw new Error(`${event.id} has no choice "${label}"`)
+  for (let i = 1; i < 400; i++) {
+    const r = resolveChoice({ ...state, rngState: i * 7919 }, content, index)
+    const want = (good ? choice.success : choice.failure)?.log
+    if (!choice.success || r.logs[0] === fillNames(want!, state.life, content)) return r.state
+  }
+  throw new Error('never happened')
+}
+const story = (state: GameState, id: string) => state.life.arcs.find((a) => a.id === id)!
+const blocked = (state: GameState, label: string) => {
+  const choice = content.eventsById.get(state.pending[0]!)!.choices.find((c) => c.label.startsWith(label))!
+  return choiceBlockReason(state.life, choice, content, state.world)
+}
+
+describe('every villain', () => {
+  it.each(arcIds)('%s starts at 18 once the Stair is known, and never again after it is done', (id) => {
+    const ready = (age: number, flags: Record<string, boolean>) =>
+      meetsRequires(makeLife({ age, people: [friend70] }), arc(id).trigger.requires, content, makeState({ world: world(flags) }))
+    expect(arc(id)).toMatchObject({ kind: 'villain', beats: [1, 2, 3].map((n) => ({ event: `${id}_${n}` })) })
+    expect(ready(18, { stair_known: true })).toBe(true)
+    expect(ready(17, { stair_known: true })).toBe(false)
+    expect(ready(40, {})).toBe(false)
+    expect(ready(40, { stair_known: true, [`${id}_done`]: true })).toBe(false)
+  })
+  it.each(arcIds)('%s always moves on or ends, whatever you choose', (id) => {
+    for (const beat of [1, 2, 3]) {
+      const event = content.eventsById.get(`${id}_${beat}`)!
+      for (const choice of event.choices) for (const effects of [choice.success?.effects, choice.failure?.effects, ...(choice.outcomes ?? []).map((o) => o.effects)]) {
+        if (!effects) continue
+        expect(beat === 3 ? effects.arc?.end : effects.arc?.advance ?? effects.arc?.end, `${event.id}: ${choice.label}`).toBe(id)
+      }
+    }
+  })
+})
+
+describe('the Ashen King', () => {
+  it('remembers how you met', () => {
+    const text = (way: string) => { const s = inStory('ashen_king', 2, { way }); return fillNames(content.eventsById.get('ashen_king_2')!.text, s.life) }
+    expect(new Set([text('held'), text('asked'), text('neither')]).size).toBe(3)
+  })
+  it('can be beaten for good', () => {
+    const won = take(inStory('ashen_king', 3), 'Fight him')
+    expect(won.world.flags).toMatchObject({ ashen_king_done: true })
+    expect(won.world.flags.ashen_king_mercy).toBeFalsy()
+    expect(story(won, 'ashen_king').ended).toBe(true)
+  })
+  it('can be sat with, once he trusts you', () => {
+    expect(blocked(inStory('ashen_king', 3), 'Sit with him')).toBe('Needs his trust')
+    const trusted = take(inStory('ashen_king', 2), 'Ask about the town')
+    const end = { ...trusted, pending: ['ashen_king_3'] }
+    expect(take(end, 'Sit with him').world.flags).toMatchObject({ ashen_king_done: true, ashen_king_mercy: true })
+    expect(take(inStory('ashen_king', 3, { talk: 'asked' }, { stats: { str: 0, mag: 0, cha: 0, luk: 0, kar: 0 } }), 'Sit with him', false).world.flags.ashen_king_done).toBeFalsy()
+  })
+  it('waits for a later life if you walk away', () => {
+    const left = take(inStory('ashen_king', 3), 'Walk away')
+    expect(left.world.flags).toEqual({})
+    expect(story(left, 'ashen_king').ended).toBe(true)
+  })
+  it('agrees with the old guild card', () => {
+    expect(content.eventsById.get('adult_demon_expedition')!.choices[0]!.success!.log).toContain('By spring he was back.')
+  })
+})
+
+describe('the Unsigner', () => {
+  const missing = { unwritten: friend70, people: [friend20] }
+  it('needs a friend or sibling to cross out', () => {
+    const ready = (people: Person[]) => meetsRequires(makeLife({ age: 40, people }), arc('unsigner').trigger.requires, content, makeState({ world: world({ stair_known: true }) }))
+    expect(ready([sibling])).toBe(true)
+    expect(ready([spouse, child])).toBe(false)
+  })
+  it.each(['Keep the plate', 'Put it away'])('takes one person away: %s', (label) => {
+    const after = take(inStory('unsigner', 1, {}, { people: [friend70, friend20, spouse] }), label)
+    expect(after.life.unwritten?.id).toBe('p1')
+    expect(after.life.people.map((p) => p.id)).toEqual(['p2', 'p4'])
+  })
+  it('remembers whose plate it was if you keep it', () => {
+    const kept = take(inStory('unsigner', 1), 'Keep the plate')
+    expect(kept.life.memories.at(-1)?.text).toContain('Ada')
+    expect(blocked({ ...kept, pending: ['unsigner_3'] }, 'Read the name off the plate')).toBeNull()
+    expect(blocked(inStory('unsigner', 3, {}, missing), 'Read the name off the plate')).toBe('Needs the plate you put away')
+  })
+  it.each(['Write their name from memory', 'Sign your own name'])('gives them back: %s', (label) => {
+    const back = take(inStory('unsigner', 3, {}, missing), label)
+    expect(back.life.people.map((p) => p.name)).toContain('Ada')
+    expect(back.life.unwritten).toBeUndefined()
+    expect(back.world.flags.unsigner_done).toBe(true)
+  })
+  it('charges ten years for your own name, or health if you are ageless', () => {
+    const sign = (life: Partial<Life>) => take(inStory('unsigner', 3, {}, { ...missing, ...life }), 'Sign your own name').life
+    expect(sign({}).flags.shortened).toBe(10)
+    expect(sign({ flags: { demon_sovereign: true } }).health).toBe(70)
+  })
+  it('leaves them gone if you put the pen down', () => {
+    const down = take(inStory('unsigner', 3, {}, missing), 'Put the pen down')
+    expect(down.life.unwritten?.name).toBe('Ada')
+    expect(down.world.flags.unsigner_done).toBeFalsy()
+  })
+})
+
+describe('the Pale Auctioneer', () => {
+  const shelf = { auctioneer_known: true, keeper_world_bow_sold: true }
+  it.each(['Bid on it', 'Look behind the curtain', 'Leave'])('is known from then on: %s', (label) => {
+    expect(take(inStory('auctioneer', 1), label).world.flags.auctioneer_known).toBe(true)
+  })
+  it.each(['Climb onto the block', 'Outbid the room'])('frees the shelf and two more hours: %s', (label) => {
+    const won = take(inStory('auctioneer', 3, {}, {}, shelf), label)
+    expect(won.world.flags.auctioneer_done).toBe(true)
+    expect(releasedHours(won.world)).toBe(3)
+  })
+  it('is weaker once the labels are swapped', () => {
+    const power = (label: string) => content.eventsById.get('auctioneer_3')!.choices.find((c) => c.label.startsWith(label))!.fight!.power
+    expect([power('Climb onto the block'), power('Fight while the labels')]).toEqual([240, 200])
+    expect(blocked(inStory('auctioneer', 3), 'Fight while the labels')).not.toBeNull()
+    const swapped = take(inStory('auctioneer', 2), 'Swap the labels')
+    expect(blocked({ ...swapped, pending: ['auctioneer_3'] }, 'Fight while the labels')).toBeNull()
+  })
+  it('costs what it says', () => {
+    expect(take(inStory('auctioneer', 3), 'Outbid the room').life.gold).toBe(1000)
+    expect(blocked(inStory('auctioneer', 3, {}, { gold: 1999 }), 'Outbid the room')).toBe('Needs 2000 gold')
+  })
+  const pass = (flags: Record<string, boolean>, year: number, years: number, deeds: GameState['world']['deeds'] = []) =>
+    advanceWorld(makeState({ world: { ...world(flags, year), deeds } }), content, rng(), years)
+  const sales = (state: GameState) => Object.keys(state.world.flags).filter((k) => k.endsWith('_sold')).length
+  it('sells one Keeper every twenty years, and says so', () => {
+    expect(sales(pass({ auctioneer_known: true }, 10, 9))).toBe(0)
+    const sold = pass({ auctioneer_known: true }, 19, 1)
+    expect(sales(sold)).toBe(1)
+    expect(sold.news.map((n) => n.text)).toContain('Sold: one hour, one careful owner.')
+    expect(sales(pass({ auctioneer_known: true }, 0, 60))).toBe(3)
+  })
+  it('sells nothing before you know them or after they are done', () => {
+    expect(sales(pass({}, 0, 60))).toBe(0)
+    expect(sales(pass({ auctioneer_known: true, auctioneer_done: true }, 0, 60))).toBe(0)
+  })
+  it('sells nothing for forty years after you warn the Keepers', () => {
+    const warned = take({ ...inStory('auctioneer', 2, {}, {}, { auctioneer_known: true }), world: world({ auctioneer_known: true }, 15) }, 'Warn the Keepers')
+    expect(sales(advanceWorld(warned, content, rng(), 40))).toBe(0)
+    expect(sales(advanceWorld(warned, content, rng(), 45))).toBe(1)
   })
 })
