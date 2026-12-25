@@ -18,6 +18,7 @@ import { characterLevel, clamp, gainXp } from './effects'
 import {
   canRequestPromotion, nextRank, promotionDc, questNumbers, rankIndex, rollQuestBoard,
 } from './guild'
+import { dungeonRankReason } from './evolution'
 import { makePerson, personAge, withAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
 import { addItem, effectiveStat, itemOf, reduceLoss, INVENTORY_MAX } from './gear'
@@ -327,15 +328,12 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     if(d.id.startsWith('rift_')&&!state.world.flags[d.id])continue
     const deepest = life.deepestFloor[d.id] ?? 0
     const reason = young ??
-      (!life.guild
-        ? 'Join a guild first'
-        : rankIndex(life.guild.rank) < rankIndex(d.minRank)
-          ? `Needs rank ${d.minRank}`
-          : deepest >= d.floors
-            ? 'Already conquered'
-            : life.kingdom !== d.kingdom
-              ? `In ${content.kingdoms.find((kingdom) => kingdom.id === d.kingdom)?.name ?? d.kingdom}: travel there first`
-              : undefined)
+      dungeonRankReason(life, d, content) ??
+      (deepest >= d.floors
+        ? 'Already conquered'
+        : life.kingdom !== d.kingdom
+          ? `In ${content.kingdoms.find((kingdom) => kingdom.id === d.kingdom)?.name ?? d.kingdom}: travel there first`
+          : undefined)
     out.push(opt({ type: 'dive', dungeon: d.id }, `Enter ${d.name} (floor ${checkpoint(deepest) + 1}${deepest > 0 ? ` · best ${deepest}` : ''})`, reason))
   }
   out.push(...peopleOptions(life, content, opt, blocked))

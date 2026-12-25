@@ -1,6 +1,30 @@
 import { characterLevel } from './vocation'
 import { clamp } from './effects'
-import type { Content, Evolution, Life, StatKey } from './types'
+import { rankIndex } from './guild'
+import type { Content, Dungeon, Evolution, Life, Rank, StatKey } from './types'
+
+/** Guilds turn feared folk away, so a monster's own form stands in for a guild rank underground. */
+const FORM_RANK: Rank[] = ['F', 'D', 'B', 'S+']
+const NTH = ['', 'first', 'second', 'third']
+
+const isMonster = (life: Life, content: Content) => content.races.find((race) => race.id === life.raceId)?.family === 'monstrous'
+
+/** The highest dungeon rank this life may enter, or undefined when only a guild could let them in. */
+export function dungeonRank(life: Life, content: Content): Rank | undefined {
+  const form = isMonster(life, content) ? FORM_RANK[life.evolution.stage] : undefined
+  const guild = life.guild?.rank
+  return form && guild ? (rankIndex(form) > rankIndex(guild) ? form : guild) : form ?? guild
+}
+
+export function dungeonRankReason(life: Life, dungeon: Dungeon, content: Content): string | undefined {
+  const rank = dungeonRank(life, content)
+  if (!rank) return 'Join a guild first'
+  if (rankIndex(rank) >= rankIndex(dungeon.minRank)) return undefined
+  const byRank = `Needs rank ${dungeon.minRank}`
+  if (!isMonster(life, content)) return byRank
+  const evolution = `your ${NTH[FORM_RANK.findIndex((form) => rankIndex(form) >= rankIndex(dungeon.minRank))]} evolution`
+  return life.guild ? `${byRank} or ${evolution}` : `Needs ${evolution}`
+}
 
 const STAT_NAME: Record<StatKey, string> = {
   str: 'Strength',
@@ -55,6 +79,10 @@ export function evolve(life: Life, formId: string, content: Content): { life: Li
     else next.stats[key] = clamp(next.stats[key] + amount!, 0, 100)
   }
   const logs = [`You evolved into ${/^[AEIOU]/.test(form.name) ? 'an' : 'a'} ${form.name}.`]
+  if (isMonster(life, content)) {
+    const rank = FORM_RANK[form.stage]
+    logs.push(rank === 'S+' ? 'Every dungeon is open to you now.' : `Dungeons up to rank ${rank} are open to you now.`)
+  }
   if (!next.skills.some((skill) => skill.skillId === form.skill)) {
     const skill = content.skills.find((item) => item.id === form.skill)
     if (skill) {

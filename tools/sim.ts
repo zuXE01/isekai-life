@@ -21,6 +21,7 @@ import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
 import { characterLevel } from '../src/engine/effects'
 import { partyBonus } from '../src/engine/people'
 import { rankIndex } from '../src/engine/guild'
+import { dungeonRank } from '../src/engine/evolution'
 import { price } from '../src/engine/world'
 
 function growthSample() {
@@ -187,8 +188,9 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     const join = guildChoice(enabled)
     if (join) return join
   }
-  if (life.guild && health >= 75 && life.actionPoints === 3 && ((goal===6 || goal===7) && combatPower(life,content)>75 || rng.chance(0.16))) {
-    const target = content.dungeons.find(d => rankIndex(d.minRank) <= rankIndex(life.guild!.rank) &&
+  const delveRank = dungeonRank(life, content)
+  if (delveRank && health >= 75 && life.actionPoints === 3 && ((goal===6 || goal===7) && combatPower(life,content)>75 || rng.chance(0.16))) {
+    const target = content.dungeons.find(d => rankIndex(d.minRank) <= rankIndex(delveRank) &&
       (life.deepestFloor[d.id] ?? 0) < d.floors)
     if (target) {
       const trip = enabled.find(o => o.action.type === 'dive' && o.action.dungeon === target.id ||
@@ -410,8 +412,8 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     const guild = guildChoice(adventure)
     if (guild) return guild
   }
-  if (pool === adventure && life.age >= 15 && life.guild) {
-    const rank = rankIndex(life.guild.rank)
+  if (pool === adventure && life.age >= 15 && delveRank) {
+    const rank = rankIndex(delveRank)
     const dungeon = content.dungeons
       .filter((entry) => rankIndex(entry.minRank) <= rank && (life.deepestFloor[entry.id] ?? 0) < entry.floors)
       .sort((a, b) => rankIndex(b.minRank) - rankIndex(a.minRank))[0]
