@@ -16,7 +16,7 @@ export function eligibleEvents(state: GameState, content: Content): GameEvent[] 
   })
 }
 
-function effectiveWeight(e: GameEvent, state: GameState): number {
+function effectiveWeight(e: GameEvent, state: GameState, content: Content): number {
   // Repeated events are less likely when a past life has already seen them.
   let w = e.weight
   const { career, focusJob } = state.life
@@ -24,14 +24,14 @@ function effectiveWeight(e: GameEvent, state: GameState): number {
   if (active.some(id => id && e.tags?.includes(id))) w *= 2
   if (state.meta.recentEvents.some((list) => list.includes(e.id))) w *= 0.3
   if(e.requires?.secret && state.life.secret?.revealed===false && state.life.age>=12)w*=25
-  return w*storyWeight(state,e.tags,e.requires?.hasRole)
+  return w*storyWeight(state,content,e)
 }
 
 export function pickEvents(state: GameState, content: Content, rng: Rng, count: number): string[] {
   const pool = eligibleEvents(state, content)
   const picked: string[] = []
   while (picked.length < count && pool.length > 0) {
-    const chosen = rng.pickWeighted(pool.map((e) => ({ item: e, weight: effectiveWeight(e, state) })))
+    const chosen = rng.pickWeighted(pool.map((e) => ({ item: e, weight: effectiveWeight(e, state, content) })))
     if (!chosen) break
     picked.push(chosen.id)
     pool.splice(pool.indexOf(chosen), 1)

@@ -36,7 +36,7 @@ Ronin, Warden, Valkyrie, Chronomancer and Illusionist are the other five advance
 
 ## Plans 42–44 · Teachers, monsters and Journal
 
-- Twenty teachers offer apprenticeships, single lessons or a challenge. Declining ends that teacher's offer. Acceptance gives 35 extra XP per year for three years when a role can gain XP. Only completing the course teaches the signature skill. Check Journal → Legends to see who you met. Masters use a discipline-specific encounter and age from their meeting with you. They are not party members.
+- Twenty-three teachers, at least one for every weapon and magic school, offer apprenticeships, single lessons or a challenge. Declining ends that teacher's offer. Acceptance gives 35 extra XP per year for three years when a role can gain XP. Only completing the course teaches the signature skill. Check Journal → Legends to see who you met. Masters use a discipline-specific encounter and age from their meeting with you. They are not party members.
 - Dungeon entry and next-floor previews include threat grades. Creatures share eight portrait families with six regional palettes. Journal → Bestiary hides creatures until encountered and bosses until defeated.
 - Journal includes My life, World Chronicle, People, Bestiary, Skills, Classes, Pathways, Economy, Legends and Past lives.
 
@@ -46,7 +46,7 @@ The world processes each elapsed year. Five-year changes include temporary four-
 
 The World Chronicle lists icons, titles, years and consequences. Up to 100 historical entries travel with the world alongside its deeds and recent local news. Reincarnation records the previous life. Use Settings → Start a fresh world on reincarnation for a separate timeline. Continuing as an heir keeps the world.
 
-The offline director uses authored rules and choices. From age ten, ten weapon practices or a comparable school rank can bring a teacher. Duel losses bring that opportunity closer. Only one apprenticeship runs at a time. Other story weights respond to family ties, current work, path study, secrets and past-life repetition. Six equipment encounters gained branching decisions and two-year callbacks. Each of the twelve new pathways has a story hook. Existing prose outside the edited scenes remains in place.
+The offline director uses authored rules and choices. From age ten, ten weapon practices or two ranks in a school can bring a teacher. Martial schools bring masters of a fitting weapon. Duel losses bring that opportunity closer. Only one apprenticeship runs at a time. Other story weights respond to family ties, current work, the current pathway step, secrets and past-life repetition. Six equipment encounters gained branching decisions and two-year callbacks. Each of the twelve new pathways has a story hook. Existing prose outside the edited scenes remains in place.
 
 ## Plan 49 · Quality and balance
 
