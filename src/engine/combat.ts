@@ -1,6 +1,8 @@
 import {routes,masters} from '../content/destiny'
 import { weaponBonus,weaponStyle } from './weapons'
 import { roles } from './career'
+import { stagePower, traitsOf } from './vocation'
+import { tree } from '../content/vocations'
 import { growthBonus } from './adaptation'
 import { encounter } from '../content/bestiary'
 import { partyBonus } from './people'
@@ -30,7 +32,8 @@ export function bestMartialSchool(life: Life, content: Content): string | undefi
 export function combatPower(life: Life, content: Content, context?: 'duel' | 'expedition'): number {
   const active = roles(life, content).combat
   const job = content.jobs.find((j) => j.id === active)
-  const primary = job ? effectiveStat(life, job.primary, content) : Math.max(effectiveStat(life, 'str', content), effectiveStat(life, 'mag', content))
+  const primary = life.vocation ? Math.max(...life.vocation.line.map(id => effectiveStat(life, tree[id]?.primary ?? 'str', content))) :
+    job ? effectiveStat(life, job.primary, content) : Math.max(effectiveStat(life, 'str', content), effectiveStat(life, 'mag', content))
   let martial = 0
   let circle = 0
   for (const s of content.schools) {
@@ -45,7 +48,10 @@ export function combatPower(life: Life, content: Content, context?: 'duel' | 'ex
   const combo=life.skills.some(s=>s.skillId==='firestorm') && context==='expedition'?3:
     life.skills.some(s=>s.skillId==='lightning_blade') && context==='duel'?3:0
   const route=routes.find(r=>r.id===life.path?.pathId)
-  const synergy=route && active===route.job ? 3 : 0
+  const synergy=route && (active===route.job || life.vocation?.line.includes(route.job)) ? 3 : 0
+  const own=traitsOf(life)
+  const trait=stagePower(life)+(own.power??0)+(context?own[context]??0:0)+
+    (context==='expedition' && life.people.some(p=>p.alive&&p.inParty)?own.party??0:0)
   const gift=route&&life.skills.some(s=>s.skillId===route.skill)?route.gift:undefined
   const apex=gift==='power'?9:gift && gift===context?14:0
   const learned=context?life.skills.reduce((n,s)=>n+(masters.find(m=>m.id===s.skillId&&m.focus===context)?.bonus??0),0):0
@@ -55,7 +61,7 @@ export function combatPower(life: Life, content: Content, context?: 'duel' | 'ex
     if(!m || ['Luciel','Chrona','Nerissa','Elowen','Ignara'].includes(m.name))return false
     return m.discipline===weaponStyle(life,content)?.type || m.discipline===life.enrollment
   })?2:0
-  return affinity + synergy + apex + learned + combo + boon + weaponBonus(life,content,context) + characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
+  return trait + affinity + synergy + apex + learned + combo + boon + weaponBonus(life,content,context) + characterLevel(life) + primary + 5 * martial + 5 * circle + weaponPower(life, content) + pathBonus(life) + Math.min(4, growth)
 }
 
 export type Threat = Rank | 'Calamity' | 'Cataclysm'

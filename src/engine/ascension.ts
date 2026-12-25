@@ -1,5 +1,7 @@
 import {routes} from '../content/destiny'
 import { rankIn } from './training'
+import { FINAL_AT } from '../content/vocations'
+import { jobLevelOf as jobLevel } from './vocation'
 import type { Content, Life } from './types'
 
 export function higherCallings(l:Life,c:Content) {
@@ -10,7 +12,8 @@ export function higherCallings(l:Life,c:Content) {
     ['archmage','Archmage','Magic 80 and a rank 7 magic school',l.stats.mag>=80 && c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=7)],
     ['martial_emperor','Martial Emperor','Strength 80 and a martial graduation',l.stats.str>=80 && c.schools.some(s=>s.kind==='martial'&&rank(s.id)>=5)],
     ['dragon_sovereign','Dragon Sovereign','Conquer Cinderdeep and hold Dragonbone',!!l.flags.conquered_cinderdeep&&l.inventory.some(i=>i.itemId==='dragonbone_piece')],
-    ['divine_merchant','Divine Merchant','Grand Merchant and 5,000 gold',jobLevel(l,'grand_merchant')>=1&&l.gold>=5000],
+    ['divine_merchant','Divine Merchant',l.vocation?'Merchant 15 and 5,000 gold':'Grand Merchant and 5,000 gold',
+      (l.vocation?jobLevel(l,'merchant')>=15:jobLevel(l,'grand_merchant')>=1)&&l.gold>=5000],
     ['shadow_monarch','Shadow Monarch','Umbral 7 and karma at most −50',rank('umbral')>=7&&l.stats.kar<=-50],
     ['true_immortal','True Immortal','Step 0 and full digestion',l.path?.step===0&&l.path.digestion===100],
   ]
@@ -18,26 +21,24 @@ export function higherCallings(l:Life,c:Content) {
 }
 
 function destinyCallings(l:Life){
+  const need=l.vocation?FINAL_AT:8
   return routes.map(r=>({
-    id:r.skill,name:r.apex,requirement:r.name+' 8 · '+r.path+' Step 0 · full digestion',
-    ready:jobLevel(l,r.job)>=8 && l.path?.pathId===r.id && l.path.step===0 && l.path.digestion===100
+    id:r.skill,name:r.apex,requirement:r.name+' '+need+' · '+r.path+' Step 0 · full digestion',
+    ready:jobLevel(l,r.job)>=need && l.path?.pathId===r.id && l.path.step===0 && l.path.digestion===100
   }))
-}
-
-function jobLevel(life: Life, id: string): number {
-  return life.jobs.find((job) => job.jobId === id)?.level ?? -1
 }
 
 export function ascensionOfferEvents(life: Life, content: Content): string[] {
   const events: string[] = []
-  if (!life.flags.apex_hero_offered && jobLevel(life, 'paladin') >= 10) events.push('power_apex_hero_paladin')
-  if (!life.flags.apex_hero_offered && life.stats.kar >= 50 && jobLevel(life, 'spellblade') >= 10) {
+  const master = life.vocation ? 20 : 10
+  if (!life.flags.apex_hero_offered && jobLevel(life, 'paladin') >= master) events.push('power_apex_hero_paladin')
+  if (!life.flags.apex_hero_offered && life.stats.kar >= 50 && jobLevel(life, 'spellblade') >= master) {
     events.push('power_apex_hero_spellblade')
   }
   const hasMastery = content.schools.some((school) =>
     school.kind === 'magic' && rankIn(life, school.id) >= 5,
   )
-  if (!life.flags.apex_sage_offered && jobLevel(life, 'mage') >= 15 && hasMastery) {
+  if (!life.flags.apex_sage_offered && jobLevel(life, 'mage') >= (life.vocation ? 20 : 15) && hasMastery) {
     events.push('power_apex_sage')
   }
   return events

@@ -20,7 +20,7 @@ function effectiveWeight(e: GameEvent, state: GameState): number {
   // Repeated events are less likely when a past life has already seen them.
   let w = e.weight
   const { career, focusJob } = state.life
-  const active = career ? [career.combat, career.profession] : [focusJob]
+  const active = [...state.life.vocation?.line ?? [], ...(career ? [career.combat, career.profession] : [focusJob])]
   if (active.some(id => id && e.tags?.includes(id))) w *= 2
   if (state.meta.recentEvents.some((list) => list.includes(e.id))) w *= 0.3
   if(e.requires?.secret && state.life.secret?.revealed===false && state.life.age>=12)w*=25

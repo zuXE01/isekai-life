@@ -10,7 +10,7 @@ import { pickEvents } from './events'
 import { rollQuestBoard } from './guild'
 import { agePeople, driftAffinity } from './people'
 import { rngFromState, type Rng } from './rng'
-import { pickCalling } from './callings'
+import { keepClass, needsMagic, startCeremony } from './vocation'
 import { rollAwakening } from './magic'
 import { characterLevel, nextForms } from './evolution'
 
@@ -42,13 +42,7 @@ export function runMilestones(
   rng: Rng,
 ): { life: Life; logs: string[] } {
   if (life.age < 12 || life.jobs.length > 0) return { life, logs: [] }
-  if (content.races.find((race) => race.id === life.raceId)?.family === 'monstrous') return { life, logs: [] }
-  const { job, faint } = pickCalling(life, content, rng)
-  if (!job) return { life, logs: [] }
-  return {
-    life: { ...life, flags:{...life.flags,class_offer:true}, jobs: [{ jobId: job.id, level: 1 }], focusJob: job.id },
-    logs: [faint ? `Your Calling is faint, but it is there: ${job.name}.` : `At the Awakening Ceremony, your Calling is revealed: ${job.name}.`],
-  }
+  return startCeremony(life, content, rng)
 }
 
 function agingLoss(life: Life, lifespan: number): number {
@@ -98,6 +92,9 @@ export function advanceYear(state: GameState, content: Content): GameState {
     }
   }
   const magicGift = life.skills.some((skill) => content.skills.find((entry) => entry.id === skill.skillId)?.magicGift)
+  // Leaving the ceremony unanswered accepts the class.
+  life = keepClass(life)
+  if (needsMagic(life)) awakeningEvents.push('magic_mana_stirs')
   if (magicGift && !life.magic.awakened && life.age >= 6) awakeningEvents.push('magic_mana_stirs')
   if(!life.skills.some(s=>s.skillId==='true_immortal')) life.health = clamp(life.health - adjustHealthLoss(life, agingLoss(life, race?.lifespan ?? 75)), 0, 100)
   life = { ...life, people: driftAffinity(life.people, step) }
@@ -152,7 +149,6 @@ export function advanceYear(state: GameState, content: Content): GameState {
     life.flags = { ...life.flags, magic_near_death_queued: true }
   }
   const monstrous = race && race.family === 'monstrous'
-  if (monstrous && !life.flags.monster_calling) newPathEvents.push(`${life.raceId}_instinct`)
   const forms = monstrous ? nextForms(life, content) : []
   if (forms.some(({ form }) => characterLevel(life) >= form.minLevel)) newPathEvents.push(`evolve_${life.raceId}`)
   if (!life.magic.awakened && life.age >= 16 && life.goddess.favour >= 20 && !life.flags.magic_goddess_queued && rng.chance(0.02)) {

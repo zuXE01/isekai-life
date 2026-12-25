@@ -9,8 +9,11 @@ import type { Content, Life } from '../../engine/types'
 import { arts, grades, milestones, weaponStyle } from '../../engine/weapons'
 import { describeGrowth, disciplines, guidance } from '../../engine/adaptation'
 import { characterLevel } from '../../engine/effects'
+import { jobLevelOf } from '../../engine/vocation'
+import { SOVEREIGN_LEVEL } from '../../engine/skills'
 import { Sheet } from '../kit'
 import Abilities from './Abilities'
+import ClassTree from './ClassTree'
 
 export default function Powers({life:l,content:c,close,train,practice,busy,act}:{practice?:ActionOption,busy?:boolean,act?:()=>void,life:Life,content:Content,close:()=>void,train:()=>void}){
   const [tab,set]=useState('Skills')
@@ -19,7 +22,9 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
   const equipped=weaponStyle(l,c)?.type
   const [type,choose]=useState(equipped??'sword')
   const w=weaponStyle(l,c,type)!
-  const job=(id:string)=>l.jobs.find(j=>j.jobId===id)?.level??-1
+  const job=(id:string)=>jobLevelOf(l,id)
+  const apexAt=(level:number)=>l.vocation?20:level
+  const old=<T,>(check:T)=>l.vocation?[]:[check]
   const rank=(id:string)=>l.mastery[id]?.rank??0
   const node=(title:string,detail:string,done:boolean)=> <details key={title} className={'power-node '+(done?'learned':'')}>
     <summary>{done?'✓ ':'◇ '}{title}</summary><p>{rich(detail)}</p></details>
@@ -59,12 +64,13 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
       {grades.map((g,i)=><span key={g} data-weapon-rank={g} className="grade">{w.level>=i?'✓ ':''}{g} · {milestones[i]}</span>)}
     </>}
     {tab==='Classes'&&<>
-      <p>Declare a combat class in Train after your Calling. Paid work uses a separate profession. Your active class gains {l.raceId==='human'?24:20} XP per year.</p>
+      <p>{l.vocation || !l.jobs.length ? 'Work any job you like. It pays, but only your class makes you stronger. Your class gains' : 'Declare a combat class in Train after your Calling. Paid work uses a separate profession. Your active class gains'} {l.raceId==='human'?24:20} XP per year.</p>
       {current&&practice&&act&&<button className="choice" disabled={busy||!practice.enabled} onClick={act}>{practice.label}
         <small> · Level {current.level} · {active===l.focusJob?l.xp:l.career?.bank[active!]??0} XP · {l.actionPoints} AP left {practice.reason}</small></button>}
+      {(l.vocation || !l.jobs.length) && <ClassTree life={l} content={c}/>}
       <DestinyTree life={l} content={c}/>
-      {goal('Hero',[['Paladin 10 or Spellblade 10 with 50 karma',job('paladin')>=10||job('spellblade')>=10&&l.stats.kar>=50],['Strength 70',l.stats.str>=70],['Invitation',!!l.flags.apex_hero_offered]])}
-      {goal('Sage',[['Mage 15',job('mage')>=15],['Magic school rank 5',c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=5)],['Magic 70',l.stats.mag>=70],['Invitation',!!l.flags.apex_sage_offered]])}
+      {goal('Hero',[[`Paladin ${apexAt(10)} or Spellblade ${apexAt(10)} with 50 karma`,job('paladin')>=apexAt(10)||job('spellblade')>=apexAt(10)&&l.stats.kar>=50],...old<[string,boolean]>(['Strength 70',l.stats.str>=70]),['Invitation',!!l.flags.apex_hero_offered]])}
+      {goal('Sage',[['Mage line '+apexAt(15),job('mage')>=apexAt(15)],['Magic school rank 5',c.schools.some(s=>s.kind==='magic'&&rank(s.id)>=5)],...old<[string,boolean]>(['Magic 70',l.stats.mag>=70]),['Invitation',!!l.flags.apex_sage_offered]])}
     </>}
     {tab==='Paths'&&<>
       <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. You can take only one Path per life. Discovering it closes the others.</p>
@@ -85,7 +91,7 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
     </>}
     {tab==='Secrets' && <>
       <h3>Power codex</h3><p>Character level {characterLevel(l)} · Goddess favour {l.goddess.favour}</p>
-      {node('Sovereign gift','Appraisal Eye or Second Wind · Level 60 · A soul-shaking event and a Luck check.',l.skills.some(s=>s.tier==='sovereign'))}
+      {node('Sovereign gift','Appraisal Eye or Second Wind · Level '+SOVEREIGN_LEVEL(l)+' · A soul-shaking event and a Luck check.',l.skills.some(s=>s.tier==='sovereign'))}
       {node('Soul forging','Keep a weapon equipped for ten years. A named weapon can pass to an heir.',l.inventory.some(i=>!!i.soulName))}
       {node('Goddess bargain','Reach +10 or −10 favour. Awakening needs +20. One bargain per life.',l.goddess.boonUsed)}
       {node('Monster evolution','Slimes and goblins can change form at levels 15, 25 and 40. Build affinity to 80 for a soul bond.',!!l.evolution.form)}

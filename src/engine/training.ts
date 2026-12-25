@@ -1,3 +1,5 @@
+import { classId, jobLevelOf } from './vocation'
+import { tree } from '../content/vocations'
 import { effectiveStanding } from './society'
 import type { Content, Life, School } from './types'
 
@@ -32,6 +34,8 @@ export function rankIn(life: Life, schoolId: string): number {
 }
 
 export function casterLevels(life: Life, content: Content): number {
+  // Any class can study. A class without magic climbs at half the pace.
+  if (life.vocation) return jobLevelOf(life, classId(life)!) / (life.vocation.line.some(id => tree[id]?.caster) ? 1 : 2)
   return life.jobs.reduce((n, j) => n + (content.jobs.find((x) => x.id === j.jobId)?.caster ? j.level : 0), 0)
 }
 

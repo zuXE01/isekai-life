@@ -110,7 +110,11 @@ export const LifeSchema = z.object({
   happiness: Pct,
   gold: z.number().finite().min(0),
   cheatSkill: z.string(),
-  jobs: z.array(z.object({ jobId: z.string(), level: z.number().int().min(0).max(15) })),
+  jobs: z.array(z.object({ jobId: z.string(), level: z.number().int().min(0).max(60) })),
+  /** The permanent class, oldest form first. Missing in lives begun before classes were permanent. */
+  vocation: z.object({
+    line: z.array(z.string()).min(1).max(3), ceremony: z.boolean().optional(), rerolled: z.boolean().optional(),
+  }).optional(),
   focusJob: z.string().optional(),
   career: z.object({
     version: z.literal(1),
@@ -207,7 +211,7 @@ export const LifeSchema = z.object({
       ctx.addIssue({ code: 'custom', path: ['magic'], message: 'unawakened lives have no visible mana reserve' })
     }
   })
-  .refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + j.level, 0) <= 100, {
+  .refine((l) => l.raceLevels + l.jobs.reduce((n, j) => n + (l.vocation && j.jobId !== l.vocation.line.at(-1) ? 0 : j.level), 0) <= 100, {
     message: 'character level (raceLevels + job levels) must be <= 100',
   })
   .refine((l) => l.mana <= l.manaMax, { message: 'mana must be <= manaMax' })

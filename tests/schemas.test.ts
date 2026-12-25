@@ -174,7 +174,7 @@ describe('schemas', () => {
       expect(bad((l) => (l.stats.kar = -101))).toBe(false)
       expect(bad((l) => (l.health = 101))).toBe(false)
       expect(bad((l) => (l.gold = -1))).toBe(false)
-      expect(bad((l) => (l.jobs = [{ jobId: 'j', level: 16 }]))).toBe(false)
+      expect(bad((l) => (l.jobs = [{ jobId: 'j', level: 61 }]))).toBe(false)
       expect(bad((l) => (l.standing.verdane = 101))).toBe(false)
       expect(bad((l) => (l.evolution.stage = 4))).toBe(false)
       expect(bad((l) => (l.sanity = 101))).toBe(false)

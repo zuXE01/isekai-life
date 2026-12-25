@@ -407,5 +407,10 @@ dialog.pull { position:fixed; inset:0; z-index:30; padding:0; background:#08060d
 .pull-words .tier-name { font-weight:700; }
 .pull-words p { max-width:34ch; margin:10px auto 18px; font:1.05rem/1.4 var(--body); text-shadow:0 0 6px #08060d,0 0 6px #08060d; }
 .pull-words .plate { min-width:160px; }
+.pull-words .pull-trait { margin-top:-8px; color:var(--tier-ink); font-weight:700; }
+.pull-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.pull:has(.pull-actions) .pull-words { top:54%; }
+.class-tree ul { margin:4px 0 10px; padding-left:18px; list-style:none; }
+.class-tree li { margin:6px 0; }
 .pull-reel { font:700 1.6rem/1.1 var(--display); }
 .pull-hint { position:absolute; inset:auto 0 max(20px,env(safe-area-inset-bottom)); margin:0; color:#b9b3c8; font:.9rem var(--body); }

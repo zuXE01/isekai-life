@@ -13,6 +13,8 @@ import { continueAsHeir, heirCandidates } from '../src/engine/heir'
 import type { Content, GameState, Life, Meta, Rank } from '../src/engine/types'
 import { choiceBlockReason } from '../src/engine/conditions'
 import { chooseAvailable, type Action, type ActionOption } from '../src/engine/actions'
+import { classId, jobLevelOf, levelCap, nextClasses } from '../src/engine/vocation'
+import { tree } from '../src/content/vocations'
 import { bossAhead } from '../src/engine/boss'
 import { combatPower, nearlyHopeless } from '../src/engine/combat'
 import { effectiveStat, itemOf, weaponPower } from '../src/engine/gear'
@@ -90,6 +92,7 @@ const SHOP_ACTIONS = new Set(['buy', 'sell', 'equip', 'unequip', 'use_item'])
  */
 function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof createRng>, content: Content): ActionOption | undefined {
   const { health, age } = life
+  if (life.vocation?.ceremony) return enabled.find(o => o.action.type === (rng.chance(0.3) ? 'reroll_class' : 'keep_class')) ?? enabled.find(o => o.action.type === 'keep_class')
   // Reserve deliberate purchases for adventurers before training consumes their turn.
   if (life.guild && !life.dive && !life.equipped.weapon) {
     const owned=life.inventory.find(i=>itemOf(i,content)?.slot==='weapon')
@@ -148,53 +151,35 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     if(life.actionPoints===1 && health>=65){
       const ally=enabled.find(o=>o.action.type==='invite')
       if(ally)return ally
-      const work=enabled.find(o=>o.action.type==='train_class'||o.action.type==='level_job')
+      const work=enabled.find(o=>o.action.type==='train_class')??enabled.find(o=>o.action.type==='level_job')
       if(work)return work
     }
   }
-  const apex=enabled.find(o=>o.action.type==='learn_job' && ['hero','sage'].includes(o.action.job))
-  if(apex) return apex
-  // A small group of specialists plans from childhood for the full XP budget.
-  // Use only enabled actions. Lack of funds or an awakening delays the career.
-  const track=Number(life.id.split('-')[1])%24
-  if((track===1 || track===2 || track===3) && life.actionPoints>0 && !life.dive){
-    const spellblade=track===1
-    const scholar=track===2
-    const train=(stat:string)=>enabled.find(o=>o.action.type==='train_stat' && o.action.stat===stat)
-    const work=enabled.find(o=>o.action.type==='level_job')
-    if(health<38){
+  // One class for life. A fifth of characters live for it, the rest grow it on the side.
+  if (life.vocation && !life.dive) {
+    const track=Number(life.id.split('-')[1])%24
+    const forms=nextClasses(life,content)
+    const devoted=track<5
+    const form=enabled.filter(o=>o.action.type==='evolve_class')
+    if(form.length)return form[rng.int(0,form.length-1)]
+    const held=classId(life)!
+    const capped=(life.jobs.find(j=>j.jobId===held)?.level??0)>=levelCap(life,held,content)
+    if(health<38 && devoted){
       const rest=enabled.find(o=>o.action.type==='rest')
       if(rest)return rest
     }
-    if(age<12){
-      const stat=scholar?'mag':life.stats.mag<25?'mag':!spellblade && life.stats.cha<45?'cha':'str'
-      const lesson=train(stat)
-      if(lesson)return lesson
-    }
-    if(life.jobs.length && life.magic.awakened){
-      const career:[string,number][]=scholar ? [['mage',15]]
-        : spellblade ? [['swordsman',10],['mage',5],['spellblade',10]]
-        : [['swordsman',10],['cleric',5],['paladin',10]]
-      const next=career.find(([id,target])=>(life.jobs.find(j=>j.jobId===id)?.level??-1)<target)
-      if(scholar && life.stats.mag<83 && train('mag'))return train('mag')
-      if(scholar && (!next || life.actionPoints===1 && age<32)){
-        const subject=life.magic.knownSchools.find(id=>content.schools.some(s=>s.id===id && s.kind==='magic'))
-        if(subject && (life.mastery[subject]?.rank??0)<5){
-          const lesson=enabled.find(o=>(o.action.type==='study'||o.action.type==='trial') && o.action.school===subject)
-          if(lesson)return lesson
-        }
+    if(life.actionPoints>=2 && (devoted || rng.chance(0.08))){
+      // Aim for the closest form, then put the points where they are missing.
+      const gaps=forms.flatMap(({job})=>Object.entries(tree[job.id].needs?.minStat??{})
+        .filter(([key,n])=>key!=='kar' && life.stats[key as 'str']<n).map(([key,n])=>({key,n:n-life.stats[key as 'str']}))).sort((a,b)=>a.n-b.n)
+      const lesson=gaps[0] && enabled.find(o=>o.action.type==='train_stat' && o.action.stat===gaps[0].key)
+      if(lesson && (capped || rng.chance(0.4)))return lesson
+      if(track===2 && life.magic.awakened){
+        const subject=enabled.find(o=>o.action.type==='trial')??enabled.find(o=>o.action.type==='study')
+        if(subject && rng.chance(0.5))return subject
       }
-      if(next){
-        const [id]=next
-        const learn=enabled.find(o=>o.action.type==='learn_job' && o.action.job===id)
-        if(learn)return learn
-        const focus=enabled.find(o=>o.action.type==='focus_job' && o.action.job===id)
-        if(focus)return focus
-        const job=content.jobs.find(j=>j.id===id)
-        const stat=Object.entries(job?.minStats??{}).find(([key,min])=>life.stats[key as keyof Life['stats']]<min)?.[0]
-        if(stat && train(stat))return train(stat)
-        if(work && (life.focusJob===id || life.gold<(id==='paladin'?200:50)))return work
-      }
+      const work=enabled.find(o=>o.action.type==='train_class')
+      if(work && !capped)return work
     }
   }
   // Make time for exploration before work and study consume all three actions.
@@ -251,8 +236,10 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
     }
   }
   if (life.businesses.length < 3 && life.age >= 16) {
+    // Class businesses need no job. The others are run by someone working in that trade.
+    const worksAs = (id: string) => jobLevelOf(life, id) >= 0 && (life.vocation?.line.includes(id) || life.career?.profession === id)
     // A prospective owner can learn a trade before starting a business.
-    if (!life.businesses.length && !content.businesses.some(b => life.jobs.some(j => j.jobId === b.job))) {
+    if (!life.businesses.length && !content.businesses.some(b => jobLevelOf(life, b.job) >= 0)) {
       const trade = content.businesses.filter(b => life.gold >= b.startCost * 2)
         .sort((a, b) => a.startCost - b.startCost)
         .find(b => enabled.some(o => o.action.type === 'learn_job' && o.action.job === b.job))
@@ -262,15 +249,15 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
       .filter((entry) => !life.businesses.some((owned) => owned.businessId === entry.id))
       .sort((a, b) => a.startCost - b.startCost)
       .find((entry) =>
-        life.jobs.some((job) => job.jobId === entry.job) &&
+        jobLevelOf(life, entry.job) >= 0 &&
         life.gold >= 2 * entry.startCost &&
         enabled.some((option) => option.action.type === 'start_business' && option.action.business === entry.id),
       )
-    if (business && life.focusJob !== business.job && life.actionPoints > 0) {
+    if (business && worksAs(business.job) === false && life.actionPoints > 0) {
       const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === business.job)
       if (focus) return focus
     }
-    if (business && life.focusJob === business.job) {
+    if (business) {
       const start = enabled.find((option) => option.action.type === 'start_business' && option.action.business === business.id)
       if (start) return start
     }
@@ -296,59 +283,6 @@ function botPick(enabled: ActionOption[], life: Life, rng: ReturnType<typeof cre
       const train=enabled.find(o=>o.action.type==='train_stat'&&o.action.stat==='mag')
       if(train && life.stats.mag<60 && rng.chance(.35))return train
       return lesson
-    }
-  }
-  if(goal===2 && life.jobs.some(j=>j.jobId==='mage'&&j.level<15) && life.actionPoints>=2){
-    const focus=enabled.find(o=>o.action.type==='focus_job' && o.action.job==='mage')
-    if(life.focusJob!=='mage' && focus)return focus
-    const work=enabled.find(o=>o.action.type==='level_job')
-    if(life.focusJob==='mage' && work)return work
-  }
-  const advanced = life.jobs.find((entry) => content.jobs.find((job) => job.id === entry.jobId)?.tier === 'advanced')
-  if (life.businesses.length === 0 && life.actionPoints > 0 && advanced && life.focusJob !== advanced.jobId) {
-    const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === advanced.jobId)
-    if (focus) return focus
-  }
-  const learnAdvanced = enabled
-    .filter((option): option is ActionOption & { action: Extract<Action, { type: 'learn_job' }> } => option.action.type === 'learn_job')
-    .find((option) => content.jobs.find((job) => job.id === option.action.job)?.tier === 'advanced')
-  if (!advanced && learnAdvanced) return learnAdvanced
-  const knownJobs = new Map(life.jobs.map((entry) => [entry.jobId, entry.level]))
-  const advancedGoal = content.jobs
-    .filter((job) => job.tier === 'advanced' && job.requires?.minJobLevel && !job.requires.minClass)
-    .map((job) => {
-      const requirements = Object.entries(job.requires!.minJobLevel!)
-      const known = requirements.filter(([id]) => knownJobs.has(id))
-      const missing = requirements.length - known.length
-      return { job, requirements, known, missing }
-    })
-    .filter((goal) => goal.known.length > 0)
-    .sort((a, b) => (goal===3 ? Number(b.job.id==='paladin')-Number(a.job.id==='paladin'):0) || a.missing - b.missing || a.requirements.length - b.requirements.length)[0]
-  if (!advanced && advancedGoal && life.actionPoints > 0) {
-    const missingJob = advancedGoal.requirements.find(([id]) => !knownJobs.has(id))?.[0]
-    if (missingJob) {
-      const learn = enabled.find((option) => option.action.type === 'learn_job' && option.action.job === missingJob)
-      if (learn) return learn
-      const base = content.jobs.find((job) => job.id === missingJob)
-      const statToTrain = Object.entries(base?.minStats ?? {}).find(([stat, value]) => life.stats[stat as keyof Life['stats']] < value)?.[0]
-      const trainStat = enabled.find((option) => option.action.type === 'train_stat' && option.action.stat === statToTrain)
-      if (trainStat) return trainStat
-    }
-    const priority = [...advancedGoal.requirements].sort((a, b) => b[1] - a[1])
-    for (const [jobId, level] of priority) {
-      const current = knownJobs.get(jobId)
-      if (current === undefined || current >= level) continue
-      if (life.focusJob !== jobId) {
-        const focus = enabled.find((option) => option.action.type === 'focus_job' && option.action.job === jobId)
-        if (focus) return focus
-      }
-      const work = enabled.find((option) => option.action.type === 'level_job')
-      if (work) return work
-    }
-    for (const [stat, value] of Object.entries(advancedGoal.job.minStats)) {
-      if (life.stats[stat as keyof Life['stats']] >= value) continue
-      const trainStat = enabled.find((option) => option.action.type === 'train_stat' && option.action.stat === stat)
-      if (trainStat) return trainStat
     }
   }
   const elixir = life.inventory.find((item) => item.itemId === 'elixir')

@@ -254,6 +254,9 @@ export const JobSchema = z.object({
   name: z.string(),
   tier: z.enum(['base', 'advanced', 'apex']),
   maxLevel: z.union([z.literal(15), z.literal(10), z.literal(5)]),
+  text: z.string().optional(),
+  /** Only reachable by evolving a permanent class. */
+  vocation: z.boolean().optional(),
   primary: StatKeySchema,
   kind: z.enum(['combat', 'life']),
   requires: RequiresSchema.optional(),

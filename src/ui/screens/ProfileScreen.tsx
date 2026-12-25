@@ -3,6 +3,8 @@ import { face } from '../../engine/appearance'
 import { characterLevel } from '../../engine/effects'
 import { masteryTitle } from '../../engine/training'
 import { ABILITY_TIERS } from '../../schemas/content'
+import { describeTrait } from '../../content/vocations'
+import { levelCap, traitsOf } from '../../engine/vocation'
 import type { Content, GameState, Life } from '../../engine/types'
 import Portrait from '../components/Portrait'
 import { rich } from '../components/Rich'
@@ -61,10 +63,11 @@ export default function ProfileScreen({ game, content, close }: { game: GameStat
     <details className="profile-more">
       <summary>More</summary>
       {life.class && <p>Social status · {life.class}</p>}
+      {life.vocation && <p>Class trait · {describeTrait(traitsOf(life))}</p>}
       <Ledger caption="Classes and jobs" rows={life.jobs.map(j => {
         const job = content.jobs.find(def => def.id === j.jobId)
         const xp = life.focusJob === j.jobId ? life.xp : life.career?.bank[j.jobId] ?? 0
-        return [job?.name ?? j.jobId, `${j.level} / ${job?.maxLevel ?? 15} · ${xp} XP`]
+        return [job?.name ?? j.jobId, `${j.level} / ${levelCap(life, j.jobId, content) || 15} · ${xp} XP`]
       })}/>
       <h3>{bloodline.name} · Generation {bloodline.generation}</h3>
       {bloodline.ancestors.map((a, i) => <p key={i}>{a.name} · {a.epitaph ?? 'Age ' + a.age}{a.lastBreakthrough && <><br/>{a.lastBreakthrough}</>}</p>)}

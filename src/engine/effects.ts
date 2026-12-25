@@ -2,7 +2,7 @@ import { fillNames, livingWithRole, makePerson, withAffinity } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
 import { addItem } from './gear'
-import { chooseMonsterCalling } from './callings'
+import { characterLevel, classId, levelCap, startCeremony, traitsOf, xpNeed } from './vocation'
 import { adjustGold, adjustHealthLoss, hasSkill } from './skills'
 import { addMemory, memoryLog } from './memory'
 import { reactToRise } from './lives'
@@ -11,15 +11,14 @@ import type { Content, Effects, Life } from './types'
 
 export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n))
 
-export function characterLevel(life: Life): number {
-  return life.raceLevels + life.jobs.reduce((n, j) => n + j.level, 0)
-}
+export { characterLevel }
 
 export function gainXp(life: Life, amount: number, content: Content): { life: Life; logs: string[]; earned: number } {
   const focused = content.jobs.find((job) => job.id === life.focusJob)
-  const adjustedAmount = hasSkill(life, 'monster_whisperer') && (focused?.id === 'tamer' || focused?.id === 'beastlord')
-    ? Math.floor(amount * 1.5)
-    : amount
+  const isClass = !!life.vocation && life.focusJob === classId(life)
+  const beasts = focused?.id === 'tamer' || focused?.id === 'beastlord' || (isClass && life.vocation!.line.includes('tamer'))
+  const rate = (hasSkill(life, 'monster_whisperer') && beasts ? 1.5 : 1) * (isClass ? 1 + (traitsOf(life).xp ?? 0) / 100 : 1)
+  const adjustedAmount = Math.floor(amount * rate)
   const next: Life = { ...life, jobs: life.jobs.map((j) => ({ ...j })), xp: life.xp + adjustedAmount }
   const logs: string[] = []
   const entry = next.jobs.find((j) => j.jobId === next.focusJob)
@@ -27,11 +26,11 @@ export function gainXp(life: Life, amount: number, content: Content): { life: Li
   if (!entry || !job) return { life: { ...life }, logs, earned: 0 }
 
   while (
-    next.xp >= 100 * Math.max(1, entry.level) &&
-    entry.level < job.maxLevel &&
-    characterLevel(next) < 100
+    next.xp >= xpNeed(next, job.id, entry.level) &&
+    entry.level < levelCap(next, job.id, content) &&
+    (life.vocation && !isClass || characterLevel(next) < 100)
   ) {
-    next.xp -= 100 * Math.max(1, entry.level)
+    next.xp -= xpNeed(next, job.id, entry.level)
     entry.level += 1
     logs.push(`${job.name} reached level ${entry.level}.`)
   }
@@ -193,13 +192,10 @@ export function applyEffects(
     logs.push(...result.logs)
   }
   if (effects.assignCalling && next.jobs.length === 0) {
-    const job = chooseMonsterCalling(next, content)
-    if (job) {
-      next.jobs = [{ jobId: job.id, level: 1 }]
-      next.focusJob = job.id
-      next.flags = { ...next.flags, monster_calling: true }
-      logs.push(`Your instinct settled on the ${job.name} Calling.`)
-    }
+    if (!rng) throw new Error('A class needs a random source')
+    const started = startCeremony(next, content, rng)
+    next = { ...started.life, flags: { ...next.flags, monster_calling: true } }
+    logs.push(...started.logs)
   }
   if (effects.xp) {
     const r = gainXp(next, effects.xp, content)

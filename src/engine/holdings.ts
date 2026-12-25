@@ -1,3 +1,4 @@
+import { jobLevelOf } from './vocation'
 import { rollCheck } from './checks'
 import { clamp } from './effects'
 import { adjustGold, hasSkill } from './skills'
@@ -43,7 +44,7 @@ export function runManage(
   if (!owned || !business) throw new Error('manage: unknown business')
   if (owned.level >= 5) throw new Error('manage: business is already at level 5')
   const job = content.jobs.find((entry) => entry.id === business.job)
-  const jobLevel = life.jobs.find((entry) => entry.jobId === business.job)?.level ?? 0
+  const jobLevel = clamp(jobLevelOf(life, business.job), 0, 15)
   const result = rollCheck(life, {
     stat: job?.primary ?? 'cha',
     dc: 30 + 10 * owned.level,
@@ -113,7 +114,7 @@ export function runEconomy(
     for (const owned of next.businesses) {
       const business = businessOf(owned, content)
       if (!business) continue
-      const jobLevel = next.jobs.find((entry) => entry.jobId === business.job)?.level ?? 0
+      const jobLevel = clamp(jobLevelOf(next, business.job), 0, 15)
       const income = Math.floor(
         business.baseIncome * owned.level * (1 + jobLevel / 30) * rng.int(70, 130) / 100,
       )

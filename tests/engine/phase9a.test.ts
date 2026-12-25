@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { availableActions } from '../../src/engine/actions'
-import { pickCalling, jobFit, jobsOpen } from '../../src/engine/callings'
+import { jobFit, jobsOpen } from '../../src/engine/callings'
 import { applyEffects } from '../../src/engine/effects'
 import { evolve, evolutionChoiceReason, nextForms, raceName } from '../../src/engine/evolution'
 import { awakenChance, rollAwakening } from '../../src/engine/magic'
@@ -99,33 +99,31 @@ describe('Phase 9A awakening and callings', () => {
     expect(applyEffects(known, { learnTechnique: 'ember_spark' }, content).life.techniques).toEqual(['ember_spark'])
   })
 
-  it('opens only stat-qualified jobs and chooses the best permitted calling', () => {
+  it('opens only stat-qualified jobs', () => {
     const content = makeContent()
     const life = makeLife({ stats: { str: 40, mag: 30 } })
     expect(jobFit(life, content.jobs[0], content)).toBe(15)
     expect(jobsOpen(makeLife(), content).find(({ job }) => job.id === 'mage')?.missing.mag).toBe(15)
-    expect(pickCalling(life, content, createRng(1)).job?.id).toBe('swordsman')
-    expect(pickCalling(makeLife({ stats: { str: 10, mag: 10 } }), content, createRng(1)).faint).toBe(true)
   })
 
-  it('limits a dwarf to its race-path calling and gives monsters no ceremony', () => {
+  it('keeps each race to its own classes and gives monsters the same ceremony', () => {
     const dwarfContent = makeContent({
       races: [{ id: 'dwarf', name: 'Dwarf', family: 'kin', lifespan: 100, raceLevels: 0, statMods: {}, weight: 1 }],
       racePaths: [{ raceId: 'dwarf', rebirthLine: 'Dwarf.', birthFamily: 'family', youth: 'apprentice', callings: ['mage'], stirText: 'Stir.' }],
     })
-    expect(pickCalling(makeLife({ raceId: 'dwarf', stats: { mag: 60 } }), dwarfContent, createRng(1)).job?.id).toBe('mage')
+    expect(runMilestones(makeLife({ raceId: 'dwarf', age: 12, stats: { str: 90 } }), dwarfContent, createRng(1)).life.jobs[0].jobId).toBe('mage')
     const monsterContent = makeContent({
       races: [{ id: 'goblin', name: 'Goblin', family: 'monstrous', lifespan: 0, raceLevels: 15, statMods: {}, weight: 1 }],
       racePaths: [{ raceId: 'goblin', rebirthLine: 'Goblin.', birthFamily: 'tribe', youth: 'raids', callings: ['mage'], stirText: 'Stir.' }],
     })
     const result = runMilestones(makeLife({ raceId: 'goblin', age: 12 }), monsterContent, createRng(1))
-    expect(result.life.jobs).toEqual([])
-    expect(result.logs).toEqual([])
+    expect(result.life.jobs).toEqual([{ jobId: 'mage', level: 1 }])
+    expect(result.life.vocation?.ceremony).toBe(true)
   })
 
-  it('logs a faint Calling when no job minimum is met', () => {
+  it('reveals a class even when no stat minimum is met', () => {
     const result = runMilestones(makeLife({ age: 12, stats: { str: 10, mag: 10 } }), makeContent(), createRng(1))
-    expect(result.logs[0]).toMatch(/Your Calling is faint/)
+    expect(result.logs[0]).toMatch(/your class is revealed/)
     expect(result.life.jobs).toHaveLength(1)
   })
 })

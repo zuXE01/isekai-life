@@ -1,3 +1,4 @@
+import { jobLevelOf } from './vocation'
 import { rankIndex } from './guild'
 import { masteryTitle, rankIn } from './training'
 import { CLASS_RANK, effectiveStanding } from './society'
@@ -28,7 +29,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
     const race = content.races.find((r) => r.id === life.raceId)
     if (!race || !req.raceFamily.includes(race.family)) return false
   }
-  if (req.job && !life.jobs.some((j) => req.job!.includes(j.jobId))) return false
+  if (req.job && !req.job.some((id) => jobLevelOf(life, id) >= 0)) return false
   if (req.noJob !== undefined && (life.jobs.length === 0) !== req.noJob) return false
   if (req.flag && !req.flag.every((f) => Boolean(life.flags[f]))) return false
   if (req.notFlag && req.notFlag.some((f) => Boolean(life.flags[f]))) return false
@@ -42,7 +43,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.knowsTechnique && !req.knowsTechnique.every((t) => life.techniques.includes(t))) return false
   if (req.minJobLevel) {
     for (const [job, level] of Object.entries(req.minJobLevel)) {
-      if ((life.jobs.find((entry) => entry.jobId === job)?.level ?? -1) < level) return false
+      if (jobLevelOf(life, job) < level) return false
     }
   }
   if (req.minMana !== undefined && life.mana < req.minMana) return false
@@ -150,7 +151,7 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
   }
   if (req.minJobLevel) {
     for (const [id, level] of Object.entries(req.minJobLevel)) {
-      if ((life.jobs.find((job) => job.jobId === id)?.level ?? -1) >= level) continue
+      if (jobLevelOf(life, id) >= level) continue
       return `Needs ${content.jobs.find((job) => job.id === id)?.name ?? id} ${level}`
     }
   }

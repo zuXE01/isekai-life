@@ -1,4 +1,5 @@
 import {guildFavour,visits,classes,pathways,ascensions,lessons as masterSkills,pathCards} from './destiny'
+import {tree,vocationJobs} from './vocations'
 import illness from './events/illness.json'
 import { z } from 'zod'
 import {
@@ -77,6 +78,9 @@ function parse<T>(file: string, schema: z.ZodType<T>, data: unknown): T {
   return r.data
 }
 
+const knownJobs = [...jobs, ...classes].map(j => ({ ...j, text: tree[j.id]?.text }))
+const everyJob = [...knownJobs, ...vocationJobs.filter(j => !knownJobs.some(k => k.id === j.id))]
+
 export function loadContent(): Content {
   const parsedEvents = [
     ...parse('destiny',z.array(GameEventSchema),[...pathCards,...visits,guildFavour]),
@@ -124,7 +128,7 @@ export function loadContent(): Content {
     events,
     eventsById: new Map(events.map((e) => [e.id, e])),
     races: parse('races.json', z.array(RaceSchema), races),
-    jobs: parse('jobs.json', z.array(JobSchema), [...jobs,...classes]),
+    jobs: parse('jobs.json', z.array(JobSchema), everyJob),
     skills: parse('skills.json', z.array(SkillSchema), [...skills,...ascensions,...masterSkills]),
     endings: parse('endings.json', z.array(EndingSchema), endings),
     names: parse('names.json', NameListsSchema, names),

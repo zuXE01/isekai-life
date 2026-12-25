@@ -20,7 +20,7 @@ export function armsFor(life:Life, bloodline:Bloodline, content:Content): Arms {
   const exalted = !!(life.flags.ascended_hero || life.flags.saint || life.flags.demon_sovereign ||
     life.skills.some(s=>sovereignOrHigher(s.tier)))
   const ids:string[] = []
-  const job = life.jobs[0]?.jobId
+  const job = life.vocation?.line[0] ?? life.jobs[0]?.jobId
   if(job) ids.push(jobCharges[job] ?? job)
   if(life.class==='merchant') ids.push('coin')
   if(life.class==='noble') ids.push('helm')

@@ -52,7 +52,7 @@ describe('advanceYear', () => {
     const out = advanceYear(s, one)
     expect(out.life.jobs).toEqual([{ jobId: 'swordsman', level: 1 }])
     expect(out.life.focusJob).toBe('swordsman')
-    expect(out.life.log.some((l) => l.text.includes('Calling is faint, but it is there: Swordsman.'))).toBe(true)
+    expect(out.life.log.some((l) => l.text.includes('your class is revealed: Swordsman.'))).toBe(true)
     const again = advanceYear({ ...out, pending: [] }, one)
     expect(again.life.jobs).toHaveLength(1)
   })

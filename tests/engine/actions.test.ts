@@ -131,8 +131,8 @@ describe('performAction', () => {
     expect(out.state.life.mastery.flame).toEqual({ rank: 4, progress: 50 })
     expect(out.logs).toEqual(['You failed the Archmage trial. Not this time.'])
   })
-  it('level job grants xp', () => {
-    const s = at({ age: 20, stats: { mag: 40 }, jobs: [{ jobId: 'mage', level: 1 }], focusJob: 'mage', xp: 50 })
+  it('a paid contract grants half XP and wages', () => {
+    const s = at({ age: 20, stats: { mag: 40 }, jobs: [{ jobId: 'mage', level: 1 }], focusJob: 'mage', xp: 80 })
     const out = performAction(s, content, { type: 'level_job' }).state.life
     expect(out.jobs[0].level).toBe(2)
     expect(out.xp).toBe(10)
