@@ -141,7 +141,7 @@ it('leaves an heir a world where a freed Keeper stays gone', () => {
     resolveChoice(makeState({ life, rngState: i * 7919 + 1, pending: ['keeper_world_sword'] }), real, 1).state)
     .find((state) => state.life.inventory.length > 0)!
   expect(won.life.inventory[0]!.itemId).toBe('world_sword')
-  expect(won.life.flags.shortened).toBe(true)
+  expect(won.life.flags.shortened).toBe(10)
   expect(won.life.health).toBe(80)
   const ended = finishLife({ ...won, life: { ...won.life, alive: false, deathCause: 'old_age' } }, real)
   const heir = continueAsHeir(ended, 'p2', real)

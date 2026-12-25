@@ -51,7 +51,7 @@ From `PRODUCT.md`: original names and text only; wry, warm, short sentences; dec
 |---|---|
 | Ask about the hour | You learn what they hold. The world remembers you met, and hears of the Stair. |
 | Bargain | A hard check on the Keeper's stat (dc 85). Win: you get the item, lose ten years and 20 health, and the Keeper is gone from this world. Lose: they refuse. |
-| Fight | Power 600–890; the strongest current boss is 520. The button shows both powers. Win: the item, and the Keeper is gone. Lose narrowly: 10 health left. Lose badly: death. |
+| Fight | Power 530–559, so only a perfect character with a full party can win; the strongest current boss is 520. The button shows both powers. Win: the item, and the Keeper is gone. Lose narrowly: 10 health left. Lose badly: death, with its own ending. |
 | Walk away | Nothing lost. The world remembers you met. |
 
 Bargain and Fight need a free inventory slot, and Bargain needs more than 20 health, so its cost can never kill you. Anything that saves you from a deadly fight elsewhere, such as Second Wind, also works here. A later life that meets a known Keeper gets a different opening line. **(my call)** Ageless races have no years to lose, so they pay only the health.
@@ -60,28 +60,28 @@ Bargain and Fight need a free inventory slot, and Bargain needs more than 20 hea
 
 | Item | Keeper | The hour they hold | Asks for | Stat |
 |---|---|---|---|---|
-| The Last Sunrise | Ansa Vey, who lights lamps at noon | The Tuesday's dawn | A morning you wasted | cha |
+| The Last Sunrise | Ansa Dell, who lights lamps at noon | The Tuesday's dawn | A morning you wasted | cha |
 | Needle of Fate | Old Pim, tailor | The minute a button came off | A true measurement of yourself | luk |
-| The Unwritten Hour | Sister Corrow, librarian of one book | The hour nobody wrote down | A page you are ashamed of | mag |
+| The Unwritten Hour | Sister Vellum, librarian of one book | The hour nobody wrote down | A page you are ashamed of | mag |
 | Mountain Eater | Dunmar Holt, who misses hills | The noon the quarry bell rang | To be beaten at something | str |
 | Horizon String | Ferrin Lisk, retired from distance | A glance out of a window | The farthest place you ever wanted | luk |
 | Axis of the Heavens | Magister Oune, who holds very still | The moment the clouds turned | One question she cannot answer | mag |
 | Anchor of Creation | Bosk the ferryman | The first step out of bed | Help with a rope | str |
-| Fortune’s Debt | Madam Quill, who pays in advance | The hour the rent was due | A debt, forgiven | luk |
+| Fortune’s Debt | Madam Penny, who pays in advance | The hour the rent was due | A debt, forgiven | luk |
 | The First Word | Little Ode, nine years old for six centuries | The first "good morning" | A bedtime story | cha |
 | Thronebreaker | Harrow, once somebody's king | The hour the court sat empty | That you do not bow | str |
-| Carapace of the First Sun | Captain Ilse Brand | A warm patch on a stone floor | Someone to stand her watch | str |
+| Carapace of the First Sun | Captain Runa Brand | A warm patch on a stone floor | Someone to stand her watch | str |
 | Vestments of Midnight | Father Nocturne, a poor sleeper | The last hour of the day | A quiet night | mag |
-| Wings of the North Wind | Tamsin Gale, postwoman | A letter coming through a door | A delivery made on foot | luk |
+| Wings of the North Wind | Etta Gale, postwoman | A letter coming through a door | A delivery made on foot | luk |
 | Heart of the Volcano | Orrik Cindermaw, baker | The hour the bread rose | An honest opinion of the bread | cha |
 | Citadel of Glass | The Lady Verrine | Light through a clean window | To be seen without flinching | cha |
 | Shell of the Deep | Uncle Barnacle, who has not surfaced since | The first puddle | News from the shore | luk |
 | The Ivory Sentinel | Sir Emmerant, still on duty | The changing of the guard | To be told his shift is over | cha |
 | Shroud of the Red Moon | Widow Sanguine, not a widow yet | The hour a wedding was planned for | A dance | cha |
-| Garden of Arms | Hesper Thorne, gardener | The rain on the beans | An hour of weeding | str |
+| Garden of Arms | Hesper Bramble, gardener | The rain on the beans | An hour of weeding | str |
 | The Last Bastion | Grandmother Wall | The hour the children came home | That you wipe your feet | cha |
-| Loop of Time | Tobin Again, who has met you before | The hour that felt like the last one | A joke he has not heard | luk |
-| Tear of the Ocean | Maren Salt, professional mourner | A good cry about nothing | Something worth crying for | cha |
+| Loop of Time | Jory Again, who has met you before | The hour that felt like the last one | A joke he has not heard | luk |
+| Tear of the Ocean | Merrin Salt, professional mourner | A good cry about nothing | Something worth crying for | cha |
 | Eye of the Eclipse | Professor Umber | The minute a cloud crossed the sun | An error in his notes | mag |
 | Crown of Roots | Mother Tansy, mostly tree | The hour the cat slept through | To be left alone, politely | cha |
 | Star of Winter | Eirwen Frost, ice seller | The first cold breath | Something warm | luk |

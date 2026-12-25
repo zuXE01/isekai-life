@@ -1,3 +1,4 @@
+import { ages, yearsLost } from './ageing'
 import { fillNames, livingWithRole, makePerson, withAffinity } from './people'
 import { CLASS_RANK, shiftClass } from './society'
 import { evolve } from './evolution'
@@ -88,6 +89,7 @@ export function applyEffects(
     next.guild = { ...next.guild, reputation: Math.max(0, Math.round(next.guild.reputation + effects.reputation)) }
   }
   if (effects.flag) Object.assign(next.flags, effects.flag)
+  if (effects.yearsLost && ages(next, content)) next.flags.shortened = yearsLost(next) + effects.yearsLost
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)
     if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })

@@ -225,42 +225,42 @@ Rare dungeon encounters.
 
 There are also 150 common monsters, 25 per kingdom, listed in `src/content/bestiary.ts`.
 
-## The 30 Keepers (planned)
+## The 30 Keepers (in the game)
 
-Each guards one world-class item. You will be able to talk, bargain, fight or walk away.
+Each guards one world-class item. You can talk, bargain, fight or walk away.
 
 | Keeper | Guards | The hour they hold | Asks for | Power |
 |---|---|---|---|---|
-| Ansa Vey, who lights lamps at noon | The Last Sunrise | The Tuesday's dawn | A morning you wasted | 600 |
-| Old Pim, tailor | Needle of Fate | The minute a button came off | A true measurement of yourself | 610 |
-| Sister Corrow, librarian of one book | The Unwritten Hour | The hour nobody wrote down | A page you are ashamed of | 620 |
-| Dunmar Holt, who misses hills | Mountain Eater | The noon the quarry bell rang | To be beaten at something | 630 |
-| Ferrin Lisk, retired from distance | Horizon String | A glance out of a window | The farthest place you ever wanted | 640 |
-| Magister Oune, who holds very still | Axis of the Heavens | The moment the clouds turned | One question she cannot answer | 650 |
-| Bosk the ferryman | Anchor of Creation | The first step out of bed | Help with a rope | 660 |
-| Madam Quill, who pays in advance | Fortune’s Debt | The hour the rent was due | A debt, forgiven | 670 |
-| Little Ode, nine years old for six centuries | The First Word | The first "good morning" | A bedtime story | 680 |
-| Harrow, once somebody's king | Thronebreaker | The hour the court sat empty | That you do not bow | 690 |
-| Captain Ilse Brand | Carapace of the First Sun | A warm patch on a stone floor | Someone to stand her watch | 700 |
-| Father Nocturne, a poor sleeper | Vestments of Midnight | The last hour of the day | A quiet night | 710 |
-| Tamsin Gale, postwoman | Wings of the North Wind | A letter coming through a door | A delivery made on foot | 720 |
-| Orrik Cindermaw, baker | Heart of the Volcano | The hour the bread rose | An honest opinion of the bread | 730 |
-| The Lady Verrine | Citadel of Glass | Light through a clean window | To be seen without flinching | 740 |
-| Uncle Barnacle, who has not surfaced since | Shell of the Deep | The first puddle | News from the shore | 750 |
-| Sir Emmerant, still on duty | The Ivory Sentinel | The changing of the guard | To be told his shift is over | 760 |
-| Widow Sanguine, not a widow yet | Shroud of the Red Moon | The hour a wedding was planned for | A dance | 770 |
-| Hesper Thorne, gardener | Garden of Arms | The rain on the beans | An hour of weeding | 780 |
-| Grandmother Wall | The Last Bastion | The hour the children came home | That you wipe your feet | 790 |
-| Tobin Again, who has met you before | Loop of Time | The hour that felt like the last one | A joke he has not heard | 800 |
-| Maren Salt, professional mourner | Tear of the Ocean | A good cry about nothing | Something worth crying for | 810 |
-| Professor Umber | Eye of the Eclipse | The minute a cloud crossed the sun | An error in his notes | 820 |
-| Mother Tansy, mostly tree | Crown of Roots | The hour the cat slept through | To be left alone, politely | 830 |
-| Eirwen Frost, ice seller | Star of Winter | The first cold breath | Something warm | 840 |
-| Mister Coil, his own landlord | Ouroboros Seal | Leftovers for lunch | An argument with an end | 850 |
-| Wren Latch, locksmith | Key to Tomorrow | The click of a front door | The lock you never opened | 860 |
-| Pia Mothwick, collector | Butterfly of Dawn | A window left open | That she let one go | 870 |
-| The Brothers Seven, of whom one remains | Seven Peaks | The hour of the family lunch | A seat at a table | 880 |
-| Asher Low, who is always leaving | The Falling Sun | The Tuesday's dusk | A proper goodbye | 890 |
+| Ansa Dell, who lights lamps at noon | The Last Sunrise | The Tuesday's dawn | A morning you wasted | 530 |
+| Old Pim, tailor | Needle of Fate | The minute a button came off | A true measurement of yourself | 531 |
+| Sister Vellum, librarian of one book | The Unwritten Hour | The hour nobody wrote down | A page you are ashamed of | 532 |
+| Dunmar Holt, who misses hills | Mountain Eater | The noon the quarry bell rang | To be beaten at something | 533 |
+| Ferrin Lisk, retired from distance | Horizon String | A glance out of a window | The farthest place you ever wanted | 534 |
+| Magister Oune, who holds very still | Axis of the Heavens | The moment the clouds turned | One question she cannot answer | 535 |
+| Bosk the ferryman | Anchor of Creation | The first step out of bed | Help with a rope | 536 |
+| Madam Penny, who pays in advance | Fortune’s Debt | The hour the rent was due | A debt, forgiven | 537 |
+| Little Ode, nine years old for six centuries | The First Word | The first "good morning" | A bedtime story | 538 |
+| Harrow, once somebody's king | Thronebreaker | The hour the court sat empty | That you do not bow | 539 |
+| Captain Runa Brand | Carapace of the First Sun | A warm patch on a stone floor | Someone to stand her watch | 540 |
+| Father Nocturne, a poor sleeper | Vestments of Midnight | The last hour of the day | A quiet night | 541 |
+| Etta Gale, postwoman | Wings of the North Wind | A letter coming through a door | A delivery made on foot | 542 |
+| Orrik Cindermaw, baker | Heart of the Volcano | The hour the bread rose | An honest opinion of the bread | 543 |
+| The Lady Verrine | Citadel of Glass | Light through a clean window | To be seen without flinching | 544 |
+| Uncle Barnacle, who has not surfaced since | Shell of the Deep | The first puddle | News from the shore | 545 |
+| Sir Emmerant, still on duty | The Ivory Sentinel | The changing of the guard | To be told his shift is over | 546 |
+| Widow Sanguine, not a widow yet | Shroud of the Red Moon | The hour a wedding was planned for | A dance | 547 |
+| Hesper Bramble, gardener | Garden of Arms | The rain on the beans | An hour of weeding | 548 |
+| Grandmother Wall | The Last Bastion | The hour the children came home | That you wipe your feet | 549 |
+| Jory Again, who has met you before | Loop of Time | The hour that felt like the last one | A joke he has not heard | 550 |
+| Merrin Salt, professional mourner | Tear of the Ocean | A good cry about nothing | Something worth crying for | 551 |
+| Professor Umber | Eye of the Eclipse | The minute a cloud crossed the sun | An error in his notes | 552 |
+| Mother Tansy, mostly tree | Crown of Roots | The hour the cat slept through | To be left alone, politely | 553 |
+| Eirwen Frost, ice seller | Star of Winter | The first cold breath | Something warm | 554 |
+| Mister Coil, his own landlord | Ouroboros Seal | Leftovers for lunch | An argument with an end | 555 |
+| Wren Latch, locksmith | Key to Tomorrow | The click of a front door | The lock you never opened | 556 |
+| Pia Mothwick, collector | Butterfly of Dawn | A window left open | That she let one go | 557 |
+| The Brothers Seven, of whom one remains | Seven Peaks | The hour of the family lunch | A seat at a table | 558 |
+| Asher Low, who is always leaving | The Falling Sun | The Tuesday's dusk | A proper goodbye | 559 |
 
 ## Totals
 
@@ -272,5 +272,5 @@ Each guards one world-class item. You will be able to talk, bargain, fight or wa
 | Dungeon bosses | 61 | In the game |
 | World bosses | 15 | In the game |
 | Mythical creatures | 30 | In the game |
-| Keepers | 30 | Planned |
+| Keepers | 30 | In the game |
 | New villains and the Hero | 4 | Planned |

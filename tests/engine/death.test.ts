@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { checkDeath, finishLife, oldAgeChance, pickEnding } from '../../src/engine/death'
 import { advanceYear } from '../../src/engine/year'
 import { resolveChoice } from '../../src/engine/resolve'
+import { applyEffects } from '../../src/engine/effects'
 import { createRng } from '../../src/engine/rng'
+import type { Rng } from '../../src/engine/rng'
 import { makeContent, makeEvent, makeLife, makeState } from '../helpers/fixtures'
 
 describe('oldAgeChance', () => {
@@ -97,4 +99,26 @@ describe('engine integration', () => {
     expect(out.life.alive).toBe(false)
     expect(out.life.deathCause).toBe('health')
   })
+})
+
+it('adds up every year you have given away', () => {
+  const human = { id: 'human', name: 'Human', family: 'kin' as const, lifespan: 100, raceLevels: 0, statMods: {}, weight: 1 }
+  const slime = { ...human, id: 'slime', family: 'monstrous' as const, lifespan: 0 }
+  const content = makeContent({ races: [human, slime] })
+  const sell = (life: ReturnType<typeof makeLife>) => applyEffects(life, { yearsLost: 10 }, content).life
+  expect(sell(makeLife()).flags.shortened).toBe(10)
+  expect(sell(sell(makeLife())).flags.shortened).toBe(20)
+  // Saves from before years were counted hold a plain true, worth ten.
+  expect(sell(makeLife({ flags: { shortened: true } })).flags.shortened).toBe(20)
+  expect(sell(makeLife({ raceId: 'slime' })).flags.shortened).toBeUndefined()
+
+  const dies = (shortened: number | boolean) => {
+    const rolls: number[] = []
+    const rng = { chance: (p: number) => { rolls.push(p); return false } } as unknown as Rng
+    checkDeath(makeLife({ age: 80, health: 100, flags: { shortened } }), content, rng)
+    return rolls[0]
+  }
+  expect(dies(true)).toBe(oldAgeChance(90, 100))
+  expect(dies(10)).toBe(oldAgeChance(90, 100))
+  expect(dies(20)).toBe(oldAgeChance(100, 100))
 })

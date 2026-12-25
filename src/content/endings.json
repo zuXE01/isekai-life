@@ -155,6 +155,17 @@
     }
   },
   {
+    "id": "out_of_hours",
+    "title": "Out of Hours",
+    "text": "You fought someone who had already outlived everyone who ever beat them. They folded your coat, stopped the nearest clock, and waited with you until it was over.",
+    "priority": 41,
+    "requires": {
+      "deathCause": [
+        "keeper"
+      ]
+    }
+  },
+  {
     "id": "slain_in_a_duel",
     "title": "Slain in a Duel",
     "text": "You chose the challenge and the challenge chose you back. The crowd remembered the last move for years.",

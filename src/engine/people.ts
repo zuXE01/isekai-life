@@ -1,3 +1,4 @@
+import { ages } from './ageing'
 import { oldAgeChance } from './death'
 import { memoryText } from './memory'
 import type { Rng } from './rng'
@@ -145,6 +146,7 @@ export function fillNames(text: string, life: Life, content?: Content, worldYear
       if (token === 'benchCredit') return branch?.trial === 'own' ? 'Your old signature is printed beneath the correction.' : 'The publishers have finally named the first edition as the source.'
       if (token === 'benchEvidence') return branch?.notes === 'share' ? 'The same bird perches in both margins.' : branch?.notes === 'tutor' ? (alive ? name + ' explains the missing turn.' : 'A note in the margin explains the turn you practised together.') : life.flags.river_school ? 'The other slate bears Iri’s initials.' : 'The second book belongs to Iri.'
     }
+    if (token === 'years') return content && !ages(life, content) ? '' : `${id === '10' ? 'ten' : id} years and `
     if (token === 'name') return life.name
     if (token === 'kingdom') return content?.kingdoms.find((entry) => entry.id === life.kingdom)?.name ?? life.kingdom
     if (token === 'class') return life.class ?? 'commoner'

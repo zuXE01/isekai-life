@@ -99,7 +99,10 @@ export default function GearSheet({ life, world, content, options, results, onAc
         {change.reason && <small>{change.reason}</small>}
       </button> : <span><SupplyLabel item={item} label={name}/></span>}
       {sale && <button type="button" className="inventory-sell" disabled={busy || !sale.enabled}
-        aria-label={`Sell ${name} (${gold} gold)`} onClick={() => onAct(sale.action)}>
+        aria-label={`Sell ${name} (${gold} gold)`} onClick={() => {
+          if (gearRank(item) === 'World' && !confirm(`There is only one ${item.name}. Sell it for ${gold} gold? You can never buy it back.`)) return
+          onAct(sale.action)
+        }}>
         Sell<small>{rich(gold+' gold')}</small>
       </button>}
       {sale?.reason && <small className="sell-reason">{sale.reason}</small>}

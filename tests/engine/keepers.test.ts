@@ -5,7 +5,11 @@ import { KEEPER_CHANCE, keeperVisit } from '../../src/engine/keepers'
 import type { GameState, Life } from '../../src/engine/types'
 import { choiceBlockReason } from '../../src/engine/conditions'
 import { resolveChoice } from '../../src/engine/resolve'
-import { makeLife, makeState } from '../helpers/fixtures'
+import { masters } from '../../src/content/destiny'
+import { fightPower } from '../../src/engine/combat'
+import { pickEnding } from '../../src/engine/death'
+import { fillNames } from '../../src/engine/people'
+import { makeLife, makePerson, makeState } from '../helpers/fixtures'
 
 const content = loadContent()
 const world = content.items.filter((i) => i.weaponRank === 'World' || i.gearRank === 'World')
@@ -30,7 +34,7 @@ it('points every Keeper at the Stair', () => {
 })
 
 it('is stronger than every boss', () => {
-  expect(keepers.map((k) => k.power)).toEqual(keepers.map((_, i) => 600 + 10 * i))
+  expect(keepers.map((k) => k.power)).toEqual(keepers.map((_, i) => 530 + i))
   expect(keepers[0]!.power).toBeGreaterThan(Math.max(...content.bosses.map((b) => b.power)))
 })
 
@@ -49,13 +53,13 @@ it('gives both cards the same four ways out', () => {
     expect(event.choices).toHaveLength(4)
     expect(ask!.outcomes![0]!.effects.deed!.flags).toEqual([known, 'stair_rumoured'])
     expect(bargain).toMatchObject({
-      label: `Bargain for ${itemName(k.itemId)} · ten years and 20 health`,
+      label: `Bargain for ${itemName(k.itemId)} · {years:10}20 health`,
       check: { stat: k.stat, dc: 85 }, requires: { inventorySpace: true, minHealth: 21 },
-      success: { log: k.accepts, effects: { gainItem: k.itemId, health: -20, flag: { shortened: true }, deed: { flags: [known, gone] } } },
+      success: { log: k.accepts, effects: { gainItem: k.itemId, health: -20, yearsLost: 10, deed: { flags: [known, gone] } } },
       failure: { log: k.refuses, effects: { happiness: -3, deed: { flags: [known] } } },
     })
     expect(fight).toMatchObject({
-      label: `Fight for ${itemName(k.itemId)}`, fight: { power: k.power }, requires: { inventorySpace: true },
+      label: `Fight for ${itemName(k.itemId)}`, fight: { power: k.power, cause: 'keeper' }, requires: { inventorySpace: true },
       success: { log: k.falls, effects: { gainItem: k.itemId, kar: -5, deed: { flags: [known, gone] } } },
       failure: { log: k.wins, effects: { deed: { flags: [known] } } },
     })
@@ -101,6 +105,12 @@ it('skips Keepers who are gone or whose item you carry', () => {
   expect(keeperVisit(at(meeting, 40, {}, goneFlags()))).toBeUndefined()
 })
 
+it('waits while your bags are full', () => {
+  const bags = Array.from({ length: 20 }, (_, i) => ({ uid: `i${i}`, itemId: 'iron_ore', years: 0 }))
+  expect(keeperVisit(at(meeting, 40, { inventory: bags }))).toBeUndefined()
+  expect(keeperVisit(at(meeting, 41, { inventory: bags.slice(1) }))).toMatch(/^keeper_/)
+})
+
 it('chooses about 10% of lives, and every Keeper gets a turn', () => {
   const visits = ids.map((id) => keeperVisit(at(id, 40))).filter((id) => id !== undefined)
   expect(visits.length / ids.length).toBeGreaterThan(KEEPER_CHANCE - 0.01)
@@ -122,4 +132,41 @@ it('never lets a bargain cost more health than you have', () => {
 it('names Keepers correctly in the middle of a sentence', () => {
   const texts = JSON.stringify(keeperEvents.map((e) => e.choices.map((c) => [c.outcomes, c.success, c.failure])))
   expect(texts).not.toMatch(/(Met|asked|left) The /)
+})
+
+it('can be beaten by a perfect character with a full party, and nobody less', () => {
+  const pick = (test: (i: (typeof content.items)[number]) => boolean) => content.items.filter(test).map((i) => i.id)
+  const allies = Array.from({ length: 3 }, (_, i) => makePerson({ id: `p${i}`, inParty: true, power: 150 }))
+  const powers = pick((i) => i.weaponRank === 'SSS+').map((weapon) => fightPower(makeLife({
+    age: 60, stats: { str: 100, mag: 100, cha: 100, luk: 100 }, raceLevels: 85, jobs: [{ jobId: 'mage', level: 15 }], focusJob: 'mage',
+    mastery: Object.fromEntries(content.schools.map((s) => [s.id, { rank: 7, progress: 0 }])),
+    magic: { awakened: true, knownSchools: content.schools.map((s) => s.id), awakenRolls: 0 },
+    skills: content.skills.map((s) => ({ skillId: s.id, tier: s.tier })), people: allies,
+    inventory: [{ uid: 'i1', itemId: weapon, years: 60, soulName: 'Q' }], equipped: { weapon: 'i1' },
+  }), content))
+  const best = Math.max(...powers)
+  expect(best + 100 - keepers.at(-1)!.power).toBeGreaterThanOrEqual(50)
+  expect(best + 50 - keepers[0]!.power).toBeLessThan(50)
+})
+
+it('shares no name with a duelist, a master or anyone you could be', () => {
+  const taken = new Set([
+    ...content.names.given.m, ...content.names.given.f, ...content.names.surnames,
+    ...content.duelists.map((d) => d.name), ...masters.map((m) => m.name),
+  ].flatMap((name) => name.split(/[ ,]+/)))
+  // Titles are fair game.
+  for (const title of ['The', 'Lady']) taken.delete(title)
+  expect(keepers.flatMap((k) => k.name.split(' ')).filter((word) => taken.has(word))).toEqual([])
+})
+
+it('asks no years of someone who does not age', () => {
+  const label = content.eventsById.get('keeper_world_sword')!.choices[1]!.label
+  expect(fillNames(label, makeLife(), content)).toBe('Bargain for The Last Sunrise · ten years and 20 health')
+  expect(fillNames(label, makeLife({ raceId: 'slime' }), content)).toBe('Bargain for The Last Sunrise · 20 health')
+})
+
+it('gives a death to a Keeper its own ending', () => {
+  const { state } = resolveChoice(makeState({ life: makeLife({ age: 30 }), pending: ['keeper_world_sword'] }), content, 2)
+  expect(state.life).toMatchObject({ alive: false, deathCause: 'keeper' })
+  expect(pickEnding(state.life, content, state).id).toBe('out_of_hours')
 })

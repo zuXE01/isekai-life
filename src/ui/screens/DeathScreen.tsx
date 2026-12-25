@@ -25,7 +25,7 @@ export default function DeathScreen({ busy,revive,game, content, onNewLife, onCo
       <ShieldView arms={armsFor(life,bloodline,content)} scale={4}/>
       <h1>{ending ? fillNames(ending.title, life) : 'The End'}</h1>
       <section className="last-moment"><h2>Cause of death</h2>
-        <p>{({old_age:'Old age',health:'Your health fell to zero',illness:'Illness',dungeon:'Fatal dungeon encounter',dungeon_trap:'A trap on the third floor',crowning:'The Crowning overwhelmed you',last_adventure:'You fell on your last adventure'} as Record<string,string>)[life.deathCause??'']??life.deathCause?.replaceAll('_',' ')??'Unrecorded'}</p>
+        <p>{({old_age:'Old age',health:'Your health fell to zero',illness:'Illness',dungeon:'Fatal dungeon encounter',keeper:'You fought a Keeper',dungeon_trap:'A trap on the third floor',crowning:'The Crowning overwhelmed you',last_adventure:'You fell on your last adventure'} as Record<string,string>)[life.deathCause??'']??life.deathCause?.replaceAll('_',' ')??'Unrecorded'}</p>
         <p>{content.kingdoms.find(k=>k.id===life.kingdom)?.name} · Age {life.age}</p>
         {life.finalMoment && <p>{life.finalMoment}</p>}
         <details><summary>Final memories</summary>{life.log.slice(-6).map((l,i)=><p key={i}>Age {l.age} · {rich(l.text)}</p>)}</details>

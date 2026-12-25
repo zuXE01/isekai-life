@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { loadContent } from '../../src/content'
 import { newGame } from '../../src/engine/life'
 import { shopStock } from '../../src/engine/shop'
@@ -111,6 +111,24 @@ describe('Gear sheet', () => {
     expect(sheet.querySelector('.equipment [data-weapon-rank="World"]')?.textContent).toContain(relic.name)
     expect(sheet.querySelector('.roster [data-weapon-rank="World"]')).toBeTruthy()
     expect(sheet.querySelector('.weapon-label[data-weapon-rank="F"]')).toBeTruthy()
+  })
+  it('asks before selling a World item, and only then', async () => {
+    const relic = content.items.find(i => i.weaponRank === 'World')!
+    const plain = content.items.find(i => i.weaponRank === 'F')!
+    await start({ inventory: [{ uid: 'i1', itemId: relic.id, years: 0 }, { uid: 'i2', itemId: plain.id, years: 0 }] })
+    fireEvent.click(screen.getByRole('button', { name: 'Gear' }))
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    const sell = (name: string) => screen.queryAllByRole('button', { name: new RegExp('^Sell ' + name) })[0]
+    fireEvent.click(sell(relic.name)!)
+    expect(ask).toHaveBeenCalledWith(expect.stringContaining('There is only one ' + relic.name))
+    expect(sell(relic.name)).toBeTruthy()
+    ask.mockClear()
+    await act(async () => { fireEvent.click(sell(plain.name)!) })
+    expect(ask).not.toHaveBeenCalled()
+    ask.mockReturnValue(true)
+    await act(async () => { fireEvent.click(sell(relic.name)!) })
+    expect(sell(relic.name)).toBeUndefined()
+    ask.mockRestore()
   })
   it('keeps the top rank shop and prices at five annual offers', async () => {
     await start({ guild: { guildId: 'lantern_guild', rank: 'S+', reputation: 500 } })

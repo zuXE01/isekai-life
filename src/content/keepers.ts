@@ -23,9 +23,9 @@ export interface Keeper {
 
 const cast: Omit<Keeper, 'power'>[] = [
   {
-    itemId: 'world_sword', name: 'Ansa Vey', stat: 'cha',
+    itemId: 'world_sword', name: 'Ansa Dell', stat: 'cha',
     meeting: "A woman is lighting street lamps at noon. The sword on her back is brighter than any of them. \"I'll trade it,\" she says, \"for a morning you wasted. Describe it properly.\"",
-    again: "The lamps are lit and it is barely lunch. Ansa Vey squints at you. \"You had a different face last time. The same bad posture, though.\"",
+    again: "The lamps are lit and it is barely lunch. Ansa Dell squints at you. \"You had a different face last time. The same bad posture, though.\"",
     hour: "\"It's a dawn,\" Ansa says. \"The first one of a day that never came. The rest of that day is under the world, down a stair with no bottom.\"",
     accepts: "You tell her about a morning you slept through. She laughs until she cries, then hands you the sunrise. A grey hair appears. She is delighted.",
     refuses: "\"That morning sounds lovely,\" Ansa says. \"You didn't waste it at all.\" She keeps the sword and lights another lamp.",
@@ -43,13 +43,13 @@ const cast: Omit<Keeper, 'power'>[] = [
     wins: "He never seems to hurry. When he has finished, you have been taken in at the waist and the ribs.",
   },
   {
-    itemId: 'world_grimoire', name: 'Sister Corrow', stat: 'mag',
-    meeting: "The library has one librarian, one chair and one book. \"It's blank,\" says Sister Corrow. \"I'd swap it for a page you're ashamed of. I am very short of reading.\"",
-    again: "Sister Corrow has kept your place with a ribbon. \"You're a sequel,\" she says. \"I had hoped you would be.\"",
+    itemId: 'world_grimoire', name: 'Sister Vellum', stat: 'mag',
+    meeting: "The library has one librarian, one chair and one book. \"It's blank,\" says Sister Vellum. \"I'd swap it for a page you're ashamed of. I am very short of reading.\"",
+    again: "Sister Vellum has kept your place with a ribbon. \"You're a sequel,\" she says. \"I had hoped you would be.\"",
     hour: "\"Nobody wrote this hour down,\" she whispers, \"because it hasn't happened. The other volumes are shelved below. Follow the stairs and don't expect a landing.\"",
     accepts: "She reads your page twice and does not look up. Then she gives you the blank book and goes to find her spectacles. She has not needed them in six hundred years.",
-    refuses: "\"Everyone is ashamed of that,\" says Sister Corrow kindly. She stamps your hand and shows you the door.",
-    falls: "The book closes on its own. Sister Corrow sits in the one chair and asks you, politely, to keep your voice down.",
+    refuses: "\"Everyone is ashamed of that,\" says Sister Vellum kindly. She stamps your hand and shows you the door.",
+    falls: "The book closes on its own. Sister Vellum sits in the one chair and asks you, politely, to keep your voice down.",
     wins: "She turns a page. You are not on it.",
   },
   {
@@ -93,12 +93,12 @@ const cast: Omit<Keeper, 'power'>[] = [
     wins: "You push. The whole world, which is attached to him, does not.",
   },
   {
-    itemId: 'world_scythe', name: 'Madam Quill', stat: 'luk',
-    meeting: "Madam Quill pays for your drink, your lodging and a hat you haven't bought yet. \"I like to be ahead,\" she says. \"The scythe is for sale. The price is a debt, forgiven. A real one, dear.\"",
-    again: "\"Your account is in good order,\" says Madam Quill. \"Your last one was a scandal, dear. I paid it off.\"",
+    itemId: 'world_scythe', name: 'Madam Penny', stat: 'luk',
+    meeting: "Madam Penny pays for your drink, your lodging and a hat you haven't bought yet. \"I like to be ahead,\" she says. \"The scythe is for sale. The price is a debt, forgiven. A real one, dear.\"",
+    again: "\"Your account is in good order,\" says Madam Penny. \"Your last one was a scandal, dear. I paid it off.\"",
     hour: "\"The rent was due that Tuesday,\" she says. \"It never came, so nobody ever paid. The ledger's still open, at the foot of a stair that hasn't got one.\"",
-    accepts: "You cross out a name and mean it. Madam Quill closes her purse for the first time in memory. \"Now I shall have to owe somebody,\" she says, thrilled.",
-    refuses: "\"You'd ask for it back by spring,\" says Madam Quill. She pays for your disappointment, too.",
+    accepts: "You cross out a name and mean it. Madam Penny closes her purse for the first time in memory. \"Now I shall have to owe somebody,\" she says, thrilled.",
+    refuses: "\"You'd ask for it back by spring,\" says Madam Penny. She pays for your disappointment, too.",
     falls: "She counts the blow, finds it correct, and settles up.",
     wins: "It turns out you were behind on your payments. The scythe collects.",
   },
@@ -123,9 +123,9 @@ const cast: Omit<Keeper, 'power'>[] = [
     wins: "He used to have people for this. He does not need them.",
   },
   {
-    itemId: 'armor_carapace_of_the_first_sun', name: 'Captain Ilse Brand', stat: 'str',
-    meeting: "The snow has melted in a circle around one soldier. \"Captain Ilse Brand,\" she says. \"On watch. I was told someone would relieve me. If you can stand here until dark, the armor comes with the post.\"",
-    again: "Captain Ilse Brand checks a list. \"You're late,\" she says. \"By one lifetime. I've put it down as traffic.\"",
+    itemId: 'armor_carapace_of_the_first_sun', name: 'Captain Runa Brand', stat: 'str',
+    meeting: "The snow has melted in a circle around one soldier. \"Captain Runa Brand,\" she says. \"On watch. I was told someone would relieve me. If you can stand here until dark, the armor comes with the post.\"",
+    again: "Captain Runa Brand checks a list. \"You're late,\" she says. \"By one lifetime. I've put it down as traffic.\"",
     hour: "\"A warm patch on a stone floor,\" says the Captain. \"A cat would have used it. The rest of that floor is under us. I guard the top step. Nobody's told me what the last one is.\"",
     accepts: "The sun goes down and you are still there. She unbuckles three centuries of plate and says her shoulders feel strange. She sleeps right where she drops.",
     refuses: "You sit down at dusk, just for a moment. She does not report you. She does take the post back.",
@@ -143,12 +143,12 @@ const cast: Omit<Keeper, 'power'>[] = [
     wins: "He turns down the light. All of it. You wake somewhere else, or you don't.",
   },
   {
-    itemId: 'armor_wings_of_the_north_wind', name: 'Tamsin Gale', stat: 'luk',
-    meeting: "The postwoman lands badly. Her wings are made of north wind and her bag has one letter in it. \"I'm Tamsin Gale, and I have never once walked a round,\" she says. \"Deliver this on foot. Then we'll talk about the wings.\"",
-    again: "\"Forwarding address,\" says Tamsin Gale, ticking you off. \"New name, new nose, same soul. You people are murder on the paperwork.\"",
+    itemId: 'armor_wings_of_the_north_wind', name: 'Etta Gale', stat: 'luk',
+    meeting: "The postwoman lands badly. Her wings are made of north wind and her bag has one letter in it. \"I'm Etta Gale, and I have never once walked a round,\" she says. \"Deliver this on foot. Then we'll talk about the wings.\"",
+    again: "\"Forwarding address,\" says Etta Gale, ticking you off. \"New name, new nose, same soul. You people are murder on the paperwork.\"",
     hour: "\"A letter coming through a door,\" she says. \"I can hear it drop. I've flown down that stair for a week looking for the mat. It just keeps being stairs.\"",
-    accepts: "You walk nine miles in the rain and knock. When you get back, Tamsin is standing in a puddle with her shoes off. She gives you the wings. She wants to feel the road.",
-    refuses: "The letter gets there. You got there in a cart. \"I can tell from the boots,\" says Tamsin, and is gone.",
+    accepts: "You walk nine miles in the rain and knock. When you get back, Etta is standing in a puddle with her shoes off. She gives you the wings. She wants to feel the road.",
+    refuses: "The letter gets there. You got there in a cart. \"I can tell from the boots,\" says Etta, and is gone.",
     falls: "The wind lets go of her shoulders. She lands properly, for once, and stays landed.",
     wins: "She goes straight up. You look up after her, which is the mistake.",
   },
@@ -203,9 +203,9 @@ const cast: Omit<Keeper, 'power'>[] = [
     wins: "It is a beautiful dance. You are not leading, and it is nearly over.",
   },
   {
-    itemId: 'armor_garden_of_arms', name: 'Hesper Thorne', stat: 'str',
-    meeting: "The scarecrow is wearing legendary armor and the roses are growing swords. \"Weeds,\" says Hesper Thorne, pointing at the swords. \"Give me an hour on your knees out here and you can have what the scarecrow's got.\"",
-    again: "\"You came back,\" says Hesper Thorne, and hands you a trowel. \"So did the weeds. Everything does, if you leave it long enough.\"",
+    itemId: 'armor_garden_of_arms', name: 'Hesper Bramble', stat: 'str',
+    meeting: "The scarecrow is wearing legendary armor and the roses are growing swords. \"Weeds,\" says Hesper Bramble, pointing at the swords. \"Give me an hour on your knees out here and you can have what the scarecrow's got.\"",
+    again: "\"You came back,\" says Hesper Bramble, and hands you a trowel. \"So did the weeds. Everything does, if you leave it long enough.\"",
     hour: "\"Rain on the beans,\" says Hesper. \"It's always just about to stop. The bean rows go down in steps, past the wall, past the well. I've never got to the end to weed it.\"",
     accepts: "The hour takes all day. Your back will never forgive you. Hesper undresses the scarecrow, looks over the clean beds, and sits down to be tired in them.",
     refuses: "You pull up a prize marrow. There is a silence. You are shown the gate.",
@@ -223,22 +223,22 @@ const cast: Omit<Keeper, 'power'>[] = [
     wins: "You were told about the mat.",
   },
   {
-    itemId: 'accessory_loop_of_time', name: 'Tobin Again', stat: 'luk',
-    meeting: "\"There you are,\" says a stranger. \"You're about to ask my name. It's Tobin Again. You're about to laugh.\" You do. \"Tell me a joke I haven't heard, and I'll give you the ring. This is my favourite part.\"",
-    again: "\"This time it really is the second time,\" says Tobin Again. He looks shaken. \"I had a whole bit prepared.\"",
-    hour: "\"It's the hour that felt just like the last one,\" Tobin says. \"I walked down the stairs to get out of it. Same stair, every time. Then once, a different stair. I ran back up.\"",
-    accepts: "You make one up, badly, on the spot. Tobin opens his mouth to finish it and can't. \"I didn't know that one,\" he says. He takes off the ring and steps into a minute he has never seen.",
-    refuses: "He says the ending with you, and does your pause better. \"Next time,\" says Tobin. He would know.",
-    falls: "\"Huh,\" says Tobin. \"You never win.\" He looks around at the afternoon as if somebody had just built it.",
+    itemId: 'accessory_loop_of_time', name: 'Jory Again', stat: 'luk',
+    meeting: "\"There you are,\" says a stranger. \"You're about to ask my name. It's Jory Again. You're about to laugh.\" You do. \"Tell me a joke I haven't heard, and I'll give you the ring. This is my favourite part.\"",
+    again: "\"This time it really is the second time,\" says Jory Again. He looks shaken. \"I had a whole bit prepared.\"",
+    hour: "\"It's the hour that felt just like the last one,\" Jory says. \"I walked down the stairs to get out of it. Same stair, every time. Then once, a different stair. I ran back up.\"",
+    accepts: "You make one up, badly, on the spot. Jory opens his mouth to finish it and can't. \"I didn't know that one,\" he says. He takes off the ring and steps into a minute he has never seen.",
+    refuses: "He says the ending with you, and does your pause better. \"Next time,\" says Jory. He would know.",
+    falls: "\"Huh,\" says Jory. \"You never win.\" He looks around at the afternoon as if somebody had just built it.",
     wins: "He has seen this fight. He walks you through it.",
   },
   {
-    itemId: 'accessory_tear_of_the_ocean', name: 'Maren Salt', stat: 'cha',
-    meeting: "Maren Salt cries at funerals for a living and has not meant it in three hundred years. \"I've one real tear left,\" she says, touching her necklace. \"Tell me something worth crying for, and it's yours.\"",
-    again: "\"I did yours,\" says Maren Salt. \"The funeral. Good turnout. I nearly felt something at the sandwiches.\"",
-    hour: "\"Somebody had a good cry that day, over nothing,\" says Maren. \"You feel so much better after. It ran away down the stairs. I followed it until my candle gave up.\"",
+    itemId: 'accessory_tear_of_the_ocean', name: 'Merrin Salt', stat: 'cha',
+    meeting: "Merrin Salt cries at funerals for a living and has not meant it in three hundred years. \"I've one real tear left,\" she says, touching her necklace. \"Tell me something worth crying for, and it's yours.\"",
+    again: "\"I did yours,\" says Merrin Salt. \"The funeral. Good turnout. I nearly felt something at the sandwiches.\"",
+    hour: "\"Somebody had a good cry that day, over nothing,\" says Merrin. \"You feel so much better after. It ran away down the stairs. I followed it until my candle gave up.\"",
     accepts: "You tell her about someone you lost. She starts to say how sorry she is and then she is, all at once. She presses the necklace on you, and goes on crying, and says thank you.",
-    refuses: "\"Very moving,\" says Maren Salt, and makes a note of her fee. Her eyes are perfectly dry.",
+    refuses: "\"Very moving,\" says Merrin Salt, and makes a note of her fee. Her eyes are perfectly dry.",
     falls: "The chain snaps. One tear falls, and three hundred years of the others come after it.",
     wins: "It turns out the ocean was only waiting to be asked.",
   },
@@ -324,7 +324,8 @@ const cast: Omit<Keeper, 'power'>[] = [
   },
 ]
 
-export const keepers: Keeper[] = cast.map((keeper, index) => ({ ...keeper, power: 600 + 10 * index }))
+// Above every boss, and just within reach of a perfect character with a full party.
+export const keepers: Keeper[] = cast.map((keeper, index) => ({ ...keeper, power: 530 + index }))
 
 function cards(keeper: Keeper): GameEvent[] {
   const known = `keeper_${keeper.itemId}_known`
@@ -348,16 +349,16 @@ function cards(keeper: Keeper): GameEvent[] {
         }],
       },
       {
-        label: `Bargain for ${item} · ten years and 20 health`, requires: { inventorySpace: true, minHealth: 21 },
+        label: `Bargain for ${item} · {years:10}20 health`, requires: { inventorySpace: true, minHealth: 21 },
         check: { stat: keeper.stat, dc: 85 },
         success: {
           log: keeper.accepts,
-          effects: { gainItem: keeper.itemId, health: -20, flag: { shortened: true }, deed: released },
+          effects: { gainItem: keeper.itemId, health: -20, yearsLost: 10, deed: released },
         },
         failure: { log: keeper.refuses, effects: { happiness: -3, deed: met() } },
       },
       {
-        label: `Fight for ${item}`, requires: { inventorySpace: true }, fight: { power: keeper.power },
+        label: `Fight for ${item}`, requires: { inventorySpace: true }, fight: { power: keeper.power, cause: 'keeper' },
         success: { log: keeper.falls, effects: { gainItem: keeper.itemId, kar: -5, deed: released } },
         failure: { log: keeper.wins, effects: { deed: met() } },
       },

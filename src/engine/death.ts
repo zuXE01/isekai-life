@@ -1,3 +1,4 @@
+import { ages, yearsLost } from './ageing'
 import { meetsRequires } from './conditions'
 import type { Rng } from './rng'
 import type { Content, Ending, GameState, Life } from './types'
@@ -18,9 +19,9 @@ export function illnessChance(life: Life, lifespan: number, family: string, step
 export function checkDeath(life: Life, content: Content, rng: Rng, step = 1): string | null {
   if (life.health <= 0) return 'health'
   const race = content.races.find((r) => r.id === life.raceId)
-  const ageForDeath = life.age + (life.flags.shortened ? 10 : 0)
+  const ageForDeath = life.age + yearsLost(life)
   if (life.skills.some(s=>s.skillId==='true_immortal'))return null
-  if (!life.flags.demon_sovereign && race && race.lifespan > 0 && rng.chance(oldAgeChance(ageForDeath, race.lifespan))) return 'old_age'
+  if (race && ages(life, content) && rng.chance(oldAgeChance(ageForDeath, race.lifespan))) return 'old_age'
   const risk = race ? illnessChance(life, race.lifespan, race.family, step) : 0
   if (risk > 0 && rng.chance(risk)) return 'illness'
   return null

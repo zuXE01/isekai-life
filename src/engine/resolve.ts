@@ -117,7 +117,7 @@ export function resolveChoice(
     } else {
       life.health = 0
       life.alive = false
-      life.deathCause = 'duel'
+      life.deathCause = choice.fight?.cause ?? 'duel'
     }
   }
 

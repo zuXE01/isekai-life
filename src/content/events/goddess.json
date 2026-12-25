@@ -295,9 +295,7 @@
             "chance": 1,
             "effects": {
               "awaken": true,
-              "flag": {
-                "shortened": true
-              }
+              "yearsLost": 10
             }
           }
         ]
@@ -347,9 +345,7 @@
             "chance": 1,
             "effects": {
               "health": 100,
-              "flag": {
-                "shortened": true
-              }
+              "yearsLost": 10
             }
           }
         ]
@@ -376,9 +372,9 @@
             "chance": 1,
             "effects": {
               "flag": {
-                "goddess_fight": true,
-                "shortened": true
-              }
+                "goddess_fight": true
+              },
+              "yearsLost": 10
             }
           }
         ]

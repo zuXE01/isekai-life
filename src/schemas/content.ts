@@ -136,6 +136,8 @@ export const EffectsSchema = z.object({
   flag: z.record(z.string(), z.union([z.boolean(), z.number()])).optional(),
   addSkill: z.string().optional(),
   gainItem: z.string().optional(),
+  /** Years taken off the end of a life that can grow old. */
+  yearsLost: z.number().int().positive().optional(),
   chainEvent: z.object({ id: z.string(), inYears: z.number() }).optional(),
   death: z.object({ cause: z.string() }).optional(),
   unlockEnding: z.string().optional(),
@@ -205,7 +207,7 @@ export const ChoiceSchema = z
     manaCost: nonNegative.optional(),
     check: CheckSchema.optional(),
     /** A fight to the finish against this power, scored like a boss. */
-    fight: z.object({ power: z.number() }).optional(),
+    fight: z.object({ power: z.number(), cause: z.string().optional() }).optional(),
     success: ResultSchema.optional(),
     failure: ResultSchema.optional(),
     outcomes: z.array(OutcomeSchema).optional(),
