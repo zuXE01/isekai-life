@@ -99,7 +99,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -119,7 +118,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "catkin_sunbeam",
@@ -130,7 +130,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -149,7 +148,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "catkin_tutor_scroll",
@@ -160,7 +160,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -180,7 +179,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "catkin_fence_walk",
@@ -191,7 +191,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -211,7 +210,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "catkin_story_trade",
@@ -222,7 +222,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -241,7 +240,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "catkin_night_lantern",
@@ -252,7 +252,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "catkin"
@@ -269,6 +268,218 @@
               "happiness": 2
             },
             "log": "One of them landed on your ear. You didn't move until bedtime."
+          }
+        ]
+      }
+    ],
+    "cooldown": 7
+  },
+  {
+    "id": "catkin_cup_edge",
+    "title": "The Cup on the Edge",
+    "text": "There is a cup on the edge of the table. Nobody is watching. It is quite near the edge.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Push it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            },
+            "log": "It was everything you had hoped. You were in the next room before it finished."
+          }
+        ]
+      },
+      {
+        "label": "Move it to safety",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "You put it in the middle of the table, and thought about it for the rest of the day."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catkin_wrong_side",
+    "title": "The Wrong Side of the Door",
+    "text": "You asked to go out. You are out. It now strikes you that the better side was in.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Ask to be let in",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "They opened the door. You stood in it for a while, to keep everyone's options open."
+          }
+        ]
+      },
+      {
+        "label": "Go round by the window",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "You came in over the washing-up with great dignity and one wet foot."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catkin_fishmonger",
+    "title": "The Fishmonger's Bargain",
+    "text": "The fishmonger will pay one herring if you keep the gulls off until noon. The gulls have offered nothing, but there are more of them.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Guard the stall",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "kar": 1
+            },
+            "log": "You won, though a gull now knows your face. The herring was worth it."
+          }
+        ]
+      },
+      {
+        "label": "Talk to the gulls",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1
+            },
+            "log": "You settled on the heads and tails. The fishmonger still thinks you were shouting."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catkin_box_house",
+    "title": "A Very Good Box",
+    "text": "A crate has arrived with something expensive in it. The something has been taken out. The crate is just your size.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Move in",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            },
+            "log": "You lived there for two days. Meals were delivered. You remember it as your best address."
+          }
+        ]
+      },
+      {
+        "label": "Share it with a cousin",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "There was no room for two, and neither of you ever said so."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "catkin_nine_names",
+    "title": "Counting Your Lives",
+    "text": "An aunt says catkin have nine lives. A cousin says it is a figure of speech. You were about to jump off the shed.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "catkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Jump anyway",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "You landed on your feet. That leaves either nine or one, and you still do not know."
+          }
+        ]
+      },
+      {
+        "label": "Ask the aunt for proof",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "She listed seven. Two of them were very good stories and one was a Tuesday."
           }
         ]
       }

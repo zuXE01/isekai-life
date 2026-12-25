@@ -106,8 +106,8 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
       </button>
       {profile && <ProfileScreen game={game} content={content} close={()=>setProfile(false)}/>}
       <LifeLine age={life.age} lifespan={lifespan}/>
-      <div className="vitals"><span className={life.health<=30?'low':undefined}><img src={import.meta.env.BASE_URL+'art/icons/stats/health.png'} alt="Health" width="18"/> {life.health}{life.health<=30 && ' · low'}</span><span><img src={import.meta.env.BASE_URL+'art/icons/stats/mana.png'} alt="Mana" width="18"/>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:'Dormant mana'}</span><span>{rich(life.gold+' gold')}</span>
-        <button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button><button disabled={occupied||busy} onClick={()=>setJournal(true)}>Journal</button></div>
+      <div className="vitals"><span className={life.health<=30?'low':undefined}><img src={import.meta.env.BASE_URL+'art/icons/stats/health.png'} alt="Health" width="18"/> {life.health}{life.health<=30 && ' · low'}</span><span><img src={import.meta.env.BASE_URL+'art/icons/stats/mana.png'} alt="Mana" width="18"/>{life.magic.awakened?'Mana '+life.mana+'/'+life.manaMax:' Dormant'}</span><span>{rich(life.gold+' gold')}</span>
+        <span className="vital-buttons"><button disabled={occupied||busy} onClick={()=>setPowers(true)}>Powers</button><button disabled={occupied||busy} onClick={()=>setJournal(true)}>Journal</button></span></div>
       {journal&&<Journal game={game} content={content} close={()=>setJournal(false)}/>}
       {life.flags.apprentice===true&&<small>Master training · {life.flags.apprentice_years??0}/3 years</small>}
       {powers && <Powers busy={busy} practice={availableActions(game,content).find(o=>o.action.type==='train_class')} act={()=>onAct({type:'train_class'})} life={life} content={content} close={()=>setPowers(false)} train={()=>{setPowers(false);setMark(null);setTraining(true)}}/>}

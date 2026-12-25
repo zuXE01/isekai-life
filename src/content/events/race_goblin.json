@@ -100,7 +100,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -120,7 +119,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_rope_bridge",
@@ -131,7 +131,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -150,7 +149,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_scrap_toy",
@@ -161,7 +161,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -181,7 +180,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_watchfire",
@@ -192,7 +192,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -211,7 +210,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_mud_race",
@@ -222,7 +222,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -241,7 +240,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_old_spear",
@@ -252,7 +252,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -272,7 +271,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_berry_map",
@@ -283,7 +283,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -303,7 +302,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_challenge_song",
@@ -314,7 +314,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -334,7 +333,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_shared_stew",
@@ -345,7 +345,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -365,7 +364,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_tribe_story",
@@ -376,7 +376,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "goblin"
@@ -396,7 +395,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "goblin_instinct",

@@ -102,7 +102,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "human"
@@ -121,7 +120,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "human_old_story",
@@ -132,7 +132,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "human"
@@ -151,7 +150,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "human_courtyard_game",
@@ -162,7 +162,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "human"
@@ -181,7 +180,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "human_first_trade",
@@ -192,7 +192,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "human"
@@ -212,7 +211,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "human_roof_watch",
@@ -223,7 +223,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "human"
@@ -242,7 +241,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "human_helper_day",
@@ -253,7 +253,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "human"
@@ -270,6 +269,219 @@
               "cha": 1
             },
             "log": "The last basket went in with the first drop of rain. Somebody ruffled your hair."
+          }
+        ]
+      }
+    ],
+    "cooldown": 7
+  },
+  {
+    "id": "human_lost_tooth",
+    "title": "The Loose Tooth",
+    "text": "A tooth has been loose for a week. Three neighbours have offered advice, and one has offered string.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Accept the string",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "It hurt less than the speech beforehand. The door has never been the same."
+          }
+        ]
+      },
+      {
+        "label": "Wait for it to leave by itself",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            },
+            "log": "It left during soup. Nobody has found it, and nobody has asked for more soup."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "human_well_rope",
+    "title": "The Bucket at the Bottom",
+    "text": "The bucket has gone down the well without the rope. The whole street is looking at the well, then at you, the smallest.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Climb down for it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1,
+              "happiness": 1
+            },
+            "log": "You came up with the bucket, two coins and a frog who seemed to think it was a rescue."
+          }
+        ]
+      },
+      {
+        "label": "Tie a hook to a washing line",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "It took eleven tries. By the ninth there were people selling nuts."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "human_wrong_house",
+    "title": "The House with the Same Door",
+    "text": "You walked home, sat down at the table and ate half a potato before noticing that this is not your family.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Finish the potato politely",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "They set a place for you every market day after that, in case."
+          }
+        ]
+      },
+      {
+        "label": "Run",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1
+            },
+            "log": "You ran the wrong way, which is how you learned there are three more houses with that door."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "human_kite_day",
+    "title": "The Kite and the Chimney",
+    "text": "Your kite is made from an old tax notice, and it has caught on the baker's chimney.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Climb after it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "You got it back. It smells of bread now and flies a little worse for being happy."
+          }
+        ]
+      },
+      {
+        "label": "Let the baker keep it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "The baker framed it. It is the only tax notice in town anyone has ever smiled at."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "human_town_crier",
+    "title": "The Crier's Day Off",
+    "text": "The town crier has lost their voice. They hand you the bell and a very short list.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "human"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Read it exactly as written",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "Two lost hens and a wedding. You read it so clearly that one of the hens came back."
+          }
+        ]
+      },
+      {
+        "label": "Add some news of your own",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1,
+              "happiness": 2
+            },
+            "log": "By evening the whole town believed there was a holiday on Thursday. So there was."
           }
         ]
       }

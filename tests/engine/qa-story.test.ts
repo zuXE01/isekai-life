@@ -177,6 +177,7 @@ describe('small things on the Stair and at the door', () => {
     const child = makePerson({ id: 'p1', role: 'child', bornAt: 10 })
     const heirOf = (deathCause: string) => continueAsHeir({ ...makeState({ life: makeLife({ age: 40, alive: false, deathCause, people: [child] }) }), endingId: 'ordinary_life' }, 'p1', content)
     expect(heirOf('the_door').chains.some((c) => c.id.startsWith('epilogue_grave'))).toBe(false)
+    expect(heirOf('departed').chains.some((c) => c.id.startsWith('epilogue_grave'))).toBe(false)
     expect(heirOf('old_age').chains.some((c) => c.id.startsWith('epilogue_grave'))).toBe(true)
   })
   it('does not promise death to somebody who would be saved', () => {

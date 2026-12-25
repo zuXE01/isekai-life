@@ -177,7 +177,7 @@ export function checkContent(content: Content): string[] {
     const youthCount = content.events.filter((event) =>
       event.requires?.race?.includes(path.raceId) && event.ageRange[1] < 15 && !event.chainOnly,
     ).length
-    const expected = path.raceId === 'slime' || path.raceId === 'goblin' ? 12 : 8
+    const expected = path.raceId === 'slime' || path.raceId === 'goblin' ? 12 : 13
     if (youthCount !== expected) problems.push(`race path "${path.raceId}": needs ${expected} youth cards, has ${youthCount}`)
   }
   for (const race of content.races) if (!pathIds.has(race.id)) problems.push(`race "${race.id}": no race path`)

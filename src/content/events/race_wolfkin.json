@@ -99,7 +99,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -118,7 +117,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "wolfkin_rain_watch",
@@ -129,7 +129,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -149,7 +148,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "wolfkin_first_hunt",
@@ -160,7 +160,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -179,7 +178,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "wolfkin_shared_meal",
@@ -190,7 +190,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -210,7 +209,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "wolfkin_moon_howl",
@@ -221,7 +221,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -241,7 +240,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "wolfkin_boundary_mark",
@@ -252,7 +252,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "wolfkin"
@@ -269,6 +268,218 @@
               "luk": 1
             },
             "log": "You learned eleven marks. The twelfth was your grandmother's, and you knew it already."
+          }
+        ]
+      }
+    ],
+    "cooldown": 7
+  },
+  {
+    "id": "wolfkin_stick_council",
+    "title": "The Matter of the Stick",
+    "text": "You have found the best stick there has ever been. Two cousins have come to see it. They are being very quiet.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Let them hold it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "They passed it back with both hands. The three of you guarded it until dark."
+          }
+        ]
+      },
+      {
+        "label": "Run with it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "They chased you as far as the river. All of you agreed that this was what it was for."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wolfkin_tail_trouble",
+    "title": "What Your Tail Said",
+    "text": "You told your aunt that the present was lovely. Your tail did not move at all.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Own up",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "She laughed until she had to sit down. She says your father was the same about hats."
+          }
+        ]
+      },
+      {
+        "label": "Wag it by hand",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "It fooled nobody. It did make it the best present of the evening."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wolfkin_old_wolf",
+    "title": "The Oldest Wolf",
+    "text": "A grey wolf, the kind without a house, sits down beside you and looks at the valley. It smells of a long walk.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Sit with it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 2,
+              "luk": 1
+            },
+            "log": "Neither of you said anything. When it left it touched your head with its nose, like a stamp."
+          }
+        ]
+      },
+      {
+        "label": "Offer your sandwich",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "It took half and left you half. You have met people with worse manners at your own table."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wolfkin_thunder_den",
+    "title": "Everyone Under One Blanket",
+    "text": "Thunder. Within a minute the whole family is under one blanket, each saying that they only came to look after the others.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Count the seconds aloud",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "You got to nine. Your uncle asked you to go on counting after it stopped."
+          }
+        ]
+      },
+      {
+        "label": "Go out and howl at it",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "The thunder answered. It was a long way off by then, but you feel you started that."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wolfkin_lost_lamb",
+    "title": "A Lamb at the Gate",
+    "text": "A lost lamb has followed you home. Your whole family has come to the window, and they are all being very careful with their faces.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "wolfkin"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Walk it back to the farm",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "The farmer counted it twice, then you once. There was a jar of honey on your gate that evening."
+          }
+        ]
+      },
+      {
+        "label": "Let it stay for one night",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "It slept on your grandfather. He says he did not notice, and nobody has mentioned the blanket."
           }
         ]
       }

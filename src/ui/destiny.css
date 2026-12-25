@@ -4,6 +4,7 @@
 .train-filter input::placeholder {color:#c7bdd4}
 .vitals img {image-rendering:pixelated;vertical-align:middle}
 .vitals span {white-space:nowrap}
+.vital-buttons {display:flex;gap:4px}
 .money {color:#ffda76;font-variant-numeric:tabular-nums;white-space:nowrap}
 .money::after {display:inline-block;content:"";width:10px;height:10px;vertical-align:baseline;margin-left:4px;border-radius:50%;background:linear-gradient(125deg,#fff1aa 0 28%,#f5b533 29% 72%,#c17626 73%);border:1px solid #ffdc79;box-shadow:0 2px #854622,inset 0 0 0 1px #a16b1f}
 [data-section] {scroll-margin-top:72px}

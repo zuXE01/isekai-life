@@ -99,7 +99,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -119,7 +118,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "elf_bowstring",
@@ -130,7 +130,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -149,7 +148,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "elf_moon_pool",
@@ -160,7 +160,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -179,7 +178,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "elf_bark_letters",
@@ -190,7 +190,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -210,7 +209,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "elf_forest_path",
@@ -221,7 +221,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -240,7 +239,8 @@
           }
         ]
       }
-    ]
+    ],
+    "cooldown": 7
   },
   {
     "id": "elf_first_blossom",
@@ -251,7 +251,6 @@
       14
     ],
     "weight": 60,
-    "once": true,
     "requires": {
       "race": [
         "elf"
@@ -268,6 +267,217 @@
               "mag": 1
             },
             "log": "It opened while you were blinking. You've decided that you saw it."
+          }
+        ]
+      }
+    ],
+    "cooldown": 7
+  },
+  {
+    "id": "elf_short_century",
+    "title": "The Hundred-Year Homework",
+    "text": "Your tutor sets an essay on a passing cloud. It is due in a century, and they would like to see a draft.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Start at once",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "You handed in the first page that evening. Your tutor called it hasty, and kept it."
+          }
+        ]
+      },
+      {
+        "label": "Look at the cloud first",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "happiness": 3
+            },
+            "log": "It looked like a rabbit, then like a different rabbit. You feel you understand the subject."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elf_squirrel_debt",
+    "title": "A Debt to a Squirrel",
+    "text": "A squirrel claims that your grandmother borrowed forty acorns from its grandmother. It has kept records.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Pay it back",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "You counted out forty. The squirrel counted them again, slowly, looking at you."
+          }
+        ]
+      },
+      {
+        "label": "Ask to see the records",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "They were scratched on bark, and in better handwriting than yours. You settled at thirty-eight."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elf_leaf_boat",
+    "title": "A Boat the Size of a Leaf",
+    "text": "A leaf goes by on the stream with a beetle standing at the front, looking as though it has somewhere to be.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Follow it downstream",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "str": 1
+            },
+            "log": "It docked at a root around noon. The beetle got off without a word to anyone."
+          }
+        ]
+      },
+      {
+        "label": "Wave",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "luk": 1
+            },
+            "log": "You could not swear to it, but one of the legs went up."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elf_old_neighbour",
+    "title": "The Neighbour Who Is a Tree",
+    "text": "The oak next door was an elder once, and settled. Your family still takes them soup at midwinter.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Carry the soup",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "kar": 1
+            },
+            "log": "You poured it by the roots and stayed to talk. It is a good listener, and was always said to be."
+          }
+        ]
+      },
+      {
+        "label": "Ask what it is like",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "Nothing happened for so long that you nearly missed it. One leaf, straight into your hand."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "elf_human_visitor",
+    "title": "The Hurried Guest",
+    "text": "A human merchant stays one night. They eat fast, talk fast and ask whether you are older or younger than they are.",
+    "ageRange": [
+      3,
+      14
+    ],
+    "weight": 60,
+    "once": true,
+    "requires": {
+      "race": [
+        "elf"
+      ]
+    },
+    "choices": [
+      {
+        "label": "Say older",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "cha": 1
+            },
+            "log": "You were, by a year. They gave you a sweet anyway, then looked confused about it."
+          }
+        ]
+      },
+      {
+        "label": "Ask why they hurry",
+        "outcomes": [
+          {
+            "chance": 1,
+            "effects": {
+              "mag": 1
+            },
+            "log": "They thought about it all through breakfast. They missed their cart, and did not seem to mind."
           }
         ]
       }
