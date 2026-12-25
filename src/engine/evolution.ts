@@ -1,3 +1,4 @@
+import { characterLevel } from './vocation'
 import { clamp } from './effects'
 import type { Content, Evolution, Life, StatKey } from './types'
 
@@ -9,9 +10,7 @@ const STAT_NAME: Record<StatKey, string> = {
   kar: 'Karma',
 }
 
-export function characterLevel(life: Life): number {
-  return life.raceLevels + life.jobs.reduce((total, job) => total + job.level, 0)
-}
+export { characterLevel }
 
 function formReason(life: Life, form: Evolution): string | undefined {
   if (characterLevel(life) < form.minLevel) return `Needs level ${form.minLevel}`

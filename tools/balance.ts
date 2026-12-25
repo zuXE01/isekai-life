@@ -18,7 +18,8 @@ export const RARE_BY_DESIGN = new Set([
   'ascend_crowning', // All three dungeon cores and -70 karma.
 ])
 // The simulated player settles before Step 4. paths.test.ts plays every one of these cards.
-const climbs = /^climb_/
+// The instinct cards only finish monster lives saved before the ceremony at 12.
+const climbs = /^climb_|^(slime|goblin)_instinct$/
 const milestones = new Set(['magic_mana_stirs','goblin_instinct','slime_instinct','evolve_slime','evolve_goblin'])
 export function targets(r: SimReport): Targets {
   const unseen = r.neverSeen.filter(id => !climbs.test(id))

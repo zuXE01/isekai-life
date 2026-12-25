@@ -9,6 +9,8 @@ function jobReason(life: Life, job: Job, content: Content): string | undefined {
   if (life.age < 12) return 'Too young'
   if (life.jobs.length === 0) return 'Needs a Calling'
   if (life.jobs.some((entry) => entry.jobId === job.id)) return 'Already learned'
+  if (life.vocation && (job.kind === 'combat' || job.tier !== 'base')) return 'Your class is permanent'
+  if (job.vocation) return 'Only grows from a permanent class'
   if (job.tier === 'apex' && !life.flags[`apex_${job.id}_offered`]) return 'Needs an offer'
   for (const [id, level] of Object.entries(job.requires?.minJobLevel ?? {})) {
     if ((life.jobs.find((entry) => entry.jobId === id)?.level ?? -1) < level) {

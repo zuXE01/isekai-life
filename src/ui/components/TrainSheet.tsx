@@ -7,6 +7,8 @@ import { ANNUAL_MASTERY, studyGain } from '../../engine/training'
 import { describeGrowth } from '../../engine/adaptation'
 import type { Action, ActionOption } from '../../engine/actions'
 import ActionSheet, { type ActionGroup } from './ActionSheet'
+import { describeTrait, tree } from '../../content/vocations'
+import { levelCap, xpNeed } from '../../engine/vocation'
 import SchoolLandscape from './SchoolLandscape'
 import type { Content, Life } from '../../engine/types'
 
@@ -18,6 +20,7 @@ const GROUPS: ActionGroup[] = [
   { title: 'Trials', types: ['trial'] },
   { title: 'Field practice', types: ['drill'] },
   { title: 'Classes', types: ['choose_class','train_class'] },
+  { title: 'Evolution', types: ['evolve_class'] },
   { title: 'Jobs', types: ['level_job'] },
   { title: 'Learn or switch', types: ['learn_job','focus_job'] },
   { title: 'Path', types: ['research','source_material','brew', 'embody'] },
@@ -44,9 +47,9 @@ export default function TrainSheet({ content, life, options, onAct, onClose, ret
   const progress = (id?:string) => {
     const role = life.jobs.find(j=>j.jobId===id)
     if (!id || !role) return null
-    if (role.level === content.jobs.find(j=>j.id===id)?.maxLevel) return <span className="reason"> · Lv {role.level}</span>
+    if (role.level >= levelCap(life,id,content)) return <span className="reason"> · Lv {role.level}</span>
     const xp = life.focusJob===id ? life.xp : life.career?.bank[id] ?? 0
-    return <span className="reason"> · Lv {role.level} · {xp}/{100 * Math.max(1,role.level)} XP</span>
+    return <span className="reason"> · Lv {role.level} · {xp}/{xpNeed(life,id,role.level)} XP</span>
   }
   const locked = content.schools.filter(s => !life.magic.awakened || !life.magic.knownSchools.includes(s.id))
   const schools: ActionGroup = {
@@ -101,6 +104,7 @@ export default function TrainSheet({ content, life, options, onAct, onClose, ret
     {!visible.some(o=>groups.some(g=>g.types.includes(o.action.type)))&&<p>No matching activities. Clear the filter to see all options.</p>}
     {life.enrollment && <p>Enrolled · {content.schools.find(s=>s.id===life.enrollment)?.name} · {life.age-(life.enrolledAt??life.age)} years · {ANNUAL_MASTERY} XP/year</p>}
     {life.age>=16 && life.path && <p>Step {life.path.step} · Digestion {life.path.digestion}% · Sanity {life.sanity??100}</p>}
+    {options.some(o=>o.enabled&&o.action.type==='evolve_class') && <p>Your class can evolve. The choice is permanent.</p>}
     {classOffer && <p>Choose a class for free under Classes, or decide later. Your paid job stays yours.</p>}
     {life.actionPoints === 0 && <p>Close Train and advance time to refill AP.</p>}
     {retrySave && <div role="alert">Progress is only in memory. <button onClick={() => void retrySave()}>Retry save</button></div>}
@@ -112,7 +116,8 @@ export default function TrainSheet({ content, life, options, onAct, onClose, ret
       : <>{rich(label)}
         {action.type === 'train_class' && progress(active.combat)}
         {action.type === 'level_job' && progress(active.profession ?? active.combat)}
-        {'job' in action && <span className="reason"> · {content.jobs.find(j => j.id === action.job)?.kind === 'combat' ? 'Class' : 'Job'}</span>}
+        {action.type === 'evolve_class' && <span className="reason"> · {describeTrait(tree[action.job].trait) || content.skills.find(s=>s.id===action.job)?.text}</span>}
+        {'job' in action && action.type !== 'evolve_class' && <span className="reason"> · {content.jobs.find(j => j.id === action.job)?.kind === 'combat' ? 'Class' : 'Job'}</span>}
         {action.type !== 'train_class' && action.type !== 'choose_class' && <small aria-hidden="true"> · {(AP_COST[action.type] ?? 1) === 0 ? 'Free' : (AP_COST[action.type] ?? 1)+' AP'}</small>}
       </>}
   />

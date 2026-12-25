@@ -1,3 +1,4 @@
+import { characterLevel, traitsOf } from './vocation'
 import { effectiveStat } from './gear'
 import { growthBonus } from './adaptation'
 import { rollCheck } from './checks'
@@ -31,6 +32,7 @@ export function adjustManaCost(life: Life, cost: number): number {
   if(cost>0 && hasSkill(life,'lesson_ignara'))cost=Math.max(1,cost-1)
   if(cost>0 && hasSkill(life,'iron_tide'))cost=Math.max(1,cost-1)
   if(cost>0 && hasSkill(life,'archmage'))cost=Math.max(1,cost-3)
+  if(cost>0)cost=Math.max(1,cost-(traitsOf(life).mana??0))
   return cost > 0 && hasSkill(life, 'silent_casting') ? Math.ceil(cost / 2) : cost
 }
 
@@ -38,7 +40,8 @@ export function checkBonus(life: Life, stat: Check['stat'], content: Content): n
   const path = life.path && content.paths.find((entry) => entry.id === life.path!.pathId)
   const pathBonus = path?.stat === stat ? (10 - life.path!.step) * 4 : 0
   const sovereignBonus = hasSkill(life, 'eye_of_verdicts') ? 5 : 0
-  return pathBonus + sovereignBonus + growthBonus(life, content, stat)
+  const trait = stat === 'kar' ? 0 : traitsOf(life)[stat] ?? 0
+  return pathBonus + sovereignBonus + trait + growthBonus(life, content, stat)
 }
 
 export function checkOdds(life: Life, check: Check, content: Content): number {
@@ -48,12 +51,15 @@ export function checkOdds(life: Life, check: Check, content: Content): number {
   return Math.max(0.05, Math.min(0.95, (101 - dc) / 100))
 }
 
+/** One class line cannot reach what a dozen did, so its bar is lower. */
+export const SOVEREIGN_LEVEL = (life: Life) => life.vocation ? 40 : 60
+
 export function tryEvolve(
   life: Life,
   content: Content,
   rng: Rng,
 ): { life: Life; logs: string[] } {
-  if (life.raceLevels + life.jobs.reduce((total, entry) => total + entry.level, 0) < 60 || !life.flags.soul_shaken) {
+  if (characterLevel(life) < SOVEREIGN_LEVEL(life) || !life.flags.soul_shaken) {
     return { life, logs: [] }
   }
   if (life.skills.some((entry) => sovereignOrHigher(entry.tier))) {

@@ -1,6 +1,7 @@
 import {masters,routes} from '../content/destiny'
 import {focusRole,roles} from './career'
 import {characterLevel,gainXp} from './effects'
+import {levelCap,traitsOf} from './vocation'
 import type {Life,Content,GameState} from './types'
 
 export function director(l:Life,c:Content){
@@ -48,11 +49,15 @@ export function lessonYear(life:Life,c:Content,years:number){
   if(l.skills.some(s=>s.skillId==='lesson_nerissa'))l={...l,health:Math.min(100,l.health+4*years)}
   if(gift==='trade'){l={...l,gold:l.gold+40*years};logs.push('Your trade network paid '+40*years+' gold.')}
   if(gift==='health')l={...l,health:Math.min(100,l.health+8*years)}
+  const own=traitsOf(l)
+  const span=c.races.find(r=>r.id===l.raceId)?.lifespan||250
+  if(own.heal && l.age<span*0.75)l={...l,health:Math.min(100,l.health+own.heal*years)}
+  if(own.gold){l={...l,gold:l.gold+own.gold*years};logs.push('Your class earned '+own.gold*years+' gold.')}
   const id=active??(bonus?l.focusJob:undefined)
   const job=c.jobs.find(j=>j.id===id)
   const level=l.jobs.find(j=>j.jobId===id)?.level
-  if(id && job && level!==undefined && level<job.maxLevel && characterLevel(l)<100){
-    const rate=(l.raceId==='human'?24:20)+(route&&active===route.job?10:0)
+  if(id && job && level!==undefined && level<levelCap(l,id,c) && characterLevel(l)<100){
+    const rate=(l.raceId==='human'?24:20)+(route&&(active===route.job||l.vocation?.line.includes(route.job))?10:0)
     const old=l.focusJob
     const result=gainXp(focusRole(l,c,id),rate*years+bonus,c)
     l=old && old!==id?focusRole(result.life,c,old):result.life

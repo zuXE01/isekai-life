@@ -2,6 +2,8 @@ import { learnCombination } from './resonance'
 import { practiceWeapon, weaponStyle } from './weapons'
 import { eligibleAscensionEvents, higherCallings } from './ascension'
 import { focusRole, roles } from './career'
+import { ascensionOf } from '../content/vocations'
+import { classId, evolveClass, keepClass, levelCap, needsMagic, nextClasses, rerollClass, traitsOf } from './vocation'
 import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
@@ -58,6 +60,9 @@ export type Action =
   | { type: 'level_job' }
   | { type: 'train_class' }
   | { type: 'choose_class'; job: string }
+  | { type: 'keep_class' }
+  | { type: 'reroll_class' }
+  | { type: 'evolve_class'; job: string }
   | { type: 'learn_job'; job: string }
   | { type: 'focus_job'; job: string }
   | { type: 'brew'; pathId: string }
@@ -110,7 +115,7 @@ export interface ActionOption {
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
   buy_property:0, start_business:0, routine:0, customize:0, quest:2, brew:2, train_class:2, dive:3, hunt:3, duel:3,
-  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, choose_class: 0,
+  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, choose_class: 0, keep_class: 0, reroll_class: 0, evolve_class: 0,
   move_in: 0, sell_property: 0, sell_business: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
 }
@@ -159,6 +164,11 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   const tooYoung = (min: number) => (life.age < min ? 'Too young' : undefined)
 
   const out: ActionOption[] = []
+  // The ceremony comes before anything else, story cards included.
+  if (life.alive && life.vocation?.ceremony) {
+    out.push({ action: { type: 'keep_class' }, label: 'Accept your class', enabled: true })
+    if (!life.vocation.rerolled) out.push({ action: { type: 'reroll_class' }, label: 'Ask the crystal again · once per life', enabled: true })
+  }
   const style=weaponStyle(life,content)
   if(style) out.push(opt({type:'weapon_drill'},'Practice '+style.type+' · '+style.grade+' · '+style.name,tooYoung(6) ?? (style.next ? undefined : 'Mastered')))
   if(!life.magic.awakened){
@@ -210,7 +220,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     const job = content.jobs.find(j => j.id === id)
     if (!entry || !job) return 'No job yet'
     if (id===work && active.profession) return
-    if (entry.level >= job.maxLevel) return 'Max level'
+    if (entry.level >= levelCap(life, job.id, content)) return nextClasses(life, content).length && id === classId(life) ? 'Evolve to go further' : 'Max level'
     if (characterLevel(life) >= 100) return 'Level budget full'
   }
   const job = content.jobs.find(j => j.id === work)
@@ -226,7 +236,13 @@ export function availableActions(state: GameState, content: Content): ActionOpti
         out.push(opt({type:'choose_class',job:c.id}, 'Declare ' + c.name + ' · free once', undefined, true))
       }
     }
+    for (const { job: form, reason } of life.vocation?.ceremony ? [] : nextClasses(life, content)) {
+      // A ready ascension is already offered above.
+      if (ascensionOf(form.id) && !reason) continue
+      out.push(opt({ type: 'evolve_class', job: form.id }, 'Evolve into ' + form.name + ' · permanent', reason, true))
+    }
     for (const candidate of content.jobs) {
+      if (life.vocation ? candidate.kind !== 'life' || candidate.tier !== 'base' : candidate.vocation) continue
       if (candidate.tier === 'apex' && !life.flags[`apex_${candidate.id}_offered`]) continue
       out.push(opt(
         { type: 'learn_job', job: candidate.id },
@@ -236,11 +252,11 @@ export function availableActions(state: GameState, content: Content): ActionOpti
     }
     for (const known of life.jobs) {
       const focusedJob = content.jobs.find((entry) => entry.id === known.jobId)
-      if (!focusedJob) continue
+      if (!focusedJob || known.jobId === classId(life)) continue
       out.push(opt(
         { type: 'focus_job', job: known.jobId },
-        `Focus on ${focusedJob.name} (Lv ${known.level}/${focusedJob.maxLevel})`,
-        life.focusJob === known.jobId ? 'Already focused' : undefined,
+        `${life.vocation ? 'Work as' : 'Focus on'} ${focusedJob.name} (Lv ${known.level}/${focusedJob.maxLevel})`,
+        (life.vocation ? active.profession : life.focusJob) === known.jobId ? 'Already focused' : undefined,
         true,
       ))
     }
@@ -543,6 +559,10 @@ function deadlyDive(life: Life, content: Content, logs: string[]): Life {
     logs.push('Driven back, you escaped by a quiet side passage.')
     return bankDive(life, content, logs)
   }
+  if (traitsOf(life).escape && life.age - Number(life.flags.slipped_away ?? -10) >= 10) {
+    logs.push('You found the way out before the floor closed.')
+    return bankDive({ ...life, flags: { ...life.flags, slipped_away: life.age } }, content, logs)
+  }
   if (life.flags.goddess_fight) {
     logs.push('The goddess turned the deadly blow aside.')
     return bankDive({ ...life, health: Math.max(1, life.health), flags: { ...life.flags, goddess_fight: false } }, content, logs)
@@ -742,6 +762,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       const skill=content.skills.find(s=>s.id===action.id)!
       life.flags={...life.flags,higher_calling:skill.name}
       life.skills=[...life.skills,{skillId:skill.id,tier:skill.tier}]
+      life=evolveClass(life,skill.id,content)
       logs.push('You ascended as '+skill.name+'. '+skill.text)
       break
     }
@@ -773,7 +794,32 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     }
     case 'focus_job': {
       life = focusRole(life,content,action.job)
-      logs.push('Now focusing on ' + content.jobs.find(j => j.id === action.job)!.name + '.')
+      if (life.vocation) life = focusRole(life,content,classId(life)!)
+      logs.push((life.vocation ? 'You now work as a ' : 'Now focusing on ') + content.jobs.find(j => j.id === action.job)!.name + '.')
+      break
+    }
+    case 'keep_class':
+      life = keepClass(life)
+      if (needsMagic(life) && !pending.includes('magic_mana_stirs')) pending = ['magic_mana_stirs', ...pending]
+      logs.push('You are a ' + content.jobs.find(j => j.id === classId(life))!.name + ' for life.')
+      break
+    case 'reroll_class': {
+      const rng = rngFromState(rngState)
+      const result = rerollClass(life, content, rng)
+      life = result.life
+      logs.push(...result.logs)
+      rngState = rng.state()
+      break
+    }
+    case 'evolve_class': {
+      const old = content.jobs.find(j => j.id === classId(life))!.name
+      life = evolveClass(life, action.job, content)
+      if (needsMagic(life)) pending = ['magic_mana_stirs', ...pending]
+      logs.push(old + ' became ' + content.jobs.find(j => j.id === action.job)!.name + '.')
+      // Levels earned while waiting at the old limit arrive now.
+      const caught = gainXp(life, 0, content)
+      life = caught.life
+      logs.push(...caught.logs)
       break
     }
     case 'choose_class': {
@@ -856,15 +902,18 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       const id = training ? active.combat : active.profession ?? active.combat
       const job = content.jobs.find(j => j.id === id)!
       life = focusRole(life,content,job.id)
-      const gain = 40 + Math.floor(effectiveStat(life, job.primary, content) / 2)
+      // Two points of training beat two paid contracts. Work at a job pays its own XP in full.
+      const base = 40 + Math.floor(effectiveStat(life, job.primary, content) / 2)
+      const gain = training ? base * 2 : active.profession ? base : Math.floor(base / 2)
       const level = life.jobs.find(entry => entry.jobId === job.id)!.level
       const wages = training ? 0 : adjustGold(life, 6 + 2 * level + (hasSkill(life,'divine_merchant')?25:0))
       life.gold += wages
-      const r = level>=job.maxLevel || characterLevel(life)>=100 ? {life,logs:[],earned:0} : gainXp(life, gain, content)
+      const r = level>=levelCap(life,job.id,content) || characterLevel(life)>=100 && !(life.vocation && active.profession===id) ? {life,logs:[],earned:0} : gainXp(life, gain, content)
       const earned = r.earned
       const activity = training ? 'You trained as a ' : active.profession ? 'You worked as a ' : 'You completed a contract as a '
       logs.push(activity + job.name + ' (+' + earned + ' XP' + (training ? '' : ', +' + wages + ' gold') + ').')
       life = r.life
+      if (life.vocation) life = focusRole(life,content,classId(life)!)
       logs.push(...r.logs)
       break
     }

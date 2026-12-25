@@ -23,6 +23,7 @@ import MasteryList from '../components/MasteryList'
 import Journal from '../components/Journal'
 import Powers from '../components/Powers'
 import { NewAbilityPulls } from '../components/Pull'
+import ClassReveal from '../components/ClassReveal'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 import GearSheet from '../components/GearSheet'
@@ -86,7 +87,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
         <span key={life.age} className="current-age" data-testid="age">Age {life.age}</span>
         <h1>{game.bloodline.name ? `${life.name} ${game.bloodline.name}` : life.name}</h1>
         <p>
-          {pathLabel ? `${pathLabel} · ` : ''}{race} · {life.jobs.length ? <>Class {active.combat} · Job {active.profession}</> : 'No job yet'}
+          {pathLabel ? `${pathLabel} · ` : ''}{race} · {life.jobs.length ? <>Class {active.combat} · Job {active.profession}</> : 'No class yet'}
           <> · <span data-testid="kingdom">{kingdom?.name ?? life.kingdom}</span> · standing {standingOf(life)}
             {content.races.find((entry) => entry.id === life.raceId)?.family === 'monstrous' && (
               <> (<span className="standing">{standingTier(standingOf(life))}</span>)</>
@@ -117,6 +118,9 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
         const ability=content.skills.find(s=>s.id===id)??content.techniques.find(t=>t.id===id)
         return ability && <button className="new-ability" key={id} data-ability-tier={ability.tier} disabled={busy||occupied} onClick={()=>setProfile(true)}>✦ Learned · <b className="tier-name">{ability.name}</b></button>
       })}
+      {!!life.vocation && availableActions(game,content).some(o=>o.enabled && o.action.type==='evolve_class') &&
+        <button className="new-ability" disabled={busy||occupied} onClick={()=>{setMark(null);setTraining(true)}}>✦ Your class can evolve</button>}
+      <ClassReveal life={life} content={content} busy={busy} onAct={onAct}/>
       <NewAbilityPulls life={life} content={content}/>
       <Chronicle game={game} content={content}/>
       <div className="footer">

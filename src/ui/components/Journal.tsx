@@ -2,6 +2,9 @@ import {useState} from 'react'
 import {masters,routes} from '../../content/destiny'
 import type {GameState,Content} from '../../engine/types'
 import {Sheet} from '../kit'
+import {jobLevelOf} from '../../engine/vocation'
+import {EVOLVE_AT,FINAL_AT,tree} from '../../content/vocations'
+import ClassTree from './ClassTree'
 import {rich,Monster} from './Rich'
 import ActivityIcon,{type ActivityIconName} from './ActivityIcon'
 
@@ -27,7 +30,9 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
     const def=c.skills.find(k=>k.id===s.skillId)
     return <details key={s.skillId} data-ability-tier={s.tier}><summary><b className="tier-name">{def?.name}</b> · {s.tier}</summary>{def?.text}</details>
   })}{c.techniques.filter(t=>l.techniques.includes(t.id)).map(t=><p key={t.id}>{t.name} · {t.text}</p>)}</>}
-  {tab==='Classes'&&c.jobs.map(j=><details key={j.id}><summary>{j.name} · {level(j.id)===undefined?j.tier:'Level '+level(j.id)}</summary>
+  {tab==='Classes'&&(l.vocation||!l.jobs.length)&&<ClassTree life={l} content={c}/>}
+  {tab==='Classes'&&(l.vocation||!l.jobs.length)&&<h3>Jobs</h3>}
+  {tab==='Classes'&&c.jobs.filter(j=>l.vocation||!l.jobs.length?j.kind==='life'&&j.tier==='base':!j.vocation).map(j=><details key={j.id}><summary>{j.name} · {level(j.id)===undefined?j.tier:'Level '+level(j.id)}</summary>
    <p>{j.kind==='combat'?'Class':'Profession'} · {Object.entries(j.minStats).map(([k,v])=>k.toUpperCase()+' '+v).join(' · ')}{j.caster?' · Awaken mana':''}</p>
    {Object.entries(j.requires?.minJobLevel??{}).map(([id,v])=><p key={id}>Requires {c.jobs.find(x=>x.id===id)?.name} {v}</p>)}
   </details>)}
@@ -56,10 +61,11 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
 }
 
 export function DestinyTree({life:l,content:c}:{life:GameState['life'],content:Content}){
- return <><h3>Paths to ascension</h3><p>Match your active class to its path for +3 power and 10 extra XP per year. Reach class level 8 and fully digest Step 0 to ascend in Train.</p>
+ const goal=l.vocation?FINAL_AT:8
+ return <><h3>Paths to ascension</h3><p>Match your active class to its path for +3 power and 10 extra XP per year. Reach class level {goal} and fully digest Step 0 to ascend in Train.</p>
  {routes.map(r=><details key={r.id} className="power-node"><summary>{r.name} → {r.apex}</summary>
-  <div className="tree"><p>{c.jobs.find(j=>j.id===r.base)?.name} · level 4</p>
-  <p>{r.name} · {l.jobs.find(j=>j.jobId===r.job)?.level??0}/8</p>
+  <div className="tree"><p>{c.jobs.find(j=>j.id===(l.vocation?tree[r.job].from[0]:r.base))?.name} · level {l.vocation?EVOLVE_AT:4}</p>
+  <p>{r.name} · {Math.max(0,jobLevelOf(l,r.job))}/{goal}</p>
   <p>{r.path} · {l.path?.pathId===r.id?'Step '+l.path.step+' · '+l.path.digestion+'%':'Discover in Train'}</p>
   <p>{r.apex} · {c.skills.find(s=>s.id===r.skill)?.text}</p></div></details>)}</>
 }
