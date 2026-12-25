@@ -103,9 +103,19 @@ export function resolveFloor(life: Life, content: Content, dungeon: Dungeon, flo
   return { kind: 'deadly' }
 }
 
+/** What you bring to a fight on an event card, party included. */
+export function fightPower(life: Life, content: Content): number {
+  return combatPower(life, content, 'duel') + partyBonus(life)
+}
+
+/** Whether at least 80 of the 100 rolls would be deadly. */
+export function nearlyHopeless(life: Life, content: Content, power: number): boolean {
+  return power - fightPower(life, content) > 60
+}
+
 /** A fight on an event card uses the same thresholds as a boss. */
 export function resolveCardFight(life: Life, content: Content, power: number, rng: Rng): 'win' | 'driven' | 'deadly' {
-  const score = rng.d100() + combatPower(life, content, 'duel') + partyBonus(life) - power
+  const score = rng.d100() + fightPower(life, content) - power
   return score >= 50 ? 'win' : score >= 20 ? 'driven' : 'deadly'
 }
 
