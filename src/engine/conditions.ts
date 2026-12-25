@@ -9,7 +9,10 @@ import { INVENTORY_MAX } from './gear'
 import { seasonOf, tierCode } from './world'
 import type { Choice, Content, GameState, Life, Requires, StatKey } from './types'
 
-export function meetsRequires(life: Life, req: Requires | undefined, content: Content, state?: GameState): boolean {
+/** The world, plus the rest of the save when the caller has it. */
+type Seen = Pick<GameState, 'world'> & Partial<Pick<GameState, 'seeds' | 'bloodline'>>
+
+export function meetsRequires(life: Life, req: Requires | undefined, content: Content, state?: Seen): boolean {
   if (!req) return true
   if (req.minAge !== undefined && life.age < req.minAge) return false
   if (req.minBossKills && Object.keys(life.flags).filter(k => k.startsWith('boss_') && life.flags[k]).length < req.minBossKills) return false
@@ -58,6 +61,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.hasRole && !req.hasRole.every((r) => life.people.some((p) => p.alive && p.role === r))) return false
   if (req.minChildren !== undefined && life.people.filter((p) => p.alive && p.role === 'child').length < req.minChildren) return false
   if (req.minBonds !== undefined && life.people.filter((p) => p.alive && p.affinity >= 60).length < req.minBonds) return false
+  if (req.anyRole && !life.people.some((p) => p.alive && req.anyRole!.includes(p.role))) return false
   if (req.minGold !== undefined && life.gold < req.minGold) return false
   if (req.minClass && (!life.class || CLASS_RANK[life.class] < CLASS_RANK[req.minClass])) return false
   if (req.maxClass && life.class && CLASS_RANK[life.class] > CLASS_RANK[req.maxClass]) return false
@@ -105,14 +109,14 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.secret && life.secret?.id !== req.secret) return false
   if (req.dreamOf) {
     const arc = life.arcs.find((entry) => entry.id === req.dreamOf && !entry.ended)
-    const seed = state?.seeds.find((entry) => entry.id === req.dreamOf)
+    const seed = state?.seeds?.find((entry) => entry.id === req.dreamOf)
     const dueSoon = arc ? arc.nextAt - life.age <= 3 : Boolean(seed &&
       (seed.carry === 'bloodline' ? seed.from - state!.world.year : seed.from - life.age) <= 3)
     if (!dueSoon) return false
   }
   if (req.minMemoryCount !== undefined && life.memories.length < req.minMemoryCount) return false
   if (req.hasLivingPerson !== undefined && life.people.some((person) => person.alive) !== req.hasLivingPerson) return false
-  if (req.mysteryChapter !== undefined && (state?.bloodline.mystery?.chapter ?? 0) !== req.mysteryChapter) return false
+  if (req.mysteryChapter !== undefined && (state?.bloodline?.mystery?.chapter ?? 0) !== req.mysteryChapter) return false
   if (req.minIdeas !== undefined && life.earth.introduced.length < req.minIdeas) return false
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return false
   if (req.minHealth !== undefined && life.health < req.minHealth) return false
@@ -120,7 +124,13 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
 }
 
 /** Why a choice can't be picked right now, or null when it can. The first failing reason wins. */
-export function choiceBlockReason(life: Life, choice: Choice, content: Content): string | null {
+/** Why this choice cannot be taken, or null. Pass the world for choices that depend on it. */
+export function choiceBlockReason(life: Life, choice: Choice, content: Content, world?: GameState['world']): string | null {
+  const reason = blockReason(life, choice, content, world)
+  return reason !== null && choice.locked ? choice.locked : reason
+}
+
+function blockReason(life: Life, choice: Choice, content: Content, world?: GameState['world']): string | null {
   const cost = adjustManaCost(life, choice.manaCost ?? 0)
   if (life.mana < cost) return `Needs ${cost} mana`
   const req = choice.requires
@@ -211,5 +221,5 @@ export function choiceBlockReason(life: Life, choice: Choice, content: Content):
   }
   if (req.minMemoryCount !== undefined && life.memories.length < req.minMemoryCount) return `Needs ${req.minMemoryCount} memory`
   if (req.hasLivingPerson === true && !life.people.some((person) => person.alive)) return 'No one is here to pay the price'
-  return meetsRequires(life, req, content) ? null : 'Locked'
+  return meetsRequires(life, req, content, world && { world }) ? null : 'Locked'
 }

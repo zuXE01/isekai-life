@@ -200,6 +200,8 @@ export const LifeSchema = z.object({
     introduced: z.array(z.string()),
   }).default({ strength: 1, introduced: [] }),
   secret: z.object({ id: z.string(), revealed: z.boolean() }).optional(),
+  /** Someone the Unsigner crossed out. */
+  unwritten: PersonSchema.optional(),
   epitaph: z.string().optional(),
 })
   .superRefine((life, ctx) => {

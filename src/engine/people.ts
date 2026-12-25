@@ -13,6 +13,12 @@ export function personAge(life: Life, p: Person): number {
   return life.age - p.bornAt
 }
 
+/** An id nobody has, counting someone who was unwritten and may come back. */
+function nextPersonId(life: Life): string {
+  const taken = [...life.people, ...(life.unwritten ? [life.unwritten] : [])].map((p) => Number(/^p(\d+)$/.exec(p.id)?.[1] ?? 0))
+  return `p${Math.max(life.people.length, ...taken) + 1}`
+}
+
 /** Living people of a role, highest affinity first (stable for ties). */
 export function livingWithRole(life: Life, role: Role): Person[] {
   return life.people
@@ -57,7 +63,7 @@ export function makePerson(
   }
   const ambitionKind = rng.pickWeighted(content.ambitions.map((ambition) => ({ item: ambition.kind, weight: 1 })))
   return {
-    id: `p${life.people.length + 1}`,
+    id: nextPersonId(life),
     appearance:role==='child'?inheritedFace(life.id+':'+life.people.length,life.appearance??face(life.id)):face(life.id+':'+life.people.length),
     name: pickName(life, content, rng, sex),
     sex,
@@ -147,6 +153,13 @@ export function fillNames(text: string, life: Life, content?: Content, worldYear
       if (token === 'benchEvidence') return branch?.notes === 'share' ? 'The same bird perches in both margins.' : branch?.notes === 'tutor' ? (alive ? name + ' explains the missing turn.' : 'A note in the margin explains the turn you practised together.') : life.flags.river_school ? 'The other slate bears Iri’s initials.' : 'The second book belongs to Iri.'
     }
     if (token === 'years') return content && !ages(life, content) ? '' : `${id === '10' ? 'ten' : id} years and `
+    if (token === 'toll') return content && !ages(life, content) ? '30 health' : `${id === '10' ? 'ten' : id} years`
+    if (token === 'unwritten') return life.unwritten?.name ?? 'someone'
+    // {if:story.key=value|text} adds text when an earlier choice in that story matches.
+    if (token === 'if') {
+      const [, story, key, value, line] = /^(\w+)\.(\w+)=(\w+)\|(.*)$/.exec(id ?? '') ?? []
+      return story && String(life.arcs.find((arc) => arc.id === story)?.branch[key!]) === value ? line! : ''
+    }
     if (token === 'name') return life.name
     if (token === 'kingdom') return content?.kingdoms.find((entry) => entry.id === life.kingdom)?.name ?? life.kingdom
     if (token === 'class') return life.class ?? 'commoner'

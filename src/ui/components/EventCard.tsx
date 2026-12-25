@@ -4,7 +4,7 @@ import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fightPower, nearlyHopeless } from '../../engine/combat'
 import { fillNames } from '../../engine/people'
 import { checkOdds, hasSkill } from '../../engine/skills'
-import type { Content, GameEvent, Life } from '../../engine/types'
+import type { Content, GameEvent, GameState, Life } from '../../engine/types'
 
 interface Props {
   event: GameEvent
@@ -13,9 +13,10 @@ interface Props {
   onChoose: (eventId: string, choiceId: string) => void
   busy?: boolean
   worldYear?: number
+  world?: GameState['world']
 }
 
-export default function EventCard({ event, life, content, onChoose, busy = false, worldYear = 0 }: Props) {
+export default function EventCard({ event, life, content, onChoose, busy = false, worldYear = 0, world }: Props) {
   const path = content.racePaths.find((item) => item.raceId === life.raceId)
   const text = fillNames(event.text, life, content, worldYear).replace(/\{raceStir\}/g, path?.stirText ?? 'Something stirs within you.')
   const kind = event.kind ?? 'card'
@@ -26,7 +27,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
   const speaker = event.speaker ? fillNames(event.speaker, life, content, worldYear) : undefined
   const choices = event.choices.map((choice, index) => ({ choice, index })).filter(({ choice }) =>
     (life.magic.awakened || (!choice.manaCost && !choice.requires?.knowsTechnique)) &&
-    (!choice.requires?.arcBranch || meetsRequires(life, { arcBranch: choice.requires.arcBranch }, content)),
+    (!choice.requires?.arcBranch || choice.locked || meetsRequires(life, { arcBranch: choice.requires.arcBranch }, content)),
   )
   return (
     <Modal label="event-title" cardKind={kind}>
@@ -39,7 +40,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
         <p className={kind === 'diary' ? 'card-prose card-prose--diary' : 'card-prose'}>{rich(text)}</p>
         {kind === 'letter' && speaker && <p className="card-signoff">— {speaker}</p>}
         {choices.map(({ choice: c, index: i }) => {
-          const reason = choiceBlockReason(life, c, content)
+          const reason = choiceBlockReason(life, c, content, world)
           const technique = content.techniques.find(t=>c.requires?.knowsTechnique?.includes(t.id) && life.techniques.includes(t.id))
           const school = technique && content.schools.find(s=>s.id===technique.school)
           const binds = school && life.mastery[school.id]?.rank && !life.growth?.[school.kind]

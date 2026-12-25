@@ -208,7 +208,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
           busy={busy}
         />
       )}
-      {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} busy={busy} worldYear={game.world.year} />}
+      {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} busy={busy} worldYear={game.world.year} world={game.world} />}
     </div>
   )
 }

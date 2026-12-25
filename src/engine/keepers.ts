@@ -1,6 +1,6 @@
 import { keepers } from '../content/keepers'
 import { INVENTORY_MAX } from './gear'
-import { createRng } from './rng'
+import { createRng, type Rng } from './rng'
 import type { GameState } from './types'
 
 /** The share of lives that are due a Keeper. Few lives end before 40, so nearly all of them get one. */
@@ -15,8 +15,43 @@ export function keeperVisit({ life, world }: GameState): string | undefined {
   const rng = createRng(seed)
   if (!rng.chance(KEEPER_CHANCE) || life.age < rng.int(16, 40)) return undefined
   const left = keepers.filter(({ itemId }) =>
-    !world.flags[`keeper_${itemId}_gone`] && !life.inventory.some((item) => item.itemId === itemId))
+    !world.flags[`keeper_${itemId}_gone`] && !world.flags[`keeper_${itemId}_sold`] && !life.inventory.some((item) => item.itemId === itemId))
   if (left.length === 0) return undefined
   const id = `keeper_${left[rng.int(0, left.length - 1)]!.itemId}`
   return world.flags[`${id}_known`] ? `${id}_again` : id
+}
+
+type World = GameState['world']
+const flag = (itemId: string, state: 'gone' | 'sold') => `keeper_${itemId}_${state}`
+
+/** How many lost hours are free. An hour on the Auctioneer's shelf is not. */
+export function releasedHours(world: World): number {
+  return keepers.filter(({ itemId }) => world.flags[flag(itemId, 'gone')]).length
+}
+
+/** Free every sold hour, then this many more, or as many as are left. */
+export function releaseHours(world: World, count: number, rng: Rng): World {
+  const flags = { ...world.flags }
+  const free = (itemId: string) => {
+    flags[flag(itemId, 'gone')] = true
+    delete flags[flag(itemId, 'sold')]
+  }
+  for (const { itemId } of keepers) if (flags[flag(itemId, 'sold')]) free(itemId)
+  const left = keepers.filter(({ itemId }) => !flags[flag(itemId, 'gone')])
+  for (let i = 0; i < count && left.length > 0; i++) free(left.splice(rng.int(0, left.length - 1), 1)[0]!.itemId)
+  return { ...world, flags }
+}
+
+/** The Pale Auctioneer sells one Keeper's hour, but never the Keeper at your door. */
+export function sellHour(state: GameState, rng: Rng): GameState {
+  const { world, pending } = state
+  const left = keepers.filter(({ itemId }) => !world.flags[flag(itemId, 'gone')] && !world.flags[flag(itemId, 'sold')] &&
+    !pending.some((id) => id === `keeper_${itemId}` || id === `keeper_${itemId}_again`))
+  if (left.length === 0) return state
+  const { itemId } = left[rng.int(0, left.length - 1)]!
+  return {
+    ...state,
+    world: { ...world, flags: { ...world.flags, [flag(itemId, 'sold')]: true } },
+    news: [...state.news, { year: world.year, text: 'Sold: one hour, one careful owner.' }].slice(-12),
+  }
 }

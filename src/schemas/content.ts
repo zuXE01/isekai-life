@@ -69,6 +69,8 @@ export const RequiresSchema = z.object({
   minFloor: z.record(z.string(), z.number().int().min(0)).optional(),
   /** A living person of every listed role. */
   hasRole: z.array(RoleSchema).optional(),
+  /** A living person of any listed role. */
+  anyRole: z.array(RoleSchema).optional(),
   /** At least this many living children. */
   minChildren: z.number().int().min(0).optional(),
   /** At least this many living people with affinity >= 60. */
@@ -139,6 +141,14 @@ export const EffectsSchema = z.object({
   gainItem: z.string().optional(),
   /** Years taken off the end of a life that can grow old. */
   yearsLost: z.number().int().positive().optional(),
+  /** What yearsLost costs someone who cannot grow old. Never fatal. */
+  agelessHealth: z.number().int().positive().optional(),
+  /** The closest friend, or else a sibling, was never born. */
+  unwrite: z.literal(true).optional(),
+  /** They were after all. */
+  rewrite: z.literal(true).optional(),
+  /** Frees every sold hour, and this many more. */
+  releaseHours: z.number().int().positive().optional(),
   chainEvent: z.object({ id: z.string(), inYears: z.number() }).optional(),
   death: z.object({ cause: z.string() }).optional(),
   unlockEnding: z.string().optional(),
@@ -205,6 +215,8 @@ export const ChoiceSchema = z
     id: z.string().min(1).optional(),
     label: z.string(),
     requires: RequiresSchema.optional(),
+    /** Shown instead of the usual reason when the choice is locked. */
+    locked: z.string().optional(),
     manaCost: nonNegative.optional(),
     check: CheckSchema.optional(),
     /** A fight to the finish against this power, scored like a boss. */
@@ -363,7 +375,7 @@ export type Business = z.infer<typeof BusinessSchema>
 export const ArcSchema = z.object({
   id: z.string().min(1),
   title: z.string().min(1),
-  kind: z.enum(['shared', 'race', 'mystery']),
+  kind: z.enum(['shared', 'race', 'mystery', 'villain']),
   raceId: z.string().optional(),
   trigger: z.object({ requires: RequiresSchema, chance: nonNegative.max(1) }),
   beats: z.array(z.object({ event: z.string().min(1), gap: z.tuple([z.number().int().min(0), z.number().int().min(0)]) }))

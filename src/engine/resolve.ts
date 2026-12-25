@@ -9,6 +9,7 @@ import { applyEffects } from './effects'
 import { fillNames, withAffinity } from './people'
 import { rngFromState } from './rng'
 import { rescue } from './rescue'
+import { releaseHours } from './keepers'
 import { adjustManaCost } from './skills'
 import { digestEvent, queueLosingControl } from './paths'
 import { updateArc } from './arcs'
@@ -26,7 +27,7 @@ export function resolveChoice(
   if (!event) throw new Error(`unknown event ${eventId}`)
   const choice = event.choices[choiceIndex]
   if (!Number.isInteger(choiceIndex) || !choice) throw new Error('bad choice')
-  const blocked = choiceBlockReason(state.life, choice, content)
+  const blocked = choiceBlockReason(state.life, choice, content, state.world)
   if (blocked !== null) throw new Error(`choice unavailable: ${blocked}`)
 
   const rng = rngFromState(state.rngState)
@@ -86,6 +87,7 @@ export function resolveChoice(
         id, event: seedEvent, from, to: now + inYears[1], carry, plantedBy: life.name,
       }]
     }
+    if (r.story?.releaseHours) nextState.world = releaseHours(nextState.world, r.story.releaseHours, rng)
     const deed = r.story?.deed ?? (r.story?.introduceIdea
       ? {
           id: `introduced_${r.story.introduceIdea}`,

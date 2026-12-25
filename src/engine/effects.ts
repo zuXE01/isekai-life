@@ -49,7 +49,7 @@ export function applyEffects(
   chain?: { id: string; inYears: number }
   death?: string
   unlockEnding?: string
-  story?: { arc?: Effects['arc']; seed?: Effects['seed']; deed?: Effects['deed']; introduceIdea?: string }
+  story?: { arc?: Effects['arc']; seed?: Effects['seed']; deed?: Effects['deed']; introduceIdea?: string; releaseHours?: number }
 } {
   let next: Life = {
     ...life,
@@ -88,7 +88,19 @@ export function applyEffects(
     next.guild = { ...next.guild, reputation: Math.max(0, Math.round(next.guild.reputation + effects.reputation)) }
   }
   if (effects.flag) Object.assign(next.flags, effects.flag)
-  if (effects.yearsLost && ages(next, content)) next.flags.shortened = yearsLost(next) + effects.yearsLost
+  if (effects.yearsLost) {
+    if (ages(next, content)) next.flags.shortened = yearsLost(next) + effects.yearsLost
+    else if (effects.agelessHealth) next.health = Math.max(1, next.health - effects.agelessHealth)
+  }
+  if (effects.unwrite && !next.unwritten) {
+    const target = livingWithRole(next, 'friend')[0] ?? livingWithRole(next, 'sibling')[0]
+    if (target) next = { ...next, unwritten: target, people: next.people.filter((p) => p !== target) }
+  }
+  if (effects.rewrite && next.unwritten) {
+    const { unwritten, ...rest } = next
+    next = { ...rest, people: [...next.people, { ...unwritten, inParty: false, affinity: clamp(unwritten.affinity + 20, -100, 100) }] }
+    logs.push(`${unwritten.name} is at the door, asking why you look like that.`)
+  }
   if (effects.addSkill && !next.skills.some((s) => s.skillId === effects.addSkill)) {
     const skill = content.skills.find((s) => s.id === effects.addSkill)
     if (skill) next.skills.push({ skillId: skill.id, tier: skill.tier })
@@ -277,6 +289,7 @@ export function applyEffects(
       ...(effects.arc ? { arc: effects.arc } : {}),
       ...(effects.seed ? { seed: effects.seed } : {}),
       ...(effects.deed ? { deed: effects.deed } : {}),
+      ...(effects.releaseHours ? { releaseHours: effects.releaseHours } : {}),
       ...(effects.introduceIdea ? { introduceIdea: effects.introduceIdea } : {}),
     },
   }
