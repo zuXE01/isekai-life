@@ -154,11 +154,13 @@ export function fillNames(text: string, life: Life, content?: Content, worldYear
     }
     if (token === 'years') return content && !ages(life, content) ? '' : `${id === '10' ? 'ten' : id} years and `
     if (token === 'toll') return content && !ages(life, content) ? '30 health' : `${id === '10' ? 'ten' : id} years`
+    if (token === 'holder') return String(life.flags.door_holder ?? 'someone you used to be')
     if (token === 'unwritten') return life.unwritten?.name ?? 'someone'
-    // {if:story.key=value|text} adds text when an earlier choice in that story matches.
+    // {if:story.key=value|text} adds text when an earlier choice in that story matches. The story "flag" reads the life's flags.
     if (token === 'if') {
       const [, story, key, value, line] = /^(\w+)\.(\w+)=(\w+)\|(.*)$/.exec(id ?? '') ?? []
-      return story && String(life.arcs.find((arc) => arc.id === story)?.branch[key!]) === value ? line! : ''
+      const actual = story === 'flag' ? life.flags[key!] ?? false : life.arcs.find((arc) => arc.id === story)?.branch[key!]
+      return story && String(actual) === value ? line! : ''
     }
     if (token === 'name') return life.name
     if (token === 'kingdom') return content?.kingdoms.find((entry) => entry.id === life.kingdom)?.name ?? life.kingdom

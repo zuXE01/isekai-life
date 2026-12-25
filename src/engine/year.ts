@@ -24,6 +24,7 @@ import { advanceWorld } from './world'
 import { storyStep } from './story'
 import { keeperVisit } from './keepers'
 import { hearOfStair } from './stair'
+import { missingDay } from './finale'
 import type { Content, GameState, Life } from './types'
 
 /** Years one tap advances for a race of this lifespan at this age (lifespan 0 = ageless). */
@@ -213,5 +214,5 @@ export function advanceYear(state: GameState, content: Content): GameState {
   if (pending.length === 0) logs.push('A quiet year passes.')
   life = { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] }
 
-  return { ...story.state, life, chains: story.state.chains, pending, rngState: rng.state() }
+  return missingDay({ ...story.state, life, chains: story.state.chains, pending, rngState: rng.state() }, step)
 }

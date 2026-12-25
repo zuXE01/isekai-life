@@ -480,5 +480,38 @@
         "illness"
       ]
     }
+  },
+  {
+    "id": "held_the_door",
+    "title": "The One Who Held the Door",
+    "text": "You leaned on it, and it stayed shut. Somebody will be along in a minute. You have saved them half a sandwich.",
+    "priority": 102,
+    "requires": {
+      "deathCause": [
+        "the_door"
+      ]
+    }
+  },
+  {
+    "id": "wednesday",
+    "title": "Wednesday",
+    "text": "You let the morning in. It was damp and ordinary, and everybody had something to do. You never got tired of it.",
+    "priority": 101,
+    "requires": {
+      "flag": [
+        "freed_the_hero"
+      ]
+    }
+  },
+  {
+    "id": "do_not_disturb",
+    "title": "Do Not Disturb",
+    "text": "You opened the door for someone who wanted it quiet. It has been very quiet. Now and then a day goes missing, and nobody quite asks.",
+    "priority": 100,
+    "requires": {
+      "flag": [
+        "let_tenant_out"
+      ]
+    }
   }
 ]

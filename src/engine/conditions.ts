@@ -6,6 +6,7 @@ import { evolutionChoiceReason } from './evolution'
 import { adjustManaCost } from './skills'
 import { pathOpen } from './paths'
 import { INVENTORY_MAX } from './gear'
+import { releasedHours } from './keepers'
 import { seasonOf, tierCode } from './world'
 import type { Choice, Content, GameState, Life, Requires, StatKey } from './types'
 
@@ -63,6 +64,7 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   if (req.minBonds !== undefined && life.people.filter((p) => p.alive && p.affinity >= 60).length < req.minBonds) return false
   if (req.anyRole && !life.people.some((p) => p.alive && req.anyRole!.includes(p.role))) return false
   if (req.minGold !== undefined && life.gold < req.minGold) return false
+  if (req.minHours !== undefined && (!state || releasedHours(state.world) < req.minHours)) return false
   if (req.minClass && (!life.class || CLASS_RANK[life.class] < CLASS_RANK[req.minClass])) return false
   if (req.maxClass && life.class && CLASS_RANK[life.class] > CLASS_RANK[req.maxClass]) return false
   if (req.hasClass !== undefined && Boolean(life.class) !== req.hasClass) return false
@@ -123,7 +125,6 @@ export function meetsRequires(life: Life, req: Requires | undefined, content: Co
   return true
 }
 
-/** Why a choice can't be picked right now, or null when it can. The first failing reason wins. */
 /** Why this choice cannot be taken, or null. Pass the world for choices that depend on it. */
 export function choiceBlockReason(life: Life, choice: Choice, content: Content, world?: GameState['world']): string | null {
   const reason = blockReason(life, choice, content, world)
@@ -141,6 +142,10 @@ function blockReason(life: Life, choice: Choice, content: Content, world?: GameS
     if (reason) return reason
   }
   if (!req) return null
+  if (world && req.notWorldFlag?.some((id) => world.flags[id])) return 'Too late for that'
+  if (req.minHours !== undefined && world && releasedHours(world) < req.minHours) {
+    return `Needs ${req.minHours} released hours (you have ${releasedHours(world)})`
+  }
   if (req.minAge !== undefined && life.age < req.minAge) return `From age ${req.minAge}`
   if (req.inventorySpace && life.inventory.length >= INVENTORY_MAX) return 'Needs a free bag slot'
   if (req.minHealth !== undefined && life.health < req.minHealth) return `Needs ${req.minHealth} health`

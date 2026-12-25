@@ -6,8 +6,6 @@ const place = (id: string, title: string, text: string, ...ways: Way[]): GameEve
   choices: ways.map(([label, log, effects = {}, requires]) => ({ label, ...(requires ? { requires } : {}), outcomes: [{ chance: 1, log, effects }] })),
 })
 
-export const VOID_QUIET = 'void_quiet'
-
 export const voidEvents: GameEvent[] = [
   place('void_street', 'Your Street',
     'It is your street, on a wet Tuesday. The puddles are there. Nobody has stepped in them yet.',
@@ -37,13 +35,9 @@ export const voidEvents: GameEvent[] = [
     ['Listen to it', 'It ticks, and takes the tick back. Behind one of the windows on the square, a curtain moves.',
       { remember: { id: 'void_clock', text: 'A clock in the Void that somebody keeps wound.', tags: ['void'], weight: 2 } }],
     ['Leave the key alone', 'You put your hands in your pockets. You have the feeling this was noticed, and approved of.', { kar: 1 }]),
-  place(VOID_QUIET, 'Nothing Yet',
-    'The street is as you left it. So is everything else. Somewhere below, something large leans on something heavy.',
-    ['Enjoy the quiet', 'Nobody needs you for anything. You had forgotten what that was like.', { happiness: 4 }],
-    ['Sit on the kerb', 'You rest for as long as you like. It takes no time at all.', { health: 10 }]),
 ]
 
-/** The order things are found in. The quiet street is what is left. */
+/** The order things are found in, before the end of the road. */
 export const voidOrder = [
   'void_street', 'void_kitchen', 'void_shop', 'void_school', 'void_shoes', 'void_clock',
   'tenant_1', 'tenant_2', 'tenant_3',

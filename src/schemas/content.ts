@@ -76,6 +76,8 @@ export const RequiresSchema = z.object({
   /** At least this many living people with affinity >= 60. */
   minBonds: z.number().int().min(0).optional(),
   minGold: z.number().finite().min(0).optional(),
+  /** At least this many lost hours set free in this world. */
+  minHours: z.number().int().positive().optional(),
   minClass: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
   maxClass: z.enum(['commoner', 'merchant', 'noble', 'royal']).optional(),
   hasClass: z.boolean().optional(),
@@ -187,7 +189,9 @@ export const EffectsSchema = z.object({
     id: z.string().min(1), event: z.string().min(1), inYears: z.tuple([z.number().int().min(0), z.number().int().min(0)]),
     carry: z.enum(['life', 'bloodline']),
   }).refine((seed) => seed.inYears[0] <= seed.inYears[1], { message: 'seed window minimum must be <= maximum' }).optional(),
-  deed: z.object({ id: z.string().min(1), text: z.string(), flags: z.array(z.string()).default([]) }).optional(),
+  deed: z.object({ id: z.string().min(1), text: z.string(), flags: z.array(z.string()).default([]),
+    /** World flags this undoes. */
+    clears: z.array(z.string()).optional() }).optional(),
   harm: z.object({
     who: z.union([RoleSchema, z.literal('top'), z.string()]),
     affinity: z.number().optional(), regard: z.number().optional(), health: z.number().optional(),

@@ -18,6 +18,7 @@ import { regions } from './bestiary'
 import dungeons from './dungeons.json'
 import { stair } from './stair'
 import { voidEvents } from './void'
+import { finaleEvents, wendellEvents } from './finale'
 import { tenantEvents, villainArcs, villainEvents } from './villains'
 import quests from './quests.json'
 import duelists from './duelists.json'
@@ -123,6 +124,7 @@ export function loadContent(): Content {
     ...parse('keepers.ts', z.array(GameEventSchema), keeperEvents),
     ...parse('villains.ts', z.array(GameEventSchema), villainEvents),
     ...parse('void.ts', z.array(GameEventSchema), [...voidEvents, ...tenantEvents]),
+    ...parse('finale.ts', z.array(GameEventSchema), [...finaleEvents, ...wendellEvents]),
   ]
   const events = parsedEvents.map((event) => ({
     ...event,

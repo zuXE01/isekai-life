@@ -3,7 +3,7 @@ import type { ArcDefinition, Choice, Effects, GameEvent, Requires } from '../sch
 type Story = 'ashen_king' | 'unsigner' | 'auctioneer'
 const arc = (id: Story, title: string, gaps: [number, number][], requires: Requires = {}): ArcDefinition => ({
   id, title, kind: 'villain', maxActive: 2,
-  trigger: { requires: { minAge: 18, worldFlag: ['stair_known'], notWorldFlag: [`${id}_done`], ...requires }, chance: 0.02 },
+  trigger: { requires: { minAge: 18, worldFlag: ['stair_known'], notWorldFlag: [`${id}_done`, 'tomorrow_came'], ...requires }, chance: 0.02 },
   beats: gaps.map((gap, index) => ({ event: `${id}_${index + 1}`, gap })),
 })
 

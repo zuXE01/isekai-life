@@ -19,7 +19,7 @@ describe('the Void', () => {
     expect(option(at({ age: 15 }))).toMatchObject({ enabled: false, reason: 'From age 16' })
   })
   it('waits for the cards already on the table', () => {
-    expect(option(at({}, { pending: ['void_quiet'] }))).toMatchObject({ enabled: false, reason: 'Finish the event first' })
+    expect(option(at({}, { pending: ['void_street'] }))).toMatchObject({ enabled: false, reason: 'Finish the event first' })
   })
   it('costs two action points and opens once a year', () => {
     const after = visit(at())
@@ -28,7 +28,7 @@ describe('the Void', () => {
     expect(option({ ...after, pending: [] })).toMatchObject({ enabled: false, reason: 'Once a year' })
     expect(option({ ...after, pending: [], life: { ...after.life, age: 31 } })?.enabled).toBe(true)
   })
-  it('shows every place in order, then a quiet street for good', () => {
+  it('shows every place in order, then whoever is at the end of the road', () => {
     let state = at()
     const seen: string[] = []
     for (let i = 0; i < 11; i++) {
@@ -36,10 +36,10 @@ describe('the Void', () => {
       seen.push(state.pending[0]!)
       state = resolveChoice(state, content, content.eventsById.get(state.pending[0]!)!.choices.length - 1).state
     }
-    expect(seen).toEqual(['void_street', 'void_kitchen', 'void_shop', 'void_school', 'void_shoes', 'void_clock', 'tenant_1', 'tenant_2', 'tenant_3', 'void_quiet', 'void_quiet'])
+    expect(seen).toEqual(['void_street', 'void_kitchen', 'void_shop', 'void_school', 'void_shoes', 'void_clock', 'tenant_1', 'tenant_2', 'tenant_3', 'hero_first_none', 'hero_talk'])
   })
   it('never kills anyone', () => {
-    for (const event of voidEvents.filter((e) => !e.id.startsWith('tenant') && !e.id.startsWith('finale'))) for (let i = 0; i < event.choices.length; i++) {
+    for (const event of voidEvents) for (let i = 0; i < event.choices.length; i++) {
       const { life } = resolveChoice(at({ health: 1, gold: 100 }, { pending: [event.id] }), content, i).state
       expect(life.alive, `${event.id} ${i}`).toBe(true)
     }

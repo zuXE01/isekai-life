@@ -102,7 +102,8 @@ export function resolveChoice(
           id: deed.id, text: fillNames(deed.text, life, content, nextState.world.year), by: life.name,
           generation: nextState.bloodline.generation, year: nextState.world.year,
         }].slice(-50),
-        flags: { ...nextState.world.flags, ...Object.fromEntries(deed.flags.map((flag) => [flag, true])) },
+        flags: { ...nextState.world.flags, ...Object.fromEntries(deed.flags.map((flag) => [flag, true])),
+          ...Object.fromEntries(('clears' in deed ? deed.clears ?? [] : []).map((flag) => [flag, false])) },
       }
     }
   }

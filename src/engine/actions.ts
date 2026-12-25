@@ -8,6 +8,7 @@ import { shopStock } from './shop'
 export { shopStock } from './shop'
 import { encounter } from '../content/bestiary'
 import { STAIR } from '../content/stair'
+import { doorFlags } from './finale'
 import { diveWarning } from './risk'
 import { nextVoidCard } from './void'
 import { checkpoint, reachFloor, startFloor } from './stair'
@@ -1059,7 +1060,7 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
       break
     }
     case 'visit_void':
-      life.flags = { ...life.flags, void_year: life.age }
+      life.flags = { ...life.flags, void_year: life.age, ...doorFlags(state.world) }
       pending = [nextVoidCard(state, content)]
       logs.push('You went down to a day that has not happened yet.')
       break

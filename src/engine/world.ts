@@ -60,7 +60,7 @@ const WARNED_FOR = 40
 
 /** The Pale Auctioneer sells on a schedule, unless the Keepers were warned. */
 function saleDue({ flags, year, deeds }: GameState['world']): boolean {
-  return !!flags.auctioneer_known && !flags.auctioneer_done && year % SALE_EVERY === 0 &&
+  return !!flags.auctioneer_known && !flags.auctioneer_done && !flags.tomorrow_came && year % SALE_EVERY === 0 &&
     !deeds.some((deed) => deed.id === 'auctioneer_warned' && year - deed.year <= WARNED_FOR)
 }
 
