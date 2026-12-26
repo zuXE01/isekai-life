@@ -1,5 +1,5 @@
 import { addItem, itemOf } from './gear'
-import type { Choice, Content, GameState, Life, Path } from './types'
+import type { Choice, Content, GameEvent, GameState, Life, Path } from './types'
 
 export function nextStep(life: Life): number {
   return life.path ? life.path.step - 1 : 9
@@ -15,6 +15,17 @@ export function pathOpen(life: Life, pathId: string): boolean {
 /** An essence sets the path itself, and older saves drank it before the discovery flag was set. */
 export function pathKnown(life: Life, pathId: string): boolean {
   return !!life.flags[`path_known_${pathId}`] || life.path?.pathId === pathId
+}
+
+/** The pathway a story card offers: one of its choices marks that pathway as found. */
+export function pathOffered(event: GameEvent): string | undefined {
+  for (const choice of event.choices) {
+    for (const result of [...(choice.outcomes ?? []), choice.success, choice.failure]) {
+      const flag = Object.keys(result?.effects.flag ?? {}).find((key) => key.startsWith('path_known_'))
+      if (flag) return flag.slice('path_known_'.length)
+    }
+  }
+  return undefined
 }
 
 export function pathStatus(life: Life, pathId: string): string {

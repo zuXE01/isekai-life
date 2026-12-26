@@ -1,6 +1,6 @@
 import { learnCombination } from './resonance'
 import { practiceWeapon, weaponStyle } from './weapons'
-import { eligibleAscensionEvents, higherCallings } from './ascension'
+import { callingOffer, deferCalling, eligibleAscensionEvents, higherCallings } from './ascension'
 import { focusRole, roles } from './career'
 import { ascensionOf } from '../content/vocations'
 import { classId, evolveClass, isPeaceful, keepClass, levelCap, needsMagic, nextClasses, rerollClass, traitsOf, withWage } from './vocation'
@@ -61,6 +61,7 @@ export type Action =
   | { type: 'research'; pathId:string }
   | { type: 'source_material'; item:string }
   | { type: 'transcend'; id:string }
+  | { type: 'defer_calling' }
   | { type: 'ascend'; event:string }
   | { type: 'train_stat'; stat: TrainStat }
   | { type: 'study'; school: string }
@@ -126,7 +127,7 @@ export interface ActionOption {
 
 export const AP_COST: Partial<Record<Action['type'], number>> = {
   buy_property:0, start_business:0, routine:0, customize:0, quest:2, brew:2, train_class:2, dive:3, hunt:3, duel:3, visit_void:2,
-  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, choose_class: 0, keep_class: 0, reroll_class: 0, evolve_class: 0,
+  dive_deeper: 0, dive_retreat: 0, dismiss: 0, buy: 0, sell: 0, equip: 0, unequip: 0, focus_job: 0, enroll:0, ascend:0, transcend:0, defer_calling:0, choose_class: 0, keep_class: 0, reroll_class: 0, evolve_class: 0,
   move_in: 0, sell_property: 0, sell_business: 0,
   use_item: 0, boss_fight: 0, boss_trick: 0,
 }
@@ -191,6 +192,7 @@ export function availableActions(state: GameState, content: Content): ActionOpti
   if(!life.flags.higher_calling && life.age>=16)for(const route of higherCallings(life,content)){
     if(route.ready)out.push(opt({type:'transcend',id:route.id},'Ascend as '+route.name+' · permanent'))
   }
+  if(callingOffer(life,content).length)out.push(opt({type:'defer_calling'},'Answer the calling later'))
   for(const event of eligibleAscensionEvents(life,content)){
     out.push(opt({type:'ascend',event},'Begin '+content.eventsById.get(event)?.title,undefined,true))
   }
@@ -786,12 +788,13 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     case 'weapon_drill': break
     case 'transcend': {
       const skill=content.skills.find(s=>s.id===action.id)!
-      life.flags={...life.flags,higher_calling:skill.name}
+      life.flags={...life.flags,higher_calling:skill.name,calling_waiting:false}
       life.skills=[...life.skills,{skillId:skill.id,tier:skill.tier}]
       life=evolveClass(life,skill.id,content)
       logs.push('You ascended as '+skill.name+'. '+skill.text)
       break
     }
+    case 'defer_calling': life=deferCalling(life,content); break
     case 'ascend': pending=[action.event]; break
     case 'research': {
       const n=life.path?life.path.step-1:9

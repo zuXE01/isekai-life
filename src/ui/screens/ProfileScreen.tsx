@@ -1,3 +1,4 @@
+import { CallingName } from '../components/Calling'
 import { roleNames } from '../../engine/career'
 import { face } from '../../engine/appearance'
 import { characterLevel } from '../../engine/effects'
@@ -33,8 +34,8 @@ export default function ProfileScreen({ game, content, close }: { game: GameStat
     life.flags.saint && 'Saint',
     life.flags.ascended_hero && 'Hero',
     life.flags.demon_sovereign && 'Demon Sovereign',
-    life.flags.higher_calling && String(life.flags.higher_calling),
   ].filter(Boolean).join(', ')
+  const calling = life.flags.higher_calling ? String(life.flags.higher_calling) : undefined
   const abilities = knownAbilities(life, content)
   return <Sheet title={life.name} close={close}>
     <p className="profile-age">Age {life.age} · Level {characterLevel(life)} / 100</p>
@@ -48,7 +49,7 @@ export default function ProfileScreen({ game, content, close }: { game: GameStat
       <dt>Mastery</dt><dd>{schools.length ? schools.map(s =>
         <span key={s.id}>{s.name} · {masteryTitle(s, life.mastery[s.id]?.rank ?? 0) ?? 'Novice'}</span>) : 'None'}</dd>
       <dt>Arcane path</dt><dd>{path ? `${path.name} · Step ${life.path?.step}` : 'None'}</dd>
-      <dt>Ascension</dt><dd>{ascension || 'None'}</dd>
+      <dt>Ascension</dt><dd>{ascension}{ascension && calling && ', '}{calling && <CallingName name={calling} content={content}/>}{!ascension && !calling && 'None'}</dd>
     </dl>
     <StatLedger life={life}/>
     <section className="profile-abilities">

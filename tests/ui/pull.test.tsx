@@ -2,6 +2,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { loadContent } from '../../src/content'
+import { CALLING_IDS } from '../../src/engine/ascension'
 import { newGame } from '../../src/engine/life'
 import type { GameState } from '../../src/engine/types'
 import { createSlots } from '../../src/platform/slots'
@@ -15,7 +16,7 @@ const names = { onAgeUp: vi.fn(), onChoose: vi.fn(), onAct: vi.fn() }
 const view = (game: GameState) => <LifeScreen game={game} content={content} {...names}/>
 const learn = (game: GameState, ...ids: string[]): GameState => ({ ...game, life: { ...game.life,
   acquiredAt: { ...game.life.acquiredAt, ...Object.fromEntries(ids.map(id => [id, game.life.age])) } } })
-const ofTier = (tier: string) => [...content.skills, ...content.techniques].find(a => a.tier === tier)!
+const ofTier = (tier: string) => [...content.skills, ...content.techniques].find(a => a.tier === tier && !CALLING_IDS.includes(a.id))!
 const pull = (name: string) => screen.queryByRole('dialog', { name: 'New ability · ' + name })
 
 it.each(['legendary', 'mythical', 'unique', 'sovereign', 'divine', 'transcendent'])('plays a pull for a new %s ability', tier => {

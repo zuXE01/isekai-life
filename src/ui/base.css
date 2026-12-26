@@ -47,6 +47,8 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
   position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
   object-fit: cover; object-position: 74% center; image-rendering: pixelated;
 }
+/* Kingdom views are paintings, not pixel art. */
+.travel-landscape { image-rendering: auto; }
 :has(> .card-landscape)::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(90deg, #0e091bea, #0e091bc4 34%, transparent 60%);
@@ -101,6 +103,8 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .story-card--dream { border-color: #6b3fa0; background: #1b1726; }
 .card-signature, .card-voice { margin: 0; color: #e8b532; font-size: .82rem; }
 .card-prose { margin: 8px 0; }
+/* Sized by height, so the choices below stay in reach on a short phone. */
+.tarot { display: block; width: auto; height: clamp(150px, min(46dvh, 100dvh - 390px), 420px); aspect-ratio: 580 / 1000; margin: 10px auto; }
 .card-prose--diary { font-style: italic; }
 .card-signoff { margin: 12px 0 0; text-align: right; color: #e9eef2; }
 .epitaph { padding-top: 10px; border-top: 2px solid #e8b532; color: #e9eef2; font-style: italic; line-height: 1.5; }
@@ -401,6 +405,23 @@ dialog.game-modal::backdrop { background:transparent; }
 /* The full-screen pull, Legendary and above. */
 dialog.pull { position:fixed; inset:0; z-index:30; padding:0; background:#08060d; color:var(--argent); overflow:hidden; text-align:center; }
 .pull canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; }
+/* The tarot pulls are painted smooth, unlike the pixel pulls. */
+.tarot-pull canvas { image-rendering:auto; }
+.tarot-pull .tarot { position:absolute; left:50%; top:50%; height:min(67dvh,130vw); margin:0; transform:translate(-50%,-50%); }
+.tarot-pull .plate { position:absolute; left:50%; bottom:max(20px,env(safe-area-inset-bottom)); min-width:160px; transform:translateX(-50%); }
+.calling-reveal canvas { image-rendering:auto; }
+.calling-reveal .pull-words { top:66%; }
+.calling-reveal .calling-kicker { margin-bottom:0; color:var(--calling-ink); font-weight:700; }
+.calling-still { position:absolute; inset:32% 16px auto; margin:0; font:700 clamp(2.2rem,11vw,4rem)/1.1 var(--display); }
+.calling-choice { margin-top:14px; padding:2px 12px 12px; border:1px solid var(--calling-ink); }
+.calling-choice h3 { margin:10px 0 0; font-size:1.45rem; }
+.calling-choice p { margin:6px 0; }
+.calling-warning { color:#ffb3a8; }
+.calling-card small { display:block; margin-top:8px; color:#b9b3c8; }
+/* The name in its own light: a slow gleam across the letters. */
+.calling-name { font-family:var(--display); color:var(--calling-ink); background:linear-gradient(100deg,var(--calling-ink) 38%,#fff 50%,var(--calling-ink) 62%) 100% 0/260% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 7px color-mix(in srgb,var(--calling-ink) 60%,transparent)); }
+@keyframes calling-gleam { from { background-position:100% 0; } 60%,to { background-position:0 0; } }
+@media (prefers-reduced-motion:no-preference) { .calling-name { animation:calling-gleam 4.5s ease-in-out infinite; } }
 .pull-star { position:absolute; inset:0 0 auto; height:76%; background:radial-gradient(circle,color-mix(in srgb,var(--tier-ink) 45%,transparent),transparent 180px); }
 .pull-star::before { content:''; position:absolute; left:50%; top:50%; width:150px; height:190px; transform:translate(-50%,-50%); background:var(--tier-ink); clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%); }
 .pull-words,.pull-reel { position:absolute; inset:60% 16px auto; margin:0; }

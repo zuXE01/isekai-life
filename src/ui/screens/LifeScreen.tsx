@@ -23,7 +23,9 @@ import MasteryList from '../components/MasteryList'
 import Journal from '../components/Journal'
 import Powers from '../components/Powers'
 import { NewAbilityPulls } from '../components/Pull'
+import { NewPathPull } from '../components/TarotPull'
 import ClassReveal from '../components/ClassReveal'
+import Calling from '../components/Calling'
 import PeopleSheet from '../components/PeopleSheet'
 import TrainSheet from '../components/TrainSheet'
 import GearSheet from '../components/GearSheet'
@@ -50,6 +52,9 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
   const [powers,setPowers]=useState(false)
   const [profile,setProfile]=useState(false)
   const [showTrials,setShowTrials] = useState(false)
+  const [abilityPull, setAbilityPull] = useState(false)
+  const [pathPull, setPathPull] = useState(false)
+  const [classPull, setClassPull] = useState(false)
   const [training, setTraining] = useState(false)
   const [adventuring, setAdventuring] = useState(false)
   const [socialising, setSocialising] = useState(false)
@@ -122,8 +127,10 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
       })}
       {!!life.vocation && availableActions(game,content).some(o=>o.enabled && o.action.type==='evolve_class') &&
         <button className="new-ability" disabled={busy||occupied} onClick={()=>{setMark(null);setTraining(true)}}>✦ Your class can evolve</button>}
-      <ClassReveal life={life} content={content} busy={busy} onAct={onAct}/>
-      <NewAbilityPulls life={life} content={content}/>
+      <ClassReveal life={life} content={content} busy={busy} onAct={onAct} onOpen={setClassPull}/>
+      <NewAbilityPulls life={life} content={content} onOpen={setAbilityPull}/>
+      <NewPathPull life={life} content={content} onOpen={setPathPull}/>
+      <Calling life={life} content={content} busy={busy} occupied={occupied || abilityPull || pathPull || classPull} onAct={onAct}/>
       <Chronicle game={game} content={content}/>
       <div className="footer">
         <div className={`footer-buttons${!diving ? ' footer-row-5' : ''}`}>

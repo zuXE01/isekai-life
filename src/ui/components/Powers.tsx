@@ -3,7 +3,7 @@ import {roles} from '../../engine/career'
 import {rich} from './Rich'
 import {DestinyTree} from './Journal'
 import { combinations } from '../../engine/resonance'
-import { pathStatus } from '../../engine/paths'
+import { pathKnown, pathStatus } from '../../engine/paths'
 import { higherCallings } from '../../engine/ascension'
 import { useState } from 'react'
 import type { Content, Life } from '../../engine/types'
@@ -15,6 +15,8 @@ import { SOVEREIGN_LEVEL } from '../../engine/skills'
 import { Sheet } from '../kit'
 import Abilities from './Abilities'
 import ClassTree from './ClassTree'
+import Tarot from './Tarot'
+import { CallingName } from './Calling'
 
 export default function Powers({life:l,content:c,close,train,practice,busy,act}:{practice?:ActionOption,busy?:boolean,act?:()=>void,life:Life,content:Content,close:()=>void,train:()=>void}){
   const [tab,set]=useState('Skills')
@@ -76,7 +78,7 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
     {tab==='Paths'&&<>
       <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. You can take only one Path per life. Discovering it closes the others.</p>
       <p>Embody or follow your role until digestion reaches 100%, or the next drink costs extra sanity. Steps 4 to 0 always cost 20. Full digestion restores 5 each time you age. Each time it falls to zero you may lose yourself, and die.</p>
-      {c.paths.map(p=><details key={p.id} open={l.path?.pathId===p.id}><summary>{p.name} · {pathStatus(l,p.id)}</summary><p>{rich(p.text)}</p>
+      {c.paths.map(p=><details key={p.id} open={pathKnown(l,p.id)}><summary>{p.name} · {pathStatus(l,p.id)}</summary>{pathKnown(l,p.id)&&<Tarot path={p}/>}<p>{rich(p.text)}</p>
         <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,s.role+' · '+s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', ')+(s.ritual?' · Ritual':'')+(l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'),l.path?.pathId===p.id&&l.path.step<=s.step))}</div>
       </details>)}
     </>}
@@ -85,8 +87,8 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
       {goal('Hero',[['Hero class',job('hero')>=0],['Karma 70',l.stats.kar>=70],['Defeat a Calamity or Cataclysm boss',!!l.flags.slew_calamity]])}
       {goal('Saint',[['Age 40',l.age>=40],['Karma 60',l.stats.kar>=60],['Radiance 6',rank('radiance')>=6]])}
       {goal('Demon Sovereign',[['Karma −70 or lower',l.stats.kar<=-70],['Mossgrave Hollow',!!l.flags.conquered_mossgrave_hollow],['Drowned Archive',!!l.flags.conquered_drowned_archive],['Cinderdeep',!!l.flags.conquered_cinderdeep]])}
-      <h3>Higher calling · {String(l.flags.higher_calling??'Choose one')}</h3>
-      <p>From 16, use Train to commit to one permanent calling once you qualify.</p>
+      <h3>Higher calling · {l.flags.higher_calling?<CallingName name={String(l.flags.higher_calling)} content={c}/>:'None yet'}</h3>
+      <p>From 16, a calling comes to you the year after you qualify. You can take one, for life. If you say Not yet, it waits in Train.</p>
       {higherCallings(l,c).map(r=>node(r.name,r.requirement+'. '+c.skills.find(s=>s.id===r.id)?.text,r.ready || l.flags.higher_calling===r.name))}
       <p>The Crowning requires a Strength check of 70. Failure is fatal.</p>
     </>}

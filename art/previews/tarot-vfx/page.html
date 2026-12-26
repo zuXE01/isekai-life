@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarot pull effects</title>
+<style>
+@font-face{font-family:Cinzel;font-weight:700;src:url(__FONT__) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#08070b;color:#e6e1d6;font:16px/1.45 system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:16px}
+h1,h2{font-family:Cinzel,serif;margin:0;line-height:1.15}
+h1{font-size:1.35rem}h2{font-size:1.6rem}
+p{margin:6px 0;color:#bdb6c6;max-width:52ch}
+canvas{display:block;width:100%;height:min(70vh,calc((100vw - 32px)*1.75));background:#050507;touch-action:manipulation;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;color:inherit;background:#17141f;border:1px solid #57506a;min-height:46px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:#e6e1d6}button:focus-visible{outline:3px solid #e8b532;outline-offset:2px}
+button[aria-pressed=true]{background:#e6e1d6;color:#111}
+input{width:100%;accent-color:#e8b532;height:28px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+#list button{padding:0;border-width:2px;border-color:transparent;background:none;font-size:.72rem;line-height:1.2;display:flex;flex-direction:column}
+#list img{width:100%;aspect-ratio:.58;object-fit:cover;display:block}
+#list span{padding:5px 2px 7px;width:100%;text-align:center}
+#list button[aria-pressed=true]{border-color:#e8b532;background:#17141f;color:inherit}
+@media(min-width:820px){main{grid-template-columns:420px 1fr;align-items:start}#stage{position:sticky;top:16px}canvas{height:min(86vh,800px)}}
+</style></head><body><main>
+<div id="stage"><canvas id="c" role="img" aria-label="Pull effect"></canvas></div>
+<div><h1>Tarot pull effects · 16 cards</h1><p>Pick a card to play its pull. Tap the picture to play it again.</p>
+<h2 id="name"></h2><p><b id="fx"></b> <span id="about"></span></p>
+<input id="seek" type="range" min="0" max="4.6" step="0.01" value="0" aria-label="Move through the effect">
+<div class="row"><button id="again">Play again</button><button id="slow" aria-pressed="false">Slow motion</button><button id="all" aria-pressed="false">Play all</button></div>
+<p id="error" role="alert"></p><div id="list"></div></div></main>
+<script type="module">
+__SCRIPT__
+const cards=__CARDS__,names=__NAMES__,ids=Object.keys(effects),$=id=>document.getElementById(id);
+let now=0,slow=false,all=false;const player=createPlayer($('c'),cards);window.player=player;
+const fail=e=>{$('error').textContent='This effect could not be drawn here: '+(e.message||e)};
+function show(i,play=true){now=(i+ids.length)%ids.length;const id=ids[now];$('name').textContent=names[id];$('fx').textContent=effects[id][0]+'.';$('about').textContent=effects[id][1];
+ [...$('list').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===now));
+ if(play&&player)player.play(id,{speed:()=>slow?.35:1,onTime:t=>$('seek').value=t,onEnd:()=>{if(all)setTimeout(()=>all&&show(now+1),900)}}).catch(fail)}
+ids.forEach((id,i)=>{const b=document.createElement('button'),m=new Image(),s=document.createElement('span');m.src=cards[id];m.alt='';s.textContent=names[id];b.append(m,s);b.onclick=()=>{show(i);if(innerWidth<820)$('stage').scrollIntoView({behavior:'smooth'})};$('list').append(b)});
+$('again').onclick=$('c').onclick=()=>show(now);
+$('slow').onclick=()=>{slow=!slow;$('slow').setAttribute('aria-pressed',slow);show(now)};
+$('all').onclick=()=>{all=!all;$('all').setAttribute('aria-pressed',all);if(all)show(now)};
+$('seek').oninput=()=>player?.still(ids[now],+$('seek').value).catch(fail);
+if(!player)fail('WebGL is turned off.');
+if(!location.hash.includes('still'))show(0);
+</script></body></html>

@@ -11,7 +11,7 @@ const CLASSES = Object.values(tree).map(n => ({ name: n.name, tier: TIER[n.stage
 const shown = (id: string) => ({ id, name: tree[id].name, text: tree[id].text, tier: TIER[tree[id].stage] })
 
 /** The age-12 ceremony, and a reveal each time the class evolves on screen. */
-export default function ClassReveal({ life, content, busy, onAct }: { life: Life, content: Content, busy: boolean, onAct: (action: Action) => void }) {
+export default function ClassReveal({ life, content, busy, onAct, onOpen }: { life: Life, content: Content, busy: boolean, onAct: (action: Action) => void, onOpen?: (open: boolean) => void }) {
   const id = classId(life)
   const seen = useRef({ life: life.id, forms: life.vocation?.line.length ?? 0 })
   const [evolved, setEvolved] = useState<string>()
@@ -23,6 +23,8 @@ export default function ClassReveal({ life, content, busy, onAct }: { life: Life
     // An ascension already plays its own pull.
     else if (forms > 1 && forms > old.forms && id && !ascensionOf(id)) setEvolved(id)
   }, [life.id, forms, id])
+  const open = !!evolved || !!(id && tree[id] && life.vocation!.ceremony)
+  useEffect(() => onOpen?.(open), [open, onOpen])
 
   if (!id || !tree[id]) return null
   const trait = (key: string) => <p className="pull-trait">{tree[key].peaceful ? 'Peaceful class. ' : 'Battle class. '}{describeTrait(tree[key].trait)}</p>

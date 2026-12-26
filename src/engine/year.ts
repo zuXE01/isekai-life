@@ -17,7 +17,7 @@ import { characterLevel, nextForms } from './evolution'
 
 import { adjustHealthLoss, hasSkill, tryEvolve } from './skills'
 import { queueLosingControl, tickPath } from './paths'
-import { ascensionOfferEvents, eligibleAscensionEvents } from './ascension'
+import { ascensionOfferEvents, eligibleAscensionEvents, hearCalling } from './ascension'
 import { runEconomy } from './holdings'
 import { standingTierValue } from './society'
 import { peopleStep } from './lives'
@@ -221,6 +221,7 @@ export function advanceYear(state: GameState, content: Content): GameState {
     }, content)
   }
 
+  life = hearCalling(life, content)
   if (pending.length === 0) logs.push('A quiet year passes.')
   life = { ...life, log: [...life.log, ...logs.map((text) => ({ age: life.age, text }))] }
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import type { Content, Life } from '../../engine/types'
+import { CALLING_IDS } from '../../engine/ascension'
 import { tierNumber } from '../../engine/tiers'
 import type { SkillTier } from '../../schemas/content'
 import { hasPull, inkOf, playPull } from '../pull'
@@ -60,8 +61,8 @@ export default function Pull({ ability, content, close, label = 'New ability', r
   </dialog>
 }
 
-/** Queues a pull for each Legendary or better ability learned while this life is on screen. */
-export function NewAbilityPulls({ life, content }: { life: Life, content: Content }) {
+/** Queues a pull for each Legendary or better ability learned while this life is on screen. Callings play their own cinematic. */
+export function NewAbilityPulls({ life, content, onOpen }: { life: Life, content: Content, onOpen?: (open: boolean) => void }) {
   const known = useRef({ life: life.id, ids: new Set(Object.keys(life.acquiredAt ?? {})) })
   const [queue, setQueue] = useState<Pulled[]>([])
   useEffect(() => {
@@ -70,9 +71,11 @@ export function NewAbilityPulls({ life, content }: { life: Life, content: Conten
     known.current = { life: life.id, ids: new Set(ids) }
     if (old.life !== life.id) { setQueue([]); return }
     const fresh = [...content.skills, ...content.techniques]
-      .filter(a => ids.includes(a.id) && !old.ids.has(a.id) && hasPull(a.tier))
+      .filter(a => ids.includes(a.id) && !old.ids.has(a.id) && hasPull(a.tier) && !CALLING_IDS.includes(a.id))
       .sort((a, b) => tierNumber(a.tier) - tierNumber(b.tier))
     if (fresh.length) setQueue(q => [...q, ...fresh])
   }, [life.id, life.acquiredAt, content])
+  const open = queue.length > 0
+  useEffect(() => onOpen?.(open), [open, onOpen])
   return queue[0] ? <Pull key={queue[0].id} ability={queue[0]} content={content} close={() => setQueue(q => q.slice(1))}/> : null
 }
