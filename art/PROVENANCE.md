@@ -396,6 +396,17 @@ Original pixel art generated with Codixel by tools/art/potion-icons.cjs.
 - icons/potions/essence.png
 - icons/potions/sweet_cake.png
 
+## Ingredients
+
+Original pixel art drawn in code with Codixel by tools/art/ingredient-icons.cjs.
+
+- icons/materials/iron_ore.png
+- icons/materials/steel_ingot.png
+- icons/materials/silversteel_shard.png
+- icons/materials/starmetal_fragment.png
+- icons/materials/dragonbone_piece.png
+- icons/materials/aetherite_crystal.png
+
 ## Equipment inventory
 
 Existing files mapped to tools/art/regalia.mjs and src/content/regalia.ts. This inventory does not establish approval history.

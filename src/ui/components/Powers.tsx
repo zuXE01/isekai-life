@@ -5,7 +5,7 @@ import {DestinyTree} from './Journal'
 import { combinations } from '../../engine/resonance'
 import { pathKnown, pathStatus } from '../../engine/paths'
 import { higherCallings } from '../../engine/ascension'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { Content, Life } from '../../engine/types'
 import { arts, grades, milestones, weaponStyle } from '../../engine/weapons'
 import { describeGrowth, disciplines, guidance } from '../../engine/adaptation'
@@ -17,6 +17,7 @@ import Abilities from './Abilities'
 import ClassTree from './ClassTree'
 import Tarot from './Tarot'
 import { CallingName } from './Calling'
+import { Ingredients } from './ItemIcon'
 
 export default function Powers({life:l,content:c,close,train,practice,busy,act}:{practice?:ActionOption,busy?:boolean,act?:()=>void,life:Life,content:Content,close:()=>void,train:()=>void}){
   const [tab,set]=useState('Skills')
@@ -29,8 +30,8 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
   const apexAt=(level:number)=>l.vocation?20:level
   const old=<T,>(check:T)=>l.vocation?[]:[check]
   const rank=(id:string)=>l.mastery[id]?.rank??0
-  const node=(title:string,detail:string,done:boolean)=> <details key={title} className={'power-node '+(done?'learned':'')}>
-    <summary>{done?'✓ ':'◇ '}{title}</summary><p>{rich(detail)}</p></details>
+  const node=(title:string,detail:ReactNode,done:boolean)=> <details key={title} className={'power-node '+(done?'learned':'')}>
+    <summary>{done?'✓ ':'◇ '}{title}</summary><p>{typeof detail==='string'?rich(detail):detail}</p></details>
   const goal=(title:string,checks:[string,boolean][])=> <section className="power-goal" key={title}><h3>{title} · {checks.filter(x=>x[1]).length}/{checks.length}</h3>
     {checks.map(([k,v])=><p key={k}>{v?'✓':'○'} {k}</p>)}</section>
   return <Sheet title="Powers" close={close}>
@@ -79,7 +80,7 @@ export default function Powers({life:l,content:c,close,train,practice,busy,act}:
       <p>From age 16, discover a path in Train or through a story. Research the recipe, loot or commission materials, then brew. Drink under Gear → Vials. You can take only one Path per life. Discovering it closes the others.</p>
       <p>Embody or follow your role until digestion reaches 100%, or the next drink costs extra sanity. Steps 4 to 0 always cost 20. Full digestion restores 5 each time you age. Each time it falls to zero you may lose yourself, and die.</p>
       {c.paths.map(p=><details key={p.id} open={pathKnown(l,p.id)}><summary>{p.name} · {pathStatus(l,p.id)}</summary>{pathKnown(l,p.id)&&<Tarot path={p}/>}<p>{rich(p.text)}</p>
-        <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,s.role+' · '+s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', ')+(s.ritual?' · Ritual':'')+(l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'),l.path?.pathId===p.id&&l.path.step<=s.step))}</div>
+        <div className="tree">{p.steps.map(s=>node(s.step+' · '+s.title,<>{s.role} · <Ingredients ids={s.ingredients} items={c.items}/>{s.ritual?' · Ritual':''}{l.flags['recipe_'+p.id+'_'+s.step]?' · Recipe known':' · Research in Train'}</>,l.path?.pathId===p.id&&l.path.step<=s.step))}</div>
       </details>)}
     </>}
     {tab==='Ascension' && <>

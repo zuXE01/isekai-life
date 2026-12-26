@@ -63,6 +63,9 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .weapon-label { display: inline-flex; align-items: center; gap: 10px; text-align: left; padding: 5px; }
 .weapon-label img, .supply-label img { image-rendering: pixelated; flex: none; }
 .supply-label { display: inline-flex; align-items: center; gap: 10px; padding: 5px; vertical-align: middle; }
+/* Icons keep a multiple of their 16px art size. */
+.ingredient { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
+.ingredient img { image-rendering: pixelated; flex: none; }
 #gear-title { overflow-wrap: anywhere; }
 .sheet[data-sheet="gear-title"] .tab-row { display: grid; grid-template-columns: 1fr .8fr 1.25fr; }
 .sheet[data-sheet="gear-title"] .tab-row button { font-size: clamp(.72rem,3.2vw,.92rem); padding: 6px 2px; }

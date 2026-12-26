@@ -1,14 +1,22 @@
 import {rich} from './Rich'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import type { Item } from '../../engine/types'
 
 const directories: Partial<Record<Item['slot'], string>> = {
-  weapon: 'weapons', armor: 'equipment', accessory: 'equipment', consumable: 'potions', vial: 'potions',
+  weapon: 'weapons', armor: 'equipment', accessory: 'equipment', consumable: 'potions', vial: 'potions', material: 'materials',
 }
 
 export function SupplyLabel({item, label}: {item?: Item, label: string}) {
-  if (item?.slot !== 'consumable' && item?.slot !== 'vial') return rich(label)
+  if (item?.slot !== 'consumable' && item?.slot !== 'vial' && item?.slot !== 'material') return rich(label)
   return <span className="supply-label"><ItemIcon id={item.id} slot={item.slot}/>{rich(label)}</span>
+}
+
+/** What a recipe needs, each with its icon. */
+export function Ingredients({ids, items}: {ids: string[], items: Item[]}) {
+  return <span className="ingredients">{ids.map((id, i) => {
+    const item = items.find(entry => entry.id === id)
+    return <Fragment key={id}>{i > 0 && ', '}<span className="ingredient"><ItemIcon id={id} slot={item?.slot}/>{item?.name ?? id}</span></Fragment>
+  })}</span>
 }
 
 export default function ItemIcon({id,slot}:{id:string,slot?:Item['slot']}) {

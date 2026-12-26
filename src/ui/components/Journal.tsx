@@ -7,6 +7,7 @@ import {jobLevelOf} from '../../engine/vocation'
 import {EVOLVE_AT,FINAL_AT,tree} from '../../content/vocations'
 import ClassTree from './ClassTree'
 import {rich,Monster} from './Rich'
+import {Ingredients} from './ItemIcon'
 import ActivityIcon,{type ActivityIconName} from './ActivityIcon'
 
 const tabs=['My life','World Chronicle','People','Bestiary','Skills','Classes','Pathways','Economy','Legends','Past lives']
@@ -38,7 +39,7 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
    {Object.entries(j.requires?.minJobLevel??{}).map(([id,v])=><p key={id}>Requires {c.jobs.find(x=>x.id===id)?.name} {v}</p>)}
   </details>)}
   {tab==='Pathways'&&c.paths.map(p=><details key={p.id}><summary>{p.name} · {pathStatus(l,p.id)}</summary>
-   <p>{rich(p.text)}</p>{p.steps.map(s=><p key={s.step}>{s.step} · {l.flags['recipe_'+p.id+'_'+s.step]?s.ingredients.map(id=>c.items.find(i=>i.id===id)?.name).join(', '):'Recipe unknown'}</p>)}
+   <p>{rich(p.text)}</p>{p.steps.map(s=><p key={s.step}>{s.step} · {l.flags['recipe_'+p.id+'_'+s.step]?<Ingredients ids={s.ingredients} items={c.items}/>:'Recipe unknown'}</p>)}
   </details>)}
   {tab==='Economy'&&<><p>{rich(l.gold+' gold')} · {l.properties.length} properties · {l.businesses.length} businesses</p>
    {l.properties.map(p=>{const d=c.properties.find(x=>x.id===p.propertyId);return <p key={p.uid}>{d?.name} · {rich('Upkeep '+d?.upkeep+' gold')}</p>})}
