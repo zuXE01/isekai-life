@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { existsSync, readdirSync } from 'node:fs'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { loadContent } from '../../src/content'
@@ -7,6 +8,7 @@ import type { GameState, Life } from '../../src/engine/types'
 import { memorySaveStore, serialize, type SaveStore } from '../../src/platform/save'
 import { createGameStore } from '../../src/store/game'
 import App from '../../src/ui/App'
+import { PAINTED_DUNGEONS } from '../../src/ui/dungeonArt'
 
 afterEach(cleanup)
 const content = loadContent()
@@ -37,6 +39,32 @@ describe('Adventure sheet', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
     expect(screen.getByRole('button', { name: /from floor 91/ }).textContent).toContain('You will almost certainly die')
     expect(screen.getByRole('button', { name: /from the top/ }).textContent).not.toContain('almost certainly')
+  })
+  it('shows the dungeon painting above the dungeon list only', async () => {
+    await start(strong)
+    fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
+    const sheet = screen.getByRole('dialog', { name: 'Adventure' })
+    const art = [...sheet.querySelectorAll<HTMLImageElement>('section > img.section-landscape')]
+    expect(art.map(i => i.closest('section')?.dataset.section)).toEqual(['Dungeons'])
+    expect(art[0].getAttribute('src')).toMatch(/art\/world\/dungeon\.webp$/)
+    expect(art[0].alt).toBe('')
+    expect(existsSync('public/art/world/dungeon.webp')).toBe(true)
+    expect(art[0].compareDocumentPosition(within(sheet).getByRole('button', { name: /^Enter Mossgrave Hollow/ })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+  it('shows a dungeon its own painting, on its button and during the dive', async () => {
+    await start({ ...strong, guild: { guildId: 'lantern_guild', rank: 'F', reputation: 0 } })
+    fireEvent.click(screen.getByRole('button', { name: 'Adventure' }))
+    const enter = screen.getByRole('button', { name: /^Enter Mossgrave Hollow/ })
+    const src = /art\/world\/dungeons\/mossgrave_hollow\.webp$/
+    expect(enter.querySelector('img.dungeon-landscape')?.getAttribute('src')).toMatch(src)
+    fireEvent.click(enter)
+    const panel = await screen.findByRole('dialog', { name: 'Mossgrave Hollow' })
+    expect(panel.querySelector('img.dungeon-landscape')?.getAttribute('src')).toMatch(src)
+  })
+  it('lists exactly the dungeon paintings that ship, each for a real dungeon', () => {
+    const files = readdirSync('public/art/world/dungeons').map(f => f.replace(/\.webp$/, '')).sort()
+    expect([...PAINTED_DUNGEONS].sort()).toEqual(files)
+    expect(files.filter(id => !content.dungeons.some(d => d.id === id))).toEqual([])
   })
   it('joins a guild, shows the badge and a 3-quest board', async () => {
     await start(strong)

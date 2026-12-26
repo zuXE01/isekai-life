@@ -4,6 +4,7 @@ import type { Rng } from './rng'
 import type { Content, Ending, GameState, Life } from './types'
 import { liquidateHoldings } from './holdings'
 import { epitaph } from './memory'
+import { rememberLore } from './lore'
 
 export function oldAgeChance(age: number, lifespan: number): number {
   if (lifespan <= 0 || age < 0.8 * lifespan) return 0
@@ -59,6 +60,7 @@ export function finishLife(state: GameState, content: Content): GameState {
     : [...state.meta.endingsUnlocked, ending.id]
   return {
     ...liquidated,
+    world: rememberLore(liquidated, content),
     life,
     endingId: ending.id,
     pending: [],

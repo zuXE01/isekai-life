@@ -6,11 +6,13 @@ import {Sheet} from '../kit'
 import {jobLevelOf} from '../../engine/vocation'
 import {EVOLVE_AT,FINAL_AT,tree} from '../../content/vocations'
 import ClassTree from './ClassTree'
+import Lore from './Lore'
 import {rich,Monster} from './Rich'
+import CastArt from './CastArt'
 import {Ingredients} from './ItemIcon'
 import ActivityIcon,{type ActivityIconName} from './ActivityIcon'
 
-const tabs=['My life','World Chronicle','People','Bestiary','Skills','Classes','Pathways','Economy','Legends','Past lives']
+const tabs=['My life','World Chronicle','Lore','People','Bestiary','Skills','Classes','Pathways','Economy','Legends','Past lives']
 export default function Journal({game,content:c,close}:{game:GameState,content:Content,close:()=>void}){
  const {life:l,world:w}=game
  const [tab,set]=useState('World Chronicle')
@@ -24,8 +26,9 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
   {tab==='World Chronicle'&&<>
     <p>Year {w.year} · Age {l.age}</p>
     {records.length===0&&<p>Your story begins in {c.kingdoms.find(k=>k.id===l.kingdom)?.name}. News arrives as time passes.</p>}
-    {records.map((r,i)=><article className="world-row" key={i}><ActivityIcon name={r.icon as ActivityIconName} size={32}/><div><strong>{r.title}</strong> · Year {r.year}<p>{rich(r.text)}</p></div></article>)}
+    {records.map((r,i)=><article className="world-row" key={i}>{r.title==='A new demon lord'?<Monster name="The Demon Lord" art="the_demon_lord" kingdom={l.kingdom}/>:<ActivityIcon name={r.icon as ActivityIconName} size={32}/>}<div><strong>{r.title}</strong> · Year {r.year}<p>{rich(r.text)}</p></div></article>)}
   </>}
+  {tab==='Lore'&&<Lore game={game} content={c}/>}
   {tab==='My life'&&l.log.slice().reverse().map((e,i)=><p key={i}>Age {e.age} · {rich(e.text)}</p>)}
   {tab==='People'&&<>{!l.people.length&&<p>Meet someone through People.</p>}{l.people.map(p=><p key={p.id}>{p.name} · {p.role} · {p.alive?'Affinity '+p.affinity:'Remembered'}</p>)}</>}
   {tab==='Skills'&&<>{l.skills.map(s=>{
@@ -48,12 +51,13 @@ export default function Journal({game,content:c,close}:{game:GameState,content:C
   {tab==='Legends'&&<>
    <p>Practice a weapon or school to meet a teacher. Three years of lessons unlock a secret skill.</p>
    {masters.map(m=><details key={m.id}><summary>{l.flags['met_'+m.id]?m.name:'Unknown teacher'} · {m.discipline}</summary>
-   {l.flags['met_'+m.id]?<p>{m.art} · {w.flags['farewell_'+l.id+m.id]?'Deceased':l.flags['study_'+m.id]?'Apprentice '+(l.flags.apprentice_years??0)+'/3':l.skills.some(s=>s.skillId===m.id)?'Mastered':'Met at age '+l.flags['met_age_'+m.id]}</p>:<p>Keep practicing {m.discipline}.</p>}</details>)}
+   {l.flags['met_'+m.id]?<><CastArt id={m.id}/><p>{m.art} · {w.flags['farewell_'+l.id+m.id]?'Deceased':l.flags['study_'+m.id]?'Apprentice '+(l.flags.apprentice_years??0)+'/3':l.skills.some(s=>s.skillId===m.id)?'Mastered':'Met at age '+l.flags['met_age_'+m.id]}</p></>:<p>Keep practicing {m.discipline}.</p>}</details>)}
    {l.inventory.filter(i=>i.soulName).map(i=><p key={i.uid}>Heirloom · {i.soulName}</p>)}</>}
   {tab==='Bestiary'&&c.regions.map(a=><details key={a.kingdom}><summary>{c.kingdoms.find(k=>k.id===a.kingdom)?.name}</summary>
     {[...a.common,...a.mythical,...a.giants].map(b=>{
       const seen=l.flags['seen_'+b.id]||l.flags['slain_'+b.id]
-      return <div className="world-row" key={b.id}>{seen&&<Monster name={b.name} kingdom={a.kingdom}/>}<span>{seen?b.name:'Unknown'} · {'power' in b?'Boss '+b.power:b.mythical?'Mythical':'Common'}{seen&&'danger' in b?' · Danger +'+b.danger:''}</span></div>
+      const line=<span>{seen?b.name:'Unknown'} · {'power' in b?'Boss '+b.power:b.mythical?'Mythical':'Common'}{seen&&'danger' in b?' · Danger +'+b.danger:''}</span>
+      return seen?<details className="cast-entry" key={b.id}><summary><Monster name={b.name} art={b.id} kingdom={a.kingdom}/>{line}</summary><CastArt id={b.id}/></details>:<div className="world-row" key={b.id}>{line}</div>
     })}</details>)}
   {tab==='Past lives'&&<><p>{game.meta.totalLives} past lives · Generation {game.bloodline.generation}</p>
     {w.history?.filter(r=>r.title.startsWith('Remembering ')).slice().reverse().map((r,i)=><p key={i}>{r.title} · {rich(r.text)}</p>)}

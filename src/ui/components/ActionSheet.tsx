@@ -9,6 +9,8 @@ export interface ActionGroup {
   title: string
   types: Action['type'][]
   icon?: ActivityIconName
+  /** Decorative painting under the heading, as a path inside public/art. */
+  art?: string
   footer?: ReactNode
 }
 
@@ -47,6 +49,7 @@ export default function ActionSheet({ id, title, icon, groups, options, onAct, o
                 {g.icon && <ActivityIcon name={g.icon} />}
                 {g.title}
               </h3>
+              {g.art && <img className="section-landscape" src={`${import.meta.env.BASE_URL}art/${g.art}`} alt="" width={1080} height={360} loading="lazy" />}
               {items.map((o) => (
                 <button
                   key={JSON.stringify(o.action)}

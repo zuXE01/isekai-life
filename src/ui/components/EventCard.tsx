@@ -1,6 +1,8 @@
 import {rich} from './Rich'
 import Modal from './Modal'
 import Tarot from './Tarot'
+import CastArt from './CastArt'
+import { castForEvent } from '../castArt'
 import { choiceBlockReason, meetsRequires } from '../../engine/conditions'
 import { fightPower, nearlyHopeless } from '../../engine/combat'
 import { costsControl, pathOffered } from '../../engine/paths'
@@ -29,6 +31,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
     kind==='dream'||tags.includes('mage')?'purpure':'azure'
   const offeredId = pathOffered(event)
   const offered = content.paths.find((item) => item.id === offeredId)
+  const cast = castForEvent(event.id)
   const speaker = event.speaker ? fillNames(event.speaker, life, content, worldYear) : undefined
   const choices = event.choices.map((choice, index) => ({ choice, index })).filter(({ choice }) =>
     (life.magic.awakened || (!choice.manaCost && !choice.requires?.knowsTechnique)) &&
@@ -38,7 +41,7 @@ export default function EventCard({ event, life, content, onChoose, busy = false
     <Modal label="event-title" cardKind={kind}>
       <div className={`card story-card story-card--${kind}`} data-card-kind={kind} data-field={field}>
         <h2 id="event-title">{fillNames(event.title, life, content, worldYear)}</h2>
-        {offered && <Tarot path={offered} />}
+        {offered ? <Tarot path={offered} /> : cast && <CastArt id={cast} />}
         {kind === 'letter' && speaker && <p className="card-signature" aria-label={`Letter from ${speaker}`}>Letter from {speaker}</p>}
         {kind === 'rumour' && <p className="card-voice" aria-label="Rumour">They say…</p>}
         {kind === 'diary' && speaker && <p className="card-signature" aria-label={`Diary entry by ${speaker}`}>From the diary of {speaker}</p>}

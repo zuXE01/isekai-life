@@ -17,14 +17,14 @@ function play(){
  return act
 }
 const click=(name:string|RegExp)=>fireEvent.click(screen.getByRole('button',{name}))
-it('keeps the history and all ten journal pages available',()=>{
+it('keeps the history and all eleven journal pages available',()=>{
  play()
  click('Journal')
  expect(screen.getByText('The border war')).toBeTruthy()
  const panel=screen.getByRole('dialog',{name:'Journal'})
  const nav=within(panel).getByRole('navigation')
  const buttons=within(nav).getAllByRole('button')
- expect(buttons).toHaveLength(10)
+ expect(buttons).toHaveLength(11)
  for(const b of buttons){
    fireEvent.click(b)
    expect(b.getAttribute('aria-pressed')).toBe('true')

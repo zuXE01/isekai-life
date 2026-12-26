@@ -56,6 +56,8 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .sheet .choice:has(.card-landscape):hover:not(:disabled) { border-color: var(--or); }
 .choice:disabled .card-landscape { filter: saturate(.55) brightness(.75); }
 .choice:has(.card-landscape) .reason { display: block; margin-top: 4px; color: #ffe8ae; }
+.section-landscape { display: block; width: 100%; height: auto; border-radius: 10px; }
+.choice .dungeon-landscape { margin-bottom: 6px; border-radius: 6px; }
 .sheet-head h2 { display: flex; align-items: center; gap: 10px; }
 .sheet-group h3 { display: flex; align-items: center; gap: 6px; }
 .big-button.secondary { background: transparent; border: 2px solid #7c6cf0; color: #d8d2ff; }
@@ -107,6 +109,13 @@ body { font-family: system-ui, sans-serif; background: #14121c; color: #eee; }
 .card-signature, .card-voice { margin: 0; color: #e8b532; font-size: .82rem; }
 .card-prose { margin: 8px 0; }
 /* Sized by height, so the choices below stay in reach on a short phone. */
+/* Splash pictures are 180 x 240 pixel art. */
+.cast-art { display: block; width: auto; height: clamp(150px, 38dvh, 360px); aspect-ratio: 3 / 4; margin: 10px auto; border-radius: 6px; image-rendering: pixelated; }
+/* Keep the fight buttons in reach on a phone. */
+.dive-card .cast-art { height: clamp(130px, 23dvh, 240px); margin: 6px auto; }
+.kin-portrait.cast-thumb { image-rendering: auto; border-radius: 4px; }
+.choice .cast-thumb { float: left; margin-right: 10px; }
+.cast-entry summary { display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; }
 .tarot { display: block; width: auto; height: clamp(150px, min(46dvh, 100dvh - 390px), 420px); aspect-ratio: 580 / 1000; margin: 10px auto; }
 .card-prose--diary { font-style: italic; }
 .card-signoff { margin: 12px 0 0; text-align: right; color: #e9eef2; }
@@ -438,6 +447,17 @@ dialog.pull { position:fixed; inset:0; z-index:30; padding:0; background:#08060d
 .class-tree ul { margin:4px 0 10px; padding-left:18px; list-style:none; }
 .class-tree li { margin:6px 0; }
 .pull-reel { font:700 1.6rem/1.1 var(--display); }
+.dungeon-splash[open] { display:flex; flex-direction:column; align-items:center; justify-content:center; background:#06060c; overflow-y:auto; }
+.dungeon-splash img { flex:0 1 auto; min-height:180px; width:100%; max-width:720px; height:auto; max-height:72%; object-fit:contain; image-rendering:pixelated; }
+.splash-words { flex:none; box-sizing:border-box; width:100%; padding:10px 16px max(16px,env(safe-area-inset-bottom)); }
+.splash-words h2 { margin:0; font-size:clamp(1.6rem,7.5vw,2.6rem); line-height:1.1; }
+.splash-words p { max-width:36ch; margin:8px auto 14px; }
+.splash-words .plate { min-width:160px; }
+@keyframes splash-arrive { from { opacity:0; transform:scale(1.06); } }
+@media (prefers-reduced-motion:no-preference) {
+  .dungeon-splash img { animation:splash-arrive .9s cubic-bezier(.2,.7,.2,1) backwards; }
+  .splash-words { animation:pull-in .5s .45s backwards; }
+}
 .pull-hint { position:absolute; inset:auto 0 max(20px,env(safe-area-inset-bottom)); margin:0; color:#b9b3c8; font:.9rem var(--body); }
 
 /* The Age button stays in reach on short screens and with larger text. */

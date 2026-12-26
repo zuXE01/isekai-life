@@ -1,6 +1,9 @@
-import {rich,Monster} from './Rich'
+import {rich} from './Rich'
+import CastArt from './CastArt'
+import {bossArt} from '../castArt'
 import {encounter} from '../../content/bestiary'
 import Modal from './Modal'
+import DungeonLandscape from './DungeonLandscape'
 import type { Action, ActionOption } from '../../engine/actions'
 import { bossAhead } from '../../engine/boss'
 import { SupplyLabel } from './ItemIcon'
@@ -28,8 +31,9 @@ export default function DivePanel({ life, dungeon, options, power, party, result
     <Modal label="dive-title">
       <div className="card dive-card" data-field="purpure">
         <h2 id="dive-title">{dungeon?.name ?? dive.dungeonId}</h2>
+        <DungeonLandscape id={dive.dungeonId} />
         <p className="dive-floor">Floor {dive.floor}</p>
-        {dungeon && (boss||foe) && <Monster name={(boss??foe)!.name} kingdom={foe?.kingdom??dungeon.kingdom}/>}
+        {boss ? <CastArt id={bossArt(boss)}/> : foe && <CastArt id={foe.id}/>}
         {boss && <><h3 className="boss-crest">{boss.name}</h3><p>{boss.text}</p></>}
         <p>
           Loot {rich(dive.loot+' gold')} · Health {life.health} · Power {power}

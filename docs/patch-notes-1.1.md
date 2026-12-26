@@ -58,7 +58,8 @@
 ## Art
 
 - Repainted portraits, homes and schools.
-- New landscapes for all six kingdoms.
+- New landscapes for all six kingdoms, and a painting above the dungeon list.
+- Full-screen pixel art for all 16 dungeons: it appears when you reach a dungeon's last boss, or when you enter the Endless Stair or a Broken Gate.
 - New profile layout and ability tiers.
 - If your phone is set to reduce motion, the card and calling reveals show a still picture instead.
 

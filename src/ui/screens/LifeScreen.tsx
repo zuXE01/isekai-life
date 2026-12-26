@@ -16,6 +16,7 @@ import ShieldView from '../heraldry/ShieldView'
 
 import AdventureSheet from '../components/AdventureSheet'
 import DivePanel from '../components/DivePanel'
+import DungeonSplash from '../components/DungeonSplash'
 import EventCard from '../components/EventCard'
 import GuildBadge from '../components/GuildBadge'
 import MasteryList from '../components/MasteryList'
@@ -217,6 +218,7 @@ export default function LifeScreen({ game, content, onAgeUp, onChoose, onAct, re
           busy={busy}
         />
       )}
+      <DungeonSplash life={life} content={content} />
       {event && <EventCard event={event} life={life} content={content} onChoose={onChoose} busy={busy} worldYear={game.world.year} world={game.world} />}
     </div>
   )

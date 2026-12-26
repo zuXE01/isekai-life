@@ -1238,7 +1238,10 @@ function resolveAction(state:GameState,content:Content,option:ActionOption){
     }
     case 'travel': {
       const kingdom = content.kingdoms.find((entry) => entry.id === action.kingdom)!
-      life = { ...life, kingdom: kingdom.id, gold: life.gold - kingdom.travelCost }
+      life = {
+        ...life, kingdom: kingdom.id, gold: life.gold - kingdom.travelCost,
+        flags: { ...life.flags, [`been_${life.kingdom}`]: true, [`been_${kingdom.id}`]: true },
+      }
       logs.push(`You travelled to ${kingdom.name}.`)
       const arrival = content.eventsById.get(`world_arrive_${kingdom.id}`)
       if (arrival && !life.seenEvents.includes(arrival.id) && meetsRequires(life, arrival.requires, content)) {
