@@ -66,6 +66,6 @@ describe('higher callings come to the player', () => {
 
   it('knows every calling by id', () => {
     expect(higherCallings(makeLife(), content).map((c) => c.id).sort()).toEqual([...CALLING_IDS].sort())
-    expect(CALLING_IDS).toHaveLength(19)
+    expect(CALLING_IDS).toHaveLength(23)
   })
 })

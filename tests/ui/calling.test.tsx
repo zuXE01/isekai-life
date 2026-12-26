@@ -46,7 +46,7 @@ const button = (name: string | RegExp) => screen.getByRole('button', { name })
 it('has its own effect for every calling', () => {
   expect(Object.keys(effects).sort()).toEqual([...CALLING_IDS].sort())
   expect(Object.keys(accents).sort()).toEqual([...CALLING_IDS].sort())
-  expect(new Set(Object.values(effects)).size).toBe(19)
+  expect(new Set(Object.values(effects)).size).toBe(23)
 })
 
 it('splits long names into even lines', () => {

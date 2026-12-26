@@ -1,7 +1,7 @@
-import {routes} from '../content/destiny'
+import {finalForms,openForms,routes} from '../content/destiny'
 import { rankIn } from './training'
 import { FINAL_AT } from '../content/vocations'
-import { jobLevelOf as jobLevel } from './vocation'
+import { classId, jobLevelOf as jobLevel } from './vocation'
 import { pathKnown } from './paths'
 import type { Content, Life } from './types'
 
@@ -23,15 +23,21 @@ export function higherCallings(l:Life,c:Content) {
 
 function destinyCallings(l:Life){
   const need=l.vocation?FINAL_AT:8
-  return routes.map(r=>({
+  const climbed=(id:string)=>l.path?.pathId===id && l.path.step===0 && l.path.digestion===100
+  const current=classId(l)
+  const best=current?jobLevel(l,current):Math.max(0,...l.jobs.map(j=>j.level))
+  return [...routes.map(r=>({
     id:r.skill,name:r.apex,requirement:r.name+' '+need+' · '+r.path+' Step 0 · full digestion',
-    ready:jobLevel(l,r.job)>=need && l.path?.pathId===r.id && l.path.step===0 && l.path.digestion===100
-  }))
+    ready:jobLevel(l,r.job)>=need && climbed(r.id)
+  })),...openForms.map(r=>({
+    id:r.skill,name:r.apex,requirement:(l.vocation?'Any class ':'Any job ')+need+' · '+r.path+' Step 0 · full digestion',
+    ready:best>=need && climbed(r.id)
+  }))]
 }
 
 export const CALLING_IDS: readonly string[] = [
   'sword_saint', 'archmage', 'martial_emperor', 'dragon_sovereign', 'divine_merchant', 'shadow_monarch', 'true_immortal',
-  ...routes.map(r => r.skill),
+  ...finalForms.map(r => r.skill),
 ]
 
 /** Callings this life has earned and may still take. A life takes one, and only from 16. */
@@ -58,7 +64,7 @@ export function deferCalling(life: Life, content: Content): Life {
 
 /** The last form of this life's own pathway, when taking another calling would close it. */
 export function callingCloses(life: Life, id: string): string | undefined {
-  const own = routes.find(r => pathKnown(life, r.id))
+  const own = finalForms.find(r => pathKnown(life, r.id))
   return own && own.skill !== id ? own.apex : undefined
 }
 

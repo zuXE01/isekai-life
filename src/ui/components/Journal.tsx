@@ -1,6 +1,6 @@
 import { pathStatus } from '../../engine/paths'
 import {useState} from 'react'
-import {masters,routes} from '../../content/destiny'
+import {masters,openForms,routes} from '../../content/destiny'
 import type {GameState,Content} from '../../engine/types'
 import {Sheet} from '../kit'
 import {jobLevelOf} from '../../engine/vocation'
@@ -67,6 +67,11 @@ export function DestinyTree({life:l,content:c}:{life:GameState['life'],content:C
  {routes.map(r=><details key={r.id} className="power-node"><summary>{r.name} → {r.apex}</summary>
   <div className="tree"><p>{c.jobs.find(j=>j.id===(l.vocation?tree[r.job].from[0]:r.base))?.name} · level {l.vocation?EVOLVE_AT:4}</p>
   <p>{r.name} · {Math.max(0,jobLevelOf(l,r.job))}/{goal}</p>
+  <p>{r.path} · {l.path?.pathId===r.id?'Step '+l.path.step+' · '+l.path.digestion+'%':pathStatus(l,r.id)==='Closed'?'Closed by your pathway':'Discover in Train'}</p>
+  <p>{r.apex} · {c.skills.find(s=>s.id===r.skill)?.text}</p></div></details>)}
+ <p>These four pathways belong to no class. Any class can reach their final forms.</p>
+ {openForms.map(r=><details key={r.id} className="power-node"><summary>{r.path} → {r.apex}</summary>
+  <div className="tree"><p>{l.vocation?'Any class':'Any job'} · level {goal}</p>
   <p>{r.path} · {l.path?.pathId===r.id?'Step '+l.path.step+' · '+l.path.digestion+'%':pathStatus(l,r.id)==='Closed'?'Closed by your pathway':'Discover in Train'}</p>
   <p>{r.apex} · {c.skills.find(s=>s.id===r.skill)?.text}</p></div></details>)}</>
 }

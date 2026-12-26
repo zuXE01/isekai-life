@@ -16,10 +16,11 @@
 
 - A higher calling now comes to you the year after you earn it, from age 16. Accept it for life, or say "Not yet" and find it later in Train.
 - If more than one fits, you choose between them. The card warns you when a choice would close your pathway's final form.
-- Each of the 19 callings has its own full-screen cinematic, built around its name. Tap to skip.
+- Each of the 23 callings has its own full-screen cinematic, built around its name. Tap to skip.
 
 ## Pathways
 
+- Chronicler, Masked One, Gambler and Ember now have final forms of their own: Scribe of Eternity, Master of Masquerades, Hand of Destiny and Undying Sun. Any class can earn them.
 - Every pathway has its own painted tarot card. You see it when the pathway is offered, and later in Powers.
 - Taking a pathway plays its own full-screen card reveal, different for all 16.
 

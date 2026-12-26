@@ -1,4 +1,4 @@
-import {masters,routes} from '../content/destiny'
+import {finalForms,masters,routes} from '../content/destiny'
 import {focusRole,roles} from './career'
 import {pathStep} from './paths'
 import {characterLevel,gainXp} from './effects'
@@ -60,9 +60,9 @@ export function lessonYear(life:Life,c:Content,years:number){
       }
     }
   }
-  const gift=route&&l.skills.some(s=>s.skillId===route.skill)?route.gift:undefined
+  const gift=finalForms.find(f=>f.id===l.path?.pathId&&l.skills.some(s=>s.skillId===f.skill))?.gift
   if(l.skills.some(s=>s.skillId==='lesson_nerissa'))l={...l,health:Math.min(100,l.health+4*years)}
-  if(gift==='trade'){const pay=adjustGold(l,40*years);l={...l,gold:l.gold+pay};logs.push('Your trade network paid '+pay+' gold.')}
+  if(gift==='trade'){const pay=adjustGold(l,40*years);l={...l,gold:l.gold+pay};logs.push((l.path?.pathId==='gambler'?'The dice owed you ':'Your trade network paid ')+pay+' gold.')}
   if(gift==='health')l={...l,health:Math.min(100,l.health+8*years)}
   const own=traitsOf(l)
   const span=c.races.find(r=>r.id===l.raceId)?.lifespan||250

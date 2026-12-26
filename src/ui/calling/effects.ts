@@ -26,6 +26,10 @@ export const accents: Record<string, string> = {
   forge_eternal: '#ff8a2a',
   voice_of_creation: '#e0a8ff',
   heart_of_the_world: '#86dc5a',
+  scribe_of_eternity: '#5fd6cc',
+  master_of_masquerades: '#b67bff',
+  hand_of_destiny: '#ffb04d',
+  undying_sun: '#ff8446',
 }
 
 export const nameTools = `
@@ -304,5 +308,65 @@ void fx(vec2 p,inout vec3 c){
  lay(c,n,f+loopSheen(p)*.6,A*(.50+.45*pul),m);c+=mix(A,vec3(1.,1.,.8),.4)*ss(.14,.0,abs(gr-l*.95-fbm(p*8.)*.4))*(n.g+.2*n.b)*ss(1.75,2.,T)*ss(3.4,2.8,T);
  for(int i=0;i<13;i++){float j=float(i),v=h1(j+3.),t=T-2.3-.07*j;if(t<0.)continue;float b=h1(j)*6.28;vec2 o=vec2(cos(b)*.75,sin(b)*.55+.15)*(1.-exp(-t*1.1))*(.5+.7*v)+vec2(.05*sin(T*1.5+j),-.035*t);vec2 z=rot(T*(.6+v)+j*2.)*(q-o);z.x/=.35+.65*abs(cos(T*1.5+j));float s=.024+.02*v;z/=s;float d=(length(vec2(abs(z.x)+.62,z.y))-1.)*s;c=mix(c,mix(A*.75,vec3(.98,.86,.92),step(.6,v))*(.85+.3*z.y),ss(.002,-.002,d)*ss(0.,.3,t)*(1.-.75*n.b));}
  c+=vec3(.8,1.,.55)*mote(p-vec2(.03*sin(T+p.y*4.),T*.06),9.,5.,.06)*.7*ss(1.8,3.,T);
+}`,
+
+  // Line after line of handwriting fills the dark, then one stroke of light writes the name.
+  scribe_of_eternity: `
+void fx(vec2 p,inout vec3 c){
+ vec2 q=p-AT;c+=A*.13*fbm(p*2.2+vec2(0.,T*.06))*1.4;c+=vec3(.10,.08,.05)*fbm(p*9.)*.35;float away=1.-.72*ss(1.8,3.,T);
+ for(int i=0;i<11;i++){float n=float(i),y=.86-n*.17+.02*T;float x=(p.x+(y-p.y)*.45)*17.+n*31.;float w=ss(-.03,.05,ns(vec2(x*.42,n*7.))-.36);
+  float line=y+.034*sin(x*5.2+3.*ns(vec2(x*.8,n)))*(.25+1.1*ns(vec2(x*1.7,n+4.)))+.010*sin(x*10.3);float d=abs(p.y-line)*.55;
+  float t=(T-.15-n*.13)*2.6-1.1;float on=ss(.02,-.02,p.x-t);c+=mix(A,vec3(1.,.96,.86),.35)*(exp(-d*210.)*.75+exp(-d*34.)*.10)*w*on*away;
+  c+=vec3(1.,.97,.88)*exp(-length((p-vec2(t,line))*vec2(1.,1.4))*46.)*step(-1.,t)*step(t,1.)*away;}
+ c*=1.-.45*exp(-dot(q,q)*5.)*ss(1.5,2.3,T);
+ float w=ss(1.75,3.15,T)*2.5-1.25,x=(p.x+p.y*.10)/H.x;float lit=ss(.025,-.025,x-w);vec3 n=N(p);
+ vec3 f=mix(vec3(.30,.78,.74),vec3(1.,.99,.93),ny(p));float wet=ss(.75,0.,w-x);f+=vec3(.5,.7,.65)*wet;
+ lay(c,n,f+loopSheen(p)*.6,A*(.65+.7*wet),lit);
+ float nib=ss(1.7,1.85,T)*ss(3.25,3.1,T);vec2 o=vec2(w*H.x,AT.y+.09*sin(w*13.));c+=(vec3(1.,.97,.88)*star(p-o,.03)+A*exp(-length(p-o)*13.)*.8)*nib;
+ c+=mix(A,vec3(1.),.4)*mote(p+vec2(T*.03,-T*.05),10.,6.,.05)*.6*ss(2.2,3.2,T);
+}`,
+
+  // Masks turn out of the dark to look at you. The last one falls away and the name is behind it.
+  master_of_masquerades: `
+float face(vec2 q){float o=length(q*vec2(1.18,q.y<0.?.80:1.))-.42;vec2 e=vec2(abs(q.x)-.17,q.y-.06);e=rot(.28)*e;float eye=length(e*vec2(1.,2.3))-.095;float mo=max(abs(length(q-vec2(0.,-.10))-.17)-.014,q.y+.16);return max(o,-min(eye,mo));}
+void fx(vec2 p,inout vec3 c){
+ vec2 q=p-AT;float l=length(q);c+=A*.22*fbm(p*2.+vec2(T*.08,T*.05))*exp(-l*.6)*1.7;
+ for(int i=0;i<9;i++){float n=float(i),a=n*.698+T*.16,t=T-.25-n*.13;vec2 o=vec2(cos(a)*.44,sin(a)*.66);float s=.24+.07*h1(n+3.);
+  float turn=cos(3.14*(1.-ss(0.,.9,t)));vec2 z=rot(.18*sin(T*.9+n*2.))*(q-o)/s;z.x/=max(abs(turn),.06);float d=face(z)*s;float on=ss(0.,.3,t)*(1.-.62*ss(2.3,3.3,T));
+  vec3 m=mix(A*.35,mix(A,vec3(1.,.96,1.),.62),ss(-.45,.45,z.y-z.x*.5))*(turn<0.?.35:1.);c=mix(c,m,ss(.004,-.004,d)*on*.85);c+=A*exp(-max(d,0.)*30.)*.20*on;}
+ float k=T-2.05;vec2 z=rot(max(k,0.)*.7)*(q+vec2(-.12*max(k,0.),.95*max(k,0.)*max(k,0.)));float g=.95-.05*ss(1.,2.,T);float big=face(z/g)*g;float hold=ss(.8,1.5,T)*ss(1.1,.6,k);
+ vec3 n=N(p);vec3 f=metal(p,vec3(.50,.28,.82),vec3(1.,.95,1.));lay(c,n,f+loopSheen(p)*.6,A*(.7+.8*after(k,1.6)),ss(-.15,.6,k));
+ vec3 por=mix(vec3(.30,.20,.44),vec3(.99,.95,1.),ss(-.42,.46,q.y-q.x*.4))*(.93+.07*fbm(p*7.));por+=vec3(1.)*exp(-abs(big)*60.)*.25;c=mix(c,por,ss(.004,-.004,big)*hold);
+ c+=A*exp(-max(big,0.)*13.)*.45*hold;c+=A*exp(-abs(l-max(k,0.)*1.4)*20.)*after(k,2.4);
+ c+=mix(A,vec3(1.),.4)*mote(p+vec2(.03*sin(T+p.y*5.),T*.05),9.,8.,.06)*.6*ss(2.3,3.3,T);
+}`,
+
+  // Five cards are dealt out of the dark. They turn over together, and every one is yours.
+  hand_of_destiny: `
+void fx(vec2 p,inout vec3 c){
+ vec2 q=p-AT;float l=length(q),an=atan(q.y,q.x);float k=T-2.;c+=vec3(.13,.07,.02)*fbm(p*2.+T*.04)*1.3;c+=A*pow(.5+.5*cos(an*10.+T*.3),4.)*exp(-l*1.4)*.42*ss(0.,.6,k);
+ float dim=1.-.66*ss(.4,1.4,k);
+ for(int i=0;i<5;i++){float n=float(i)-2.,t=ss(0.,.55,T-.25-(n+2.)*.2);float a=-n*.24*ss(1.1,1.7,T);vec2 o=mix(vec2(n*.5,-1.9),vec2(n*.17,-.02-.035*n*n),t);
+  vec2 z=rot(-a-(1.-t)*2.5)*(q-o);float fl=cos(3.14*ss(-.45,.15,k-abs(n)*.05));z.x/=max(abs(fl),.04);float d=sdB(z,vec2(.145,.225))-.016;float in_=ss(.003,-.003,d);
+  vec3 back=mix(vec3(.20,.05,.07),vec3(.42,.12,.10),step(.5,fract((z.x+z.y)*13.))*.5+step(.5,fract((z.x-z.y)*13.))*.5);
+  float su=min(length(z-vec2(-.030,.0))-.042,min(length(z-vec2(.030,.0))-.042,length(z-vec2(0.,.052))-.042));su=min(su,max(abs(z.x)-.010-max(-z.y-.03,0.)*.25,abs(z.y+.055)-.045));
+  vec3 fr=mix(vec3(1.,.95,.84),vec3(.80,.42,.05),ss(.003,-.003,su));vec3 m=fl>0.?back:fr;m=mix(m,A,ss(.006,.002,abs(d+.016)));
+  c=mix(c,vec3(0.),ss(.05,-.02,d)*.45*t);c=mix(c,m*dim*(.72+.28*ss(-.3,.3,z.y)),in_*t);c+=A*exp(-max(d,0.)*28.)*.30*t*dim*(1.-in_);}
+ vec3 n=N(p);vec3 f=metal(p,vec3(.80,.40,.06),vec3(1.,.97,.80));lay(c,n,f+loopSheen(p),A*(.7+1.2*after(k-.4,2.)),ss(.35,1.,k-abs(p.x)*.4));
+ c+=vec3(1.,.92,.7)*star(q,.07)*after(k-.1,4.);c+=A*exp(-abs(l-max(k-.1,0.)*1.4)*20.)*after(k-.1,2.3);
+ c+=mix(A,vec3(1.),.4)*mote(p-vec2(0.,T*.07),10.,2.,.06)*.7*ss(2.3,3.2,T);
+}`,
+
+  // The sun goes down, and the dark holds for a breath. Then it comes back up with a name.
+  undying_sun: `
+void fx(vec2 p,inout vec3 c){
+ float k=T-1.55;float y=k<0.?mix(.10,-1.7,pow(ss(.1,1.35,T),1.4)):mix(-1.7,AT.y,1.-pow(1.-clamp(k/1.15,0.,1.),3.));vec2 q=p-vec2(0.,y);float l=length(q),an=atan(q.y,q.x);
+ float r=.40+.17*ss(.6,1.7,k)+.010*sin(T*2.2);vec2 u=q/max(l,.001);float up=ss(0.,1.1,k);float day=ss(-1.6,.1,y);c+=mix(vec3(.10,.02,.05),vec3(.42,.13,.05),ss(.9,-.9,p.y))*fbm(p*vec2(1.2,3.)+vec2(T*.1,0.))*1.5*day;
+ float fl=fbm(u*3.+q*2.-u*T*.9+3.)+.5*fbm(u*5.+q*3.-u*T*1.3+9.);float ray=pow(.5+.5*cos(an*14.+2.*fbm(u*2.+T*.3)),3.);
+ c+=fire(clamp(1.25-(l-r)*3.6+(fl-.75)*.9,0.,1.))*ss(-.02,.02,l-r)*exp(-max(l-r,0.)*3.4)*(1.15-.45*ss(.8,1.8,k))*mix(vec3(1.),vec3(1.,.66,.34),ss(.8,1.8,k));c+=A*ray*exp(-max(l-r,0.)*1.9)*.38*ss(r,r+.1,l)*up;
+ float gr=fbm(q*7.+vec2(T*.15,-T*.1));vec3 disc=mix(vec3(1.,.42,.10),vec3(1.,.86,.48),ss(.25,.75,gr))*(.72+.45*sqrt(max(1.-l*l/(r*r),0.)));c=mix(c,disc*(1.-.55*ss(1.1,2.,k)),ss(.006,-.006,l-r));
+ float ho=exp(-abs(p.y+.62)*26.);c+=vec3(1.,.55,.22)*ho*exp(-abs(p.x)*1.3)*(bump(T,1.1,4.)*.7+bump(k,.32,5.)*1.5);
+ vec3 n=N(p);float m=ss(.75,1.6,k-abs(p.x)*.3);vec3 f=mix(vec3(1.,.74,.30),vec3(1.,1.,.94),ny(p));lay(c,n,f+loopSheen(p)*.6,mix(A,vec3(1.,.6,.2),.4)*(.65+.12*sin(T*2.2)),m);
+ c+=vec3(1.,.55,.18)*mote(p+vec2(.05*sin(p.y*5.+T),-T*.16),9.,7.,.06)*.9*ss(1.9,2.9,T);
 }`,
 }

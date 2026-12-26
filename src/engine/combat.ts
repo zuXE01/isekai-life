@@ -1,4 +1,4 @@
-import {routes,masters} from '../content/destiny'
+import {finalForms,routes,masters} from '../content/destiny'
 import { weaponBonus,weaponStyle } from './weapons'
 import { roles } from './career'
 import { stagePower, traitsOf } from './vocation'
@@ -53,7 +53,7 @@ export function combatPower(life: Life, content: Content, context?: 'duel' | 'ex
   const own=traitsOf(life)
   const trait=stagePower(life)+(own.power??0)+(context?own[context]??0:0)+
     (context==='expedition' && life.people.some(p=>p.alive&&p.inParty)?own.party??0:0)
-  const gift=route&&life.skills.some(s=>s.skillId===route.skill)?route.gift:undefined
+  const gift=finalForms.find(f=>f.id===life.path?.pathId&&life.skills.some(s=>s.skillId===f.skill))?.gift
   const apex=gift==='power'?9:gift && gift===context?14:0
   const learned=context?life.skills.reduce((n,s)=>n+(masters.find(m=>m.id===s.skillId&&m.focus===context)?.bonus??0),0):0
   const affinity=life.skills.some(s=>{

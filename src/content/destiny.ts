@@ -20,12 +20,21 @@ const gifts={duel:'+14 duel power.',expedition:'+14 expedition power.',trade:'+4
 export const routes=lines.map(([name,base,stat,path,apex,hook,gift])=>({
   name,job:slug(name),base,stat,path,id:slug(path),apex,skill:slug(apex),hook,gift
 }))
+/** The four pathways that belong to no class. Any class can reach these final forms. */
+export const openForms=([
+  ['Chronicler','Scribe of Eternity','expedition'],
+  ['Masked One','Master of Masquerades','duel'],
+  ['Gambler','Hand of Destiny','trade'],
+  ['Ember','Undying Sun','power'],
+] as const).map(([path,apex,gift])=>({path,id:slug(path),apex,skill:slug(apex),gift}))
+/** The one final form of every pathway. */
+export const finalForms=[...routes,...openForms]
 const extra=[['Ronin','swordsman','str'],['Warden','lancer','str'],['Valkyrie','cleric','str'],['Chronomancer','mage','mag'],['Illusionist','bard','mag']]
 export const classes=[...routes.map(r=>[r.name,r.base,r.stat]),...extra].map(([name,base,primary])=>({
   id:slug(name),name,tier:'advanced',kind:'combat',primary,awakenable:false,maxLevel:10,caster:primary==='mag',
   minStats:{[primary]:35},requires:{minJobLevel:{[base]:4}}
 }))
-export const ascensions=routes.map(r=>({id:r.skill,name:r.apex,tier:'transcendent',text:gifts[r.gift],cheat:false}))
+export const ascensions=finalForms.map(r=>({id:r.skill,name:r.apex,tier:'transcendent',text:gifts[r.gift],cheat:false}))
 export const pathways=routes.map(r=>({
   id:r.id,name:r.path,stat:r.stat,text:r.name+' → '+r.apex+'. '+gifts[r.gift],
   steps:stepsFor(r.id)
