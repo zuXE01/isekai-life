@@ -11,6 +11,7 @@
 - **Thirty Keepers.** World items are no longer sold. Each belongs to someone you can talk to, bargain with or fight.
 - **Dungeons for monsters.** Slimes and goblins can enter without a guild. Evolving opens deeper ones.
 - **Three new teachers** for the crossbow, grimoire and whip. Every weapon and school now has one.
+- **Lore.** A new Journal page about the kingdoms, peoples, guilds, dungeons and stories you discover. Later lives in the same world keep what you learn.
 
 ## Higher callings
 
@@ -61,6 +62,7 @@
 - New landscapes for all six kingdoms, and a painting above the dungeon list.
 - Full-screen pixel art for all 16 dungeons: it appears when you reach a dungeon's last boss, or when you enter the Endless Stair or a Broken Gate.
 - Every monster, boss, duelist, teacher and Keeper has its own picture, and so do the main story characters. See them when you meet them. The Journal keeps the creatures you have seen and the teachers you have met.
+- The six elixir ingredients have their own icons in your inventory and in pathway recipes.
 - New profile layout and ability tiers.
 - If your phone is set to reduce motion, the card and calling reveals show a still picture instead.
 
